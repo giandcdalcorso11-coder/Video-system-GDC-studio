@@ -38,7 +38,7 @@ const BIND = {
     note.textContent = !st.online ? "" : !st.camReady ? "Camera spenta." : !ok ? "Zoom non disponibile su questo dispositivo (serve un Safari recente)." : `Zoom nativo da ${z.min}× a ${z.max}×. Si può cambiare anche durante la registrazione.`;
   },
   title: (st, c, el) => { el.textContent = camTitle(c); },
-  pill: (st, c, el) => { const tlOn = !!(st.tl && st.tl.stage); el.className = "pill " + (!st.online ? "" : st.rec || tlOn ? "rec" : "idle"); el.innerHTML = `<span class="dot"></span>${!st.online ? "OFFLINE" : st.rec ? "IN REC" : tlOn ? (st.tl.stage === "rendering" ? "CREO VIDEO" : "TIME-LAPSE") : "PRONTA"}`; },
+  pill: (st, c, el) => { const tlOn = !!(st.tl && st.tl.stage), serOn = !!(st.ser && st.ser.on); el.className = "pill " + (!st.online ? "" : st.rec || tlOn || serOn ? "rec" : "idle"); el.innerHTML = `<span class="dot"></span>${!st.online ? "OFFLINE" : st.rec ? "IN REC" : serOn ? `SCATTO · ${st.ser.n} foto` : tlOn ? (st.tl.stage === "rendering" ? "CREO VIDEO" : "TIME-LAPSE") : "PRONTA"}`; },
   card: (st, c, el) => { el.classList.toggle("is-off", !st.online); el.classList.toggle("is-rec", !!(st.rec || st.tl)); },
   batTxt: (st, c, el) => { el.textContent = st.online ? (st.battery == null ? "n/d" : Math.round(st.battery) + "%" + (st.charging ? " ⚡" : "")) : "—"; },
   batBar: (st, c, el) => { const has = st.online && st.battery != null; el.className = "bar " + (has ? batClass(st.battery) : ""); $("i", el).style.width = (has ? st.battery : 0) + "%"; },
@@ -53,7 +53,7 @@ const BIND = {
   pos: (st, c, el) => { el.textContent = !st.online || st.real ? "—" : `${st.pan}° / ${st.tilt}°`; },
   res: (st, c, el) => { el.textContent = st.res; },
   orient: (st, c, el) => { el.textContent = st.orient; },
-  recBtn: (st, c, el) => { const f = Mode.of(c) === "foto"; el.disabled = !st.online || (!f && (st.rec || !!st.tl)); const t = f ? "◉ Scatta" : "● REC"; if (el.textContent !== t) el.textContent = t; },
+  recBtn: (st, c, el) => { const m = Mode.of(c), single = m === "foto" && !Mode.ser.on; el.disabled = !st.online || (!single && Mode.busy(st)) || (m === "timelapse" && !!st.tl); const t = Mode.startLabel(c); if (el.textContent !== t) el.textContent = t; },
   stopBtn: (st, c, el) => { el.disabled = !Mode.busy(st); },
   modeUi: (st, c, el) => { if (document.activeElement !== el) el.value = Mode.of(c); el.disabled = !st.online || Mode.busy(st); },
   modeTxt: (st, c, el) => { el.textContent = Mode.of(c) === "timelapse" ? "Time-lapse" : Mode.of(c) === "foto" ? "Foto" : "Video"; },
@@ -102,7 +102,7 @@ function refresh() {
   });
   const all = cameras.map((c) => state[c.id]).filter(Boolean);
   const online = all.filter((s) => s.online), recs = all.filter((s) => Mode.busy(s) || s.tl);
-  { const am = Mode.allMode(); $("#recAll").disabled = !online.length || (am !== "foto" && recs.length === online.length); const rt = am === "foto" ? "◉ Scatta tutte" : "● REC tutte"; if ($("#recAll").textContent !== rt) $("#recAll").textContent = rt; $("#capAll").hidden = !REAL; document.querySelectorAll("[data-capall]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.capall === am))); }
+  { const am = Mode.allMode(); $("#recAll").disabled = !online.length || ((am !== "foto" || Mode.ser.on) && recs.length === online.length); const rt = am === "foto" ? (Mode.ser.on ? "◉ Avvia scatto perpetuo" : "◉ Scatta tutte") : am === "timelapse" ? "● Avvia time-lapse" : "● REC tutte"; if ($("#recAll").textContent !== rt) $("#recAll").textContent = rt; $("#capAll").hidden = !REAL; { const g = am === "foto" || am === "timelapse"; document.querySelectorAll("[data-capgear]").forEach((b) => { b.hidden = !REAL || !g; }); } document.querySelectorAll("[data-capall]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.capall === am))); }
   $("#stopAll").disabled = !all.some((s) => Mode.busy(s));
   renderPreflight(); spaceWatch(); Perm.render();
   $("#globalPill").className = "pill " + (recs.length ? "rec" : online.length ? "idle" : "");

@@ -39,7 +39,9 @@ async function onCmd(m) {
       case "rename": if (m.name) cfg.name = m.name; if (m.device) cfg.device = m.device; store.set("gdc.camCfg", cfg); syncForm(); rt?.setMeta({ name: cfg.name, device: cfg.device }); publish(); detail = { name: cfg.name, device: cfg.device }; break;
       case "tl_start": ok = await tlStart(m); detail = ok ? "time-lapse avviato" : lastErr || "non avviato"; break;
       case "photo": ok = await takePhoto("regia"); detail = ok ? "foto scattata" : lastErr || "foto non scattata"; break;
-      case "set_mode": setCapMode(m.mode, "regia"); detail = "modo " + capMode; break;
+      case "set_mode": setCapMode(m.mode, "regia", m.serie); detail = "modo " + capMode; break;
+      case "serie_start": ok = await serieStart(m); detail = ok ? "scatto perpetuo avviato" : lastErr || "non avviato"; break;
+      case "serie_stop": serieStop("fermato dalla regia"); detail = "stop richiesto"; break;
       case "tl_stop": tlStop(); detail = "stop richiesto"; break;
       case "preview_start": await startPreview(m.from, m.q); detail = "offerta inviata"; break;
       case "preview_stop": try { clearInterval(pcs[m.from]?.statT); pcs[m.from]?.pc.close(); } catch { /* ok */ } delete pcs[m.from]; detail = "chiusa"; break;

@@ -4,27 +4,29 @@ const Xfer = {
   isOld(k) { return !!(k && k.at && Session.cur && Session.cur.start && k.at < Session.cur.start - 5000); },
   sessTxt(k) { return this.isOld(k) ? (k.sn ? ` · da “${esc(k.sn)}”` : " · da una sessione precedente") : ""; },
   jobs: new Map(), delAfter: store.get("gdc.xdel", false), queueRun: false,
-  keepPrev: store.get("gdc.xprev", true), hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
+  serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
   // trasferimento automatico: ogni clip pronta parte da sola (la più vecchia per prima) quando la camera non sta registrando.
   // Con "elimina dal telefono" attivo il telefono tiene solo ciò che non è ancora arrivato (buffer a rotazione).
   async autoTick(camId) {
-    if (!this.auto || this.hold || this.autoBusy[camId] || this.queueRun) return;
+    if (!(this.auto || this.serieLive) || this.hold || this.autoBusy[camId] || this.queueRun) return;
     const st = state[camId]; if (!st || !st.online || st.rec || st.tl) return;
+    const serOn = !!(st.ser && st.ser.on); // le foto di uno scatto perpetuo partono anche mentre la camera scatta (se l'opzione è attiva)
+    const elig = (k) => k.grp ? (serOn ? this.serieLive : (this.serieLive || this.auto)) : this.auto;
     if (Dest.mode !== "folder" || !Dest.handle || (Dest.health && !Dest.health.ok)) return;
     if (this.active().some((j) => j.camId === camId)) return;
     if (Object.values(this.autoBusy).filter(Boolean).length >= 2) return;
-    const now = Date.now(), clip = [...((st.clips) || [])].reverse().find((k) => k.id && k.status === "pronta" && (this.autoTry[k.id] || 0) < 3 && (this.autoNext[k.id] || 0) <= now && !this.gotOk(camId, k.id));
+    const now = Date.now(), clip = [...((st.clips) || [])].reverse().find((k) => k.id && k.status === "pronta" && (this.autoTry[k.id] || 0) < 3 && (this.autoNext[k.id] || 0) <= now && elig(k) && !this.gotOk(camId, k.id));
     if (!clip) return;
     this.autoBusy[camId] = true;
     try {
       let perm = "denied"; try { perm = await Dest.handle.queryPermission({ mode: "readwrite" }); } catch { /* ok */ }
       if (perm !== "granted") { if (!this.autoWarned) { this.autoWarned = true; log("", "Trasferimento automatico fermo: la cartella chiede di nuovo il permesso. Tocca Trasferisci o Cambia cartella una volta."); dbg("warn", "file", "automatico: permesso cartella non concesso"); } return; }
       this.autoWarned = false;
-      const c = camById(camId); log(camId, `${c ? camTitle(c) : camId}: trasferimento automatico di ${clip.file}`); dbg("info", "file", `automatico: avvio ${clip.id}`, { MB: clip.mb, elimina: !!this.delAfter });
+      const c = camById(camId); if (!clip.grp) log(camId, `${c ? camTitle(c) : camId}: trasferimento automatico di ${clip.file}`); dbg("info", "file", `automatico: avvio ${clip.id}`, { MB: clip.mb, elimina: !!this.delAfter });
       const j = await this.start(camId, clip, { auto: true }); if (!j) return;
       await j.promise;
       if (j.state !== "ok") { if (j.userCancel) this.autoTry[clip.id] = 99; else { const n = this.autoTry[clip.id] = (this.autoTry[clip.id] || 0) + 1; this.autoNext[clip.id] = Date.now() + 60000 * n; log(camId, `${c ? camTitle(c) : camId}: automatico non riuscito per ${clip.file}${n < 3 ? ", riprovo tra " + n + " min" : ": mi fermo, usa Trasferisci"}`); } }
-    } finally { this.autoBusy[camId] = false; this.refresh(); setTimeout(() => this.autoTick(camId), 1500); }
+    } finally { this.autoBusy[camId] = false; this.refresh(); setTimeout(() => this.autoTick(camId), serOn ? 250 : 1500); }
   },
   // clip già arrivata e verificata in questa sessione della regia: non va richiesta di nuovo (il telefono può non aver confermato la cancellazione)
   gotOk(camId, sid) { return [...this.jobs.values()].some((j) => !j.test && j.state === "ok" && j.camId === camId && j.sid === sid); },
@@ -150,6 +152,7 @@ const Xfer = {
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="hold" style="width:auto;min-height:0" ${this.hold ? "checked" : ""}> Tieni i file sui telefoni: non trasferire durante la sessione</label>
         <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${this.hold ? "Nessun trasferimento parte da solo e nulla viene eliminato dai telefoni. Scarichi tutto dopo, con “Trasferisci tutte le clip pronte”." : "Utile con una rete debole o con l'iPad come regia."}</div>
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="del" style="width:auto;min-height:0" ${this.delAfter && !this.hold ? "checked" : ""} ${this.hold ? "disabled" : ""}> Elimina dal telefono dopo il trasferimento verificato</label>
+        <label class="adv-only" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="serie" style="width:auto;min-height:0" ${this.serieLive ? "checked" : ""}> Scatto perpetuo: trasferisci le foto mentre la camera scatta (se spento, partono alla fine)</label>
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="auto" style="width:auto;min-height:0" ${this.auto && !this.hold ? "checked" : ""} ${Dest.mode === "folder" && Dest.handle && !this.hold ? "" : "disabled"}> Trasferisci da solo ogni clip appena fermo la registrazione</label>
         <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${Dest.mode !== "folder" || !Dest.handle ? "Serve una cartella di questo computer: sull'iPad i file vanno salvati a mano." : this.auto && this.delAfter ? "Buffer a rotazione attivo: il telefono tiene solo le clip non ancora arrivate." : this.auto ? "Attiva anche “Elimina dal telefono” per liberare spazio man mano." : "Parte quando nessuna ripresa è in corso."}${this.auto ? (this.autoBusy[id] ? " · trasferimento automatico in corso" : "") : ""}</div>
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="prev" style="width:auto;min-height:0" ${this.keepPrev ? "checked" : ""}> Tieni l'anteprima accesa durante i trasferimenti</label>
@@ -238,6 +241,7 @@ document.addEventListener("change", (e) => {
   const m = e.target.closest("[data-xm]"); if (m) { Dest.mode = m.dataset.xm; store.set("gdc.dest", Dest.mode); dbg("info", "file", `destinazione: ${Dest.mode}`); Xfer.refresh(); return; }
   if (e.target.matches('[data-xf="prev"]')) { Xfer.keepPrev = e.target.checked; store.set("gdc.xprev", Xfer.keepPrev); dbg("info", "file", `anteprima durante i trasferimenti: ${Xfer.keepPrev ? "accesa" : "sospesa"}`); Xfer.refresh(); Preview.ensureAll(); return; }
   if (e.target.matches('[data-xf="hold"]')) { Xfer.hold = e.target.checked; store.set("gdc.xhold", Xfer.hold); dbg("info", "file", `i file restano sui telefoni: ${Xfer.hold}`); Xfer.refresh(); if (!Xfer.hold) Xfer.autoAll(); return; }
+  if (e.target.matches('[data-xf="serie"]')) { Xfer.serieLive = e.target.checked; store.set("gdc.xserie", Xfer.serieLive); dbg("info", "file", `scatto perpetuo: trasferimento durante lo scatto ${Xfer.serieLive}`); Xfer.refresh(); Xfer.autoAll(); return; }
   if (e.target.matches('[data-xf="auto"]')) { Xfer.auto = e.target.checked; store.set("gdc.xauto", Xfer.auto); dbg("info", "file", `trasferimento automatico: ${Xfer.auto}`); Xfer.refresh(); Xfer.autoAll(); return; }
   if (e.target.matches('[data-xf="del"]')) { Xfer.delAfter = e.target.checked; store.set("gdc.xdel", Xfer.delAfter); dbg("info", "file", `elimina dal telefono dopo il trasferimento: ${Xfer.delAfter}`); Xfer.refresh(); }
 });

@@ -18,19 +18,22 @@ const Perm = {
 const Mode = {
   of(c) { return c && (c.mode === "timelapse" || c.mode === "foto") ? c.mode : "video"; },
   tl(c) { return { mode: "auto", int: 5, fps: 30, q: 0.92, ...((c && c.tl) || {}) }; },
-  setMode(id, m, quiet) { const c = camById(id); if (!c) return; c.mode = m === "timelapse" || m === "foto" ? m : "video"; saveCams(); dbg("info", "camere", `${id}: modo di ripresa ${c.mode}`); if (REAL && state[id] && state[id].online) command(id, { cmd: "set_mode", mode: c.mode === "foto" ? "foto" : "video" }); if (!quiet) refresh(); },
+  ser: { on: false, int: 5, total: 0, ...(store.get("gdc.serie", {}) || {}) }, // scatto perpetuo: cadenza (s) e durata totale (s, 0 = infinito), uguali per tutte le camere
+  saveSer(patch) { Object.assign(this.ser, patch); store.set("gdc.serie", this.ser); dbg("info", "camere", `scatto perpetuo: ${this.ser.on ? "attivo" : "singolo"}, cadenza ${this.ser.int} s, durata ${this.ser.total ? this.ser.total / 60 + " min" : "infinita"}`); cameras.forEach((c) => { if (this.of(c) === "foto" && state[c.id] && state[c.id].online) command(c.id, { cmd: "set_mode", mode: "foto", serie: !!this.ser.on }); }); refresh(); },
+  setMode(id, m, quiet) { const c = camById(id); if (!c) return; c.mode = m === "timelapse" || m === "foto" ? m : "video"; saveCams(); dbg("info", "camere", `${id}: modo di ripresa ${c.mode}`); if (REAL && state[id] && state[id].online) command(id, { cmd: "set_mode", mode: c.mode, serie: !!this.ser.on }); if (!quiet) refresh(); },
   setAll(m) { cameras.forEach((c) => this.setMode(c.id, m, true)); refresh(); },
-  /* Video/Foto si sceglie anche sul telefono: se cambia lì la regia lo segue; al primo stato dopo il collegamento vale quello della regia */
+  /* Video/Foto/Time-lapse si sceglie anche sul telefono: se cambia lì la regia lo segue; al primo stato dopo il collegamento vale quello della regia */
   syncCap(c, cap, prev) {
-    const mine = this.of(c) === "foto" ? "foto" : "video";
-    if (prev === undefined) { if (mine !== cap) command(c.id, { cmd: "set_mode", mode: mine }); return; }
-    if (cap !== prev && cap !== mine) { c.mode = cap === "foto" ? "foto" : (c.mode === "foto" ? "video" : c.mode); saveCams(); dbg("info", "camere", `${c.id}: modo cambiato sul telefono: ${cap}`); if (typeof refresh === "function") refresh(); }
+    const mine = this.of(c);
+    if (prev === undefined) { if (mine !== cap || (mine === "foto" && !!state[c.id].capSer !== !!this.ser.on)) command(c.id, { cmd: "set_mode", mode: mine, serie: !!this.ser.on }); return; }
+    if (cap !== prev && cap !== mine) { c.mode = cap; saveCams(); dbg("info", "camere", `${c.id}: modo cambiato sul telefono: ${cap}`); if (typeof refresh === "function") refresh(); }
   },
-  allMode() { const on = cameras.filter((c) => state[c.id] && state[c.id].online); if (!on.length) return ""; const f = on.filter((c) => this.of(c) === "foto").length; return f === on.length ? "foto" : f === 0 ? "video" : "misto"; },
+  allMode() { const on = cameras.filter((c) => state[c.id] && state[c.id].online); if (!on.length) return ""; const m = this.of(on[0]); return on.every((c) => this.of(c) === m) ? m : "misto"; },
+  startLabel(c) { const m = this.of(c); return m === "foto" ? (this.ser.on ? "◉ Avvia scatto" : "◉ Scatta") : m === "timelapse" ? "● Avvia time-lapse" : "● REC"; },
   saveTl(id, patch) { const c = camById(id); if (!c) return; c.tl = { ...this.tl(c), ...patch }; saveCams(); },
-  start(id) { const c = camById(id), st = state[id]; if (!c || !st || !st.online || st.rec || st.tl) return; if (this.of(c) === "foto") { command(id, { cmd: "photo" }); return; } if (this.of(c) === "timelapse") { const t = this.tl(c); command(id, { cmd: "tl_start", mode: t.mode, int: t.int, fps: t.fps, q: t.q }); } else command(id, { cmd: "rec_start" }); },
-  stop(id) { const st = state[id]; if (!st) return; if (st.rec) command(id, { cmd: "rec_stop" }); else if (st.tl && st.tl.stage === "shooting") command(id, { cmd: "tl_stop" }); },
-  busy(st) { return !!(st && (st.rec || (st.tl && st.tl.stage === "shooting"))); },
+  start(id) { const c = camById(id), st = state[id]; if (!c || !st || !st.online || st.rec || st.tl) return; if (this.of(c) === "foto") { if (this.ser.on) { if (!(st.ser && st.ser.on)) command(id, { cmd: "serie_start", int: this.ser.int, total: this.ser.total }); } else command(id, { cmd: "photo" }); return; } if (this.of(c) === "timelapse") { const t = this.tl(c); command(id, { cmd: "tl_start", mode: t.mode, int: t.int, fps: t.fps, q: t.q }); } else command(id, { cmd: "rec_start" }); },
+  stop(id) { const st = state[id]; if (!st) return; if (st.ser && st.ser.on) command(id, { cmd: "serie_stop" }); else if (st.rec) command(id, { cmd: "rec_stop" }); else if (st.tl && st.tl.stage === "shooting") command(id, { cmd: "tl_stop" }); },
+  busy(st) { return !!(st && ((st.ser && st.ser.on) || st.rec || (st.tl && st.tl.stage === "shooting"))); },
 };
 document.addEventListener("change", (e) => {
   if (e.target.id === "permAllChk") { Perm.setAll(e.target.checked); return; }

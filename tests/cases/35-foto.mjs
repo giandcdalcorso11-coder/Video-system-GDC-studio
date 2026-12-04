@@ -11,7 +11,7 @@ export async function run() {
     t.check("la regia segue il cambio: la camera passa a Foto e il pulsante diventa 'Scatta'", await t.until(() => dash.evaluate(() => Mode.of(camById("camA")) === "foto" && /Scatta/.test(document.getElementById("recAll").textContent)), 15000));
     await dash.evaluate(() => Mode.setAll("video"));
     t.check("dalla regia 'Video' riporta il telefono in Video", await t.until(() => cam.evaluate(() => capMode === "video"), 15000));
-    await dash.evaluate(() => Mode.setAll("foto"));
+    await dash.evaluate(() => { Mode.saveSer({ on: false }); Mode.setAll("foto"); });
     t.check("dalla regia 'Foto' mette il telefono in Foto", await t.until(() => cam.evaluate(() => capMode === "foto"), 15000));
     await dash.evaluate(() => document.getElementById("recAll").click());
     t.check("'Scatta tutte' crea una foto sul telefono (JPEG)", await t.until(() => cam.evaluate(() => sessions.some((s) => s.kind === "foto" && s.mime === "image/jpeg" && s.bytes > 1000 && s.status === "pronta")), 15000));

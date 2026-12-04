@@ -94,7 +94,7 @@ Object.assign(PubUI, {
     </article>`;
   },
   home() {
-    const bar = Views.bar().replace('</div><div id="vwChips"', '<span class="capSegD" role="group" aria-label="Modo di ripresa di tutte le camere"><button data-capall="video" aria-pressed="false">Video</button><button data-capall="foto" aria-pressed="false">Foto</button></span><button id="pubStop" class="ps-b" disabled>■ STOP tutte</button><button id="pubRec" class="ps-b rec" disabled>● REC tutte</button></div><div id="vwChips"');
+    const bar = Views.bar().replace('</div><div id="vwChips"', '<span class="capSegD" role="group" aria-label="Modo di ripresa di tutte le camere"><button data-capall="video" aria-pressed="false">Video</button><button data-capall="foto" aria-pressed="false">Foto</button><button data-capall="timelapse" aria-pressed="false">Time-lapse</button></span><button class="ps-ghost" id="capGear2" data-capgear aria-label="Impostazioni di scatto" title="Impostazioni di scatto" hidden>⚙</button><button id="pubStop" class="ps-b" disabled>■ STOP tutte</button><button id="pubRec" class="ps-b rec" disabled>● REC tutte</button></div><div id="vwChips"');
     return `${mergeBanner()}${staleBanner()}${Views.modal()}
       <div class="ps"><div class="ps-head">${this.head()}${bar}</div>
       <section class="panel" id="preflight" hidden></section><section class="panel" id="xferLive" hidden></section>
@@ -136,7 +136,7 @@ Object.assign(BIND, {
   pubBat: (st, c, el) => { const b = st.online && st.battery != null ? `Batt. ${Math.round(st.battery)}%${st.charging ? " ⚡" : ""}` : ""; const sp = !st.online ? "" : st.space && st.space.known ? `~${st.space.minLeft} min` : st.freeGb != null ? Math.round(st.freeGb) + " GB" : ""; el.textContent = [b, sp].filter(Boolean).join(" · "); },
   pubZv: (st, c, el) => { const z = st.zoom; el.textContent = st.online && st.camReady && z && z.cur != null ? Number(z.cur).toFixed(1).replace(".", ",") + "×" : "—"; },
   pubZs: (st, c, el) => { const z = st.zoom, ok = !!(st.online && st.camReady && z && z.native); el.disabled = !ok; if (ok) { el.min = z.min; el.max = z.max; if (!zDrag && document.activeElement !== el && z.cur != null) el.value = z.cur; } },
-  pubRec: (st, c, el) => { const busy = Mode.busy(st) || !!st.tl; const f = Mode.of(c) === "foto"; el.dataset.act = busy && !f ? "rec_stop" : "rec_start"; el.className = "ps-rec" + (busy && !f ? " on" : ""); el.textContent = busy && !f ? "■ STOP" : f ? "◉ Scatta" : "● REC"; el.disabled = !st.online || (st.tl && !Mode.busy(st) && false); },
+  pubRec: (st, c, el) => { const busy = Mode.busy(st) || !!st.tl; el.dataset.act = busy ? "rec_stop" : "rec_start"; el.className = "ps-rec" + (busy ? " on" : ""); el.textContent = busy ? "■ STOP" : Mode.startLabel(c); el.disabled = !st.online; },
 });
 document.addEventListener("click", (e) => {
   if (!PubUI.sessionOn()) return;

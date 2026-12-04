@@ -51,7 +51,7 @@ async function autoOpen(why) {
   catch (e) { lastErr = e.name === "NotAllowedError" ? "Camera non avviata: tocca “Avvia camera” (serve il permesso o un tocco)" : lastErr; dbg("warn", `avvio automatico non riuscito: ${e.name}: ${e.message}`); publish(); }
   opening = false;
 }
-function stopCam() { dbg("info", "ferma camera"); wakeOff(); setWant(false); if (recording) stopRec(); if (tl && tl.stage === "shooting") tlStop(); stream?.getTracks().forEach((t) => t.stop()); stream = null; $("vid").srcObject = null; $("camStop").disabled = true; $("recBtn").disabled = true; closePreviews(); publish(); }
+function stopCam() { dbg("info", "ferma camera"); try { serieStop("camera fermata"); } catch { /* ok */ } wakeOff(); setWant(false); if (recording) stopRec(); if (tl && tl.stage === "shooting") tlStop(); stream?.getTracks().forEach((t) => t.stop()); stream = null; $("vid").srcObject = null; $("camStop").disabled = true; $("recBtn").disabled = true; closePreviews(); publish(); }
 
 /* sveglia, chiamata o altra app: iOS silenzia la cattura e a volte NON la riattiva da solo quando l'interruzione finisce.
    Se la pagina è tornata visibile e una traccia resta silenziata per 4 s, riapro la camera e rimetto in piedi le anteprime verso la regia. */
