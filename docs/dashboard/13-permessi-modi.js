@@ -16,11 +16,19 @@ const Perm = {
 };
 // Modo di ripresa di ogni camera: Video o Time-lapse. REC tutte e STOP tutte fanno partire e fermare ogni camera nel suo modo.
 const Mode = {
-  of(c) { return c && c.mode === "timelapse" ? "timelapse" : "video"; },
+  of(c) { return c && (c.mode === "timelapse" || c.mode === "foto") ? c.mode : "video"; },
   tl(c) { return { mode: "auto", int: 5, fps: 30, q: 0.92, ...((c && c.tl) || {}) }; },
-  setMode(id, m) { const c = camById(id); if (!c) return; c.mode = m === "timelapse" ? "timelapse" : "video"; saveCams(); dbg("info", "camere", `${id}: modo di ripresa ${c.mode}`); refresh(); },
+  setMode(id, m, quiet) { const c = camById(id); if (!c) return; c.mode = m === "timelapse" || m === "foto" ? m : "video"; saveCams(); dbg("info", "camere", `${id}: modo di ripresa ${c.mode}`); if (REAL && state[id] && state[id].online) command(id, { cmd: "set_mode", mode: c.mode === "foto" ? "foto" : "video" }); if (!quiet) refresh(); },
+  setAll(m) { cameras.forEach((c) => this.setMode(c.id, m, true)); refresh(); },
+  /* Video/Foto si sceglie anche sul telefono: se cambia lì la regia lo segue; al primo stato dopo il collegamento vale quello della regia */
+  syncCap(c, cap, prev) {
+    const mine = this.of(c) === "foto" ? "foto" : "video";
+    if (prev === undefined) { if (mine !== cap) command(c.id, { cmd: "set_mode", mode: mine }); return; }
+    if (cap !== prev && cap !== mine) { c.mode = cap === "foto" ? "foto" : (c.mode === "foto" ? "video" : c.mode); saveCams(); dbg("info", "camere", `${c.id}: modo cambiato sul telefono: ${cap}`); if (typeof refresh === "function") refresh(); }
+  },
+  allMode() { const on = cameras.filter((c) => state[c.id] && state[c.id].online); if (!on.length) return ""; const f = on.filter((c) => this.of(c) === "foto").length; return f === on.length ? "foto" : f === 0 ? "video" : "misto"; },
   saveTl(id, patch) { const c = camById(id); if (!c) return; c.tl = { ...this.tl(c), ...patch }; saveCams(); },
-  start(id) { const c = camById(id), st = state[id]; if (!c || !st || !st.online || st.rec || st.tl) return; if (this.of(c) === "timelapse") { const t = this.tl(c); command(id, { cmd: "tl_start", mode: t.mode, int: t.int, fps: t.fps, q: t.q }); } else command(id, { cmd: "rec_start" }); },
+  start(id) { const c = camById(id), st = state[id]; if (!c || !st || !st.online || st.rec || st.tl) return; if (this.of(c) === "foto") { command(id, { cmd: "photo" }); return; } if (this.of(c) === "timelapse") { const t = this.tl(c); command(id, { cmd: "tl_start", mode: t.mode, int: t.int, fps: t.fps, q: t.q }); } else command(id, { cmd: "rec_start" }); },
   stop(id) { const st = state[id]; if (!st) return; if (st.rec) command(id, { cmd: "rec_stop" }); else if (st.tl && st.tl.stage === "shooting") command(id, { cmd: "tl_stop" }); },
   busy(st) { return !!(st && (st.rec || (st.tl && st.tl.stage === "shooting"))); },
 };
@@ -29,3 +37,10 @@ document.addEventListener("change", (e) => {
   const lc = e.target.closest("#localRecChk"); if (lc) { Perm.setCam(lc.closest("[data-cam]").dataset.cam, lc.checked); return; }
   const ms = e.target.closest("#modeSel"); if (ms) { Mode.setMode(ms.closest("[data-cam]").dataset.cam, ms.value); }
 });
+
+/* selettore Video / Foto per tutte le camere (come sull'iPhone) */
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-capall]"); if (b && REAL) { Mode.setAll(b.dataset.capall); } });
+{ const st = document.createElement("style"); st.textContent = `.capSegD{display:inline-flex;gap:3px;background:var(--panel-2,#222);padding:3px;border-radius:999px;border:1px solid var(--line,#444)}
+.capSegD button{border:0;background:transparent;min-height:34px;min-width:64px;padding:4px 14px;border-radius:999px;color:var(--muted,#999);font-weight:700;margin:0;font:inherit;font-weight:700;cursor:pointer}
+.capSegD button[aria-pressed="true"]{background:#FFD60A;color:#000}
+.capSegD[hidden]{display:none}`; document.head.appendChild(st); }

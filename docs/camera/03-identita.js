@@ -39,10 +39,11 @@ const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; const ks 
 // nome dei file: <Camera N assegnata dalla regia>_<nome scelto su questo telefono>_<data>_<ora di inizio, corretta con l'orologio della regia>
 let label = store.get("gdc.label", ""), clockOff = Number(store.get("gdc.clockOff", 0)) || 0;
 const safeN = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "").slice(0, 24);
+const extOf = (m) => /jpe?g/.test(m || "") ? "jpg" : /webm/.test(m || "") ? "webm" : "mp4";
 function clipFile(s, ext) {
   const d = new Date(s.start - clockOff), p2 = (n) => String(n).padStart(2, "0"), stamp = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}-${p2(d.getSeconds())}`;
   const a = safeN(label), b = safeN(cfg.name), parts = [a, b && b !== a ? b : ""].filter(Boolean);
-  return `${parts.length ? parts.join("_") : "camera"}_${stamp}${s.kind === "timelapse" ? "_timelapse" : ""}${ext ? "." + ext : ""}`;
+  return `${parts.length ? parts.join("_") : "camera"}_${stamp}${s.kind === "timelapse" ? "_timelapse" : s.kind === "foto" ? "_foto" + String(s.start % 1000).padStart(3, "0") : ""}${ext ? "." + ext : ""}`;
 }
 const joinText = () => joinState === "ok" ? "accettata" : joinState === "no" ? "NON accettata dalla regia: chiedi di rientrare" : (Date.now() - joinAt > 10000 ? "in attesa della risposta della regia (può servire una conferma)" : "collegamento…");
 let stream = null, recording = null, standby = false, lastErr = "", pairing = null, lastTapT = 0, storageMode = "indexeddb";

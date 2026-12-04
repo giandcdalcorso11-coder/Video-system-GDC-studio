@@ -25,7 +25,7 @@ async function xferStart(m) {
   const s = sessions.find((x) => x.id === m.sid); if (!s) xferFail(m, "registrazione non trovata sul telefono");
   if (recording && recording.sid === s.id) xferFail(m, "registrazione ancora in corso");
   const keys = await db.chunkKeys(s.id); if (!keys.length) xferFail(m, "nessun dato nella registrazione");
-  const ext = /mp4/.test(s.mime || "") ? "mp4" : /webm/.test(s.mime || "") ? "webm" : "mp4";
+  const ext = extOf(s.mime);
   let i = 0, rest = null;
   const source = {
     next: async () => { if (rest) { const r = rest; rest = null; return r; } if (i >= keys.length) return null; const b = await db.getChunk(keys[i++]); return b ? await b.arrayBuffer() : null; },

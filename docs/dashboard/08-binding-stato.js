@@ -53,10 +53,10 @@ const BIND = {
   pos: (st, c, el) => { el.textContent = !st.online || st.real ? "—" : `${st.pan}° / ${st.tilt}°`; },
   res: (st, c, el) => { el.textContent = st.res; },
   orient: (st, c, el) => { el.textContent = st.orient; },
-  recBtn: (st, c, el) => { el.disabled = !st.online || st.rec || !!st.tl; },
+  recBtn: (st, c, el) => { const f = Mode.of(c) === "foto"; el.disabled = !st.online || (!f && (st.rec || !!st.tl)); const t = f ? "◉ Scatta" : "● REC"; if (el.textContent !== t) el.textContent = t; },
   stopBtn: (st, c, el) => { el.disabled = !Mode.busy(st); },
   modeUi: (st, c, el) => { if (document.activeElement !== el) el.value = Mode.of(c); el.disabled = !st.online || Mode.busy(st); },
-  modeTxt: (st, c, el) => { el.textContent = Mode.of(c) === "timelapse" ? "Time-lapse" : "Video"; },
+  modeTxt: (st, c, el) => { el.textContent = Mode.of(c) === "timelapse" ? "Time-lapse" : Mode.of(c) === "foto" ? "Foto" : "Video"; },
   localRecUi: (st, c, el) => { const cb = $("#localRecChk", el); if (!cb) return; if (document.activeElement !== cb) cb.checked = c.localRec !== undefined ? !!c.localRec : !!st.localRec; cb.disabled = !st.online; },
   connBtn: (st, c, el) => { el.disabled = !!st.real; el.textContent = st.real ? "Camera reale" : st.online ? "Disconnetti (sim)" : "Connetti (sim)"; },
   chargeBtn: (st, c, el) => { el.disabled = !st.online || !!st.real; el.hidden = !!st.real; el.textContent = st.charging ? "Scollega cavo (sim)" : "Collega cavo (sim)"; },
@@ -69,7 +69,7 @@ const BIND = {
   tlStopBtn: (st, c, el) => { el.disabled = !(st.tl && st.tl.stage === "shooting"); },
   standbyBtn: (st, c, el) => { el.disabled = !st.online; el.textContent = st.standby ? "Riattiva schermo" : "Schermo nero"; },
   screen: (st, c, el) => { el.textContent = !st.online ? "—" : st.standby ? "Nero (standby)" : "Normale"; },
-  clips: (st, c, el) => { el.innerHTML = st.clips.length ? st.clips.map((k) => `<li>${esc(k.file)} <span class="muted">· ${k.kind === "timelapse" ? "time-lapse · " : ""}${fmtTime(k.dur)} · ~${k.mb} MB · ${esc(k.status || "")}${Xfer.sessTxt(k)}</span></li>`).join("") : '<li class="muted">Nessun clip in questa sessione</li>'; },
+  clips: (st, c, el) => { el.innerHTML = st.clips.length ? st.clips.map((k) => `<li>${esc(k.file)} <span class="muted">· ${k.kind === "timelapse" ? "time-lapse · " : k.kind === "foto" ? "foto · " : ""}${k.kind === "foto" ? "" : fmtTime(k.dur) + " · "}~${k.mb || "<1"} MB · ${esc(k.status || "")}${Xfer.sessTxt(k)}</span></li>`).join("") : '<li class="muted">Nessun clip in questa sessione</li>'; },
 };
 const spaceSeen = {};
 function spaceWatch() {
@@ -102,7 +102,7 @@ function refresh() {
   });
   const all = cameras.map((c) => state[c.id]).filter(Boolean);
   const online = all.filter((s) => s.online), recs = all.filter((s) => Mode.busy(s) || s.tl);
-  $("#recAll").disabled = !online.length || recs.length === online.length;
+  { const am = Mode.allMode(); $("#recAll").disabled = !online.length || (am !== "foto" && recs.length === online.length); const rt = am === "foto" ? "◉ Scatta tutte" : "● REC tutte"; if ($("#recAll").textContent !== rt) $("#recAll").textContent = rt; $("#capAll").hidden = !REAL; document.querySelectorAll("[data-capall]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.capall === am))); }
   $("#stopAll").disabled = !all.some((s) => Mode.busy(s));
   renderPreflight(); spaceWatch(); Perm.render();
   $("#globalPill").className = "pill " + (recs.length ? "rec" : online.length ? "idle" : "");

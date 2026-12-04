@@ -98,9 +98,9 @@ async function batProbe() {
 }
 function stateObj() {
   const v = $("vid");
-  return { id: ID, fp: FP, name: cfg.name, device: cfg.device, os: OS, camReady: !!stream, rec: !!recording && !recording.stopping, recSid: recording ? recording.sid : null, station: !!cfg.station, localRec: !!cfg.localRec, recMs: recording ? Date.now() - recording.start : 0, res: cfg.res, bps: Number(cfg.bps),
+  return { cap: capMode, photos: Photo.count, id: ID, fp: FP, name: cfg.name, device: cfg.device, os: OS, camReady: !!stream, rec: !!recording && !recording.stopping, recSid: recording ? recording.sid : null, station: !!cfg.station, localRec: !!cfg.localRec, recMs: recording ? Date.now() - recording.start : 0, res: cfg.res, bps: Number(cfg.bps),
     bufMB: Math.round(bufBytes() / 1048576), maxBufMB: Math.round(MAX_BUF / 1048576), space: spaceState(), standby, err: lastErr, battery: bat.level, charging: bat.charging, batAt: bat.at, zoom: zoomInfo(), pro: proInfo(), storage: storageMode, tl: tlState(),
-    vw: v.videoWidth || 0, vh: v.videoHeight || 0, xfer: xferBusy ? { sid: xferBusy.sid, pct: xferBusy.pct || 0 } : null, label, clockOff, sessName, clipsTot: sessions.length, clips: sessions.slice(0, 40).map((s) => ({ id: s.id, file: clipFile(s, /webm/.test(s.mime || "") ? "webm" : "mp4"), dur: s.dur, mb: Math.round(s.bytes / 1048576), status: s.status, kind: s.kind || "video", at: s.start || 0, sn: clipSess[s.id] ?? clipSess[s.src] ?? "" })), ts: Date.now() };
+    vw: v.videoWidth || 0, vh: v.videoHeight || 0, xfer: xferBusy ? { sid: xferBusy.sid, pct: xferBusy.pct || 0 } : null, label, clockOff, sessName, clipsTot: sessions.length, clips: sessions.slice(0, 40).map((s) => ({ id: s.id, file: clipFile(s, extOf(s.mime)), dur: s.dur, mb: Math.round(s.bytes / 1048576), status: s.status, kind: s.kind || "video", at: s.start || 0, sn: clipSess[s.id] ?? clipSess[s.src] ?? "" })), ts: Date.now() };
 }
 function publish() { if (joinState === "no" && Date.now() - (publish.t || 0) < 5000) { renderStat(); return; } publish.t = Date.now(); try { rt?.send("state", stateObj()); } catch (e) { dbg("warn", `invio stato: ${e.message}`); } renderStat(); }
 /* anteprima locale a tutto campo: REC con tempo, zoom e qualità sopra l'immagine */
@@ -162,7 +162,7 @@ $("clips").onclick = async (e) => {
   }
   if (sv) {
     const s = sessions.find((x) => x.id === sv.dataset.save); sv.disabled = true; sv.textContent = "Preparo…"; dbg("info", `salvataggio di ${s.id} richiesto`);
-    try { const blob = new Blob(await db.chunks(s.id), { type: s.mime }), f = new File([blob], clipFile(s, "mp4"), { type: s.mime }); dbg("info", `file pronto ${(blob.size / 1048576).toFixed(0)} MB`); if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; a.click(); } }
+    try { const blob = new Blob(await db.chunks(s.id), { type: s.mime }), f = new File([blob], clipFile(s, extOf(s.mime)), { type: s.mime }); dbg("info", `file pronto ${(blob.size / 1048576).toFixed(0)} MB`); if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; a.click(); } }
     catch (x) { if (x.name !== "AbortError") { lastErr = "Salvataggio: " + x.name; dbg("error", `salvataggio fallito: ${x.name}: ${x.message}`); renderStat(); } else dbg("info", "salvataggio annullato dall'utente"); }
     sv.disabled = false; sv.textContent = "Salva in Foto / File";
   }

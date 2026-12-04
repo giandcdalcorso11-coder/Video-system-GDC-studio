@@ -94,7 +94,7 @@ Object.assign(PubUI, {
     </article>`;
   },
   home() {
-    const bar = Views.bar().replace('</div><div id="vwChips"', '<button id="pubStop" class="ps-b" disabled>■ STOP tutte</button><button id="pubRec" class="ps-b rec" disabled>● REC tutte</button></div><div id="vwChips"');
+    const bar = Views.bar().replace('</div><div id="vwChips"', '<span class="capSegD" role="group" aria-label="Modo di ripresa di tutte le camere"><button data-capall="video" aria-pressed="false">Video</button><button data-capall="foto" aria-pressed="false">Foto</button></span><button id="pubStop" class="ps-b" disabled>■ STOP tutte</button><button id="pubRec" class="ps-b rec" disabled>● REC tutte</button></div><div id="vwChips"');
     return `${mergeBanner()}${staleBanner()}${Views.modal()}
       <div class="ps"><div class="ps-head">${this.head()}${bar}</div>
       <section class="panel" id="preflight" hidden></section><section class="panel" id="xferLive" hidden></section>
@@ -124,7 +124,7 @@ Object.assign(PubUI, {
     if (!this.sessionOn()) return; const on = cameras.filter((c) => state[c.id] && state[c.id].online).length, cnt = document.getElementById("pubCnt");
     if (cnt) { cnt.textContent = `${on} ${on === 1 ? "camera collegata" : "camere collegate"}`; const d = document.getElementById("pubDot"); if (d) d.style.background = on ? "#3DDC97" : "#2C313A"; }
     const t = document.getElementById("pubTimer"), g = document.getElementById("globalTimer"); if (t && g) t.textContent = g.textContent;
-    const r = document.getElementById("pubRec"), sa = document.getElementById("pubStop"); if (r) r.disabled = $("#recAll").disabled; if (sa) sa.disabled = $("#stopAll").disabled;
+    const r = document.getElementById("pubRec"), sa = document.getElementById("pubStop"); if (r) { r.disabled = $("#recAll").disabled; r.textContent = $("#recAll").textContent; } if (sa) sa.disabled = $("#stopAll").disabled;
     const u = document.getElementById("pubUntil"), s = Session.cur; if (u) { const left = s.until ? Math.max(0, s.until - Date.now()) : 0; u.textContent = s.until ? `Valida ancora ${Math.floor(left / 3600000) ? Math.floor(left / 3600000) + " h " : ""}${Math.floor((left % 3600000) / 60000)} min` : ""; }
     this.files();
   },
@@ -136,7 +136,7 @@ Object.assign(BIND, {
   pubBat: (st, c, el) => { const b = st.online && st.battery != null ? `Batt. ${Math.round(st.battery)}%${st.charging ? " ⚡" : ""}` : ""; const sp = !st.online ? "" : st.space && st.space.known ? `~${st.space.minLeft} min` : st.freeGb != null ? Math.round(st.freeGb) + " GB" : ""; el.textContent = [b, sp].filter(Boolean).join(" · "); },
   pubZv: (st, c, el) => { const z = st.zoom; el.textContent = st.online && st.camReady && z && z.cur != null ? Number(z.cur).toFixed(1).replace(".", ",") + "×" : "—"; },
   pubZs: (st, c, el) => { const z = st.zoom, ok = !!(st.online && st.camReady && z && z.native); el.disabled = !ok; if (ok) { el.min = z.min; el.max = z.max; if (!zDrag && document.activeElement !== el && z.cur != null) el.value = z.cur; } },
-  pubRec: (st, c, el) => { const busy = Mode.busy(st) || !!st.tl; el.dataset.act = busy ? "rec_stop" : "rec_start"; el.className = "ps-rec" + (busy ? " on" : ""); el.textContent = busy ? "■ STOP" : "● REC"; el.disabled = !st.online || (st.tl && !Mode.busy(st) && false); },
+  pubRec: (st, c, el) => { const busy = Mode.busy(st) || !!st.tl; const f = Mode.of(c) === "foto"; el.dataset.act = busy && !f ? "rec_stop" : "rec_start"; el.className = "ps-rec" + (busy && !f ? " on" : ""); el.textContent = busy && !f ? "■ STOP" : f ? "◉ Scatta" : "● REC"; el.disabled = !st.online || (st.tl && !Mode.busy(st) && false); },
 });
 document.addEventListener("click", (e) => {
   if (!PubUI.sessionOn()) return;
