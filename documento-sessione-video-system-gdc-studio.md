@@ -1,11 +1,11 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 64
-**Ultimo aggiornamento:** 2026-12-05 01:16
+**Versione:** 65
+**Ultimo aggiornamento:** 2026-12-05 18:19
 
 ## Vision
 
-Un sistema multicamera per riprendere i propri progetti da più punti di vista e montarne reel verticali (9:16) in DaVinci Resolve. Le camere restano montate in posizioni scomode: il set si tocca solo per mettere in carica il telefono e (finché non sarà automatico) recuperare i file. Da una dashboard (PC con Edge, iPad) si vede lo stato di ogni camera, si vede l'anteprima, si avvia e si ferma la registrazione e il time-lapse, si scelgono le impostazioni e si trasferiscono i file nella cartella del PC, con una barra di avanzamento e l'indicazione di quando si può chiudere in sicurezza.
+Un sistema multicamera per riprendere i propri progetti da più punti di vista e montarne reel verticali (9:16, e dalla r57 anche orizzontali 16:9) in DaVinci Resolve. Le camere restano montate in posizioni scomode: il set si tocca solo per mettere in carica il telefono e (finché non sarà automatico) recuperare i file. Da una dashboard (PC con Edge, iPad) si vede lo stato di ogni camera, si vede l'anteprima, si avvia e si ferma la registrazione e il time-lapse, si scelgono le impostazioni e si trasferiscono i file nella cartella del PC, con una barra di avanzamento e l'indicazione di quando si può chiudere in sicurezza.
 
 Punto di partenza: due telefoni (iPhone XR e un secondo telefono) usati a mano; si vuole ridurre il tempo di preparazione del set. Obiettivo iniziale di 5 camere ridimensionato a 2 angolazioni, estendibile. Il PC è acceso solo quando si gira.
 
@@ -213,6 +213,34 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-05 18:19] Avvio della webapp pubblica vera: piano e mockup Home; orientamento orizzontale
+
+**Riepilogo:** Concordato il piano della webapp pubblica (design e mockup prima di tutto, poi Supabase, dominio/account/pagamenti, cloud per ultimo), fatto e rifinito il mockup 01 della Home nei tre layout, e aggiunto nell'app l'orientamento orizzontale con schede della regia che si girano (camera r57, dashboard r57).
+
+**Cosa è stato fatto:**
+- Piano e elenco pagine concordato (20 pagine, ordine di creazione dei mockup): A Ingresso (1 Home, 2 Accesso/registrazione, 3 Scelta ruolo, 4 Entra con codice); B Regia (5 Nuova sessione, 6 Regia in sessione, 7 Aggiungi camera, 8 Dettagli camera/impostazioni, 9 File e trasferimenti, 10 Fine sessione); C Camera (11 Collegamento e permessi, 12 Camera in ripresa, 13 Invio file e fine sessione); D Account (14 Le mie sessioni, 15 Profilo, 16 Piani e pagamenti, 17 Cloud); E Servizio (18 Privacy/consenso/termini, 19 Errori e stati vuoti, 20 Aiuto/guida rapida). Ogni mockup ha tre layout (PC, iPad, telefono) nello stesso artifact.
+- Ordine di costruzione del codice proposto (diverso da quello dei mockup): stile condiviso e pagine 5-13 sull'app esistente; poi nuovo Supabase; poi 1, 3, 4 e privacy; poi accesso/account; poi dominio; poi piani e pagamenti; infine cloud. Errori e stati vuoti si fanno insieme a ogni pagina.
+- Mockup 01 Home (artifact https://claude.ai/artifact/8LP4up24sXP1sU2HxtNoq5), tre iterazioni: (1) versione base; (2) ridisegnata meno "IA": al centro un dispositivo-regia che si sfuma ogni ~4 s tra laptop, iPad e telefono, intorno telefoni-camera che compaiono uno alla volta; la scelta Regia/Camera si fa toccando i dispositivi nella grafica e sotto cambia il pannello (Inizia/Accedi oppure codice di 8 caratteri); font Jost per titoli e Times New Roman per i testi; mini tutorial a tre scene animate (QR sulla regia, telefono che inquadra, file verso DaVinci Resolve); punti di forza e riga Cloud "In arrivo" mantenuti; (3) collegamenti animati con puntini che viaggiano dalle camere alla regia, zona dei dispositivi resa centrale e ingrandita, il resto come accessorio.
+- **Orientamento orizzontale (app).** Oggi la camera segue il telefono: ruotandolo passa a 16:9. La regia ora gira la scheda (`.view.land`, 16:9) in tutte le viste (elenco, compatta, scorrimento, libera, dettaglio), legge `vw/vh` dallo stato della camera, mostra "Orizzontale WxH" e annota nel registro il cambio. Durante REC il telefono ricorda l'orientamento di partenza (`recording.orient`); se viene ruotato avvisa sul telefono (`lastErr`) e in regia ("ruotata durante REC", registro) senza interrompere la registrazione.
+- Nuova prova `37-orientamento.mjs` (8 controlli); suite completa 503/503. Commit 0ae4f9d su `claude/friendly-feynman-0cmnp3`.
+
+**Decisioni prese:**
+- Contesto: serviva stabilire come si sceglie l'orientamento. Decisione: automatico dal telefono (nessun nuovo comando), con orientamento di partenza segnalato se cambia durante REC. Alternative scartate: selettore Verticale/Orizzontale sul telefono (equivale a come si tiene il telefono) e comando dalla regia (richiederebbe ruotare/ritagliare il video via software, più pesante e rischioso). Da rivedere se: le prove su iPhone mostrano file rovinati o barre nere dopo una rotazione in REC (allora serve un blocco più forte o un comando esplicito).
+- Piano: design e mockup prima, cloud per ultimo; dominio da scegliere prima di creare il nuovo Supabase (indirizzi di ritorno del login e mittente email), l'acquisto può aspettare; prima dei mockup di account e piani va deciso cosa è gratis e cosa a pagamento e se serve un account per usare Regia e Camera.
+- Pagina 20 "Aiuto / guida rapida" aggiunta all'elenco su richiesta.
+- Le skill citate (motion, anime.js, unslop, bklit ui, kokonut ui) non sono disponibili in sessione: animazioni fatte in CSS e principi "unslop" applicati a mano. anime.js si valuterà nell'app reale.
+
+**Limiti noti e da verificare:**
+- Il formato del file in REC non viene bloccato davvero (il browser non lo permette): è solo segnalata la rotazione. Da provare su iPhone/iPad: registrare ruotando il telefono, e vedere la regia che gira la scheda.
+- Il mockup Home non è stato controllato a occhio con screenshot (animazioni e altezze dei riquadri stimate); l'altezza dei riquadri potrebbe richiedere ritocchi.
+- La foto scattata resta un fotogramma del flusso: in orizzontale avrà le dimensioni del flusso orizzontale.
+
+**File consegnati/modificati:** `docs/camera/08-registrazione.js`, `docs/camera/12-stato.js`, `docs/dashboard/05-trasporto.js`, `docs/dashboard/08-binding-stato.js`, `docs/dashboard/09-viste-base.js`, `docs/dashboard.html`, `docs/camera.html`, `tests/cases/37-orientamento.mjs`; artifact mockup (canvas con `Main.dc.html`, `Home-iPad.dc.html`, `Home-Telefono.dc.html`, sorgenti in scratchpad); questo documento.
+
+**Impatto su Vision/Pipeline:** Vision: i reel non sono più solo verticali (9:16) ma anche orizzontali (16:9) dalla r57. Pipeline invariata; la nota sulle foto dello Step 11 resta da aggiornare alla prossima revisione.
+
+---
 
 ### [2026-12-05 01:16] Pubblica: avvio e uscita, recupero dopo sveglia/Safari; Foto, scatto perpetuo e time-lapse nel selettore (camera r56, dashboard r56)
 
