@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 63
-**Ultimo aggiornamento:** 2026-11-26 20:55
+**Versione:** 64
+**Ultimo aggiornamento:** 2026-12-05 01:16
 
 ## Vision
 
@@ -213,6 +213,42 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-05 01:16] Pubblica: avvio e uscita, recupero dopo sveglia/Safari; Foto, scatto perpetuo e time-lapse nel selettore (camera r56, dashboard r56)
+
+**Riepilogo:** Sistemato il flusso della modalità Pubblica (l'esperienza parte solo scegliendola, "Esci dalla sessione" riporta alla home), corretti i problemi emersi dalle prove con sveglia e uscita/rientro da Safari (camera silenziata, anteprima nera, scheda doppia, popup di chiusura sessione), e aggiunti il selettore Video / Foto / Time-lapse con foto singola e "scatto perpetuo" a cadenza regolare, con trasferimento durante lo scatto.
+
+**Cosa è stato fatto:**
+- **Pubblica (test): avvio.** La home Regia/Camera compare anche con un vecchio abbinamento (la sessione pubblica è marcata `gdc.session.pub`, r50); all'apertura si vede il selettore Base/Avanzata/Pubblica e l'esperienza Pubblica parte solo dopo aver cliccato "Pubblica (test)" (r51). Riaprendo la pagina non si finisce più direttamente in regia: la modalità pubblica salvata viene mantenuta solo se c'è una sessione pubblica viva, un flag una tantum `gdc.pubHome` o la pagina camera.
+- **Pubblica (test): uscita.** Pulsanti "Esci dalla prova" (home) ed "Esci dalla sessione" (regia); l'uscita chiude la sessione, cancella l'abbinamento e riporta alla home Regia/Camera della Pubblica, anche a sessione scaduta (r52–r53).
+- **Bug: "Esci dalla sessione" portava alla modalità Base.** Sintomo: l'uscita riportava a Base invece che al selettore Pubblica. Causa: la modalità salvata veniva rimessa a Base al ricaricamento. Fix: flag `gdc.pubHome` e pulizia della sessione; verificato nei test (32).
+- **Bug: sveglia sull'iPhone 15, video non ricollegato.** Sintomo: dopo una sveglia la camera non riprendeva il video. Causa (dai log): sveglie e pagine nascoste silenziano le tracce e il sistema può non inviare mai l'evento di riattivazione. Fix: `MuteWatch` — se la cattura resta silenziata per 4 s con pagina visibile e senza registrazione, la camera si riapre da sola e rifà le anteprime (r52). Verificato solo in test simulati; da confermare sul telefono.
+- **Bug: popup di chiusura sessione solo sull'iPad.** Sintomo: all'uscita dalla sessione solo l'iPad riceveva l'avviso. Causa: l'uscita non inviava `session_end` alle camere. Fix: `Session.notifyEnd()` invia `session_end` a tutte le camere e attende (r54). Da confermare su tutti i telefoni.
+- **Bug: iPad "già aperta in un'altra scheda" / non si ricollegava.** Causa probabile: la scheda di una sessione vecchia teneva la concessione (lease) della stessa camera; su iPadOS Safari il QR apre una nuova scheda. Fix: la concessione è per canale (`gdc.cam.lease.`+ID + canale), quindi una scheda vecchia non blocca la nuova (r54). Da confermare sul campo.
+- **Bug: anteprima nera / cornice nera su iPhone 15 dopo il ritorno da Safari.** Sintomo: video 0×0 senza evento di ridimensionamento dopo la sostituzione dell'elemento. Fix: `stageVerify` verifica che l'anteprima abbia dimensioni e, se serve, ricollega il flusso e poi riapre la camera (r54). Simulato nei test; da confermare sul telefono.
+- **Non riprodotto: iPhone XR che non ferma e non scarica la registrazione** dopo uscita/rientro da Safari. Dai log non è emerso; serve l'ora in cui è successo.
+- **Principio concordato:** quando si corregge un problema su un dispositivo, la correzione deve valere per tutti gli altri (stesso codice per ogni camera, test non legati a un solo telefono), altrimenti ogni telefono nuovo ripropone il problema.
+- **Foto (r55–r56).** Selettore a scorrimento in stile iPhone (Video / Foto / Time-lapse) sulla pagina camera e pulsanti equivalenti in regia (cambiano tutte le camere insieme, ogni camera anche da sola). Foto singola: fotogramma preso dal video in diretta (es. 1080×1920, non la risoluzione massima del sensore), salvato come JPEG e trasferito come le clip (`Camera1_nome_<data>_fotoNNN.jpg`). Nuovi file: `camera/09a-foto.js`, `dashboard/13a-foto.js`; nuovi comandi `photo`, `set_mode`, `serie_start`, `serie_stop`.
+- **Scatto perpetuo (dentro Foto).** Una foto ogni N secondi (1, 2, 5, 10, 30, 60 o valore libero, minimo 1 s), durata totale a scelta (infinito, 5, 15, 30, 60 minuti o valore libero); "Avvia scatto perpetuo" in regia, "STOP tutte" per fermare; i file della serie sono `..._serie_NNNN.jpg` in una cartella piatta. Il trasferimento durante lo scatto è attivo di default; in modalità Avanzata c'è l'interruttore "trasferisci le foto mentre scatta". Anche in Pubblica (barra con tre pulsanti e ingranaggio).
+- **Bug trovati durante lo sviluppo:** lo scatto perpetuo non partiva perché i comandi `serie_start`/`serie_stop` mancavano dalla lista dei comandi ammessi in `05-trasporto.js`; il trasferimento durante lo scatto falliva perché la mappatura delle clip non portava il gruppo (`grp`); id duplicato `capGear` (intestazione e barra Pubblica) risolto con `capGear2`; i campi "Secondi/Minuti" comparivano sempre perché l'attributo `hidden` era annullato dallo stile (aggiunta regola `label[hidden]`).
+- **Test:** nuovi 34 (silenzio di sistema), 35 (foto), 36 (scatto perpetuo); aggiornato 32. Suite completa 495/495 (462 s) sulla versione r56. Immagini di regia e camera consegnate in chat.
+- **Consulenza (nessun codice):** per iniziare a contattare le attività a gennaio conviene rafforzare la modalità Pubblica, non riscrivere l'app; per ora si usa il link GitHub Pages, il dominio proprio è facoltativo e cambiarlo dopo è facile ma i dati legati all'origine (impostazioni, cartella scelta) non si portano dietro; niente volantini finché l'indirizzo non è definitivo.
+
+**Decisioni prese:**
+- Contesto: aggiungere foto, time-lapse e scatto perpetuo. Decisione: scatto perpetuo come sotto-modalità di Foto, cadenza minima 1 s, trasferimento durante lo scatto attivo di default e modificabile in Avanzata. Alternative scartate: sottocartelle per serie (il salvataggio nella cartella del PC è piatto) e foto a piena risoluzione del sensore (le foto sono fotogrammi del video). Da rivedere se: i fotogrammi risultano troppo poveri per l'uso reale, o servono le cartelle per serie.
+- Decisione: usare il link GitHub Pages per i primi test con le attività. Da rivedere se: si vuole stampare materiale o un indirizzo più curato.
+
+**Limiti noti:** lo scatto perpetuo richiede lo schermo acceso e si interrompe se la pagina viene ricaricata; il trasferimento automatico va solo verso una cartella sul PC; con durata "Infinito" prosegue finché non si preme STOP tutte o finisce lo spazio.
+
+**Ancora da verificare su dispositivi veri:** sveglia su iPhone 15, cornice nera su iPhone 15, scheda doppia su iPad, popup di chiusura su tutte le camere, foto e scatto perpetuo, XR che non ferma/scarica, video lunghi, iPad come regia, time-lapse con trasferimento automatico, Android.
+
+**Ancora aperto per la versione vera:** account Supabase dedicato (prima di cancellare gli oggetti `gdc_*` del progetto 2 o toccare `thumb_*`: elenco e conferma esplicita), pagina privacy e consenso, codice a 8 caratteri, pagina Dettagli come nel mockup.
+
+**File consegnati/modificati:** docs/dev.js, docs/dashboard.html (r56), docs/camera.html (r56), docs/dashboard/05-trasporto.js, 07-trasferimento.js, 08-binding-stato.js, 10-ingresso.js, 13-permessi-modi.js, 13a-foto.js (nuovo), 14-viste.js, 18-pubblica.js; docs/camera/03-identita.js, 07-fotocamera.js, 09a-foto.js (nuovo), 12-stato.js, 13-anteprima.js, 15-comandi.js; tests/cases/32, 34, 35, 36; documento di sessione.
+
+**Impatto su Vision/Pipeline:** nessuna modifica a Vision; la Vision menziona già time-lapse e registrazione, le foto sono una nuova funzione da citare nelle note dello Step 11 alla prossima revisione.
+
+---
 
 ### [2026-11-26 20:55] Prove con 3 camere e PC come regia, correzioni, e modalità Pubblica (test)
 
