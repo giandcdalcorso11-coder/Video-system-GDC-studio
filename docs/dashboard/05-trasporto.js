@@ -75,9 +75,9 @@ class RealtimeTransport {
     if (REAL && cam && m.name) { const nm = String(m.name).slice(0, 60); let ch2 = false;
       if (nm !== cam.name && (!cam.renamed || (cam.rep !== undefined && cam.rep !== nm))) { dbg("info", "camere", `${m.id}: nome cambiato sul telefono: “${cam.name}” → “${nm}”`); log(m.id, `${camTitle(cam)}: ora si chiama “${nm}”`); cam.name = nm; ch2 = true; }
       if (cam.rep !== nm) { cam.rep = nm; ch2 = true; } if (ch2) { saveCams(); if (typeof refresh === "function") refresh(); } }
-    const st = this.s[m.id] || this.blank(), before = { online: st.online, rec: st.rec, camReady: st.camReady, standby: st.standby, err: st.err, res: st.res, storage: st.storage, tlStage: st.tlStage, cap: st.cap };
+    const st = this.s[m.id] || this.blank(), before = { orientLost: st.orientLost, land: st.land, online: st.online, rec: st.rec, camReady: st.camReady, standby: st.standby, err: st.err, res: st.res, storage: st.storage, tlStage: st.tlStage, cap: st.cap };
     Object.assign(st, { cap: m.cap === "foto" || m.cap === "timelapse" ? m.cap : "video", capSer: !!m.capSer, ser: m.ser || null, photos: m.photos || 0, online: true, rec: !!m.rec, recSid: m.recSid || null, station: !!m.station, localRec: !!m.localRec, recStart: now - (m.recMs || 0), battery: m.battery ?? null, charging: m.charging ?? null, batAt: m.batAt || 0, zoom: m.zoom || null, pro: m.pro || null, space: m.space || null, bufMB: m.bufMB, maxBufMB: m.maxBufMB, bps: m.bps,
-      res: `${m.res} · ${Math.round(m.bps / 1e6)} Mbps`, orient: m.vh ? `${m.vh >= m.vw ? "Verticale" : "Orizzontale"} ${m.vw}×${m.vh}` : "—", clips: m.clips || [], clipsTot: m.clipsTot || (m.clips || []).length, camReady: !!m.camReady, standby: !!m.standby, err: m.err || "", storage: m.storage || "", tl: m.tl || null, tlStage: m.tl ? m.tl.stage : "" });
+      res: `${m.res} · ${Math.round(m.bps / 1e6)} Mbps`, orient: m.vh ? `${m.vh >= m.vw ? "Verticale" : "Orizzontale"} ${m.vw}×${m.vh}${m.orientLost ? " · ruotata durante REC" : ""}` : "—", land: !!(m.vw && m.vh && m.vw > m.vh), orientLost: !!m.orientLost, clips: m.clips || [], clipsTot: m.clipsTot || (m.clips || []).length, camReady: !!m.camReady, standby: !!m.standby, err: m.err || "", storage: m.storage || "", tl: m.tl || null, tlStage: m.tl ? m.tl.stage : "" });
     if (REAL && cam && m.cap) Mode.syncCap(cam, st.cap, before.cap);
     const ch = Object.keys(before).filter((k) => before[k] !== st[k]).map((k) => `${k}: ${before[k]} → ${st[k]}`);
     if (ch.length) dbg("info", "camera " + m.id, `cambiamenti: ${ch.join("; ")}`);
@@ -87,6 +87,8 @@ class RealtimeTransport {
     // quando una camera (ri)entra, dico se ha clip non ancora trasferite, e quante vengono da sessioni precedenti
     if (REAL && !before.online && Date.now() - ((this.noteAt = this.noteAt || {})[m.id] || 0) > 60000) { this.noteAt[m.id] = Date.now(); const rd = (st.clips || []).filter((k) => k.id && k.status === "pronta"), old = rd.filter((k) => typeof Xfer !== "undefined" && Xfer.isOld(k)), mb = rd.reduce((a, k) => a + (k.mb || 0), 0);
       if (rd.length) { log(m.id, `${camTitle(camById(m.id))}: ha ${rd.length} clip non ancora trasferite (~${mb} MB)${old.length ? `, ${old.length} di sessioni precedenti` : ""}${st.clipsTot > (st.clips || []).length ? `; in tutto ${st.clipsTot} sul telefono` : ""}`); dbg("info", "file", `${m.id}: al rientro ${rd.length} clip da trasferire (${old.length} vecchie, ${mb} MB)`); } }
+    if (st.orientLost && !before.orientLost && before.online) log(m.id, `${camTitle(camById(m.id))}: telefono ruotato durante la registrazione, il file può cambiare formato`);
+    if (before.online && before.land !== undefined && before.land !== st.land) log(m.id, `${camTitle(camById(m.id))}: ora in ${st.land ? "orizzontale" : "verticale"}`);
     if (st.err && st.err !== before.err) log(m.id, `${camTitle(camById(m.id))}: ${st.err}`);
     if ((isNew || suggestMerge) && curDetail == null && isNew) route();
     Preview.ensure(m.id); if (REAL) { Xfer.autoTick(m.id); Marks.learn(); }

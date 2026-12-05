@@ -1,7 +1,7 @@
 "use strict";
 /* ===== Viste ===== */
 const previewHtml = (id, cls) => `
-  <div class="view ${cls}" data-cam="${id}">
+  <div class="view ${cls}" data-cam="${id}" data-bind="viewAr">
     <canvas data-prev="${id}" width="360" height="640"></canvas>
     <video data-vid="${id}" muted playsinline hidden></video>
     <span class="tag" data-tag="${id}">${REAL ? "ANTEPRIMA NON ATTIVA" : "SIMULATA"}</span>

@@ -100,7 +100,7 @@ function stateObj() {
   const v = $("vid");
   return { cap: capMode, capSer: capSerie, ser: serieState(), photos: Photo.count, id: ID, fp: FP, name: cfg.name, device: cfg.device, os: OS, camReady: !!stream, rec: !!recording && !recording.stopping, recSid: recording ? recording.sid : null, station: !!cfg.station, localRec: !!cfg.localRec, recMs: recording ? Date.now() - recording.start : 0, res: cfg.res, bps: Number(cfg.bps),
     bufMB: Math.round(bufBytes() / 1048576), maxBufMB: Math.round(MAX_BUF / 1048576), space: spaceState(), standby, err: lastErr, battery: bat.level, charging: bat.charging, batAt: bat.at, zoom: zoomInfo(), pro: proInfo(), storage: storageMode, tl: tlState(),
-    vw: v.videoWidth || 0, vh: v.videoHeight || 0, xfer: xferBusy ? { sid: xferBusy.sid, pct: xferBusy.pct || 0 } : null, label, clockOff, sessName, clipsTot: sessions.length, clips: pubClips().map((s) => ({ id: s.id, file: clipFile(s, extOf(s.mime)), dur: s.dur, mb: Math.round(s.bytes / 1048576), status: s.status, kind: s.kind || "video", grp: s.grp || "", at: s.start || 0, sn: clipSess[s.id] ?? clipSess[s.src] ?? "" })), ts: Date.now() };
+    vw: v.videoWidth || 0, vh: v.videoHeight || 0, orientRec: recording ? recording.orient || "" : "", orientLost: !!(recording && recording.orientLost), xfer: xferBusy ? { sid: xferBusy.sid, pct: xferBusy.pct || 0 } : null, label, clockOff, sessName, clipsTot: sessions.length, clips: pubClips().map((s) => ({ id: s.id, file: clipFile(s, extOf(s.mime)), dur: s.dur, mb: Math.round(s.bytes / 1048576), status: s.status, kind: s.kind || "video", grp: s.grp || "", at: s.start || 0, sn: clipSess[s.id] ?? clipSess[s.src] ?? "" })), ts: Date.now() };
 }
 function publish() { if (joinState === "no" && Date.now() - (publish.t || 0) < 5000) { renderStat(); return; } publish.t = Date.now(); try { rt?.send("state", stateObj()); } catch (e) { dbg("warn", `invio stato: ${e.message}`); } renderStat(); }
 /* anteprima locale a tutto campo: REC con tempo, zoom e qualità sopra l'immagine */
@@ -126,8 +126,11 @@ function stageVerify() {
   }, n === 1 ? 1500 : 2500); };
   step(1);
 }
+function orientOf(v) { return v && v.videoWidth && v.videoHeight ? (v.videoHeight >= v.videoWidth ? "v" : "o") : ""; }
+// durante REC il file resta nell'orientamento di partenza: se il telefono viene ruotato lo segnalo (alla regia e sul telefono), senza cambiare il flusso in registrazione
+function recOrientCheck(v) { const r = recording; if (!r || !r.orient || r.orientLost) return; const o = orientOf(v); if (o && o !== r.orient) { r.orientLost = true; lastErr = "Telefono ruotato durante la registrazione: il file può cambiare formato a metà. Riporta il telefono com'era o ferma e riavvia"; dbg("warn", `telefono ruotato durante REC: ${r.orient === "v" ? "verticale" : "orizzontale"} → ${o === "v" ? "verticale" : "orizzontale"} (${v.videoWidth}×${v.videoHeight})`); publish(); } }
 function stageFit(why) {
-  const v = $("vid"), st = $("stage"); if (!v || !st || !v.videoWidth || !v.videoHeight) return;
+  const v = $("vid"), st = $("stage"); if (!v || !st || !v.videoWidth || !v.videoHeight) return; recOrientCheck(v);
   const ratio = v.videoWidth / v.videoHeight; if (why) { stageRepaint(); setTimeout(() => { stageRepaint(/ritorno/.test(why)); const q = v.getBoundingClientRect(), z = st.getBoundingClientRect(); dbg("info", `anteprima dopo il ridisegno: video ${Math.round(q.width)}×${Math.round(q.height)}, riquadro ${Math.round(z.width)}×${Math.round(z.height)}, finestra ${innerWidth}×${innerHeight}${recording ? ", in REC" : ""}`); }, 500); }
   if (Math.abs(ratio - (stageFit.r || 0)) < 0.002 && !why) return;
   stageFit.r = ratio; st.style.aspectRatio = String(ratio); st.style.maxWidth = `calc(64vh * ${ratio.toFixed(4)})`;

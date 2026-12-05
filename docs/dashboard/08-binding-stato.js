@@ -53,6 +53,7 @@ const BIND = {
   pos: (st, c, el) => { el.textContent = !st.online || st.real ? "—" : `${st.pan}° / ${st.tilt}°`; },
   res: (st, c, el) => { el.textContent = st.res; },
   orient: (st, c, el) => { el.textContent = st.orient; },
+  viewAr: (st, c, el) => { el.classList.toggle("land", !!st.land); },
   recBtn: (st, c, el) => { const m = Mode.of(c), single = m === "foto" && !Mode.ser.on; el.disabled = !st.online || (!single && Mode.busy(st)) || (m === "timelapse" && !!st.tl); const t = Mode.startLabel(c); if (el.textContent !== t) el.textContent = t; },
   stopBtn: (st, c, el) => { el.disabled = !Mode.busy(st); },
   modeUi: (st, c, el) => { if (document.activeElement !== el) el.value = Mode.of(c); el.disabled = !st.online || Mode.busy(st); },
