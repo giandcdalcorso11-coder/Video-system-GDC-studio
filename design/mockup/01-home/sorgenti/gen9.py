@@ -1,0 +1,195 @@
+import json,random
+CSS=open('css9.css').read()
+PAL=[('#2B5F9E','#E0B48C','#C8A96E'),('#8B7355','#C58F6A','#4A7C59'),('#4A7C59','#E6C3A0','#E8C547')]
+def sc(i,delay=None,st=False):
+    b,p,q=PAL[i%3]
+    d='' if delay is None else f'animation-delay:{delay}s;'
+    return f'<i class="sc{" st" if st else ""}" style="--b:{b};--p:{p};--q:{q};{d}"></i>'
+PAD=12
+def lw(vt,arrow): return (9.4 if arrow else 7.8)*vt
+def sat(x,y,w,h,k,swe,vt,arrow):
+    scr=''.join(f'<i class="sc {{{{c{k}{j}}}}}" style="--b:{PAL[(k+j)%3][0]};--p:{PAL[(k+j)%3][1]};--q:{PAL[(k+j)%3][2]}"></i>' for j in range(3))+'<i class="af {{a%d}}"></i>'%k+'<span class="qrl {{q%d}}"><i class="vfc a"></i><i class="vfc b"></i><i class="vfc c"></i><i class="vfc d"></i><span class="qrm">'%k+qrv()+'</span></span>'
+    fx=round(x-(swe-w)/2); fy=y-PAD; fh=h+2*PAD+42
+    ar=' <span aria-hidden="true">→</span>' if arrow else ''
+    return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{fx}px;top:{fy}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera {k+1}{ar}</b></span></button>'
+def ui(cols):
+    lay=''.join(f'<i class="sc {{{{t.c{j}}}}}" style="--b:{{{{t.b{j}}}}};--p:{{{{t.p{j}}}}};--q:{{{{t.q{j}}}}}"></i>' for j in range(3))
+    return f'<span class="ui"><span class="trow" style="grid-template-columns:repeat({{{{{cols}}}}},minmax(0,1fr))"><sc-for list="{{{{tiles}}}}" as="t" hint-placeholder-count="3"><span class="t">{lay}<b class="td"></b><em class="tn">{{{{t.n}}}}</em></span></sc-for></span><span class="rb"><svg class="qrb {{{{hubQ}}}}" viewBox="0 0 9 9" aria-hidden="true">'+qrv().split('>',1)[1].rsplit('</svg>',1)[0]+'</svg><i></i><em>{{tc}}</em></span></span>'
+def hubgeom(cx,top,scale,vt,vs):
+    gw=max(300*scale,13.8*vt)+2*PAD; gh=220*scale+10+vt*1.84+6+vs*1.4+2*PAD
+    return (round(cx-gw/2),top-PAD,round(gw),round(gh))
+def hub(cx,top,scale,vt,vs):
+    l,t,gw,gh=hubgeom(cx,top,scale,vt,vs); dl=(gw-300*scale)/2
+    return f'''<button class="hub" style="left:{l}px;top:{t}px;width:{gw}px;height:{gh}px;outline-color:{{{{hubRing}}}};filter:{{{{hubF}}}}" onClick="{{{{pickRegia}}}}" aria-label="Regia: dirigi la sessione">
+<span class="hubin" style="left:{dl:.1f}px;top:{PAD}px;transform:scale({scale})">
+<span class="dev" style="animation-delay:0s"><span class="lid" style="left:30px;top:10px;width:240px;height:150px;border-radius:14px">{ui("colsLap")}</span><span class="base"></span></span>
+<span class="dev" style="animation-delay:4s"><span class="body" style="left:20px;top:8px;width:260px;height:190px;border-radius:24px">{ui("colsLap")}</span></span>
+<span class="dev" style="animation-delay:8s"><span class="body" style="left:90px;top:0;width:120px;height:215px;border-radius:26px">{ui("colsPh")}</span></span></span>
+<span class="tag" style="top:{PAD+220*scale+10:.0f}px"><b class="pill" style="font-size:{vt}px">REGIA · Dirigi <span aria-hidden="true">→</span></b><small style="font-size:{vs}px;margin-top:6px">Controlli tutto da qui</small></span></button>'''
+def lines(W,H,cx,cy,sats):
+    o=''
+    for k,(x,y,w,h) in enumerate(sats):
+        sx,sy=x+w/2,y+h/2
+        pk=''.join(f'<circle r="3.5" style="fill:var(--acl)"><animateMotion dur="1.6s" begin="{k*0.35+j*0.8:.2f}s" repeatCount="indefinite" path="M{sx} {sy} L{cx} {cy}"/></circle>' for j in range(2))
+        o+=f'<line class="bl {{{{l{k}}}}}" pathLength="1" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/><g class="dt {{{{d{k}}}}}"><line class="fl" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/>{pk}</g>'
+    return f'<svg class="ln" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{o}</svg>'
+def callout(x,y,w,al,vt=26,vs=16):
+    return f'<button class="co {"l" if al=="left" else "r" if al=="right" else "c"}" style="left:{x}px;top:{y}px;width:{w}px;text-align:{al};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera: usa questo telefono per riprendere"><b class="pill" style="font-size:{vt}px">CAMERA · Gira <span aria-hidden="true">→</span></b><span style="font-size:{vs}px">Usa questo telefono per riprendere</span></button>'
+def corect(c):
+    x,y,w,al,vt,vs=c; return (x,y,w,round(vt*1.84+8+vs*1.4))
+def taps(cx,cy,sx,sy):
+    ptr='<svg class="fng" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="left:{x}px;top:{y}px;animation-delay:{d}s"><path d="M5 3l14 7-6 2-2 6z" style="fill:var(--tx);stroke:var(--bg)" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+    one=lambda x,y,d:f'<i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d}s"></i><i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d+0.35}s"></i>'+ptr.format(x=x+4,y=y+6,d=d)
+    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0)+one(sx,sy,4)+'</sc-if>'
+def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True):
+    cy=top+110*hs; x,y,w,h=sats[0]
+    return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,x+w/2,y+h/2)+'</div>'
+def choice(mt,c=True):
+    return f'''<div style="min-height:150px;margin-top:{mt}px;text-align:center">
+<sc-if value="{{{{isNone}}}}" hint-placeholder-val="{{{{ true }}}}"><p class="mut" style="font-size:18px">Oppure scegli qui:</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px"><button class="btn s" style="min-height:44px;font-size:15px" onClick="{{{{pickRegia}}}}">Sono la regia</button><button class="btn s" style="min-height:44px;font-size:15px" onClick="{{{{pickCamera}}}}">Sono una camera</button></div></sc-if>
+<sc-if value="{{{{isRegia}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Regia</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Crea una sessione e dirigi tutte le camere da qui.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="#">Inizia una sessione</a><a class="btn s" href="#">Accedi</a></div></sc-if>
+<sc-if value="{{{{isCamera}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Camera</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Inserisci il codice che vedi sulla regia, oppure inquadra il suo QR.</p><div style="display:flex;gap:10px;max-width:460px;margin:0 auto"><label for="cod" style="position:absolute;left:-9999px">Codice di 8 caratteri</label><input id="cod" class="inp" type="text" placeholder="Codice di 8 caratteri" maxlength="8" autocomplete="off"><a class="btn p" href="#">Entra</a></div></sc-if></div>'''
+def qrv():
+    r=random.Random(5);n=9;o=''
+    for y in range(n):
+        for x in range(n):
+            fin=(x<3 and y<3) or (x>=n-3 and y<3) or (x<3 and y>=n-3)
+            if fin: on=not (x%3==1 and y%3==1) or False
+            else: on=r.random()>.5
+            if (x%3==1 and y%3==1) and fin: on=True
+            if on: o+=f'<rect x="{x}" y="{y}" width="1" height="1"/>'
+    return f'<svg viewBox="0 0 9 9" width="100%" height="100%" style="fill:#1C1713" aria-hidden="true">{o}</svg>'
+random.seed(7)
+def qr(sz):
+    n=9;c=sz/n;o=''
+    for r in range(n):
+        for k in range(n):
+            fin=(r<3 and k<3) or (r<3 and k>=n-3) or (r>=n-3 and k<3)
+            if fin: on=not((r%2==1 and k%2==1) and False) and not (r in(1,n-2) and k in (1,n-2)) or (r in (0,2,n-1,n-3) or k in (0,2,n-1,n-3))
+            else: on=random.random()>.5
+            if on: o+=f'<rect x="{k*c:.1f}" y="{r*c:.1f}" width="{c:.1f}" height="{c:.1f}"/>'
+    return f'<svg class="qr" width="{sz}" height="{sz}" viewBox="0 0 {sz} {sz}" style="fill:var(--tx)" aria-hidden="true">{o}</svg>'
+def scenes():
+    s1=f'''<div class="scene gl"><span class="lid" style="left:50%;margin-left:-85px;top:26px;width:170px;height:112px;border-radius:10px"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0">{qr(60)}</span></span><span class="base" style="left:50%;margin-left:-100px;top:138px;width:200px;height:8px"></span><span class="j" style="left:0;right:0;top:162px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">Sulla regia compare il QR</span></div>'''
+    s2=f'''<div class="scene gl"><span class="body" style="left:50%;margin-left:-48px;top:14px;width:96px;height:182px;border-radius:20px"><span class="vf" style="position:absolute;inset:8px;width:auto;height:auto"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0">{qr(44)}</span><span class="scan" style="position:absolute"></span></span></span></div>'''
+    mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{sc(k,st=True)}</span></span>' for k in range(3))
+    s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per DaVinci Resolve</span></div>'''
+    return [s1,s2,s3]
+STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
+('Inquadra con i telefoni','Ogni telefono inquadra il QR e diventa una camera. Non c’è nulla da installare.'),
+('Gira e scarica','Avvii e fermi da un solo punto. I file si portano in DaVinci Resolve.')]
+FEATS=[('Verticale 9:16','Ogni camera registra in verticale, pronto per i social.'),('Video, Foto e Time-lapse','Scegli la modalità dal selettore su ogni camera.'),('File ordinati','Nomi chiari per camera, pronti per l’importazione in DaVinci Resolve.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
+def steps(mode):
+    sc_=scenes()
+    items=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
+    if mode=='car':
+        items=[x.replace('<div style="display:flex;flex-direction:column;gap:14px;min-width:0">','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',1) for x in items]
+        return f'<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px">{"".join(items)}</div>'
+    return f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:{mode}px">{"".join(items)}</div>'
+def feats(cols,gap):
+    s=''.join(f'<div class="card gl"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div>' for t,d in FEATS)
+    return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px">{s}</div>'
+LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1" transform="rotate(-15 3 16)"/></g></svg>'
+def themectl(full):
+    if full: return '<div class="tseg gl" role="group" aria-label="Tema"><button class="tb {{onAuto}}" onClick="{{setAuto}}">Auto</button><button class="tb {{onLight}}" onClick="{{setLight}}">Chiaro</button><button class="tb {{onDark}}" onClick="{{setDark}}">Scuro</button></div>'
+    return '<button class="tcy gl" onClick="{{cycleTheme}}" aria-label="Cambia tema">{{themeLabel}}</button>'
+def header(px,full,h=76):
+    nav='<nav aria-label="Principale" style="display:flex;gap:32px"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
+    word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
+    gap=12 if full else 8
+    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:14px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}<a class="btn s" href="#" style="min-height:44px;padding:0 {18 if full else 14}px;font-size:16px">Accedi</a></div></header>'
+def footer(px,col):
+    fd='column' if col else 'row'
+    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a></div></footer>'
+CLOUD='<p class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
+H1='Il tuo set multicamera, con i telefoni che hai già.'
+SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta tutto in DaVinci Resolve.'
+def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6):
+    return f'''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+{CSS}
+</helmet>
+<div class="r {{{{cls}}}}" style="width:{W}px;min-height:{H}px">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+{hdr}
+{hero}
+<section id="come" style="padding:{secpad}px {px}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</section>
+<section style="padding:0 {px}px {secpad}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:28px">Pensato per girare</h2>{feats(*fcols)}</section>
+<section style="padding:0 {px}px {secpad}px">{CLOUD}</section>
+{ft}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":2000}}}}'>
+class Component extends DCLogic {{
+state = {{ who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
+timer = null;
+tick() {{ const t = this.state.t + 1, N = {N}; const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
+slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
+if (t % 6 === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
+if (free.length && Math.random() < pAdd) {{ slots[free[Math.floor(Math.random() * free.length)]] = {{ st: 1, age: 0 }}; }}
+else if (live > 2) {{ const c = idx.filter((i) => i !== 0 && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
+this.setState({{ t, slots }}); }}
+componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); }}
+componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
+renderVals() {{
+const PAL = [['#2B5F9E', '#E0B48C', '#C8A96E'], ['#8B7355', '#C58F6A', '#4A7C59'], ['#4A7C59', '#E6C3A0', '#E8C547']];
+const slots = this.state.slots, flags = {{}}, ph = Math.floor(this.state.t / 8), sec = 41 + Math.floor(this.state.t / 2), pd = (x) => String(x).padStart(2, '0'), tc = '00:' + pd(Math.floor(sec / 60) % 60) + ':' + pd(sec % 60);
+let n = 0, joining = false; const live = [];
+slots.forEach((o, i) => {{ const st = o.st; if (st === 3) {{ n++; live.push(i); }} if (st === 1 || st === 2) joining = true;
+flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; flags['q' + i] = st === 1 ? 'on' : st === 2 ? 'on lock' : ''; flags['l' + i] = st >= 2 ? 'on' : ''; flags['d' + i] = st === 3 ? 'on' : ''; flags['a' + i] = st === 3 ? 'on' : '';
+for (let j = 0; j < 3; j++) flags['c' + i + j] = st === 3 && (ph + i) % 3 === j ? 'on' : ''; }});
+const tiles = live.map((i) => {{ const o = {{ n: i + 1 }}; for (let j = 0; j < 3; j++) {{ const c = PAL[(i + j) % 3]; o['b' + j] = c[0]; o['p' + j] = c[1]; o['q' + j] = c[2]; o['c' + j] = (ph + i) % 3 === j ? 'on' : ''; }} return o; }});
+const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
+return {{ ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
+isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',
+pickRegia: () => this.setState({{ who: 'regia' }}),
+pickCamera: () => this.setState({{ who: 'camera' }}),
+cls: 'th-' + res, onAuto: th === 'auto' ? 'on' : '', onLight: th === 'light' ? 'on' : '', onDark: th === 'dark' ? 'on' : '',
+setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
+cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'Auto' : th === 'light' ? 'Chiaro' : 'Scuro',
+hubF: w === 'camera' ? 'opacity(.4)' : 'none', satF: w === 'regia' ? 'opacity(.4)' : 'none',
+hubRing: w === 'regia' ? 'var(--acl)' : 'transparent',
+satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
+}};
+}}
+}}
+</script>
+</body>
+</html>
+'''
+eyebrow='<p class="j" style="font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
+CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera è collegata direttamente alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
+def hero_(px,top,h1s,subs,stg,eb,mt):
+    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:980px;margin-top:14px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP}{choice(18)}</section>'''
+from place import ring
+def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,slots=None):
+    hr=hubgeom(cx,top,hs,vt,vs)
+    swe=round(max(sw,lw(svt,arrow)))+2*PAD
+    pts=slots if slots else ring(W,H,cx,cy,rx,ry,n,swe,sh+2*PAD,[hr],seed,jit=jit,fj=fj,m=m,lab=42)
+    pts=[(p[0]+(swe-sw)//2,p[1]+PAD,sw,sh) for p in pts]
+    pts=[pts[i] for i in perm]
+    return stage(W,H,cx,top,hs,pts,[],vt,vs,svt,swe,arrow)
+stPC=build(1200,960,600,290,1.3,30,18,(770,0,430,'right',30,18),8,96,170,540,400,485,3,14,(.85,1.1),8,[0,4,2,6,1,5,3,7],18,True)
+stIP=build(740,960,370,300,1.1,26,17,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],16,True,slots=[(24,50),(270,10),(540,80),(0,430),(566,400),(300,710)])
+stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,0,0,0,0,[0,3,1,4,2,5],13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)])
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,48,22,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,44,21,stIP,eyebrow,12),steps(24),(2,28),28,56,footer(40,False),2800,6),
+('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,32,18,stPH,eyebrow.replace("15px","13px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup 01 · Home pubblica","launch":{"view":"canvas"},"pages":[],"boards":{},"order":[],"notes":{},"designSystems":[]}
+x=0
+for th,row in (('dark',0),('light',1)):
+    x=0
+    for lay,mainname,fn,W,px,full,hh,hero,stp,fc,h2,sp,ft,H,NN in LAY:
+        name=(mainname+'.dc.html') if (mainname and th=='dark') else f'{fn}-{"Scuro" if th=="dark" else "Chiaro"}.dc.html'
+        open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN))
+        cj['boards'][name]={"x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
+        cj['order'].append(name); x+=W+80
+json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)

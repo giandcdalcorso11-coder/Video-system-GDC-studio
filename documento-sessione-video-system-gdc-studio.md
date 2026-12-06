@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 65
-**Ultimo aggiornamento:** 2026-12-05 18:19
+**Versione:** 66
+**Ultimo aggiornamento:** 2026-12-06 23:10
 
 ## Vision
 
@@ -213,6 +213,35 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-06 23:10] Nome Ciak Stuff, Home in stile Liquid Glass con i colori del marchio, riordino del repository e divisione in tre sessioni
+
+**Riepilogo:** Scelto il nome Ciak Stuff e rifatta la Home (mockup 01) in stile Apple Liquid Glass con la palette del brandbook (blu Athlete come colore principale), con riquadri e pulsanti su ogni dispositivo; riordinato il repository in `design/` e `marketing/` e deciso di lavorare in tre sessioni (sistema, grafica, pubblicità).
+
+**Cosa è stato fatto:**
+- **Nome.** Prodotto **Ciak Stuff**, "by GDC Stuff", motto "Gira · Dirigi · Consegna" (vedi `design/BRAND.md`). Ricerca sul plagio fatta solo in modo superficiale: **da verificare ufficialmente** (EUIPO, UIBM, domini, store e social).
+- **Mockup 01 Home**, ulteriori iterazioni (artifact https://claude.ai/artifact/8LP4up24sXP1sU2HxtNoq5, versione 1796597130-8f91): corrette le sovrapposizioni (la regia è ora un gruppo unico dispositivo + etichetta e il calcolo delle posizioni tiene conto dell'ingombro reale); QR nei telefoni più mobili e poi, su richiesta, con spostamenti più corti e più lenti (ciclo 4,6 s); stile Liquid Glass; testi: tolti titolo e sottotitolo vecchi, titolo "Cosa sei in questa sessione?" e sottotitolo "Tocca un dispositivo."; palette del brandbook, poi variante blu scelta come principale; pulsanti in vetro trasparente; ogni dispositivo ha un riquadro in vetro cliccabile e una pillola-pulsante "Camera N →"; tolta la pillola generica "CAMERA · Gira"; pillole delle camere ingrandite.
+- **Riordino del repository:** nuove cartelle `design/` (marchio, elenco pagine, sorgenti e file dei mockup) e `marketing/` (strategia, reel, calendario, documenti); indice "Dove trovare cosa" nel `README.md`.
+- **Divisione in tre sessioni** con messaggi di avvio: Sistema (questa), Grafica, Pubblicità.
+
+**Decisioni prese:**
+- Contesto: il nome doveva collegarsi a "GDC Stuff" senza metterci "GDC". Decisione: Ciak Stuff (ciak + stuff informale). Alternative scartate: nomi con GDC nel prodotto; "Cameras Stuff". Da rivedere se: la verifica del marchio dà esito negativo.
+- Colore principale blu Athlete `#2B5F9E` (non il verde Maker, che resta secondario). Alternativa scartata: verde come principale.
+- Home: ogni dispositivo è un riquadro in vetro cliccabile con una pillola-pulsante; la pillola generica "CAMERA · Gira" è stata tolta perché ridondante.
+- Tema Auto/Chiaro/Scuro con selettore nell'header e nella pagina Impostazioni (pagina 15).
+- Tre sessioni separate; il documento di sessione resta la memoria comune. Marketing fuori da `docs/` (che è pubblicata con GitHub Pages).
+
+**Limiti noti e da verificare:**
+- Mockup controllati solo con screenshot di un emulatore (PC scuro, iPad chiaro, telefono scuro): non controllate a occhio tutte le sei schede dopo l'ultima modifica, né le animazioni dal vivo.
+- Con poche camere collegate resta spazio vuoto sopra la regia (si riempie con più camere).
+- Su iPad e telefono le posizioni delle camere sono fisse, non sparse su un cerchio.
+- Sempre da fare: verifica su iPhone/iPad dell'orientamento durante REC e la lista precedente di prove su dispositivi reali.
+
+**File consegnati/modificati:** `README.md`, `documento-sessione-video-system-gdc-studio.md`, nuovi `design/README.md`, `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/01-home/` (README, `sorgenti/gen9.py`, `css9.css`, `place.py`, `project/`), `marketing/README.md` e sottocartelle.
+
+**Impatto su Vision/Pipeline:** nessuna modifica a Vision. Il prodotto pubblico si chiama Ciak Stuff (nome commerciale); la Pipeline tecnica resta invariata.
+
+---
 
 ### [2026-12-05 18:19] Avvio della webapp pubblica vera: piano e mockup Home; orientamento orizzontale
 

@@ -1,0 +1,19 @@
+# Mockup 01 — Home pubblica
+
+- **Artifact (Design canvas):** https://claude.ai/artifact/8LP4up24sXP1sU2HxtNoq5 — slug `3b64b3a8-0464-4762-a45d-122425f099b4`
+- **Stato:** pubblicato; 6 schede (PC, iPad, telefono × scuro, chiaro). Ultima versione 1796597130-8f91 (2026-12-06).
+- **Contenuto:** titolo "Cosa sei in questa sessione?", sottotitolo "Tocca un dispositivo."; al centro la regia (laptop / iPad / telefono che si alternano con dissolvenza), intorno le camere che arrivano e si staccano (QR che viene inquadrato → linea → flusso dei dati); sotto "Come funziona", "Pensato per girare", Cloud "In arrivo", piè di pagina.
+
+## Sorgenti (`sorgenti/`)
+- `gen9.py` — generatore: scrive le 6 schede e `project/canvas.json`. Esegui da dentro `sorgenti/`: `python3 gen9.py`.
+- `css9.css` — stile (temi, Liquid Glass, animazioni).
+- `place.py` — calcolo delle posizioni dei telefoni attorno alla regia, senza sovrapposizioni.
+- `project/` — i file già generati, così come pubblicati nell'artifact (`canvas.json` + `*.dc.html`).
+
+## Come ripubblicare
+Con lo strumento di pubblicazione degli artifact (`publish_files`) sullo slug qui sopra, con i file in `project/` (`as: project/<nome>`), `base_version` = versione corrente (da `get_artifact`) e lo stesso titolo.
+
+## Note tecniche
+- Nel generatore le parentesi graffe dei segnaposto sono `{{{{x}}}}` dentro le f-string e `{{x}}` nelle stringhe normali.
+- Sul telefono e sull'iPad le posizioni delle camere sono fisse (`slots` in `build`); sul PC sono calcolate da `place.ring`.
+- Layout: la larghezza di ogni riquadro-camera dipende dalla larghezza della pillola (`lw`).

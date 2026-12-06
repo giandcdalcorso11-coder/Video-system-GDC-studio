@@ -1,0 +1,43 @@
+# Marchio e stile — Ciak Stuff
+
+## Nome
+- **Prodotto:** Ciak Stuff — "by GDC Stuff" (marchio dell'autore). Motto: **Gira · Dirigi · Consegna**.
+- Scelto il 2026-12-06 dopo aver valutato altri nomi (es. "Cameras Stuff"). Il nome del prodotto **non contiene "GDC"**; "stuff" resta informale perché fa parte del marchio dell'autore. Priorità: costruire prima la credibilità del marchio.
+- Ispirazione: il ciak del "ciak, si gira".
+- **Ricerca su marchi e plagio:** fatta solo in modo superficiale sul web, **nessuna verifica ufficiale**. Da verificare a cura dell'autore: banca dati EUIPO, UIBM, disponibilità dei domini e dei nomi sugli store/social. Non considerare il nome libero finché non è verificato.
+- Loghi: li disegna Gianluca. Simbolo del marchio GDC Stuff: due trattini; il logo provvisorio nei mockup è un ciak stilizzato con due barre.
+
+## Palette (brandbook GDC Stuff)
+| Nome | Valore | Uso |
+|---|---|---|
+| Nero caldo | `#1C1713` | sfondo tema scuro, testo tema chiaro |
+| Carta | `#F5F0E8` | sfondo tema chiaro, testo tema scuro |
+| Athlete blue | `#2B5F9E` | **colore principale** (pulsanti, collegamenti, accenti) — scelto il 2026-12-06 |
+| Maker green | `#4A7C59` | colore secondario (macchie di luce, schermi dei telefoni) |
+| Life red | `#C41E3A` (scuro: `#E04560`) | REC e avvisi |
+| Sabbia | `#C8A96E` | accento caldo |
+| Giallo | `#E8C547` | accento caldo |
+| Legno | `#8B7355` | schermi dei telefoni nei mockup |
+
+Accento blu leggibile: tema scuro `#8DB4E8`, tema chiaro `#2B5F9E`.
+
+## Font
+- Titoli e interfaccia: **Jost**. Testi: **Times New Roman**. (Dal brandbook anche Helvetica Neue per l'interfaccia.)
+- Valutata, e per ora non adottata, un'alternativa tipo San Francisco per un aspetto più "Apple".
+
+## Stile: Apple "Liquid Glass"
+- Vetro smerigliato: sfondo semitrasparente, sfocatura (`backdrop-filter`), bordo chiaro da 1 px, riflesso interno in alto, ombra morbida.
+- Macchie di colore sfocate e in lento movimento dietro il vetro.
+- Header a capsula fluttuante. Pulsanti principali in vetro blu trasparente (`--pill`).
+- Rispetto di `prefers-reduced-motion`.
+
+## Tema
+- **Auto / Chiaro / Scuro.** Di default segue il sistema; nell'header c'è il selettore (a segmenti su PC e iPad, un pulsante che cicla sul telefono).
+- La scelta va anche nella pagina **Impostazioni** (pagina 15), insieme a notifiche, account e altro.
+
+## Principi di interfaccia emersi
+- **Dispositivi cliccabili:** ogni dispositivo (regia al centro, camere intorno) ha un riquadro in vetro che è tutto un pulsante, più una pillola-pulsante con l'etichetta. Si può cliccare sia il dispositivo sia la pillola.
+- **Coerenza:** il numero di camere mostrate sul monitor della regia coincide con i telefoni "collegati" (da 2 fino a 6/8, con arrivi e distacchi casuali).
+- **Arrivo di una camera:** compare il telefono con un QR semplificato che si muove come se l'utente cercasse di inquadrarlo; quando è agganciato compare la linea di collegamento e inizia il passaggio dei dati (linea animata).
+- **Meno "aspetto IA":** niente testi generici; titolo-domanda ("Cosa sei in questa sessione?") e istruzione ("Tocca un dispositivo.").
+- Distanze e dimensioni dei pulsanti con bersagli di almeno 44 px.
