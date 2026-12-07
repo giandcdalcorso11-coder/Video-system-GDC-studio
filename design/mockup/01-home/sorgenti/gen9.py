@@ -11,15 +11,15 @@ INTRO_CSS='''
 .intro>*{position:absolute}
 .intro .ic-a,.intro .ic-b{left:0;width:100%;background:var(--bg)}
 .intro .ic-a{top:0}
-.pl .ic-a{animation:ia 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
-.pl .ic-b{animation:ib 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ic-a{animation:ia 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
+.pl .ic-b{animation:ib 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
 .intro .il{opacity:1}.pl .il{animation:il .35s ease var(--t0) forwards}
 .intro .il .lg *{animation-duration:var(--T)!important}
 .intro .ib1,.intro .ib2{box-sizing:border-box;opacity:0;border:1px solid transparent}
 .intro .ib1{left:var(--s-l);top:var(--s-t);width:var(--s-w);height:var(--s-h);background:var(--acl);border-radius:3px}
 .intro .ib2{left:var(--b-l);top:var(--b-t);width:var(--b-w);height:var(--s-h);background:var(--tx);border-radius:3px}
-.pl .ib1{animation:b1 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
-.pl .ib2{animation:b2 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ib1{animation:b1 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
+.pl .ib2{animation:b2 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
 .pl header{animation:hin .5s ease calc(var(--t0) + 1.3s) both}
 .pl .comep{animation:cop .8s ease-out calc(var(--t0) + .93s) both}
 @keyframes ia{0%{transform:none;opacity:1}65%{transform:translateY(var(--a-d));opacity:1}100%{transform:translateY(var(--a-d));opacity:0}}

@@ -126,6 +126,7 @@ body{margin:0}
 @keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%,100%{opacity:1;filter:none}}
 @keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%,100%{opacity:0;transform:scale(1.15)}}
 .lg .fl{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){.lg:not(.st) .gdc{opacity:1}.lg:not(.st) .ck{opacity:0}.lg:not(.st) .stf{transform:none;stroke-width:0}.lg:not(.st) .lt1,.lg:not(.st) .lt2,.lg:not(.st) .lt3,.lg:not(.st) .lt4,.lg:not(.st) .dl,.lg:not(.st) .dr{transform:none}.lg:not(.st) .dl rect{width:116.55px;height:7.14px;rx:0}.lg:not(.st) .dr rect{width:116.18px;height:7.14px;rx:0}.lg:not(.st) .dr{fill:var(--fg)}}
 @media (prefers-reduced-motion:reduce){.lg:not(.st) *{animation:none!important}}
 .r>div.intro{position:absolute;inset:0;z-index:60;pointer-events:none;visibility:hidden;overflow:hidden;--fg:var(--tx);--st:var(--acl);--fl:#fff}
 .th-light .intro{--fl:var(--acl)}
@@ -133,15 +134,15 @@ body{margin:0}
 .intro>*{position:absolute}
 .intro .ic-a,.intro .ic-b{left:0;width:100%;background:var(--bg)}
 .intro .ic-a{top:0}
-.pl .ic-a{animation:ia 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
-.pl .ic-b{animation:ib 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ic-a{animation:ia 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
+.pl .ic-b{animation:ib 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
 .intro .il{opacity:1}.pl .il{animation:il .35s ease var(--t0) forwards}
 .intro .il .lg *{animation-duration:var(--T)!important}
 .intro .ib1,.intro .ib2{box-sizing:border-box;opacity:0;border:1px solid transparent}
 .intro .ib1{left:var(--s-l);top:var(--s-t);width:var(--s-w);height:var(--s-h);background:var(--acl);border-radius:3px}
 .intro .ib2{left:var(--b-l);top:var(--b-t);width:var(--b-w);height:var(--s-h);background:var(--tx);border-radius:3px}
-.pl .ib1{animation:b1 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
-.pl .ib2{animation:b2 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ib1{animation:b1 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
+.pl .ib2{animation:b2 1.7s cubic-bezier(.65,0,.25,1) var(--t0) forwards}
 .pl header{animation:hin .5s ease calc(var(--t0) + 1.3s) both}
 .pl .comep{animation:cop .8s ease-out calc(var(--t0) + .93s) both}
 @keyframes ia{0%{transform:none;opacity:1}65%{transform:translateY(var(--a-d));opacity:1}100%{transform:translateY(var(--a-d));opacity:0}}
