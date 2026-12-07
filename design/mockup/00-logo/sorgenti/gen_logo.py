@@ -12,7 +12,7 @@ def logo(cls='', fg='var(--fg)', stick='var(--st)'):
 <g class="gdc" fill="{fg}">{GDC_PATHS}</g>
 <defs><radialGradient id="gfl"><stop offset="0" stop-color="var(--fl)" stop-opacity="1"/><stop offset="1" stop-color="var(--fl)" stop-opacity="0"/></radialGradient></defs>
 <ellipse class="fl" cx="293" cy="305" rx="340" ry="140" fill="url(#gfl)"/>
-<text class="ck" x="44.5" y="372" font-size="196" textLength="497" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
+<text class="ck" x="44.5" y="362" font-size="196" textLength="497" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
 <g class="stf" fill="{fg}">{STUFF_PATHS}</g>
 <g class="dl" fill="{fg}">{DASH_L}</g>
 <g class="dr" fill="{stick}">{DASH_R}</g>
@@ -22,6 +22,7 @@ def icon(sz,fg='var(--fg)',stick='var(--st)'):
 CSS='''
 body{margin:0}
 .lb{width:1440px;height:1120px;box-sizing:border-box;padding:48px 40px;display:flex;flex-direction:column;gap:28px;background:#14110E;color:#F5F0E8;font-family:"Times New Roman",Times,serif}
+.rp{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(245,240,232,.3);background:rgba(43,95,158,.55);color:#F5F0E8;font:600 16px Jost,sans-serif;cursor:pointer}
 .lb h1{margin:0;font:600 30px Jost,sans-serif}.lb p{margin:4px 0 0;font-size:19px;opacity:.72;max-width:900px}
 .pn{border-radius:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .pn small{position:absolute;left:20px;bottom:14px;font:500 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
@@ -31,25 +32,25 @@ body{margin:0}
 .lg{display:block;width:100%;height:auto;overflow:visible}
 .big .lg{width:640px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.row .pn{height:300px}.row .lg{width:340px}
 .ics{display:flex;gap:36px;align-items:flex-end}
-.lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:800}
+.lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:900}
 .lg .gdc,.lg .fl{opacity:0}
 .lg .dl,.lg .dr,.lg .stf{transform-box:fill-box}
 .lg .dl,.lg .dr{transform-origin:0 50%}
 .lg .stf{transform-origin:50% 0;transform:translate(0,-17.3px) scale(2.315)}
-.lg .dl{transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}
-.lg .dr{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}
+.lg .dl{transform:translate(10.5px,-49.2px) rotate(0deg) scaleX(4.264)}
+.lg .dr{transform:translate(-391.8px,-70.3px) rotate(0deg) scaleX(4.264)}
 .dk{--fl:#fff}.ca{--fl:#8DB4E8}.bl{--fl:#fff}
-.lg:not(.st) .gdc{animation:gdc 11s ease-in-out infinite}
-.lg:not(.st) .stf{animation:stf 11s cubic-bezier(.5,0,.2,1) infinite}
-.lg:not(.st) .dl{animation:dl 11s cubic-bezier(.5,0,.2,1) infinite}
-.lg:not(.st) .dr{animation:dr 11s cubic-bezier(.5,0,.2,1) infinite}
-.lg:not(.st) .ck{animation:ck 11s ease-out infinite}
-.lg:not(.st) .fl{animation:fl 11s ease-out infinite}
+.lg:not(.st) .gdc{animation:gdc 11s ease-in-out 1 forwards}
+.lg:not(.st) .stf{animation:stf 11s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dl{animation:dl 11s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dr{animation:dr 11s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .ck{animation:ck 11s ease-out 1 forwards}
+.lg:not(.st) .fl{animation:fl 11s ease-out 1 forwards}
 @keyframes gdc{0%{opacity:0;transform:translateY(8px)}7%,20%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-10px)}}
-@keyframes stf{0%{opacity:0;transform:none}7%{opacity:1}38%{opacity:1;transform:none}52%{transform:translate(0,-17.3px) scale(2.315)}93%{opacity:1;transform:translate(0,-17.3px) scale(2.315)}100%{opacity:0;transform:translate(0,-17.3px) scale(2.315)}}
-@keyframes dl{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-48.1px) rotate(0deg) scaleX(1)}50%{transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}93%{opacity:1;transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}100%{opacity:0;transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}}
-@keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-62.1px) rotate(0deg) scaleX(1)}50%{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}54%,58%{transform:translate(-391.8px,-62.1px) rotate(-18deg) scaleX(4.264)}61%{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}93%{opacity:1;transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}100%{opacity:0;transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}}
-@keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%{opacity:1;filter:brightness(1) blur(0)}93%{opacity:1;filter:none}100%{opacity:0;filter:none}}
+@keyframes stf{0%{opacity:0;transform:none}7%{opacity:1}38%{opacity:1;transform:none}52%{transform:translate(0,-17.3px) scale(2.315)}93%,100%{opacity:1;transform:translate(0,-17.3px) scale(2.315)}}
+@keyframes dl{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-49.2px) rotate(0deg) scaleX(1)}50%{transform:translate(10.5px,-49.2px) rotate(0deg) scaleX(4.264)}93%,100%{opacity:1;transform:translate(10.5px,-49.2px) rotate(0deg) scaleX(4.264)}}
+@keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-70.3px) rotate(0deg) scaleX(1)}50%{transform:translate(-391.8px,-70.3px) rotate(0deg) scaleX(4.264)}54%,58%{transform:translate(-391.8px,-70.3px) rotate(-18deg) scaleX(4.264)}61%{transform:translate(-391.8px,-70.3px) rotate(0deg) scaleX(4.264)}93%,100%{opacity:1;transform:translate(-391.8px,-70.3px) rotate(0deg) scaleX(4.264)}}
+@keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%{opacity:1;filter:brightness(1) blur(0)}93%,100%{opacity:1;filter:none}}
 @keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%{opacity:0;transform:scale(1.15)}100%{opacity:0}}
 .lg .fl{transform-box:fill-box;transform-origin:50% 50%}
 @media (prefers-reduced-motion:reduce){.lg:not(.st) *{animation:none!important}}
@@ -64,14 +65,14 @@ html=f'''<!doctype html>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (gdc master.svg). GDC sparisce, le due lineette salgono sopra STUFF e si allungano mentre STUFF si ingrandisce, fino alla stessa larghezza di CIAK. La barra alta si alza col perno a sinistra, batte e CIAK si rivela con un lampo di luce. CIAK è in Jost, solo per la prova: il disegno definitivo resta il tuo.</p></div>
-<div class="pn dk big" style="height:560px">{logo()}<small>Su scuro · ciclo di 11 secondi</small></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px"><div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (gdc master.svg) e finisce su CIAK Stuff: dopo il movimento GDC non torna. Premi Riavvia per rivederlo. CIAK è in Jost 900, solo per la prova: il disegno definitivo resta il tuo.</p></div><button class="rp" onClick="{{{{replay}}}}">Riavvia</button></div>
+<div class="pn dk big" style="height:560px"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo()}</sc-if><small>Su scuro · dura 11 secondi, poi resta fermo</small></div>
 <div class="row">
-<div class="pn ca">{logo()}<small>Su carta · animato</small></div>
+<div class="pn ca"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo()}</sc-if><small>Su carta · animato</small></div>
 <div class="pn bl">{logo('st','var(--fg)','var(--st)')}<small>Su blu Athlete · fermo</small></div>
 <div class="pn dk"><div class="ics">{icon(128)}{icon(64)}{icon(32)}{icon(16)}</div><small>Icona: solo le due barre</small></div>
 </div>
@@ -79,7 +80,8 @@ html=f'''<!doctype html>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":1120}}}}'>
 class Component extends DCLogic {{
-renderVals() {{ return {{}}; }}
+state = {{ show: true }};
+renderVals() {{ return {{ show: this.state.show, replay: () => {{ this.setState({{ show: false }}); setTimeout(() => this.setState({{ show: true }}), 80); }} }}; }}
 }}
 </script>
 </body>
