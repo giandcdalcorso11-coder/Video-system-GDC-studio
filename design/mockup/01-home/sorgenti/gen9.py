@@ -1,5 +1,49 @@
 import json,random
 CSS=open('css9.css').read()
+import sys,os
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../00-logo/sorgenti'))
+from gen_logo import logo as _logo, CSS as _LCSS
+_ll=[l for l in _LCSS.split('\n') if ('.lg' in l or l.startswith('@keyframes')) and not any(x in l for x in ('.row','.big','.pn','.ics'))]
+INTRO_CSS='''
+.r>div.intro{position:absolute;inset:0;z-index:60;pointer-events:none;visibility:hidden;overflow:hidden;--fg:var(--tx);--st:var(--acl);--fl:#fff}
+.th-light .intro{--fl:var(--acl)}
+.pl>div.intro{visibility:visible;animation:ih .25s linear calc(var(--t0) + 1.75s) forwards}
+.intro>*{position:absolute}
+.intro .ic-a,.intro .ic-b{left:0;width:100%;background:var(--bg)}
+.intro .ic-a{top:0}
+.pl .ic-a{animation:ia 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ic-b{animation:ib 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.intro .il{opacity:1}.pl .il{animation:il .35s ease var(--t0) forwards}
+.intro .il .lg *{animation-duration:var(--T)!important}
+.intro .ib1,.intro .ib2{box-sizing:border-box;opacity:0;border:1px solid transparent}
+.intro .ib1{left:var(--s-l);top:var(--s-t);width:var(--s-w);height:var(--s-h);background:var(--acl);border-radius:3px}
+.intro .ib2{left:var(--b-l);top:var(--b-t);width:var(--b-w);height:var(--s-h);background:var(--tx);border-radius:3px}
+.pl .ib1{animation:b1 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl .ib2{animation:b2 1.7s cubic-bezier(.65,0,.25,1) var(--t0) both}
+.pl header{animation:hin .5s ease calc(var(--t0) + 1.3s) both}
+.pl .comep{animation:cop .8s ease-out calc(var(--t0) + .93s) both}
+@keyframes ia{0%{transform:none;opacity:1}65%{transform:translateY(var(--a-d));opacity:1}100%{transform:translateY(var(--a-d));opacity:0}}
+@keyframes ib{0%{transform:none;opacity:1}55%{transform:translateY(var(--b-d));opacity:1}100%{transform:translateY(var(--b-d));opacity:0}}
+@keyframes il{to{opacity:0}}
+@keyframes ih{to{opacity:0;visibility:hidden}}
+@keyframes b1{0%{opacity:1;left:var(--s-l);top:var(--s-t);width:var(--s-w);height:var(--s-h);border-radius:3px;background:var(--acl);border-color:transparent}100%{opacity:1;left:var(--h-l);top:var(--h-t);width:var(--h-w);height:var(--h-h);border-radius:999px;background:var(--pn);border-color:var(--ln2)}}
+@keyframes b2{0%{opacity:1;left:var(--b-l);top:var(--b-t);width:var(--b-w);height:var(--s-h);border-radius:3px;background:var(--tx);border-color:transparent}55%{opacity:1;left:var(--c-l);top:var(--c-t);width:var(--c-w);height:var(--s-h);border-radius:3px;background:var(--tx);border-color:transparent}100%{opacity:1;left:var(--c-l);top:var(--c-t);width:var(--c-w);height:var(--c-h);border-radius:32px;background:var(--pn);border-color:var(--ln2)}}
+@keyframes hin{from{opacity:0}to{opacity:1}}
+@keyframes cop{from{clip-path:inset(0 0 calc(100% - 11px) 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.pl>div.intro{display:none}.pl header,.pl .comep{animation:none}}
+'''
+CSS+='\n<style>\n'+'\n'.join(_ll)+INTRO_CSS+'</style>'
+def intro_html(W,H,cy,lw,hdr,come):
+    k=lw/555; lh=lw*312/555; lx=W/2-lw/2; ly=cy-lh/2
+    sl=lx+(44.5-20)*k; sw=497*k; sh=11*k; st=ly+(364-200)*k; bt=ly+(389-200)*k
+    ymid=ly+(382-200)*k
+    hx,hy,hw,hh=hdr; cx,cyy,cw,ch=come
+    v=dict(sl=sl,st=st,sw=sw,sh=sh,bt=bt,hx=hx,hy=hy,hw=hw,hh=hh,cx=cx,cyy=cyy,cw=cw,ch=ch,ad=-(ymid-(hy+hh)),bd=cyy-bt)
+    sty=';'.join([f'--s-l:{sl:.1f}px',f'--s-t:{st:.1f}px',f'--s-w:{sw:.1f}px',f'--s-h:{sh:.1f}px',f'--b-l:{sl:.1f}px',f'--b-t:{bt:.1f}px',f'--b-w:{sw:.1f}px',f'--h-l:{hx}px',f'--h-t:{hy}px',f'--h-w:{hw}px',f'--h-h:{hh}px',f'--c-l:{cx}px',f'--c-t:{cyy}px',f'--c-w:{cw}px',f'--c-h:{ch}px',f'--a-d:{v["ad"]:.1f}px',f'--b-d:{v["bd"]:.1f}px'])
+    return f'<div class="intro" style="{sty}" aria-hidden="true"><i class="ic-a" style="height:{ymid:.1f}px"></i><i class="ic-b" style="top:{ymid:.1f}px;height:{H-ymid:.1f}px"></i><div class="il" style="left:{lx:.1f}px;top:{ly:.1f}px;width:{lw}px">{_logo("in")}</div><i class="ib1"></i><i class="ib2"></i></div>'
+INTRO={1440:intro_html(1440,2660,450,640,(24,14,1392,64),(48,1588,1344,521)),
+820:intro_html(820,2800,480,520,(20,14,780,64),(40,1555,740,570)),
+390:intro_html(390,3200,410,300,(14,14,362,52),(20,1588,350,565))}
 PAL=[('#2B5F9E','#E0B48C','#C8A96E'),('#8B7355','#C58F6A','#4A7C59'),('#4A7C59','#E6C3A0','#E8C547')]
 def sc(i,delay=None,st=False):
     b,p,q=PAL[i%3]
@@ -66,7 +110,6 @@ def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True):
     return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,x+w/2,y+h/2)+'</div>'
 def choice(mt,c=True):
     return f'''<div style="min-height:150px;margin-top:{mt}px;text-align:center">
-<sc-if value="{{{{isNone}}}}" hint-placeholder-val="{{{{ true }}}}"><p class="mut" style="font-size:18px">Oppure scegli qui:</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px"><button class="btn s" style="min-height:44px;font-size:15px" onClick="{{{{pickRegia}}}}">Sono la regia</button><button class="btn s" style="min-height:44px;font-size:15px" onClick="{{{{pickCamera}}}}">Sono una camera</button></div></sc-if>
 <sc-if value="{{{{isRegia}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Regia</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Crea una sessione e dirigi tutte le camere da qui.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="#">Inizia una sessione</a><a class="btn s" href="#">Accedi</a></div></sc-if>
 <sc-if value="{{{{isCamera}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Camera</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Inserisci il codice che vedi sulla regia, oppure inquadra il suo QR.</p><div style="display:flex;gap:10px;max-width:460px;margin:0 auto"><label for="cod" style="position:absolute;left:-9999px">Codice di 8 caratteri</label><input id="cod" class="inp" type="text" placeholder="Codice di 8 caratteri" maxlength="8" autocomplete="off"><a class="btn p" href="#">Entra</a></div></sc-if></div>'''
 def qrv():
@@ -111,8 +154,7 @@ def feats(cols,gap):
     return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px">{s}</div>'
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 def themectl(full):
-    if full: return '<div class="tseg gl" role="group" aria-label="Tema"><button class="tb {{onAuto}}" onClick="{{setAuto}}">Auto</button><button class="tb {{onLight}}" onClick="{{setLight}}">Chiaro</button><button class="tb {{onDark}}" onClick="{{setDark}}">Scuro</button></div>'
-    return '<button class="tcy gl" onClick="{{cycleTheme}}" aria-label="Cambia tema">{{themeLabel}}</button>'
+    return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
 def header(px,full,h=76):
     nav='<nav aria-label="Principale" style="display:flex;gap:32px"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
@@ -120,7 +162,7 @@ def header(px,full,h=76):
     return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:14px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}<a class="btn s" href="#" style="min-height:44px;padding:0 {18 if full else 14}px;font-size:16px">Accedi</a></div></header>'
 def footer(px,col):
     fd='column' if col else 'row'
-    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a></div></footer>'
+    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button></div></footer>'
 CLOUD='<p class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
 SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta tutto in DaVinci Resolve.'
@@ -137,11 +179,12 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 <helmet>
 {CSS}
 </helmet>
-<div class="r {{{{cls}}}}" style="width:{W}px;min-height:{H}px">
+<div class="r {{{{cls}}}} {{{{goCls}}}}" style="width:{W}px;min-height:{H}px;--T:7s;--t0:5.6s">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+{INTRO[W]}
 {hdr}
 {hero}
-<section id="come" style="padding:{secpad}px {px}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</section>
+<section id="come" style="padding:{secpad}px {px}px"><div class="gl comep" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
 <section style="padding:0 {px}px {secpad}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:28px">Pensato per girare</h2>{feats(*fcols)}</section>
 <section style="padding:0 {px}px {secpad}px">{CLOUD}</section>
 {ft}
@@ -149,7 +192,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":2000}}}}'>
 class Component extends DCLogic {{
-state = {{ who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
+state = {{ go: true, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
 timer = null;
 tick() {{ const t = this.state.t + 1, N = {N}; const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
 slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
@@ -168,13 +211,13 @@ flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; f
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
-return {{ ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
+return {{ goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
 isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',
 pickRegia: () => this.setState({{ who: 'regia' }}),
 pickCamera: () => this.setState({{ who: 'camera' }}),
 cls: 'th-' + res, onAuto: th === 'auto' ? 'on' : '', onLight: th === 'light' ? 'on' : '', onDark: th === 'dark' ? 'on' : '',
 setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
-cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'Auto' : th === 'light' ? 'Chiaro' : 'Scuro',
+cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', themeDot: th,
 hubF: w === 'camera' ? 'opacity(.4)' : 'none', satF: w === 'regia' ? 'opacity(.4)' : 'none',
 hubRing: w === 'regia' ? 'var(--acl)' : 'transparent',
 satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
@@ -185,10 +228,10 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 </body>
 </html>
 '''
-eyebrow='<p class="j" style="font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
+eyebrow='<p class="j" style="font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
 CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera è collegata direttamente alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
 def hero_(px,top,h1s,subs,stg,eb,mt):
-    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:980px;margin-top:14px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP}{choice(18)}</section>'''
+    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:16px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP}{choice(18)}</section>'''
 from place import ring
 def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,slots=None):
     hr=hubgeom(cx,top,hs,vt,vs)
@@ -200,9 +243,9 @@ def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,s
 stPC=build(1200,960,600,290,1.3,30,18,(770,0,430,'right',30,18),8,96,170,540,400,485,3,14,(.85,1.1),8,[0,4,2,6,1,5,3,7],18,True)
 stIP=build(740,960,370,300,1.1,26,17,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],16,True,slots=[(24,50),(270,10),(540,80),(0,430),(566,400),(300,710)])
 stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,0,0,0,0,[0,3,1,4,2,5],13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)])
-LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,48,22,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
-('iPad','','Home-iPad',820,40,True,76,hero_(40,36,44,21,stIP,eyebrow,12),steps(24),(2,28),28,56,footer(40,False),2800,6),
-('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,32,18,stPH,eyebrow.replace("15px","13px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
+('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup 01 · Home pubblica","launch":{"view":"canvas"},"pages":[],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):

@@ -6,6 +6,11 @@
 
 - **Schermi (2026-12-07):** i telefoni e i riquadri della regia usano i disegni A Orizzonte / C Ciak / E Mirino, uno per camera, specchiati nella regia (`scene()` in `gen9.py`). Esplorazione delle varianti in `varianti-schermi/`.
 
+- **Apertura (2026-12-07):** all'avvio parte l'animazione del logo (GDC Stuff → CIAK Stuff, `mockup/00-logo/`); poi le due lineette centrali si aprono: quella in alto diventa la barra con logo, Come funziona, Aiuto, pallino del tema e Accedi; quella in basso scende e si apre nel pannello "Come funziona". Si rivede dal link "Rivedi l'apertura" nel piè di pagina. Le misure di arrivo (`INTRO` in `gen9.py`) sono quelle misurate sui tre layout: se cambia l'altezza dell'hero vanno rimisurate.
+- **Tema:** solo un pallino nell'header (automatico = metà e metà, chiaro, scuro).
+- **Pulsanti:** le pillole "REGIA · Dirigi" e "Camera N" sono trasparenti (solo testo); resta il riquadro in vetro intorno a ogni dispositivo. Tolti "Oppure scegli qui" e i due pulsanti.
+- **Testi grandi:** claim "Gira · Dirigi · Consegna" a 24 px (PC), titolo a 68 px.
+
 ## Sorgenti (`sorgenti/`)
 - `gen9.py` — generatore: scrive le 6 schede e `project/canvas.json`. Esegui da dentro `sorgenti/`: `python3 gen9.py`.
 - `css9.css` — stile (temi, Liquid Glass, animazioni).
