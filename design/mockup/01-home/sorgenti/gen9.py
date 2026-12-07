@@ -248,17 +248,17 @@ stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
-cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup 01 · Home pubblica","launch":{"view":"canvas"},"pages":[],"boards":{},"order":[],"notes":{},"designSystems":[]}
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"home","name":"2 · Home"},{"id":"accesso","name":"3 · Accesso e registrazione"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
     for lay,mainname,fn,W,px,full,hh,hero,stp,fc,h2,sp,ft,H,NN in LAY:
         name=(mainname+'.dc.html') if (mainname and th=='dark') else f'{fn}-{"Scuro" if th=="dark" else "Chiaro"}.dc.html'
         open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN))
-        cj['boards'][name]={"x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
+        cj['boards'][name]={"page":"home","x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
         cj['order'].append(name); x+=W+80
-cj['boards']['Logo-Prove.dc.html']={"x":0,"y":6200,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
+cj['boards']['Logo-Prove.dc.html']={"page":"loghi","x":0,"y":0,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
 cj['order'].append('Logo-Prove.dc.html')
-cj['boards']['Logo-Varianti.dc.html']={"x":0,"y":7440,"w":1440,"h":2700,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
+cj['boards']['Logo-Varianti.dc.html']={"page":"loghi","x":1520,"y":0,"w":1440,"h":2700,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
 cj['order'].append('Logo-Varianti.dc.html')
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
