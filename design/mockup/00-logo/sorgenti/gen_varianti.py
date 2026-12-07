@@ -5,13 +5,13 @@ OUT='../../01-home/sorgenti/project/Logo-Varianti.dc.html'
 def mono(kind,rm=False):
     """Monogramma: le due lineette. kind = l1 batte, l2 scorrono, l3 si allungano e battono, l4 avanzamento."""
     if kind=='l2':
-        return '<svg class="mg l2" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette che scorrono"><rect class="sk" x="14" y="46" width="50" height="14" rx="3" fill="var(--st)"/><rect class="bs" x="56" y="70" width="50" height="14" rx="3" fill="var(--fg)"/></svg>'
+        return '<svg class="mg l2" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette che scorrono"><rect class="sk" x="14" y="46" width="50" height="14" rx="4" fill="var(--st)"/><rect class="bs" x="56" y="70" width="50" height="14" rx="4" fill="var(--fg)"/></svg>'
     rc=' rm' if rm else ''
-    return f'<svg class="mg {kind}{rc}" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette del ciak"><rect class="bs" x="14" y="70" width="92" height="14" rx="3" fill="var(--fg)"/><rect class="sk" x="14" y="46" width="92" height="14" rx="3" fill="var(--st)"/></svg>'
-def still(sz=120,rx=3,p=None):
+    return f'<svg class="mg {kind}{rc}" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette del ciak"><rect class="bs" x="14" y="70" width="92" height="14" rx="4" fill="var(--fg)"/><rect class="sk" x="14" y="46" width="92" height="14" rx="4" fill="var(--st)"/></svg>'
+def still(sz=120,rx=4,p=None):
     return f'<svg width="{sz}" height="{sz}" viewBox="0 0 120 120" role="img" aria-label="Monogramma"><rect x="14" y="70" width="92" height="14" rx="{rx}" fill="var(--fg)"/><rect x="14" y="46" width="92" height="14" rx="{rx}" fill="var(--st)"/></svg>'
 CSS=LOGO_CSS+'''
-.lb{height:auto;min-height:3200px}
+.lb{height:auto;min-height:2600px}
 .sec{display:flex;flex-direction:column;gap:14px}
 .sec h2{margin:0;font:600 22px Jost,sans-serif}.sec p.n{margin:0;font-size:17px;opacity:.7;max-width:980px}
 .g6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -52,7 +52,6 @@ CSS=LOGO_CSS+'''
 .pc::after{counter-reset:n var(--p);content:counter(n) '%';font:600 15px Jost,sans-serif;font-variant-numeric:tabular-nums}
 .pc{position:absolute;right:14px;bottom:10px;opacity:.9}
 .rm rect{rx:7px}
-.lg.rd1 .rg{filter:url(#rnd1)}
 @media (prefers-reduced-motion:reduce){.mg *,.pr{animation:none!important}}
 '''
 def tile(cls,inner,label): return f'<div class="tl {cls}">{inner}<small>{label}</small></div>'
@@ -76,7 +75,7 @@ LOAD=[('l3','Si allungano e battono · caricamento delle pagine','Come nell\'int
 rows=''
 for k,n,d in LOAD:
     t=''
-    for cls,lab,rm in [('ld','Due toni su scuro',False),('cp','Due toni su carta',False),('az','Tinta unica su blu · smussato',True),('vd','Tinta unica su verde · smussato',True)]:
+    for cls,lab,rm in [('ld','Due toni su scuro',False),('cp','Due toni su carta',False),('az','Tinta unica su blu',False),('vd','Tinta unica su verde',False)]:
         pc='<span class="pc"></span>' if k=='l5' else ''
         t+=tile(cls+(' pr' if k=='l5' else ''),mono(k,rm)+pc,lab)
     rows+=f'<div class="sec"><h2>{n}</h2><p class="n">{d}</p><div class="g4 row4">{t}</div></div>'
@@ -87,7 +86,7 @@ rows+=f'<div class="sec"><h2>Barra di caricamento · stati</h2><p class="n">Da 0
 vivi=[('Vivi','')]+[('Lievi','rd1'),('Medi','rd2'),('Forti','rd3')]
 sm=''.join(tile('ld',logo('st '+c),f'Angoli {n.lower()} · scuro') for n,c in vivi)+''.join(tile('cp',logo('st '+c),f'Angoli {n.lower()} · carta') for n,c in vivi)
 smussati=f'<div class="sec"><h2>Angoli smussati</h2><p class="n">Prova su tutto il logo, lettere e lineette comprese. Tre livelli, dal più lieve al più marcato.</p><div class="g4 sm">{sm}</div></div>'
-icone=''.join(tile(c,still(96,rx),l) for c,l,rx in [('ld','Due toni · scuro',3),('cp','Due toni · carta',3),('az','Tinta unica · blu',3),('ld','Smussato · scuro',7),('cp','Smussato · carta',7),('az','Smussato · blu',7)])
+icone=''.join(tile(c,still(96),l) for c,l in [('ld','Due toni · scuro'),('cp','Due toni · carta'),('az','Tinta unica · blu'),('gl','Tinta unica · giallo'),('nb','Tinta unica · nero'),('bu','Tinta unica · carta')])
 html=f'''<!doctype html>
 <html lang="it">
 <head>
@@ -102,10 +101,9 @@ html=f'''<!doctype html>
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div><h1>Logo Ciak Stuff · tinte unite e caricamenti</h1><p>Il logo in tinta unica sui colori del marchio, il monogramma (le sole lineette) e due movimenti per le transizioni di caricamento dell'app. Il disegno definitivo resta tuo.</p></div>
+<div><h1>Logo Ciak Stuff · tinte unite e caricamenti</h1><p>Il logo (con gli angoli lievemente smussati) in tinta unica sui colori del marchio, il monogramma (le sole lineette) e due movimenti per le transizioni di caricamento dell'app. Il disegno definitivo resta tuo.</p></div>
 <div class="sec"><h2>Logo in tinta unica</h2><div class="g6">{tinte}</div></div>
 <div class="sec"><h2>Logo a due toni</h2><div class="g4">{due}</div></div>
-{smussati}
 <div class="sec"><h2>Monogramma</h2><p class="n">Le due lineette sono anche l'icona dell'app, il segnaposto e il caricamento.</p><div class="g6">{icone}</div></div>
 {rows}
 </div>

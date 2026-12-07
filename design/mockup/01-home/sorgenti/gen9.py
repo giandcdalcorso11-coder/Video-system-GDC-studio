@@ -109,7 +109,7 @@ def steps(mode):
 def feats(cols,gap):
     s=''.join(f'<div class="card gl"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div>' for t,d in FEATS)
     return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px">{s}</div>'
-LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1" transform="rotate(-15 3 16)"/></g></svg>'
+LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 def themectl(full):
     if full: return '<div class="tseg gl" role="group" aria-label="Tema"><button class="tb {{onAuto}}" onClick="{{setAuto}}">Auto</button><button class="tb {{onLight}}" onClick="{{setLight}}">Chiaro</button><button class="tb {{onDark}}" onClick="{{setDark}}">Scuro</button></div>'
     return '<button class="tcy gl" onClick="{{cycleTheme}}" aria-label="Cambia tema">{{themeLabel}}</button>'
@@ -214,6 +214,6 @@ for th,row in (('dark',0),('light',1)):
         cj['order'].append(name); x+=W+80
 cj['boards']['Logo-Prove.dc.html']={"x":0,"y":6200,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
 cj['order'].append('Logo-Prove.dc.html')
-cj['boards']['Logo-Varianti.dc.html']={"x":0,"y":7440,"w":1440,"h":3300,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
+cj['boards']['Logo-Varianti.dc.html']={"x":0,"y":7440,"w":1440,"h":2700,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
 cj['order'].append('Logo-Varianti.dc.html')
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
