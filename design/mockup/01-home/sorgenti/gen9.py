@@ -5,15 +5,35 @@ def sc(i,delay=None,st=False):
     b,p,q=PAL[i%3]
     d='' if delay is None else f'animation-delay:{delay}s;'
     return f'<i class="sc{" st" if st else ""}" style="--b:{b};--p:{p};--q:{q};{d}"></i>'
+
+B_,G_,W_,S_,Y_='#2B5F9E','#4A7C59','#8B7355','#C8A96E','#E8C547'
+PALN=[(B_,S_,G_),(G_,Y_,W_),(W_,S_,B_)]
+def cam_pal(k): return PALN[(k+k//3)%3]
+KIND=['A','C','E']
+_TH='<g stroke="#fff" stroke-opacity=".28" stroke-width=".4"><path d="M33.3 0V178M66.6 0V178M0 59.3H100M0 118.6H100"/></g>'
+_ST='<pattern id="ckp" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="6" height="12" fill="#F5F0E8"/><rect x="6" width="6" height="12" fill="#1C1713"/></pattern>'
+def scene(kind,cls,sty,k=0):
+    """Schermo di una camera: A=Orizzonte, C=Ciak, E=Mirino. cls/sty = segnaposti per attivazione e colori."""
+    if kind=='A':
+        bg='background:linear-gradient(180deg,var(--b),var(--q) 62%)'
+        sv=f'<circle class="sri" cx="{[68,34,56][k%3]}" cy="{[78,70,86][k%3]}" r="14" fill="#fff" fill-opacity=".85"/><g class="sdr"><path d="M-6 130Q25 96 54 124T110 112V178H-6Z" fill="#000" fill-opacity=".22"/><path d="M-6 148Q30 118 64 142T110 134V178H-6Z" fill="#000" fill-opacity=".38"/></g>{_TH}'
+    elif kind=='C':
+        bg='background:linear-gradient(180deg,var(--b),color-mix(in srgb,var(--b) 35%,#000))'
+        sv=f'<defs>{_ST}</defs><g transform="translate(18 62)"><rect x="0" y="22" width="64" height="44" rx="4" fill="#1C1713"/><rect x="6" y="36" width="52" height="2" fill="#F5F0E8" fill-opacity=".5"/><rect x="6" y="44" width="36" height="2" fill="#F5F0E8" fill-opacity=".35"/><rect x="6" y="52" width="44" height="2" fill="#F5F0E8" fill-opacity=".35"/><g class="scl"><rect x="0" y="10" width="64" height="11" rx="2" fill="url(#ckp)"/></g></g>'
+    else:
+        bg='background:linear-gradient(135deg,var(--b),var(--a))'
+        sv=f'<rect width="100" height="178" fill="#000" fill-opacity=".28"/>{_TH}<g class="sdr"><path d="M20 89H80" stroke="#E8C547" stroke-width=".9"/><path d="M45 89h10" stroke="#E8C547" stroke-width="1.8"/></g><rect x="35" y="150" width="30" height="14" rx="7" fill="#fff" fill-opacity=".2"/><text x="50" y="159.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="#fff">1×</text><text x="92" y="14" text-anchor="end" font-family="Jost,sans-serif" font-size="6" fill="#fff">00:12:48</text><path d="M8 20V12H16M92 20V12H84M8 158V166H16M92 158V166H84" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>'
+    return f'<span class="scn {cls}" style="{bg};{sty}"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{sv}</svg></span>'
 PAD=12
 def lw(vt,arrow): return (9.4 if arrow else 7.8)*vt
 def sat(x,y,w,h,k,swe,vt,arrow):
-    scr=''.join(f'<i class="sc {{{{c{k}{j}}}}}" style="--b:{PAL[(k+j)%3][0]};--p:{PAL[(k+j)%3][1]};--q:{PAL[(k+j)%3][2]}"></i>' for j in range(3))+'<i class="af {{a%d}}"></i>'%k+'<span class="qrl {{q%d}}"><i class="vfc a"></i><i class="vfc b"></i><i class="vfc c"></i><i class="vfc d"></i><span class="qrm">'%k+qrv()+'</span></span>'
+    b_,q_,a_=cam_pal(k)
+    scr=scene(KIND[k%3],'{{cs%d}}'%k,f'--b:{b_};--q:{q_};--a:{a_}',k)+'<i class="af {{a%d}}"></i>'%k+'<span class="qrl {{q%d}}"><i class="vfc a"></i><i class="vfc b"></i><i class="vfc c"></i><i class="vfc d"></i><span class="qrm">'%k+qrv()+'</span></span>'
     fx=round(x-(swe-w)/2); fy=y-PAD; fh=h+2*PAD+42
     ar=' <span aria-hidden="true">→</span>' if arrow else ''
     return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{fx}px;top:{fy}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera {k+1}{ar}</b></span></button>'
 def ui(cols):
-    lay=''.join(f'<i class="sc {{{{t.c{j}}}}}" style="--b:{{{{t.b{j}}}}};--p:{{{{t.p{j}}}}};--q:{{{{t.q{j}}}}}"></i>' for j in range(3))
+    lay=''.join(scene(kd,'{{t.k%s}}'%kd,'--b:{{t.b}};--q:{{t.q}};--a:{{t.a}}',0) for kd in KIND)
     return f'<span class="ui"><span class="trow" style="grid-template-columns:repeat({{{{{cols}}}}},minmax(0,1fr))"><sc-for list="{{{{tiles}}}}" as="t" hint-placeholder-count="3"><span class="t">{lay}<b class="td"></b><em class="tn">{{{{t.n}}}}</em></span></sc-for></span><span class="rb"><svg class="qrb {{{{hubQ}}}}" viewBox="0 0 9 9" aria-hidden="true">'+qrv().split('>',1)[1].rsplit('</svg>',1)[0]+'</svg><i></i><em>{{tc}}</em></span></span>'
 def hubgeom(cx,top,scale,vt,vs):
     gw=max(300*scale,13.8*vt)+2*PAD; gh=220*scale+10+vt*1.84+6+vs*1.4+2*PAD
@@ -72,7 +92,7 @@ def qr(sz):
 def scenes():
     s1=f'''<div class="scene gl"><span class="lid" style="left:50%;margin-left:-85px;top:26px;width:170px;height:112px;border-radius:10px"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0">{qr(60)}</span></span><span class="base" style="left:50%;margin-left:-100px;top:138px;width:200px;height:8px"></span><span class="j" style="left:0;right:0;top:162px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">Sulla regia compare il QR</span></div>'''
     s2=f'''<div class="scene gl"><span class="body" style="left:50%;margin-left:-48px;top:14px;width:96px;height:182px;border-radius:20px"><span class="vf" style="position:absolute;inset:8px;width:auto;height:auto"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0">{qr(44)}</span><span class="scan" style="position:absolute"></span></span></span></div>'''
-    mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{sc(k,st=True)}</span></span>' for k in range(3))
+    mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{scene(KIND[k],'on','--b:%s;--q:%s;--a:%s'%cam_pal(k),k)}</span></span>' for k in range(3))
     s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per DaVinci Resolve</span></div>'''
     return [s1,s2,s3]
 STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
@@ -140,13 +160,13 @@ this.setState({{ t, slots }}); }}
 componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); }}
 componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
 renderVals() {{
-const PAL = [['#2B5F9E', '#E0B48C', '#C8A96E'], ['#8B7355', '#C58F6A', '#4A7C59'], ['#4A7C59', '#E6C3A0', '#E8C547']];
+const PALN = [['#2B5F9E', '#C8A96E', '#4A7C59'], ['#4A7C59', '#E8C547', '#8B7355'], ['#8B7355', '#C8A96E', '#2B5F9E']];
 const slots = this.state.slots, flags = {{}}, ph = Math.floor(this.state.t / 8), sec = 41 + Math.floor(this.state.t / 2), pd = (x) => String(x).padStart(2, '0'), tc = '00:' + pd(Math.floor(sec / 60) % 60) + ':' + pd(sec % 60);
 let n = 0, joining = false; const live = [];
 slots.forEach((o, i) => {{ const st = o.st; if (st === 3) {{ n++; live.push(i); }} if (st === 1 || st === 2) joining = true;
 flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; flags['q' + i] = st === 1 ? 'on' : st === 2 ? 'on lock' : ''; flags['l' + i] = st >= 2 ? 'on' : ''; flags['d' + i] = st === 3 ? 'on' : ''; flags['a' + i] = st === 3 ? 'on' : '';
-for (let j = 0; j < 3; j++) flags['c' + i + j] = st === 3 && (ph + i) % 3 === j ? 'on' : ''; }});
-const tiles = live.map((i) => {{ const o = {{ n: i + 1 }}; for (let j = 0; j < 3; j++) {{ const c = PAL[(i + j) % 3]; o['b' + j] = c[0]; o['p' + j] = c[1]; o['q' + j] = c[2]; o['c' + j] = (ph + i) % 3 === j ? 'on' : ''; }} return o; }});
+flags['cs' + i] = st === 3 ? 'on' : ''; }});
+const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
 isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',

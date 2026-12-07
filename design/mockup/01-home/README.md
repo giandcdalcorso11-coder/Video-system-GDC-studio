@@ -4,6 +4,8 @@
 - **Stato:** pubblicato; 6 schede (PC, iPad, telefono × scuro, chiaro). Ultima versione 1796597130-8f91 (2026-12-06).
 - **Contenuto:** titolo "Cosa sei in questa sessione?", sottotitolo "Tocca un dispositivo."; al centro la regia (laptop / iPad / telefono che si alternano con dissolvenza), intorno le camere che arrivano e si staccano (QR che viene inquadrato → linea → flusso dei dati); sotto "Come funziona", "Pensato per girare", Cloud "In arrivo", piè di pagina.
 
+- **Schermi (2026-12-07):** i telefoni e i riquadri della regia usano i disegni A Orizzonte / C Ciak / E Mirino, uno per camera, specchiati nella regia (`scene()` in `gen9.py`). Esplorazione delle varianti in `varianti-schermi/`.
+
 ## Sorgenti (`sorgenti/`)
 - `gen9.py` — generatore: scrive le 6 schede e `project/canvas.json`. Esegui da dentro `sorgenti/`: `python3 gen9.py`.
 - `css9.css` — stile (temi, Liquid Glass, animazioni).
