@@ -4,7 +4,8 @@ OUT='../../01-home/sorgenti/project/Logo-Prove.dc.html'
 def logo(cls='', fg='var(--fg)', stick='var(--st)'):
     # Stati finali = stile di base; l'animazione li raggiunge (così senza animazioni si vede il logo finito).
     return f'''<svg class="lg {cls}" viewBox="0 0 1000 640" role="img" aria-label="Ciak Stuff">
-<text class="t1" x="100" y="292" font-size="290" textLength="800" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
+<text class="tg" x="100" y="292" font-size="290" textLength="610" lengthAdjust="spacingAndGlyphs" fill="{fg}">GDC</text>
+<g class="t1"><text x="100" y="292" font-size="290" textLength="800" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text></g>
 <rect class="b2" x="100" y="358" width="800" height="30" rx="6" fill="{fg}"/>
 <rect class="b1" x="100" y="318" width="800" height="30" rx="6" fill="{stick}"/>
 <text class="t2" x="100" y="580" font-size="232" textLength="800" lengthAdjust="spacing" fill="{fg}">STUFF</text>
@@ -25,15 +26,18 @@ body{margin:0}
 .ics{display:flex;gap:36px;align-items:flex-end}
 .lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:800}
 .lg .b1{transform-box:fill-box;transform-origin:0 50%}.lg .b2{transform-box:fill-box;transform-origin:0 50%}
-.lg:not(.st) .b1{animation:stk 9s cubic-bezier(.5,0,.2,1) infinite}
-.lg:not(.st) .b2{animation:bas 9s cubic-bezier(.5,0,.2,1) infinite}
-.lg:not(.st) .t1{animation:cia 9s ease-out infinite}
-.lg:not(.st) .t2{animation:stu 9s ease-out infinite}
-@keyframes bas{0%{opacity:0;transform:translateY(-6px) scaleX(.275)}6%,14%{opacity:1;transform:translateY(-6px) scaleX(.275)}26%,100%{opacity:1;transform:none}93%{opacity:1}100%{opacity:0}}
-@keyframes stk{0%{opacity:0;transform:translateY(0) scaleX(.275)}6%,14%{opacity:1;transform:translateY(0) scaleX(.275)}26%,34%{opacity:1;transform:rotate(-24deg)}37%{transform:none}93%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes cia{0%,36%{opacity:0;transform:translateY(-14px)}41%{opacity:1;transform:none}93%{opacity:1}100%{opacity:0}}
-@keyframes stu{0%,42%{opacity:0;transform:translateY(26px)}54%{opacity:1;transform:none}93%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.lg:not(.st) .b1,.lg:not(.st) .b2,.lg:not(.st) .t1,.lg:not(.st) .t2{animation:none}}
+.lg .tg{opacity:0}
+.lg:not(.st) .b1{animation:stk 10s cubic-bezier(.5,0,.2,1) infinite}
+.lg:not(.st) .b2{animation:bas 10s cubic-bezier(.3,0,.2,1) infinite}
+.lg:not(.st) .t1{animation:cia 10s ease-out infinite}
+.lg:not(.st) .t2{animation:stu 10s ease-out infinite}
+.lg:not(.st) .tg{animation:gdc 10s ease-in-out infinite}
+@keyframes bas{0%{opacity:0;transform:translateX(70%)}10%{opacity:1;transform:none}93%{opacity:1}100%{opacity:0}}
+@keyframes stk{0%{opacity:0;transform:translateX(-70%)}10%{opacity:1;transform:none}40%{transform:none}52%,58%{transform:rotate(-26deg)}62%{transform:none}93%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes gdc{0%,6%{opacity:0;transform:translateY(18px)}14%,32%{opacity:1;transform:none}40%,100%{opacity:0;transform:translateY(-18px)}}
+@keyframes stu{0%,6%{opacity:0;transform:translateY(22px)}14%{opacity:1;transform:none}93%{opacity:1}100%{opacity:0}}
+@keyframes cia{0%,59%{opacity:0;clip-path:inset(100% 0 0 0)}60%{opacity:1;clip-path:inset(100% 0 0 0)}68%{opacity:1;clip-path:inset(0 0 0 0)}93%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.lg:not(.st) .b1,.lg:not(.st) .b2,.lg:not(.st) .t1,.lg:not(.st) .t2,.lg:not(.st) .tg{animation:none}}
 '''
 html=f'''<!doctype html>
 <html lang="it">
@@ -49,8 +53,8 @@ html=f'''<!doctype html>
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Ridisegno approssimato dal tuo schizzo, solo per vedere il movimento: le due barre di GDC Stuff si allungano, la bacchetta si alza e batte, compare CIAK e poi STUFF. Il disegno definitivo resta il tuo.</p></div>
-<div class="pn dk big" style="height:560px">{logo()}<small>Su scuro · ciclo di 9 secondi</small></div>
+<div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Ridisegno approssimato dal tuo schizzo, solo per vedere il movimento. Parte dal logo GDC Stuff: le due barre arrivano dai lati, GDC sparisce, la barra alta si alza con il perno a sinistra e batte. Nel colpo si rivela CIAK. Il disegno definitivo resta il tuo.</p></div>
+<div class="pn dk big" style="height:560px">{logo()}<small>Su scuro · ciclo di 10 secondi</small></div>
 <div class="row">
 <div class="pn ca">{logo()}<small>Su carta · animato</small></div>
 <div class="pn bl">{logo('st','var(--fg)','var(--st)')}<small>Su blu Athlete · fermo</small></div>
