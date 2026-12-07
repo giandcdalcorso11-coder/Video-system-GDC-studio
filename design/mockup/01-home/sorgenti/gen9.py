@@ -261,4 +261,8 @@ cj['boards']['Logo-Prove.dc.html']={"page":"loghi","x":0,"y":0,"w":1440,"h":1120
 cj['order'].append('Logo-Prove.dc.html')
 cj['boards']['Logo-Varianti.dc.html']={"page":"loghi","x":1520,"y":0,"w":1440,"h":2700,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
 cj['order'].append('Logo-Varianti.dc.html')
+_bj=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../02-accesso/sorgenti/boards.json')
+if os.path.exists(_bj):
+    for _n,_b in json.load(open(_bj)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
