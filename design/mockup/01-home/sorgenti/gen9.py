@@ -181,7 +181,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 <helmet>
 {CSS}
 </helmet>
-<div class="r {{{{cls}}}} {{{{goCls}}}}" style="width:{W}px;min-height:{H}px;--T:7s;--t0:5.6s">
+<div class="r {{{{cls}}}} {{{{goCls}}}}" style="width:{W}px;min-height:{H}px;--T:5s;--t0:4s">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 {INTRO[W]}
 {hdr}
