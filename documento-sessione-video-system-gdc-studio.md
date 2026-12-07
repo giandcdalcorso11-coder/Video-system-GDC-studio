@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 66
-**Ultimo aggiornamento:** 2026-12-06 23:10
+**Versione:** 67
+**Ultimo aggiornamento:** 2026-12-07 16:33
 
 ## Vision
 
@@ -213,6 +213,28 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-07 16:33] Requisito: pannello Dashboard con statistiche, in versione Base e Avanzata (servizio clienti)
+
+**Riepilogo:** Deciso che la versione vera avrà una Dashboard riservata al titolare con le informazioni principali su profili e utilizzi, in due modalità (Base e Avanzata, quest'ultima anche come strumento di debug e di servizio clienti); da progettare dopo account e privacy.
+
+**Cosa è stato fatto:**
+- Chiarito che oggi non esiste nulla di simile: ci sono solo i log da sviluppatore (`?dev=1`), utili alla diagnosi ma senza vista d'insieme.
+- Chiarito che i video non passano dal server, quindi le statistiche d'uso devono essere inviate dall'app come eventi.
+- Indicata la sessione Sistema (questa) come quella in cui si costruisce l'app vera; la sessione Grafica fornisce i mockup in `design/`.
+
+**Decisioni prese:**
+- Contesto: serve capire come va l'app (iscritti e utilizzi) e poter assistere i clienti. Decisione: una Dashboard con le info principali, in due tipologie. **Base:** iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. **Avanzata:** strumento di debug e servizio clienti: ricerca di un utente o di una sessione, cronologia degli eventi e degli errori, browser e versione dell'app usati, stato dei collegamenti e dei trasferimenti, per capire cosa è successo a un cliente.
+- Dati raccolti: solo conteggi ed eventi tecnici, mai il contenuto dei video; dichiarati nella pagina 18 (privacy e consenso); l'accesso ai dati degli utenti da parte del titolare va limitato e tracciato.
+- Primi passi: usare il pannello di Supabase per l'elenco degli iscritti e una tabella di eventi; pagina riservata disegnata come nuova **pagina 21** nei mockup; per le visite alla home uno strumento esterno senza cookie (es. Plausible).
+- Alternative scartate: dipendere solo dagli strumenti esterni (non vedono gli utilizzi dentro l'app); registrare i contenuti dei video o dati personali nei conteggi.
+- Da rivedere se: il consenso e la privacy impongono di raccogliere meno dati, o il volume di eventi supera i limiti del piano di Supabase.
+
+**File consegnati/modificati:** `documento-sessione-video-system-gdc-studio.md`.
+
+**Impatto su Vision/Pipeline:** nessuna modifica a Vision; aggiunto un requisito per la versione vera (dopo account, privacy e Supabase dedicato).
+
+---
 
 ### [2026-12-06 23:10] Nome Ciak Stuff, Home in stile Liquid Glass con i colori del marchio, riordino del repository e divisione in tre sessioni
 
