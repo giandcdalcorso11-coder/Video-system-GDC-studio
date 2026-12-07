@@ -214,4 +214,6 @@ for th,row in (('dark',0),('light',1)):
         cj['order'].append(name); x+=W+80
 cj['boards']['Logo-Prove.dc.html']={"x":0,"y":6200,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
 cj['order'].append('Logo-Prove.dc.html')
+cj['boards']['Logo-Varianti.dc.html']={"x":0,"y":7440,"w":1440,"h":2200,"title":"Logo · tinte unite e caricamenti","is_interactive":True}
+cj['order'].append('Logo-Varianti.dc.html')
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)

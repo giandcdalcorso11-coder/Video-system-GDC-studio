@@ -34,7 +34,7 @@ body{margin:0}
 .lg:not(.st) .gdc{animation:gdc 11s ease-in-out 1 forwards}
 .lg:not(.st) .stf{animation:stf 11s cubic-bezier(.5,0,.2,1) 1 forwards}
 .lg:not(.st) .dl{animation:dl 11s cubic-bezier(.5,0,.2,1) 1 forwards}
-.lg:not(.st) .dr{animation:dr 11s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dr{animation:dr 11s cubic-bezier(.5,0,.2,1) 1 forwards,drc 11s linear 1 forwards}
 .lg:not(.st) .ck{animation:ck 11s ease-out 1 forwards}
 .lg:not(.st) .fl{animation:fl 11s ease-out 1 forwards}
 .lg:not(.st) .lt1{animation:l1 11s cubic-bezier(.5,0,.2,1) 1 forwards}
@@ -43,6 +43,7 @@ body{margin:0}
 .lg:not(.st) .lt4{animation:l4 11s cubic-bezier(.5,0,.2,1) 1 forwards}
 @keyframes gdc{0%{opacity:0;transform:translateY(8px)}7%,20%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-10px)}}
 @keyframes stf{0%{opacity:0;transform:none}7%{opacity:1}38%{opacity:1;transform:none}52%,100%{opacity:1;transform:translate(46.8px,-21.3px) scale(2.75)}}
+@keyframes drc{0%,38%{fill:var(--fg)}50%,100%{fill:var(--st)}}
 @keyframes l1{0%,38%{transform:none}52%,100%{transform:translate(-6px,0)}}
 @keyframes l2{0%,38%{transform:none}52%,100%{transform:translate(-14px,0)}}
 @keyframes l3{0%,38%{transform:none}52%,100%{transform:translate(-24.5px,0)}}
