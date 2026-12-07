@@ -212,4 +212,6 @@ for th,row in (('dark',0),('light',1)):
         open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN))
         cj['boards'][name]={"x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
         cj['order'].append(name); x+=W+80
+cj['boards']['Logo-Prove.dc.html']={"x":0,"y":6200,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
+cj['order'].append('Logo-Prove.dc.html')
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
