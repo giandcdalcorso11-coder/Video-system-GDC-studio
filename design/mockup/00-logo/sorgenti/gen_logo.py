@@ -6,17 +6,19 @@ GDC_PATHS='<path d="M141.92,331.53h45.01v44.28c-3.67,1.02-7.34,2.03-11.54,2.61c-
 STUFF_PATHS='<rect x="185.6" y="435.3" width="214.7" height="31" fill="none"/><path d="M209.13,450.89c0.55,0.47,1.1,0.94,1.57,1.52c0.51,0.63,0.94,1.38,1.14,2.25c0.23,0.98,0.19,2.11,0.07,3.18c-0.11,1.07-0.3,2.08-0.82,3.04c-0.59,1.07-1.61,2.07-2.72,2.86c-1.15,0.83-2.4,1.43-3.86,1.86c-1.54,0.45-3.31,0.69-4.65,0.86c-1.05,0.13-1.83,0.22-2.93,0.18c-1.5-0.05-3.62-0.33-5.4-0.68c-1.5-0.3-2.75-0.65-3.75-0.97c-0.72-0.23-1.31-0.44-1.89-0.64v-7.15c1.05,0.55,2.1,1.1,3.15,1.57c1.02,0.46,2.03,0.84,3.15,1.14c1.21,0.33,2.55,0.57,3.93,0.68c1.38,0.11,2.8,0.08,3.93-0.25c0.92-0.27,1.64-0.73,2.18-1.39c0.49-0.6,0.84-1.37,0.71-2c-0.12-0.6-0.67-1.09-1.22-1.5c-0.59-0.44-1.17-0.8-1.93-1.11c-1.01-0.41-2.33-0.75-3.75-1.11c-1.48-0.37-3.08-0.77-4.08-1.22c-0.73-0.33-1.14-0.68-1.97-1.13c-0.74-0.52-1.48-1.05-2.18-1.66c-0.71-0.62-1.37-1.33-1.75-2.18c-0.38-0.86-0.47-1.85-0.39-2.82c0.07-0.97,0.31-1.92,0.68-2.79c0.36-0.84,0.85-1.6,1.43-2.25c0.6-0.67,1.3-1.22,2.22-1.72c1.14-0.61,2.61-1.12,4.04-1.47c1.47-0.36,2.89-0.54,4.5-0.64c1.76-0.11,3.74-0.11,5.4,0.07c1.35,0.15,2.47,0.42,3.5,0.75c0.9,0.29,1.72,0.61,2.55,0.94v6.43c-0.58-0.35-1.17-0.7-1.8-1.08c-0.81-0.49-1.69-1.02-3.18-1.32c-2.21-0.45-5.76-0.4-7.51,0.04c-0.88,0.22-1.3,0.53-1.68,0.89c-0.31,0.3-0.59,0.64-0.71,1.11c-0.15,0.56-0.08,1.31,0.21,1.82c0.28,0.5,0.78,0.79,1.39,1.04c0.82,0.33,1.85,0.61,2.93,0.93c1.25,0.38,2.57,0.82,3.93,1.25c1.34,0.42,2.72,0.84,3.72,1.36C208.06,449.98,208.6,450.44,209.13,450.89z"/><polygon class="lt1" points="239.23,442.01 239.23,465.99 243.88,465.99 248.53,465.99 248.53,442.01 258.74,442.01 258.74,435.87 243.88,435.87 229.02,435.87 229.02,442.01"/><path class="lt2" d="M294.14,466.4c-0.43,0-0.87-0.01-1.49-0.04c-0.99-0.04-2.45-0.14-3.79-0.32c-1.34-0.18-2.55-0.45-3.72-0.93c-1.12-0.46-2.2-1.1-3.07-1.79c-0.77-0.6-1.37-1.23-1.97-1.93c-0.62-0.73-1.24-1.53-1.64-2.47c-0.41-0.95-0.59-2.03-0.73-2.92v-20.14h9.38v19.36c0.06,0.72,0.14,1.43,0.36,2.06c0.21,0.6,0.55,1.13,1,1.57c0.46,0.46,1.03,0.82,1.64,1.07c0.62,0.25,1.28,0.38,1.97,0.43c0.69,0.05,1.42,0.01,2.06,0.04c0.64-0.02,1.37,0.01,2.06-0.04c0.69-0.05,1.35-0.18,1.97-0.43c0.61-0.25,1.18-0.62,1.64-1.07c0.45-0.45,0.79-0.98,1-1.57c0.22-0.63,0.31-1.34,0.36-2.06v-19.36h9.38v20.14c-0.14,0.89-0.33,1.97-0.73,2.92c-0.4,0.94-1.02,1.74-1.64,2.47c-0.6,0.7-1.2,1.33-1.97,1.93c-0.87,0.68-1.95,1.33-3.07,1.79c-1.17,0.48-2.38,0.75-3.72,0.93c-1.33,0.18-2.8,0.28-3.79,0.32C295.01,466.4,294.58,466.4,294.14,466.4z"/><polygon class="lt3" points="341.04,466.4 341.04,454.04 354.48,454.04 354.48,448.25 341.4,448.25 341.4,441.89 355.91,441.89 355.91,435.87 332.03,435.87 332.03,466.4"/><polygon class="lt4" points="385.74,441.89 385.74,448.25 398.82,448.25 398.82,454.04 385.38,454.04 385.38,466.4 376.37,466.4 376.37,435.87 400.25,435.87 400.25,441.89"/>'
 DASH_L='<rect x="34.04" y="446.1" width="116.55" height="7.14"/>'
 DASH_R='<rect x="436.27" y="446.1" width="116.18" height="7.14"/>'
+def _f(i,sd): return f'<filter id="rnd{i}" filterUnits="userSpaceOnUse" x="-60" y="140" width="720" height="420" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="{sd}"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10.5"/></filter>'
+RND=_f(1,1.4)+_f(2,2.4)+_f(3,3.8)
 def logo(cls='', fg='var(--fg)', stick='var(--st)'):
     # Il logo GDC Stuff è quello vero (originali/gdc-master.svg, repo GDC-CNC-2D). CIAK è una prova in Jost.
     # Stato di base = logo finale CIAK Stuff; l'animazione parte dal logo GDC Stuff.
     return f'''<svg class="lg {cls}" viewBox="20 200 555 312" role="img" aria-label="Ciak Stuff">
-<g class="gdc" fill="{fg}">{GDC_PATHS}</g>
-<defs><radialGradient id="gfl"><stop offset="0" stop-color="var(--fl)" stop-opacity="1"/><stop offset="1" stop-color="var(--fl)" stop-opacity="0"/></radialGradient></defs>
+<defs><radialGradient id="gfl"><stop offset="0" stop-color="var(--fl)" stop-opacity="1"/><stop offset="1" stop-color="var(--fl)" stop-opacity="0"/></radialGradient>{RND}</defs>
 <ellipse class="fl" cx="293" cy="285" rx="340" ry="140" fill="url(#gfl)"/>
+<g class="rg"><g class="gdc" fill="{fg}">{GDC_PATHS}</g>
 <text class="ck" x="44.5" y="350" font-size="196" textLength="497" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
 <g class="stf" fill="{fg}">{STUFF_PATHS}</g>
 <g class="dl" fill="{fg}">{DASH_L}</g>
-<g class="dr" fill="{stick}">{DASH_R}</g>
+<g class="dr" fill="{stick}">{DASH_R}</g></g>
 </svg>'''
 def icon(sz,fg='var(--fg)',stick='var(--st)'):
     return f'<svg width="{sz}" height="{sz}" viewBox="0 0 32 32" role="img" aria-label="Icona Ciak"><rect x="3" y="19" width="26" height="5" rx="1.2" fill="{fg}"/><rect x="3" y="11" width="26" height="5" rx="1.2" fill="{stick}" transform="rotate(-15 3 16)"/></svg>'
@@ -24,6 +26,7 @@ CSS='''
 body{margin:0}
 .lb{width:1440px;height:1120px;box-sizing:border-box;padding:48px 40px;display:flex;flex-direction:column;gap:28px;background:#14110E;color:#F5F0E8;font-family:"Times New Roman",Times,serif}
 .rp{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(245,240,232,.3);background:rgba(43,95,158,.55);color:#F5F0E8;font:600 16px Jost,sans-serif;cursor:pointer}
+.sg{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(245,240,232,.25)}.sb{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:#F5F0E8;font:500 15px Jost,sans-serif;cursor:pointer}.sb.on{background:#2B5F9E}
 .lb h1{margin:0;font:600 30px Jost,sans-serif}.lb p{margin:4px 0 0;font-size:19px;opacity:.72;max-width:900px}
 .pn{border-radius:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .pn small{position:absolute;left:20px;bottom:14px;font:500 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
@@ -35,6 +38,7 @@ body{margin:0}
 .ics{display:flex;gap:36px;align-items:flex-end}
 .lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:700}
 .lg .gdc,.lg .fl{opacity:0}
+.lg.rd1 .rg{filter:url(#rnd1)}.lg.rd2 .rg{filter:url(#rnd2)}.lg.rd3 .rg{filter:url(#rnd3)}
 .lg .dl,.lg .dr,.lg .stf{transform-box:fill-box}
 .lg .dl,.lg .dr{transform-origin:0 50%}
 .lg .stf{transform-origin:50% 0;transform:translate(46.8px,-21.3px) scale(2.75)}
@@ -80,19 +84,19 @@ html=f'''<!doctype html>
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px"><div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (gdc master.svg) e finisce su CIAK Stuff: dopo il movimento GDC non torna. Premi Riavvia per rivederlo. CIAK è in Jost 700, solo per la prova: il disegno definitivo resta il tuo.</p></div><button class="rp" onClick="{{{{replay}}}}">Riavvia</button></div>
-<div class="pn dk big" style="height:560px"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo()}</sc-if><small>Su scuro · dura 11 secondi, poi resta fermo</small></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px"><div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (gdc master.svg) e finisce su CIAK Stuff: dopo il movimento GDC non torna. Con Angoli provi la smussatura (anche sulle lineette). Premi Riavvia per rivederlo. CIAK è in Jost 700, solo per la prova: il disegno definitivo resta il tuo.</p></div><div style="display:flex;gap:10px;align-items:center"><div class="sg" role="group" aria-label="Angoli"><button class="sb {{{{o0}}}}" onClick="{{{{r0}}}}">Vivi</button><button class="sb {{{{o1}}}}" onClick="{{{{r1}}}}">Lievi</button><button class="sb {{{{o2}}}}" onClick="{{{{r2}}}}">Medi</button><button class="sb {{{{o3}}}}" onClick="{{{{r3}}}}">Forti</button></div><button class="rp" onClick="{{{{replay}}}}">Riavvia</button></div></div>
+<div class="pn dk big" style="height:560px"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo("{{rd}}")}</sc-if><small>Su scuro · dura 11 secondi, poi resta fermo</small></div>
 <div class="row">
-<div class="pn ca"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo()}</sc-if><small>Su carta · animato</small></div>
-<div class="pn bl">{logo('st','var(--fg)','var(--st)')}<small>Su blu Athlete · fermo</small></div>
+<div class="pn ca"><sc-if value="{{{{show}}}}" hint-placeholder-val="{{{{ true }}}}">{logo("{{rd}}")}</sc-if><small>Su carta · animato</small></div>
+<div class="pn bl">{logo('st {{rd}}','var(--fg)','var(--st)')}<small>Su blu Athlete · fermo</small></div>
 <div class="pn dk"><div class="ics">{icon(128)}{icon(64)}{icon(32)}{icon(16)}</div><small>Icona: solo le due barre</small></div>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":1120}}}}'>
 class Component extends DCLogic {{
-state = {{ show: true }};
-renderVals() {{ return {{ show: this.state.show, replay: () => {{ this.setState({{ show: false }}); setTimeout(() => this.setState({{ show: true }}), 80); }} }}; }}
+state = {{ show: true, rd: 0 }};
+renderVals() {{ const r = this.state.rd; return {{ show: this.state.show, rd: r ? 'rd' + r : '', o0: r === 0 ? 'on' : '', o1: r === 1 ? 'on' : '', o2: r === 2 ? 'on' : '', o3: r === 3 ? 'on' : '', r0: () => this.setState({{ rd: 0 }}), r1: () => this.setState({{ rd: 1 }}), r2: () => this.setState({{ rd: 2 }}), r3: () => this.setState({{ rd: 3 }}), replay: () => {{ this.setState({{ show: false }}); setTimeout(() => this.setState({{ show: true }}), 80); }} }}; }}
 }}
 </script>
 </body>

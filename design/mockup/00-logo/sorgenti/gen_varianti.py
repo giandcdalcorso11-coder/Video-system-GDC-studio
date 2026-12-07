@@ -2,21 +2,22 @@
 # Uscita: ../../01-home/sorgenti/project/Logo-Varianti.dc.html (stesso artifact della Home).
 from gen_logo import logo, CSS as LOGO_CSS
 OUT='../../01-home/sorgenti/project/Logo-Varianti.dc.html'
-def mono(kind):
+def mono(kind,rm=False):
     """Monogramma: le due lineette. kind = l1 batte, l2 scorrono, l3 si allungano e battono, l4 avanzamento."""
     if kind=='l2':
         return '<svg class="mg l2" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette che scorrono"><rect class="sk" x="14" y="46" width="50" height="14" rx="3" fill="var(--st)"/><rect class="bs" x="56" y="70" width="50" height="14" rx="3" fill="var(--fg)"/></svg>'
-    return f'<svg class="mg {kind}" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette del ciak"><rect class="bs" x="14" y="70" width="92" height="14" rx="3" fill="var(--fg)"/><rect class="sk" x="14" y="46" width="92" height="14" rx="3" fill="var(--st)"/></svg>'
-def still(sz=120):
-    return f'<svg width="{sz}" height="{sz}" viewBox="0 0 120 120" role="img" aria-label="Monogramma"><rect x="14" y="70" width="92" height="14" rx="3" fill="var(--fg)"/><rect x="14" y="46" width="92" height="14" rx="3" fill="var(--st)"/></svg>'
+    rc=' rm' if rm else ''
+    return f'<svg class="mg {kind}{rc}" viewBox="0 0 120 120" role="img" aria-label="Caricamento: lineette del ciak"><rect class="bs" x="14" y="70" width="92" height="14" rx="3" fill="var(--fg)"/><rect class="sk" x="14" y="46" width="92" height="14" rx="3" fill="var(--st)"/></svg>'
+def still(sz=120,rx=3,p=None):
+    return f'<svg width="{sz}" height="{sz}" viewBox="0 0 120 120" role="img" aria-label="Monogramma"><rect x="14" y="70" width="92" height="14" rx="{rx}" fill="var(--fg)"/><rect x="14" y="46" width="92" height="14" rx="{rx}" fill="var(--st)"/></svg>'
 CSS=LOGO_CSS+'''
-.lb{height:auto;min-height:1560px}
+.lb{height:auto;min-height:3200px}
 .sec{display:flex;flex-direction:column;gap:14px}
 .sec h2{margin:0;font:600 22px Jost,sans-serif}.sec p.n{margin:0;font-size:17px;opacity:.7;max-width:980px}
 .g6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tl{border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;height:170px;border:1px solid rgba(245,240,232,.12)}
 .tl small{position:absolute;left:14px;bottom:10px;font:500 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.tl .lg{width:170px}.g4 .lg{width:230px}.row4 .tl{height:190px}
+.tl .lg{width:170px}.g4 .lg{width:230px}.g4.sm .lg{width:250px}.g4.sm .tl{height:200px}.row4 .tl{height:190px}
 .ld{--fg:#F5F0E8;--st:#8DB4E8;background:#1C1713;color:#F5F0E8}
 .cp{--fg:#1C1713;--st:#2B5F9E;background:#F5F0E8;color:#1C1713}
 .az{--fg:#F5F0E8;--st:#F5F0E8;background:#2B5F9E;color:#F5F0E8}
@@ -41,7 +42,18 @@ CSS=LOGO_CSS+'''
 .l4 .sk{animation:k4 3s ease-in-out infinite}.l4 .bs{animation:k4b 3s ease-out infinite}
 @keyframes k4{0%{transform:rotate(-26deg)}88%,100%{transform:rotate(0)}}
 @keyframes k4b{0%,88%{transform:translateY(0);opacity:1}91%{transform:translateY(2.5px);opacity:.7}96%,100%{transform:translateY(0);opacity:1}}
-@media (prefers-reduced-motion:reduce){.mg *{animation:none!important}}
+@property --p{syntax:'<integer>';inherits:true;initial-value:0}
+@property --rot{syntax:'<angle>';inherits:true;initial-value:0deg}
+.pr{animation:k5p 3.6s cubic-bezier(.4,0,.2,1) infinite,k5r 3.6s linear infinite}
+@keyframes k5p{0%{--p:0}78%,100%{--p:100}}
+@keyframes k5r{0%,80%{--rot:0deg}86%{--rot:-26deg}92%,100%{--rot:0deg}}
+.l5 .sk,.l5 .bs{transform:rotate(0) scaleX(calc(var(--p) / 100))}.l5 .sk{transform:rotate(var(--rot)) scaleX(calc(var(--p) / 100))}
+.pst{animation:none!important}.pst .l5 .sk{transform:rotate(0) scaleX(calc(var(--p) / 100))}
+.pc::after{counter-reset:n var(--p);content:counter(n) '%';font:600 15px Jost,sans-serif;font-variant-numeric:tabular-nums}
+.pc{position:absolute;right:14px;bottom:10px;opacity:.9}
+.rm rect{rx:7px}
+.lg.rd1 .rg{filter:url(#rnd1)}
+@media (prefers-reduced-motion:reduce){.mg *,.pr{animation:none!important}}
 '''
 def tile(cls,inner,label): return f'<div class="tl {cls}">{inner}<small>{label}</small></div>'
 st=lambda fg,stk: logo('st',fg,stk)
@@ -59,14 +71,23 @@ due=''.join([
  tile('sb',logo('st','var(--fg)','var(--st)'),'Sabbia su nero'),
  tile('nb',logo('st','var(--fg)','var(--st)'),'Carta su nero'),
 ])
-LOAD=[('l1','Batte','La bacchetta si alza e batte, a ritmo di ciak. Per attese brevi (apertura di una pagina).'),
-('l2','Scorrono','Le due lineette scorrono in senso opposto. Per attese di durata incerta.'),
-('l3','Si allungano e battono','Come nell\'introduzione del logo: le lineette si allungano, la bacchetta batte. Per l\'avvio dell\'app.'),
-('l4','Avanzamento','La bacchetta si chiude piano: quando batte, l\'operazione è finita. Per invio file e trasferimenti.')]
+LOAD=[('l3','Si allungano e battono · caricamento delle pagine','Come nell\'introduzione del logo: le lineette si allungano, la bacchetta batte. Per l\'apertura dell\'app e delle pagine, quando non si sa quanto manca.'),
+('l5','Barra di caricamento · download e invii','Le due lineette si allungano con la percentuale e la bacchetta batte a 100%. Per il download dei video e l\'invio dei file (la lunghezza segue il progresso reale).')]
 rows=''
 for k,n,d in LOAD:
-    rows+=f'<div class="sec"><h2>{n}</h2><p class="n">{d}</p><div class="g4 row4">'+tile('ld',mono(k),'Due toni su scuro')+tile('cp',mono(k),'Due toni su carta')+tile('az',mono(k),'Tinta unica su blu')+tile('vd',mono(k),'Tinta unica su verde')+'</div></div>'
-icone=''.join(tile(c,still(96),l) for c,l in [('ld','Due toni · scuro'),('cp','Due toni · carta'),('az','Tinta unica · blu'),('gl','Tinta unica · giallo'),('nb','Tinta unica · nero'),('bu','Tinta unica · carta')])
+    t=''
+    for cls,lab,rm in [('ld','Due toni su scuro',False),('cp','Due toni su carta',False),('az','Tinta unica su blu · smussato',True),('vd','Tinta unica su verde · smussato',True)]:
+        pc='<span class="pc"></span>' if k=='l5' else ''
+        t+=tile(cls+(' pr' if k=='l5' else ''),mono(k,rm)+pc,lab)
+    rows+=f'<div class="sec"><h2>{n}</h2><p class="n">{d}</p><div class="g4 row4">{t}</div></div>'
+# stati fermi della barra di caricamento
+stati=''.join(f'<div class="tl ld pst" style="--p:{p};--rot:0deg">{mono("l5")}<span class="pc"></span><small>{p}%</small></div>' for p in (0,25,50,75,100))
+rows+=f'<div class="sec"><h2>Barra di caricamento · stati</h2><p class="n">Da 0 a 100%. In app basta impostare la lunghezza: scala orizzontale da 0 a 1, con la bacchetta ferma finché non arriva a 100%.</p><div class="g6" style="grid-template-columns:repeat(5,1fr)">{stati}</div></div>'
+# angoli smussati
+vivi=[('Vivi','')]+[('Lievi','rd1'),('Medi','rd2'),('Forti','rd3')]
+sm=''.join(tile('ld',logo('st '+c),f'Angoli {n.lower()} · scuro') for n,c in vivi)+''.join(tile('cp',logo('st '+c),f'Angoli {n.lower()} · carta') for n,c in vivi)
+smussati=f'<div class="sec"><h2>Angoli smussati</h2><p class="n">Prova su tutto il logo, lettere e lineette comprese. Tre livelli, dal più lieve al più marcato.</p><div class="g4 sm">{sm}</div></div>'
+icone=''.join(tile(c,still(96,rx),l) for c,l,rx in [('ld','Due toni · scuro',3),('cp','Due toni · carta',3),('az','Tinta unica · blu',3),('ld','Smussato · scuro',7),('cp','Smussato · carta',7),('az','Smussato · blu',7)])
 html=f'''<!doctype html>
 <html lang="it">
 <head>
@@ -81,9 +102,10 @@ html=f'''<!doctype html>
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div><h1>Logo Ciak Stuff · tinte unite e caricamenti</h1><p>Il logo in tinta unica sui colori del marchio, il monogramma (le sole lineette) e quattro movimenti per le transizioni di caricamento dell'app. Il disegno definitivo resta tuo.</p></div>
+<div><h1>Logo Ciak Stuff · tinte unite e caricamenti</h1><p>Il logo in tinta unica sui colori del marchio, il monogramma (le sole lineette) e due movimenti per le transizioni di caricamento dell'app. Il disegno definitivo resta tuo.</p></div>
 <div class="sec"><h2>Logo in tinta unica</h2><div class="g6">{tinte}</div></div>
 <div class="sec"><h2>Logo a due toni</h2><div class="g4">{due}</div></div>
+{smussati}
 <div class="sec"><h2>Monogramma</h2><p class="n">Le due lineette sono anche l'icona dell'app, il segnaposto e il caricamento.</p><div class="g6">{icone}</div></div>
 {rows}
 </div>
