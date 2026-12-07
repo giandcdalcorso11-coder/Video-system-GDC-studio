@@ -33,13 +33,13 @@ Da **non** dire: 4K garantito, slow-mo, cloud, prezzi, "disponibile ora".
 | **Il perché** | il problema di girare con più telefoni, la regia, DaVinci | 25% |
 | **GDC Stuff** | stampante, CNC 2D: il marchio madre | 25% (resta la serie base) |
 
-## 6. Tono di voce (proposta, da confermare)
-Prima persona, informale, da maker: "sto costruendo", "oggi ho tolto un pulsante". Frasi corte, niente slogan da agenzia. Il "stuff" fa parte del marchio: ironia leggera sì, esagerazioni no. Alternative: più tecnico/dimostrativo, oppure più ironico. **Raccomandazione:** partire informale-diretto, aggiustare dopo 3–4 reel guardando i commenti.
+## 6. Tono di voce (confermato 2026-12-07)
+Prima persona, informale, da maker: "sto costruendo", "oggi ho tolto un pulsante". Frasi corte, niente slogan da agenzia. Il "stuff" fa parte del marchio: ironia leggera sì, esagerazioni no. Alternative: più tecnico/dimostrativo, oppure più ironico. Partire informale-diretto, aggiustare dopo 3–4 reel guardando i commenti.
 
-## 7. Marchio e nome (da decidere con Gianluca)
+## 7. Marchio e nome — DECISO 2026-12-07: opzione B
 Finché la verifica ufficiale (EUIPO, UIBM, domini, social) non è fatta:
-- **Opzione A (consigliata):** dire "Ciak Stuff" come **nome di lavoro** ("il nome per ora è Ciak Stuff"), mai "marchio" né ®/™.
-- Opzione B: parlare solo di "GDC Stuff presenta un nuovo progetto" e svelare il nome dopo la verifica.
+- Opzione A (scartata per ora): dire "Ciak Stuff" come **nome di lavoro** ("il nome per ora è Ciak Stuff"), mai "marchio" né ®/™.
+- **Opzione B (scelta):** parlare solo di "GDC Stuff presenta un nuovo progetto" e svelare il nome dopo la verifica.
 Il motto "Gira · Dirigi · Consegna" è usabile in entrambi i casi.
 
 ## 8. Regole di credibilità
@@ -52,6 +52,6 @@ Il motto "Gira · Dirigi · Consegna" è usabile in entrambi i casi.
 Per reel: visualizzazioni, salvataggi, condivisioni, commenti, nuovi follower. Dopo 4 reel si tiene ciò che ha più salvataggi/condivisioni.
 
 ## 10. Da decidere / aperto
-- Tono definitivo e opzione A/B sul nome.
+- Quando svelare il nome: dopo la verifica EUIPO/UIBM/domini/social e con il logo definitivo.
 - Frequenza (per ora "prematuro"): il piano è a ritmo libero, vedi `../calendario/piano-editoriale-fase-0.md`.
 - Quando parte la fase 1 (lista d'attesa e partner).

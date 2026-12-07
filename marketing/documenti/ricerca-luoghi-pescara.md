@@ -32,3 +32,15 @@ Priorità: alta se ha già un profilo attivo che pubblica reel e una camera POV/
 - Cosa chiedere in cambio: un po' di tempo, un parere, il permesso di raccontare la prova.
 - Cosa **non** promettere: tempi, qualità garantita, prezzi (vedi `docs/COSTI-E-PRICING.md` solo per uso interno).
 - Attenzione al **consenso**: i clienti ripresi (go-kart, escape room) vanno informati; la parte legale/privacy è da definire con la sessione Sistema.
+
+## Contatti trovati (ricerca web del 2026-12-07)
+Gianluca vuole usare **contatti diretti**: qui sotto solo ciò che è emerso in rete. Sono dati di terze parti, da confermare prima di usarli. Non ho inventato nulla: dove non c'è dato, è perché non l'ho trovato.
+
+| Luogo | Telefono | Email | Instagram | Sito | Note |
+|---|---|---|---|---|---|
+| Majagreen Parco Avventura (Caramanico Terme) | +39 327 865 0185 (scheda [italia.it](https://www.italia.it/it/abruzzo/majagreen-parco-avventura)) | non trovata | non trovato | majagreen.it | apre su prenotazione anche in inverno (Yumping) |
+| Moscufo DBM Race Track | non trovato | non trovata | non trovato | non trovato | cercare "kartodromo Moscufo" su Google Maps/Instagram |
+| Enigma Escape Room Pescara / Enigma Room Abruzzo | non trovato | non trovata | non trovato | non trovato | da chiarire se sono la stessa attività; Montesilvano |
+| Escape Room Pescara (Corso Umberto I 17, Montesilvano) | non confermato (compare solo un numero con prefisso di Bergamo, probabilmente errato: **non usarlo**) | non trovata | non trovato | non trovato | aperta 15:00–24:00 con prenotazione obbligatoria (Cylex) |
+
+**Prossimo passo suggerito:** Gianluca controlla Google Maps e Instagram per queste attività (spesso telefono, orari e profilo sono lì) e incolla qui i dati; io li metto in tabella e preparo il messaggio per ciascuna. La ricerca web da qui non arriva a Maps e Instagram.
