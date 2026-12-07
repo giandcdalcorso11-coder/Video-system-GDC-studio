@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 67
-**Ultimo aggiornamento:** 2026-12-07 16:33
+**Versione:** 68
+**Ultimo aggiornamento:** 2026-12-07 16:40
 
 ## Vision
 
@@ -213,6 +213,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-07 16:40] Piano di prova sui dispositivi veri (iPad regia, iPhone + 2 Android) e conferma della divisione in sessioni
+
+**Riepilogo:** Preparato il piano di una prova unica con iPad come regia e tre camere (iPhone, telefono Android, tablet Android) sulla versione r57, dato il link da sviluppatore, e confermato che la sessione Grafica ha recepito la pagina 21; la prova è in attesa dell'utente.
+
+**Cosa è stato fatto:**
+- Piano di prova in 9 passi, in ordine di importanza: (1) collegamento delle tre camere; (2) orientamento durante REC (novità r57), con il tablet Android in orizzontale; (3) REC/STOP con tre camere; (4) trasferimento verso l'iPad e "Salva" (tetto 1,5 GB in memoria, nessun file doppio `_2`); (5) time-lapse con trasferimento automatico; (6) foto e scatto perpetuo; (7) sveglia e uscita da Safari su iPhone (immagine nera, ricollegamento, scheda doppia); (8) chiusura sessione con una camera in REC e una spenta; (9) video lungo con rete debole. Per l'Android: batteria dal browser, controlli zoom/torcia sul tablet, differenze di anteprima e orientamento. Il vecchio `piano-test-interno.md` è fermo a r41 e non è stato aggiornato.
+- Link per l'iPad (regia): `https://giandcdalcorso11-coder.github.io/Video-system-GDC-studio/dashboard.html?dev=1`; le camere entrano dal QR di "+ Aggiungi camera".
+- **Problema aperto: ramo pubblicato.** Il ramo principale `main` contiene solo il commit iniziale e l'app (r57) è sul ramo `claude/friendly-feynman-0cmnp3`. Da qui non si raggiunge GitHub Pages, quindi non è verificato da quale ramo viene pubblicato; l'utente deve controllare in Avanzata che compaia "camera r57" e "dashboard r57". Se non è così, va corretta la sorgente di GitHub Pages (o unito il ramo in `main`) prima della prova.
+- Confermato dalla sessione Grafica: unito il ramo (v67), aggiunto in `design/PAGINE.md` il gruppo "F · Amministrazione" con la pagina 21 (stato da fare, priorità bassa).
+
+**Decisioni prese:**
+- Per le prove: una sola prova lunga, l'utente annota le stranezze e scrive "fatto" con il numero; i log (`?dev=1`) permettono di ricostruire il resto. Per leggere i log servono modelli e versioni di Chrome/Safari dei dispositivi (richiesti all'utente).
+
+**Ancora da fare:** eseguire la prova e leggere i log; verificare la sorgente di GitHub Pages; aggiornare il piano di test interno; decidere il collegamento cliente-sessioni per il servizio clienti (insieme alla pagina 18).
+
+**File consegnati/modificati:** `documento-sessione-video-system-gdc-studio.md`.
+
+---
 
 ### [2026-12-07 16:33] Requisito: pannello Dashboard con statistiche, in versione Base e Avanzata (servizio clienti)
 
