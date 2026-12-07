@@ -8,9 +8,11 @@ DASH_R='<rect x="436.27" y="446.1" width="116.18" height="7.14"/>'
 def logo(cls='', fg='var(--fg)', stick='var(--st)'):
     # Il logo GDC Stuff è quello vero (originali/gdc-master.svg, repo GDC-CNC-2D). CIAK è una prova in Jost.
     # Stato di base = logo finale CIAK Stuff; l'animazione parte dal logo GDC Stuff.
-    return f'''<svg class="lg {cls}" viewBox="20 190 555 292" role="img" aria-label="Ciak Stuff">
+    return f'''<svg class="lg {cls}" viewBox="20 200 555 300" role="img" aria-label="Ciak Stuff">
 <g class="gdc" fill="{fg}">{GDC_PATHS}</g>
-<text class="ck" x="42" y="394" font-size="196" textLength="497" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
+<defs><radialGradient id="gfl"><stop offset="0" stop-color="var(--fl)" stop-opacity="1"/><stop offset="1" stop-color="var(--fl)" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="fl" cx="293" cy="305" rx="340" ry="140" fill="url(#gfl)"/>
+<text class="ck" x="44.5" y="372" font-size="196" textLength="497" lengthAdjust="spacingAndGlyphs" fill="{fg}">CIAK</text>
 <g class="stf" fill="{fg}">{STUFF_PATHS}</g>
 <g class="dl" fill="{fg}">{DASH_L}</g>
 <g class="dr" fill="{stick}">{DASH_R}</g>
@@ -30,20 +32,26 @@ body{margin:0}
 .big .lg{width:640px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.row .pn{height:300px}.row .lg{width:340px}
 .ics{display:flex;gap:36px;align-items:flex-end}
 .lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:800}
-.lg .gdc{opacity:0}
-.lg .dl,.lg .dr{transform-box:fill-box;transform-origin:0 50%}
-.lg .dl{transform:translate(201px,-24px)}
-.lg .dr{transform:translate(-201.3px,-38.1px)}
+.lg .gdc,.lg .fl{opacity:0}
+.lg .dl,.lg .dr,.lg .stf{transform-box:fill-box}
+.lg .dl,.lg .dr{transform-origin:0 50%}
+.lg .stf{transform-origin:50% 0;transform:translate(0,-17.3px) scale(2.315)}
+.lg .dl{transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}
+.lg .dr{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}
+.dk{--fl:#fff}.ca{--fl:#8DB4E8}.bl{--fl:#fff}
 .lg:not(.st) .gdc{animation:gdc 11s ease-in-out infinite}
-.lg:not(.st) .stf{animation:stf 11s ease-out infinite}
+.lg:not(.st) .stf{animation:stf 11s cubic-bezier(.5,0,.2,1) infinite}
 .lg:not(.st) .dl{animation:dl 11s cubic-bezier(.5,0,.2,1) infinite}
 .lg:not(.st) .dr{animation:dr 11s cubic-bezier(.5,0,.2,1) infinite}
 .lg:not(.st) .ck{animation:ck 11s ease-out infinite}
+.lg:not(.st) .fl{animation:fl 11s ease-out infinite}
 @keyframes gdc{0%{opacity:0;transform:translateY(8px)}7%,20%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-10px)}}
-@keyframes stf{0%{opacity:0}7%{opacity:1}93%{opacity:1}100%{opacity:0}}
-@keyframes dl{0%{opacity:0;transform:none}7%,28%{opacity:1;transform:none}42%,100%{opacity:1;transform:translate(201px,-24px)}93%{opacity:1}100%{opacity:0;transform:translate(201px,-24px)}}
-@keyframes dr{0%{opacity:0;transform:none}7%,28%{opacity:1;transform:none}42%{transform:translate(-201.3px,-38.1px)}52%,58%{transform:translate(-201.3px,-38.1px) rotate(-30deg)}62%{transform:translate(-201.3px,-38.1px)}93%{opacity:1;transform:translate(-201.3px,-38.1px)}100%{opacity:0;transform:translate(-201.3px,-38.1px)}}
-@keyframes ck{0%,60%{opacity:0;clip-path:inset(100% 0 0 0)}61%{opacity:1;clip-path:inset(100% 0 0 0)}70%{opacity:1;clip-path:inset(0 0 0 0)}93%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@keyframes stf{0%{opacity:0;transform:none}7%{opacity:1}38%{opacity:1;transform:none}52%{transform:translate(0,-17.3px) scale(2.315)}93%{opacity:1;transform:translate(0,-17.3px) scale(2.315)}100%{opacity:0;transform:translate(0,-17.3px) scale(2.315)}}
+@keyframes dl{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-48.1px) rotate(0deg) scaleX(1)}50%{transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}93%{opacity:1;transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}100%{opacity:0;transform:translate(10.5px,-48.1px) rotate(0deg) scaleX(4.264)}}
+@keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg) scaleX(1)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg) scaleX(1)}38%{transform:translate(0,-62.1px) rotate(0deg) scaleX(1)}50%{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}54%,58%{transform:translate(-391.8px,-62.1px) rotate(-18deg) scaleX(4.264)}61%{transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}93%{opacity:1;transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}100%{opacity:0;transform:translate(-391.8px,-62.1px) rotate(0deg) scaleX(4.264)}}
+@keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%{opacity:1;filter:brightness(1) blur(0)}93%{opacity:1;filter:none}100%{opacity:0;filter:none}}
+@keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%{opacity:0;transform:scale(1.15)}100%{opacity:0}}
+.lg .fl{transform-box:fill-box;transform-origin:50% 50%}
 @media (prefers-reduced-motion:reduce){.lg:not(.st) *{animation:none!important}}
 '''
 html=f'''<!doctype html>
@@ -60,7 +68,7 @@ html=f'''<!doctype html>
 <style>{CSS}</style>
 </helmet>
 <div class="lb">
-<div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (file gdc master.svg). GDC sparisce, le due lineette laterali salgono sopra STUFF, la barra alta si alza con il perno a sinistra, batte sull\'altra e rivela CIAK. CIAK è in Jost, solo per la prova: il disegno definitivo resta il tuo.</p></div>
+<div><h1>Logo Ciak Stuff · prova di movimento</h1><p>Parte dal logo GDC Stuff vero (gdc master.svg). GDC sparisce, le due lineette salgono sopra STUFF e si allungano mentre STUFF si ingrandisce, fino alla stessa larghezza di CIAK. La barra alta si alza col perno a sinistra, batte e CIAK si rivela con un lampo di luce. CIAK è in Jost, solo per la prova: il disegno definitivo resta il tuo.</p></div>
 <div class="pn dk big" style="height:560px">{logo()}<small>Su scuro · ciclo di 11 secondi</small></div>
 <div class="row">
 <div class="pn ca">{logo()}<small>Su carta · animato</small></div>
