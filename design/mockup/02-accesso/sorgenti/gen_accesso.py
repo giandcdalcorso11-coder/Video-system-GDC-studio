@@ -24,17 +24,22 @@ EXTRA='''
 .free{display:flex;flex-direction:column;gap:2px;padding-top:6px;border-top:1px solid var(--ln)}.free a{font:600 17px Jost,sans-serif;color:var(--tx);text-decoration:none;min-height:44px;display:flex;align-items:center}.free p{font-size:16px;color:var(--mu)}
 .bn{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;max-width:520px;padding-top:6px}.bn h2{font-size:26px;line-height:1.15}
 .pl{display:flex;flex-direction:column;gap:0;border-radius:28px;overflow:hidden}.pl>div{padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}.pl>div+div{border-top:1px solid var(--ln)}.pl b{font:600 19px Jost,sans-serif}.pl i{font:600 15px Jost,sans-serif;font-style:normal;color:var(--acl);white-space:nowrap}.pl span{grid-column:1/3;font-size:17px;line-height:1.4;color:var(--mu)}
+.mr{grid-column:1/3;display:inline-flex;align-items:center;gap:8px;margin-top:4px}.chev{transition:transform .3s}.mr[aria-expanded=true] .chev{transform:rotate(180deg)}
+.dr{grid-column:1/3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.dr.op{grid-template-rows:1fr}.dr>.dri{overflow:hidden;min-height:0}
+.dri h3{font-size:19px;margin:10px 0 8px}.dri ul{margin:0 0 12px;padding:0 0 0 22px;font-size:17px;line-height:1.5;color:var(--mu)}.dri li{margin:2px 0}.dri p{font-size:16px;line-height:1.45;color:var(--mu)}.dri b{color:var(--tx);font-family:Jost,sans-serif}
+@media (prefers-reduced-motion:reduce){.dr,.chev{transition:none}}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
 .tl{margin:0}
 '''
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
-    right='''<div class="bn"><h2>Cosa cambia con un account</h2><div class="pl gl">
+    right='''<div class="bn"><h2>Con o senza account</h2><div class="pl gl">
 <div><b>Senza account</b><i>Gratis</i><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
-<div><b>Con un account</b><i>Gratis</i><span>Profili e preset salvati, cronologia delle sessioni.</span></div>
-<div><b>Pass a ore</b><i>da 4,99 €</i><span>12 o 24 ore di funzioni Pro, senza account. Il primo è gratis.</span></div>
-<div><b>Pro</b><i>9–12 € al mese</i><span>Più camere, qualità alta, slow-mo, time-lapse, cloud per 7 giorni.</span></div>
+<div><b>Con un account</b><i>Gratis e Pro</i><span>Profili e preset salvati, cronologia delle sessioni e funzioni Pro.</span>
+<button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><p><b>Pro</b> 9–12 € al mese. <b>Pass a ore</b> da 4,99 €, senza account: il primo è gratis.</p></div></div>
+</div>
 </div><small>Prezzi indicativi, ancora da definire.</small></div>'''
     gsvg='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
     asvg='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c1.5-1.8 4-1.6 5 .1-2 1-2.6 3.8-.6 5.4-.5 2.4-2.2 5.5-4.4 5.5-1 0-1.4-.6-2.4-.6s-1.4.6-2.4.6c-2.2 0-4.6-3.4-4.6-6.7 0-3 2-4.6 4-4.6 1.2 0 2 .7 2.7.7.4 0 .9-.4 1.7-.4z" fill="currentColor"/></svg>'
@@ -77,7 +82,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { tab: 'in', pwd: false, sent: false, theme: '@THEME@', sys: 'dark' };
+state = { tab: 'in', pwd: false, sent: false, open: false, theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
@@ -93,7 +98,8 @@ cta: s.pwd ? (reg ? 'Crea account' : 'Accedi') : 'Mandami il link',
 swapText: s.pwd ? 'Preferisco il link via email' : 'Preferisco usare una password',
 swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
-back: () => this.setState({ sent: false })
+back: () => this.setState({ sent: false }),
+openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
 };
 }
 }
