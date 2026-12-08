@@ -7,7 +7,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | # | Pagina | Stato |
 |---|---|---|
 | 1 | Home pubblica — scelta del ruolo dai dispositivi nella grafica | ✅ v. 2026-12-06 (da rifinire se serve) |
-| 2 | Accesso e registrazione | ⬜ **prossima** |
+| 2 | Accesso e registrazione (con campo "codice invito": pass a ore per i tester, vedi sessione v69) | ⬜ **prossima** |
 | 3 | Scelta ruolo | ⬜ |
 | 4 | Entra con codice | ⬜ |
 

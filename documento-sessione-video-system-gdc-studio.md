@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 68
-**Ultimo aggiornamento:** 2026-12-07 16:40
+**Versione:** 69
+**Ultimo aggiornamento:** 2026-12-08 01:10
 
 ## Vision
 
@@ -213,6 +213,26 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 01:10] Requisito: codici di accesso a tempo (pass ad ore) nella pagina di login
+
+**Riepilogo:** Registrato il requisito di poter inserire nella pagina di login un codice che dà un pass a ore (primi test di terzi), con il disegno proposto; nulla di costruito perché la pagina di login e il Supabase dedicato non esistono ancora.
+
+**Cosa è stato fatto:** verificato che nell'app attuale non c'è alcun login (solo `auth.js` = chiave di firma della regia); il login è la pagina 2 dei mockup (sessione Grafica). Definito il disegno qui sotto.
+
+**Decisioni prese (proposte, da confermare all'utente):**
+- Campo "Hai un codice invito?" nella pagina 2, distinto dal codice di sessione a 8 caratteri della pagina 4 (prefisso o lunghezza diversi, es. `GDC-XXXX-XXXX`, senza caratteri ambigui 0/O/1/I).
+- Tabella `access_codes` (codice salvato come hash, etichetta "per chi", durata in ore, scadenza entro cui va riscattato, usi massimi, revocato sì/no) e tabella `passes` (utente, inizio, fine). Il riscatto passa da una funzione sul server (non dal browser), con limite ai tentativi contro chi prova codici a caso.
+- Il pass parte dal primo riscatto e dura le ore del codice. Allo scadere non si possono creare nuove sessioni; una sessione già avviata finisce alla sua scadenza (4/12/24 h). Il riscatto crea un utente anonimo Supabase, trasformabile in account vero senza perdere nulla.
+- Creazione, elenco usi e revoca dei codici nella Dashboard riservata (pagina 21), solo per il titolare.
+- Alternativa scartata: codici fissi scritti nell'app, perché visibili a chiunque apra la pagina.
+- Da rivedere se: si decide di far registrare sempre un'email anche ai tester.
+
+**Dipendenze:** Supabase dedicato, dominio, pagina 2 (Grafica), Dashboard (pagina 21). Ordine di costruzione: dopo "Pagine 1, 3, 4 e privacy" e insieme all'accesso e account.
+
+**File consegnati/modificati:** documento di sessione, `design/PAGINE.md`.
+
+---
 
 ### [2026-12-07 16:40] Piano di prova sui dispositivi veri (iPad regia, iPhone + 2 Android) e conferma della divisione in sessioni
 
