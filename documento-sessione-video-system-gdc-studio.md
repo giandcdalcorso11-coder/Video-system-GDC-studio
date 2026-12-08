@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 69
-**Ultimo aggiornamento:** 2026-12-08 01:10
+**Versione:** 70
+**Ultimo aggiornamento:** 2026-12-08 01:20
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 01:20] Confermato: il pass a ore parte dal primo uso
+
+**Riepilogo:** L'utente ha confermato il disegno dei codici di accesso a tempo con durata contata dal primo riscatto.
+
+**Cosa è stato fatto:** registrata la conferma; il disegno della voce 2026-12-08 01:10 (v69) passa da "proposto" a **deciso** per la durata (dal primo uso, non finestra fissa). Avvisata la sessione Grafica di procedere con pagina 2 e pagina 21.
+
+**Decisioni prese:** Decisione: durata del pass dal primo riscatto. Alternativa scartata: finestra fissa a orario. Da rivedere se: servono eventi con orario preciso per molti tester insieme.
+
+**File consegnati/modificati:** documento di sessione.
+
+---
 
 ### [2026-12-08 01:10] Requisito: codici di accesso a tempo (pass ad ore) nella pagina di login
 
