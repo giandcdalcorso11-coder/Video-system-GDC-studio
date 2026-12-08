@@ -7,11 +7,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | # | Pagina | Stato |
 |---|---|---|
 | 1 | Home pubblica — scelta del ruolo dai dispositivi nella grafica | ✅ v. 2026-12-06 (da rifinire se serve) |
-<<<<<<< HEAD
 | 2 | Accesso e registrazione | ✅ v. 2026-12-08 (6 schede, interattive; da rifinire se serve). **Proposta dalla sessione Sistema, da confermare con Gianluca:** campo "Hai un codice invito?" (pass a ore per i primi test di terzi) con stati vuoto, valido ("Pass attivo per 6 ore"), non valido, scaduto, già usato, troppi tentativi |
-=======
-| 2 | Accesso e registrazione (con campo "codice invito": pass a ore per i tester, vedi sessione v69) | ⬜ **prossima** |
->>>>>>> cd87e0f91795b5713aa35e31097b07f12ea735d8
 | 3 | Scelta ruolo | ⬜ |
 | 4 | Entra con codice | ⬜ |
 
