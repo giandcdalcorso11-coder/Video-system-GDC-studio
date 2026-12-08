@@ -179,7 +179,6 @@ body{margin:0}
 <div class="pr"><div><b>Slow-mo e time-lapse</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
 <div class="pr"><div><b>Trasferire i file</b><span>Portare i file nella cartella del PC.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
 <div class="pr" data-soon="cloud"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
-<div class="pr"><div><b>Salvare profili e preset</b><span>Servono un account e una scelta del titolare.</span></div><button class="sw {{sProf}}" role="switch" aria-checked="{{aProf}}" aria-label="Salvare profili e preset" onClick="{{tProf}}"></button></div>
 </div></div>
 <div class="sum gl"><b>Il pass darà:</b> {{summary}}</div>
 <button class="btn p" onClick="{{create}}">Crea codice</button>
@@ -219,7 +218,7 @@ const preset = (o) => () => this.setState({ ...o, created: false });
 const is = (o) => Object.keys(o).every((k) => s[k] === o[k]);
 const PS = { regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false }, PF = { regia: true, cam: true, cams: 8, qual: true, slow: true, file: true, cloud: true, prof: true };
 const p1 = is(P), p2 = is(PS), p3 = is(PF), p4 = !(p1 || p2 || p3);
-const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online'); if (s.prof) parts.push('salvare profili e preset');
+const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online');
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = () => { let r = ''; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; };
 const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e sessioni' };
 return {
