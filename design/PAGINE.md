@@ -7,7 +7,11 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | # | Pagina | Stato |
 |---|---|---|
 | 1 | Home pubblica — scelta del ruolo dai dispositivi nella grafica | ✅ v. 2026-12-06 (da rifinire se serve) |
-| 2 | Accesso e registrazione | ✅ v. 2026-12-07 (6 schede, interattive; da rifinire se serve) |
+<<<<<<< HEAD
+| 2 | Accesso e registrazione | ✅ v. 2026-12-08 (6 schede, interattive; da rifinire se serve). **Proposta dalla sessione Sistema, da confermare con Gianluca:** campo "Hai un codice invito?" (pass a ore per i primi test di terzi) con stati vuoto, valido ("Pass attivo per 6 ore"), non valido, scaduto, già usato, troppi tentativi |
+=======
+| 2 | Accesso e registrazione (con campo "codice invito": pass a ore per i tester, vedi sessione v69) | ⬜ **prossima** |
+>>>>>>> cd87e0f91795b5713aa35e31097b07f12ea735d8
 | 3 | Scelta ruolo | ⬜ |
 | 4 | Entra con codice | ⬜ |
 
@@ -46,7 +50,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 ## F · Amministrazione (solo titolare, non per gli utenti)
 | # | Pagina | Stato |
 |---|---|---|
-| 21 | **Dashboard riservata al titolare** — modalità **Base**: iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. Modalità **Avanzata** (debug e servizio clienti): ricerca di un utente o di una sessione, cronologia di eventi ed errori, browser e versione dell'app, stato dei collegamenti e dei trasferimenti. Solo conteggi ed eventi tecnici, mai il contenuto dei video. Richiesta dalla sessione Sistema (documento di sessione, voce 2026-12-07 16:33). Priorità bassa: dopo i gruppi A–E | ⬜ |
+| 21 | **Dashboard riservata al titolare** — modalità **Base**: iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. Modalità **Avanzata** (debug e servizio clienti): ricerca di un utente o di una sessione, cronologia di eventi ed errori, browser e versione dell'app, stato dei collegamenti e dei trasferimenti. Solo conteggi ed eventi tecnici, mai il contenuto dei video. Richiesta dalla sessione Sistema (documento di sessione, voce 2026-12-07 16:33). Priorità bassa: dopo i gruppi A–E. **Proposta dalla sessione Sistema, da confermare:** sezione per creare codici invito (etichetta, durata in ore, scadenza, usi massimi), vedere gli usi e revocarli | ⬜ |
 
 ## Ordine di costruzione del codice (diverso da quello dei mockup)
 1. Stile condiviso e pagine 5–13 sull'app esistente. 2. Nuovo Supabase dedicato. 3. Pagine 1, 3, 4 e privacy. 4. Accesso e account. 5. Dominio. 6. Piani e pagamenti. 7. Cloud.
