@@ -115,6 +115,12 @@ body{margin:0}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
+.th-dark{--ok:#8FD0A5}.th-light{--ok:#2F6B45}
+.cinv{display:flex;flex-direction:column;border-top:1px solid var(--ln);padding-top:2px}
+.cr2{display:flex;gap:10px;align-items:stretch}.cr2 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.08em!important}.cr2 .btn{flex:none;padding:0 20px}
+.cm{font:600 17px Jost,sans-serif;margin:12px 0 0}.cm.ok{color:var(--ok)}.cm.er{color:var(--rec)}.cm.wr{color:var(--tx)}
+.cs2{font-size:16px;line-height:1.45;color:var(--mu);margin:4px 0 0}.mock{font:500 13px Jost,sans-serif;letter-spacing:.04em;color:var(--mu);opacity:.8;margin:12px 0 0;border:1px dashed var(--ln2);border-radius:12px;padding:8px 10px}
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 48px}.ov .fc{max-width:none;gap:10px}.ov h2{font-size:22px}
 .tl{margin:0}
 </style>
 </helmet>
@@ -136,6 +142,7 @@ body{margin:0}
 <div class="row2"><button class="lk" onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk">Password dimenticata?</button></sc-if></div>
 </sc-if>
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a nome@esempio.it</p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s">Reinvia tra 30 s</button><button class="lk" onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX"><button class="btn p" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
 <div class="free"><a href="#">Continua senza account →</a><p>Regia e camere funzionano subito. Un account serve per i profili salvati e per Pro.</p></div>
 </section>
 <div class="bn"><h2>Con o senza account</h2><div class="pl gl">
@@ -150,9 +157,10 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1640}}'>
 class Component extends DCLogic {
-state = { tab: 'in', pwd: false, sent: false, open: false, theme: 'dark', sys: 'dark' };
+state = { tab: 'in', pwd: false, sent: false, open: false, cop: false, cs: 0, theme: 'dark', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
+const MS = [['', 'Il codice te lo dà chi ti ha invitato. Non serve per girare.', ''], ['Pass attivo per 6 ore.', 'Parte adesso e finisce alle 18:40. Poi continui gratis o crei un account.', 'ok'], ['Codice non valido.', 'Controlla di averlo scritto giusto: tre gruppi, come GDC-XXXX-XXXX.', 'er'], ['Codice scaduto.', 'Chiedi un nuovo codice a chi ti ha invitato.', 'er'], ['Codice già usato.', 'Questo codice è arrivato al numero massimo di usi. Se l’hai usato tu, entra con il tuo account.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
 return {
 cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
@@ -167,6 +175,7 @@ swapText: s.pwd ? 'Preferisco il link via email' : 'Preferisco usare una passwor
 swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
 back: () => this.setState({ sent: false }),
+codeCls: s.cop ? 'op' : '', cexp: s.cop ? 'true' : 'false', toggleCode: () => this.setState({ cop: !s.cop }), useCode: () => this.setState({ cs: (s.cs + 1) % 6 }), tone: MS[s.cs][2], cmsg: MS[s.cs][0], csub: MS[s.cs][1],
 openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
 };
 }

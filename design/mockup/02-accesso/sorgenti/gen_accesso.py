@@ -31,6 +31,12 @@ EXTRA='''
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
+.th-dark{--ok:#8FD0A5}.th-light{--ok:#2F6B45}
+.cinv{display:flex;flex-direction:column;border-top:1px solid var(--ln);padding-top:2px}
+.cr2{display:flex;gap:10px;align-items:stretch}.cr2 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.08em!important}.cr2 .btn{flex:none;padding:0 20px}
+.cm{font:600 17px Jost,sans-serif;margin:12px 0 0}.cm.ok{color:var(--ok)}.cm.er{color:var(--rec)}.cm.wr{color:var(--tx)}
+.cs2{font-size:16px;line-height:1.45;color:var(--mu);margin:4px 0 0}.mock{font:500 13px Jost,sans-serif;letter-spacing:.04em;color:var(--mu);opacity:.8;margin:12px 0 0;border:1px dashed var(--ln2);border-radius:12px;padding:8px 10px}
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 48px}.ov .fc{max-width:none;gap:10px}.ov h2{font-size:22px}
 .tl{margin:0}
 '''
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
@@ -74,6 +80,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
 <div class="row2"><button class="lk" onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk">Password dimenticata?</button></sc-if></div>
 </sc-if>
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a nome@esempio.it</p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s">Reinvia tra 30 s</button><button class="lk" onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX"><button class="btn p" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
 <div class="free"><a href="#">Continua senza account →</a><p>Regia e camere funzionano subito. Un account serve per i profili salvati e per Pro.</p></div>
 </section>
 @RIGHT@
@@ -82,9 +89,10 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { tab: 'in', pwd: false, sent: false, open: false, theme: '@THEME@', sys: 'dark' };
+state = { tab: 'in', pwd: false, sent: false, open: false, cop: false, cs: 0, theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
+const MS = [['', 'Il codice te lo dà chi ti ha invitato. Non serve per girare.', ''], ['Pass attivo per 6 ore.', 'Parte adesso e finisce alle 18:40. Poi continui gratis o crei un account.', 'ok'], ['Codice non valido.', 'Controlla di averlo scritto giusto: tre gruppi, come GDC-XXXX-XXXX.', 'er'], ['Codice scaduto.', 'Chiedi un nuovo codice a chi ti ha invitato.', 'er'], ['Codice già usato.', 'Questo codice è arrivato al numero massimo di usi. Se l’hai usato tu, entra con il tuo account.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
 return {
 cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
@@ -99,6 +107,7 @@ swapText: s.pwd ? 'Preferisco il link via email' : 'Preferisco usare una passwor
 swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
 back: () => this.setState({ sent: false }),
+codeCls: s.cop ? 'op' : '', cexp: s.cop ? 'true' : 'false', toggleCode: () => this.setState({ cop: !s.cop }), useCode: () => this.setState({ cs: (s.cs + 1) % 6 }), tone: MS[s.cs][2], cmsg: MS[s.cs][0], csub: MS[s.cs][1],
 openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
 };
 }
@@ -110,6 +119,36 @@ openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.op
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@LOGO@':LOGO,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@G@':gsvg,'@A@':asvg,'@THEME@':theme}.items():
         page=page.replace(k,v)
     return page
+def overview(theme):
+    items=[('1 · Campo vuoto','','Il codice te lo dà chi ti ha invitato. Non serve per girare.',''),('2 · Codice valido','Pass attivo per 6 ore.','Parte adesso e finisce alle 18:40. Poi continui gratis o crei un account.','ok'),('3 · Codice non valido','Codice non valido.','Controlla di averlo scritto giusto: tre gruppi, come GDC-XXXX-XXXX.','er'),('4 · Codice scaduto','Codice scaduto.','Chiedi un nuovo codice a chi ti ha invitato.','er'),('5 · Codice già usato','Codice già usato.','Questo codice è arrivato al numero massimo di usi. Se l’hai usato tu, entra con il tuo account.','wr'),('6 · Troppi tentativi','Troppi tentativi.','Per sicurezza riprova tra 10 minuti.','er')]
+    cards=''.join(f'<section class="fc gl"><h2 class="j">{t}</h2><div class="fld"><label>Codice invito</label><div class="cr2"><input class="inp" type="text" value="{"GDC-4K7M-P9XT" if i else ""}" placeholder="GDC-XXXX-XXXX" aria-label="Codice invito"><button class="btn p">Usa il codice</button></div></div><p class="cm {tn}">{m}</p><p class="cs2">{sb}</p></section>' for i,(t,m,sb,tn) in enumerate(items))
+    return f'''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Accesso · codice invito · stati</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+{CSS}
+<style>{EXTRA}</style>
+</helmet>
+<div class="r th-{theme}" style="width:1440px;min-height:760px">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<div style="padding:40px 48px 0"><h1 style="font-size:34px;font-weight:600">Hai un codice invito? · i sei stati</h1><p class="mut" style="font-size:19px;margin-top:6px;max-width:900px">Il campo si apre dalla pagina Accesso. Il pass parte dal primo uso del codice e dura le ore indicate sul codice.</p></div>
+<div class="ov">{cards}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":760}}}}'>
+class Component extends DCLogic {{
+renderVals() {{ return {{}}; }}
+}}
+</script>
+</body>
+</html>
+'''
 LAY=[('PC',1440,980,48,24,72,36,52,True,True),('iPad',820,1280,32,20,56,32,46,False,True),('Telefono',390,1640,16,14,28,24,34,False,False)]
 boards={}
 x=0
@@ -121,4 +160,7 @@ for th,row in (('dark',0),('light',1)):
         open(os.path.join(PROJ,fn),'w').write(build(f'Accesso · {lay} · {thn.lower()}',W,H,th,px,hm,mt,cp,h1,cols,help_))
         boards[fn]={"page":"accesso","x":x,"y":row*(1640+120),"w":W,"h":H,"title":f'Accesso e registrazione · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
+fo='Accesso-Codice-Stati.dc.html'
+open(os.path.join(PROJ,fo),'w').write(overview('dark'))
+boards[fo]={"page":"accesso","x":0,"y":2*(1640+120),"w":1440,"h":760,"title":"Accesso e registrazione · codice invito · sei stati","is_interactive":False}
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)
