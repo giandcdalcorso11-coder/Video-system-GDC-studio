@@ -14,16 +14,16 @@
    "name": "1 · Loghi"
   },
   {
+   "id": "dashboard",
+   "name": "2 · Dashboard del titolare"
+  },
+  {
    "id": "home",
-   "name": "2 · Home"
+   "name": "3 · Home"
   },
   {
    "id": "accesso",
-   "name": "3 · Accesso e registrazione"
-  },
-  {
-   "id": "dashboard",
-   "name": "4 · Dashboard del titolare"
+   "name": "4 · Accesso e registrazione"
   }
  ],
  "boards": {
