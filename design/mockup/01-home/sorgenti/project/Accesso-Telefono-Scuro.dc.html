@@ -112,6 +112,9 @@ body{margin:0}
 .dr{grid-column:1/3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.dr.op{grid-template-rows:1fr}.dr>.dri{overflow:hidden;min-height:0}
 .dri h3{font-size:19px;margin:10px 0 8px}.dri ul{margin:0 0 12px;padding:0 0 0 22px;font-size:17px;line-height:1.5;color:var(--mu)}.dri li{margin:2px 0}.dri p{font-size:16px;line-height:1.45;color:var(--mu)}.dri b{color:var(--tx);font-family:Jost,sans-serif}
 @media (prefers-reduced-motion:reduce){.dr,.chev{transition:none}}
+.gp{display:flex;flex-direction:column;gap:8px}.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gh b{font:700 15px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}
+.pl strong{color:var(--tx);font-weight:700}.pl>div{grid-template-columns:minmax(0,1fr)}.pl span,.pl .mr,.pl .dr{grid-column:auto}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
@@ -143,15 +146,19 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a nome@esempio.it</p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s">Reinvia tra 30 s</button><button class="lk" onClick="{{back}}">Cambia email</button></div></div></sc-if>
 <div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX"><button class="btn p" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
-<div class="free"><a href="#">Continua senza account →</a><p>Regia e camere funzionano subito. Un account serve per i profili salvati e per Pro.</p></div>
+<div class="free"><a href="#">Continua senza account →</a><p>Regia e camere funzionano subito, senza account.</p></div>
 </section>
-<div class="bn"><h2>Con o senza account</h2><div class="pl gl">
-<div><b>Senza account</b><i>Gratis</i><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
-<div><b>Con un account</b><i>Gratis e Pro</i><span>Profili e preset salvati, cronologia delle sessioni e funzioni Pro.</span>
+<div class="bn"><h2>Cosa ottieni</h2>
+<div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>. Non costa nulla.</span></div>
+</div></div>
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro">A pagamento, a parte</span></div><div class="pl gl">
+<div><b>Più strumenti, quando servono</b><span>Si aggiungono a quello che hai, con o senza account. L’account gratuito non le include.</span>
 <button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><p><b>Pro</b> 9–12 € al mese. <b>Pass a ore</b> da 4,99 €, senza account: il primo è gratis.</p></div></div>
-</div>
-</div><small>Prezzi indicativi, ancora da definire.</small></div>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Cosa include</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><h3>Come si ottiene</h3><p><b>Pro mensile</b> · 9–12 € al mese. Serve un account.</p><p><b>Pass a ore</b> · da 4,99 €. Anche senza account: il primo è gratis.</p></div></div>
+</div></div></div>
+<small>Prezzi indicativi, ancora da definire.</small></div>
 </div></main>
 </div>
 </x-dc>
@@ -168,7 +175,7 @@ cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light
 onIn: reg ? '' : 'on', onReg: reg ? 'on' : '',
 goIn: () => this.setState({ tab: 'in', sent: false }), goReg: () => this.setState({ tab: 'reg', sent: false }),
 title: s.sent ? 'Controlla la posta' : reg ? 'Crea il tuo account' : 'Accedi',
-sub: s.sent ? 'Manca un solo passo.' : reg ? 'Serve per i profili salvati e per Pro. Per girare non serve.' : 'Ritrovi i tuoi profili e le tue sessioni.',
+sub: s.sent ? 'Manca un solo passo.' : reg ? 'È gratis. Ti dà i preset salvati e lo storico delle sessioni. Per girare non serve.' : 'Ritrovi i tuoi preset e il tuo storico delle sessioni.',
 isForm: !s.sent, isSent: s.sent, isPwd: s.pwd, isReg: reg, showForgot: s.pwd && !reg,
 cta: s.pwd ? (reg ? 'Crea account' : 'Accedi') : 'Mandami il link',
 swapText: s.pwd ? 'Preferisco il link via email' : 'Preferisco usare una password',
@@ -176,7 +183,7 @@ swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
 back: () => this.setState({ sent: false }),
 codeCls: s.cop ? 'op' : '', cexp: s.cop ? 'true' : 'false', toggleCode: () => this.setState({ cop: !s.cop }), useCode: () => this.setState({ cs: (s.cs + 1) % 6 }), tone: MS[s.cs][2], cmsg: MS[s.cs][0], csub: MS[s.cs][1],
-openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
+openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include e quanto costa', toggleMore: () => this.setState({ open: !s.open })
 };
 }
 }
