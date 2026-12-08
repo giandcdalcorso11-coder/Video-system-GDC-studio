@@ -96,8 +96,6 @@ def build(name,W,H,theme,lay):
 <div class="fl2"><span class="lb">Cosa può fare chi lo usa</span>
 <div class="sg gl" role="group" aria-label="Profilo dei permessi" style="flex-wrap:wrap"><button class="{{pr1}}" onClick="{{setProva}}">Prova</button><button class="{{pr2}}" onClick="{{setStd}}">Standard</button><button class="{{pr3}}" onClick="{{setFull}}">Completo</button><button class="{{pr4}}" onClick="{{noop}}">Personalizzato</button></div>
 <div class="perm gl">
-<div class="pr"><div><b>Dirigere come regia</b><span>Crea sessioni e comanda le camere.</span></div><button class="sw {{sRegia}}" role="switch" aria-checked="{{aRegia}}" aria-label="Dirigere come regia" onClick="{{tRegia}}"></button></div>
-<div class="pr"><div><b>Collegare camere</b><span>Usare telefoni come camere.</span></div><button class="sw {{sCam}}" role="switch" aria-checked="{{aCam}}" aria-label="Collegare camere" onClick="{{tCam}}"></button></div>
 <div class="pr"><div><b>Camere insieme</b><span>Quante camere nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <div class="pr"><div><b>Qualità alta</b><span>Risoluzione e bitrate massimi.</span></div><button class="sw {{sQual}}" role="switch" aria-checked="{{aQual}}" aria-label="Qualità alta" onClick="{{tQual}}"></button></div>
 <div class="pr"><div><b>Slow-mo e time-lapse</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
@@ -143,7 +141,7 @@ const preset = (o) => () => this.setState({ ...o, created: false });
 const is = (o) => Object.keys(o).every((k) => s[k] === o[k]);
 const PS = { regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false }, PF = { regia: true, cam: true, cams: 8, qual: true, slow: true, file: true, cloud: true, prof: true };
 const p1 = is(P), p2 = is(PS), p3 = is(PF), p4 = !(p1 || p2 || p3);
-const parts = []; if (s.regia) parts.push('dirigere come regia'); if (s.cam) parts.push('collegare fino a ' + s.cams + ' camere'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online'); if (s.prof) parts.push('salvare profili e preset');
+const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online'); if (s.prof) parts.push('salvare profili e preset');
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = () => { let r = ''; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; };
 const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e sessioni' };
 return {
