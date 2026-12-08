@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Jost;font-weight:400;src:url(jost-400.ttf)}
+@font-face{font-family:Jost;font-weight:600;src:url(jost-600.ttf)}
+@font-face{font-family:Jost;font-weight:700;src:url(jost-700.ttf)}
+html,body{margin:0;background:#000}
+#st{position:relative;width:540px;height:960px;overflow:hidden;font-family:Jost,sans-serif;background:#1C1713}
+.orb{position:absolute;border-radius:50%;filter:blur(70px)}
+.abs{position:absolute}
+.txt{position:absolute;left:0;width:540px;text-align:center;font-weight:700;letter-spacing:.01em}
+.glass{position:absolute;border-radius:22px;border:1px solid var(--ln);background:var(--pn);box-shadow:0 12px 30px var(--sh), inset 0 1px 0 var(--hi);backdrop-filter:blur(8px)}
+.pill{position:absolute;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+#logo svg{width:100%;height:auto;display:block}
+</style></head><body><div id="st">
+<div class="orb" id="o1" style="width:420px;height:420px;background:#2B5F9E"></div>
+<div class="orb" id="o2" style="width:360px;height:360px;background:#4A7C59"></div>
+<div class="orb" id="o3" style="width:300px;height:300px;background:#C8A96E"></div>
+<svg class="abs" id="lines" width="540" height="960" style="left:0;top:0"></svg>
+<div id="hub" class="glass" style="left:170px;top:410px;width:200px;height:140px"></div>
+<div id="hubl" class="pill" style="left:200px;top:565px;color:#fff;background:var(--pillc)">REGIA</div>
+<div id="phones"></div>
+<div id="tgl" class="abs" style="right:30px;top:36px;width:30px;height:30px;border-radius:50%;border:2px solid var(--tx)"><div style="width:15px;height:30px;border-radius:15px 0 0 15px;background:var(--tx);margin:-2px 0 0 -2px;height:30px"></div></div>
+<div id="t1" class="txt" style="top:120px;font-size:34px"></div>
+<div id="t2" class="txt" style="top:122px;font-size:34px"></div>
+<div id="t3" class="txt" style="top:122px;font-size:34px"></div>
+<div id="motto" class="txt" style="top:786px;font-size:26px;letter-spacing:.14em;font-weight:600"></div>
+<div id="folder" class="abs"></div>
+<div id="t5" class="txt" style="top:122px;font-size:34px"></div>
+<div id="t5b" class="txt" style="top:785px;font-size:24px;font-weight:600;opacity:0"></div>
+<div id="fin" class="abs" style="left:0;top:0;width:540px;height:960px;background:#1C1713;opacity:0"></div>
+<div id="logo" class="abs" style="left:90px;top:330px;width:360px;opacity:0">__LOGO__</div>
+<div id="t6" class="txt" style="top:620px;font-size:30px;color:#F5F0E8;opacity:0">Un nuovo progetto by GDC Stuff</div>
+<div id="t6b" class="txt" style="top:672px;font-size:22px;font-weight:600;letter-spacing:.14em;color:#8DB4E8;opacity:0">IN COSTRUZIONE</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ss=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],k))).join(',')+')'};
+const st=$('st');
+// phones: id, x,y, hub-anchor
+const P=[{x:40,y:230,t:5.0,rot:-6},{x:410,y:230,t:8.0,rot:5},{x:40,y:590,t:9.2,rot:5},{x:410,y:590,t:10.4,rot:-5}];
+const W=92,H=164;
+P.forEach((p,i)=>{
+ const d=document.createElement('div');d.className='glass';d.id='p'+i;d.style.width=W+'px';d.style.height=H+'px';d.style.borderRadius='20px';
+ d.innerHTML='<div class="abs" id="scr'+i+'" style="left:7px;top:7px;right:7px;bottom:7px;border-radius:14px;background:#4A7C59;overflow:hidden"><svg id="qr'+i+'" width="78" height="150" viewBox="0 0 78 150"></svg><div id="rec'+i+'" class="abs" style="left:8px;top:8px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;opacity:0"><i id="dot'+i+'" style="width:9px;height:9px;border-radius:50%;background:#E04560;display:block"></i><span id="tc'+i+'">00:00</span></div></div>'
+  +'<div class="pill" id="pl'+i+'" style="left:-4px;top:'+(H+8)+'px;font-size:12px;padding:4px 10px;color:#fff;background:var(--pillc)">Camera '+(i+1)+'</div>';
+ $('phones').appendChild(d);
+ // QR
+ let s='';const n=9,c=7;for(let a=0;a<n;a++)for(let b=0;b<n;b++){const f=(a<3&&b<3)||(a<3&&b>5)||(a>5&&b<3);const r=((a*7+b*13+i*5)%5)<2;if(f||r)s+='<rect x="'+(7+b*c)+'" y="'+(40+a*c)+'" width="'+(c-1)+'" height="'+(c-1)+'" rx="1" fill="#F5F0E8"/>';}
+ $('qr'+i).innerHTML=s;
+ const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.id='ln'+i;l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');$('lines').appendChild(l);
+ for(let k=0;k<4;k++){const c2=document.createElementNS('http://www.w3.org/2000/svg','circle');c2.id='dt'+i+'_'+k;c2.setAttribute('r','4');$('lines').appendChild(c2);}
+});
+// hub screen tiles
+$('hub').innerHTML='<div class="abs" style="left:10px;top:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px">'+[0,1,2,3].map(i=>'<div id="tile'+i+'" style="border-radius:9px;background:#2B5F9E;opacity:0;position:relative"><i id="td'+i+'" style="position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#E04560;opacity:0"></i></div>').join('')+'</div><div id="hrec" class="pill" style="left:50%;top:-14px;transform:translateX(-50%);background:#C41E3A;color:#fff;opacity:0;font-size:13px">● REC</div>';
+// folder
+$('folder').innerHTML='<svg width="200" height="150" viewBox="0 0 200 150"><path d="M10 30 h60 l14 16 h106 v88 a8 8 0 0 1 -8 8 h-164 a8 8 0 0 1 -8 -8z" fill="#C8A96E"/><path d="M10 54 h180 v80 a8 8 0 0 1 -8 8 h-164 a8 8 0 0 1 -8 -8z" fill="#E8C547"/></svg><div class="txt" style="left:0;width:200px;top:70px;font-size:20px;color:#1C1713">CLIP</div>';
+const F=$('folder');F.style.left='170px';F.style.top='440px';F.style.opacity=0;
+const files=[];for(let i=0;i<4;i++){const f=document.createElement('div');f.className='abs';f.style.cssText='width:34px;height:42px;border-radius:6px;background:#2B5F9E;border:1px solid rgba(255,255,255,.5);opacity:0';st.appendChild(f);files.push(f)}
+const hubC={x:270,y:480};
+function setTheme(k){ // 0 dark 1 light
+ const bg=mix('#1C1713','#F5F0E8',k),tx=mix('#F5F0E8','#1C1713',k);
+ st.style.background=bg;
+ st.style.setProperty('--tx',tx);
+ st.style.setProperty('--pn',k<.5?'rgba(245,240,232,.08)':'rgba(255,252,246,.6)');
+ st.style.setProperty('--ln',k<.5?'rgba(245,240,232,.18)':'rgba(255,255,255,.85)');
+ st.style.setProperty('--hi',k<.5?'rgba(245,240,232,.28)':'rgba(255,255,255,.95)');
+ st.style.setProperty('--sh',k<.5?'rgba(0,0,0,.45)':'rgba(90,70,40,.16)');
+ st.style.setProperty('--pillc',k<.5?'rgba(43,95,158,.75)':'#2B5F9E');
+ ['t1','t2','t3','t5','motto'].forEach(i=>$(i).style.color=tx);
+ $('t5b').style.color=tx;
+ $('o1').style.opacity=lerp(.4,.55,k);$('o2').style.opacity=lerp(.4,.5,k);$('o3').style.opacity=lerp(.3,.6,k);
+}
+function fade(el,t,a,b,c,d){el.style.opacity=ss(t,a,b)*(1-ss(t,c,d));}
+function slideT(el,t,a,b,dy){const k=ss(t,a,b);el.style.transform='translateY('+((1-k)*dy)+'px)';}
+function tc(sec){const s=Math.floor(sec);return '00:'+String(s).padStart(2,'0')}
+window.render=function(t){
+ // theme: light 13.2-16.4
+ const th=ss(t,12.8,13.4)*(1-ss(t,16.4,17));setTheme(th);
+ // orbs drift
+ $('o1').style.left=(-100+Math.sin(t*.5)*40)+'px';$('o1').style.top=(80+Math.cos(t*.4)*40)+'px';
+ $('o2').style.left=(260+Math.cos(t*.45)*50)+'px';$('o2').style.top=(520+Math.sin(t*.5)*50)+'px';
+ $('o3').style.left=(60+Math.sin(t*.35)*60)+'px';$('o3').style.top=(700+Math.cos(t*.3)*30)+'px';
+ // hub
+ const hubIn=ss(t,.3,1.2);$('hub').style.opacity=hubIn;$('hub').style.transform='scale('+lerp(.9,1,hubIn)+')';
+ $('hubl').style.opacity=hubIn;
+ // hub fades out when files scene
+ const sceneFiles=ss(t,16.6,17.6);
+ // texts
+ fade($('t1'),t,.4,1.1,2.6,3.2);$('t1').textContent='Girare con più telefoni?';
+ fade($('t2'),t,3.4,4.1,6.6,7.2);$('t2').textContent='Ogni telefono è una camera.';
+ fade($('t3'),t,7.3,8,11.6,12.2);$('t3').textContent='Una regia sola.';
+ slideT($('t1'),t,.4,1.1,14);slideT($('t2'),t,3.4,4.1,14);slideT($('t3'),t,7.3,8,14);
+ // motto words
+ const mw=['Gira','Dirigi','Consegna'];const mt=[12.4,13.6,14.8];
+ $('motto').innerHTML=mw.map((w,i)=>'<span style="opacity:'+ss(t,mt[i],mt[i]+.4)+'">'+w+'</span>').join('<span style="opacity:'+ss(t,mt[1],mt[1]+.4)+'"> · </span>');
+ $('motto').style.opacity=1-ss(t,16.6,17.2);
+ $('motto').innerHTML=mw.map((w,i)=>'<span style="opacity:'+ss(t,mt[i],mt[i]+.4)+'">'+w+'</span>').join('<span style="opacity:'+ss(t,mt[0]+.3,mt[0]+.7)+'"> · </span>');
+ // phones
+ const recOn=ss(t,11.8,12.2)*(1-ss(t,16.4,16.8));
+ P.forEach((p,i)=>{
+  const el=$('p'+i);const k=ss(t,p.t,p.t+(i==0?1.2:.9));
+  const out=ss(t,16.6,17.4);
+  // arrival from side
+  const sx=p.x<270?-120:120;
+  const px=p.x+(1-k)*sx*(i==0?1:1);
+  el.style.opacity=k*(1-out*.0);
+  el.style.left=px+'px';el.style.top=p.y+'px';
+  el.style.transform='rotate('+(lerp(p.rot*2,p.rot*.3,k))+'deg)';
+  $('pl'+i).style.opacity=k;
+  // qr wobble until lock
+  const lockT=p.t+(i==0?2.6:1.6);
+  const lk=ss(t,lockT-.3,lockT);
+  const wob=(1-lk)*(i==0?1:.6);
+  $('qr'+i).style.transform='translate('+(Math.sin(t*3.1+i)*9*wob)+'px,'+(Math.cos(t*2.3+i)*12*wob)+'px) scale('+lerp(.8,1,lk)+')';
+  $('qr'+i).style.opacity=1-ss(t,lockT+.2,lockT+.6)*1;
+  $('scr'+i).style.background=mix('#4A7C59','#2B5F9E',ss(t,lockT+.1,lockT+.5)*0);
+  // link line
+  const cx=p.x+W/2,cy=p.y+H/2;const hx_=hubC.x+(p.x<270?-95:95),hy_=hubC.y+(p.y<480?-40:40);
+  const ln=$('ln'+i);ln.setAttribute('x1',cx);ln.setAttribute('y1',cy);
+  const lp=ss(t,lockT,lockT+.7);
+  ln.setAttribute('x2',lerp(cx,hx_,lp));ln.setAttribute('y2',lerp(cy,hy_,lp));
+  const rcol=recOn>0.5?'#E04560':'#8DB4E8';ln.setAttribute('stroke',rcol);ln.setAttribute('stroke-opacity',lp*.9*(1-sceneFiles));
+  for(let q=0;q<4;q++){const c=$('dt'+i+'_'+q);const ph=((t*0.55+q/4)%1);
+   c.setAttribute('cx',lerp(cx,hx_,ph));c.setAttribute('cy',lerp(cy,hy_,ph));c.setAttribute('fill',rcol);c.setAttribute('opacity',(ss(t,lockT+.7,lockT+1)*(1-sceneFiles)*.95));}
+  // rec ui
+  $('rec'+i).style.opacity=recOn;$('dot'+i).style.opacity=(Math.floor(t*2)%2==0)?1:.35;
+  $('tc'+i).textContent=tc(Math.max(0,t-12));
+  // screen becomes a "scene" while rec
+  $('scr'+i).style.background=mix('#4A7C59','#8B7355',recOn);
+  // tile in hub
+  const tl=$('tile'+i);tl.style.opacity=ss(t,lockT+.5,lockT+1);
+  $('td'+i).style.opacity=recOn*((Math.floor(t*2)%2==0)?1:.4);
+  // phones leave scene files
+  el.style.opacity=k*(1-sceneFiles);$('pl'+i).style.opacity=k*(1-sceneFiles);
+ });
+ $('hrec').style.opacity=recOn;
+ $('hub').style.opacity=hubIn*(1-sceneFiles);$('hubl').style.opacity=hubIn*(1-sceneFiles);
+ $('tgl').style.opacity=ss(t,.8,1.4)*(1-ss(t,17,17.6));
+ // files scene 17-21.4
+ const fo=ss(t,17,17.7);F.style.opacity=fo*(1-ss(t,21.2,21.7));F.style.transform='translateY('+((1-fo)*20)+'px)';
+ files.forEach((f,i)=>{
+  const t0=17.6+i*.35;const k=ss(t,t0,t0+1.1);const p=P[i];
+  const sx=p.x+W/2-17,sy=p.y+H/2-21;const ex=270-17,ey=500-21;
+  f.style.left=lerp(sx,ex,k)+'px';f.style.top=lerp(sy,ey,k)+(-Math.sin(k*Math.PI)*60)+'px';
+  f.style.transform='scale('+lerp(1,.5,k)+')';
+  f.style.opacity=(ss(t,t0-.1,t0+.15))*(1-ss(t,t0+.95,t0+1.15));
+  // folder pulse
+ });
+ $('t5').textContent='Clip originali, pronte per DaVinci Resolve.';$('t5').style.fontSize='30px';$('t5').style.left='30px';$('t5').style.width='480px';
+ $('t5').style.opacity=ss(t,17.3,18)*(1-ss(t,21,21.5));
+ $('t5b').style.opacity=0;
+ // final
+ const fin=ss(t,21.1,21.7);$('fin').style.opacity=fin;
+ const lg=ss(t,21.7,22.7);$('logo').style.opacity=lg;$('logo').style.transform='translateY('+((1-lg)*16)+'px)';
+ $('t6').style.opacity=ss(t,22.7,23.4);$('t6b').style.opacity=ss(t,23.4,24);
+ // hide toggle at end
+ if(t>21.1)$('tgl').style.opacity=0;
+};
+render(0);
+</script></body></html>

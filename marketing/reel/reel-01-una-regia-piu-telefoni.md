@@ -3,6 +3,10 @@
 **Formato:** 9:16, 20–25 s, motion graphics (nessun volto obbligatorio) · **Tipo:** teaser · **Stato:** pronto da girare
 **Obiettivo:** introdurre un nuovo progetto di GDC Stuff, **in costruzione**, senza promettere funzioni. **Nome: opzione B (deciso 2026-12-07)**: in questo reel il nome "Ciak Stuff" NON compare, si dice solo "GDC Stuff presenta un nuovo progetto". Tono: informale in prima persona (deciso).
 
+## Versione prodotta (2026-12-08)
+`reel-01.mp4`: 9:16, 1080×1920, 25 s, audio muto (musica da aggiungere). Animazione ricreata in HTML sul concept del mockup (non è lo screen recording del mockup vero): regia al centro, 4 camere che arrivano con il QR, linee con dati, REC con timecode, passaggio chiaro/scuro, motto, file che finiscono in una cartella "CLIP", chiusura con il logo GDC Stuff e "Un nuovo progetto by GDC Stuff — In costruzione". Il nome Ciak Stuff non compare. Sorgenti in `reel-01-sorgenti/`.
+Limiti: nessuna musica né voce; la cartella è disegnata (nessuna schermata di DaVinci); l'aspetto è fedele a palette e font del brand ma non identico al mockup.
+
 ## Idea
 Il mockup della Home (`design/mockup/01-home/`) ha già l'animazione giusta: una regia al centro, i telefoni-camera che arrivano uno alla volta con il QR, le linee di collegamento che si accendono. Si registra lo schermo del mockup e lo si monta come mini-film.
 
