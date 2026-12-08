@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 75
-**Ultimo aggiornamento:** 2026-12-08 23:30
+**Versione:** 76
+**Ultimo aggiornamento:** 2026-12-09 00:10
 
 ## Vision
 
@@ -213,6 +213,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-09 00:10] Secondo test (r59, relay Cloudflare): anteprime ok, trasferimento file molto lento
+
+**Riepilogo:** Con il relay le anteprime delle tre camere arrivano (360p/640p, 15 fps, 0,2-1 Mbps), ma i trasferimenti di clip vanno a 0,03-0,26 Mbps e si bloccano ogni ~25 s; la causa più probabile è la rete dell'hotel (ritardo ~450 ms e perdita di pacchetti) combinata con il canale dati affidabile.
+
+**Cosa è stato fatto:**
+
+**Bug/limite: trasferimento file lentissimo via relay**
+
+**Sintomo:** clip da 27 MB: 0,05-0,26 Mbps, ferma per 14-25 s, "nessuna risposta per 25 secondi", ripresa dal byte successivo (CRC ok) ma sempre con lo stesso andamento; 6+ tentativi; nessun file arrivato intero.
+**Causa (probabile, non accertata):** percorso passa dal relay (`relay/prflx`, `relay/relay`), ritardo di andata e ritorno 420-530 ms, pacchetti persi nelle anteprime (centinaia). Un canale dati affidabile (SCTP) con ritardo alto e perdita scende a ~0,1-0,2 Mbps (stima di Mathis: ~150 kbps con 2% di perdita), valore coerente con le misure; il video in tempo reale regge meglio. Fermare le anteprime ha migliorato poco (0,06 → 0,23 Mbps). Rete dichiarata dall'Android: wifi, ~1,5 Mbps, 150 ms.
+**Fix applicato:** nessuno ancora. Il relay funziona (percorsi `relay/*` presenti); gli errori ICE 701 su alcune porte TURN sono secondari.
+
+**Decisioni prese (da confermare):** (1) con un percorso lento il trasferimento di file via relay non è adatto: mostrare un avviso con stima del tempo e proporre di rimandare (le clip restano sui telefoni) o di usare la copia online (R2); (2) fermare le anteprime durante i trasferimenti; (3) valutare più connessioni in parallelo per i file su reti con perdita. Da rivedere dopo una prova su rete normale.
+
+**File consegnati/modificati:** documento di sessione (nessun cambio di codice in questa voce).
+
+---
 
 ### [2026-12-08 23:30] Relay TURN Cloudflare collegato (r59), in attesa del segreto
 
