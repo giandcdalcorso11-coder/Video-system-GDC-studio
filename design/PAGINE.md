@@ -32,21 +32,21 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | # | Pagina | Stato |
 |---|---|---|
 | 14 | Le mie sessioni | ⬜ |
-| 15 | **Impostazioni** (tema Auto/Chiaro/Scuro, notifiche, account, altro da decidere) | ⬜ |
+| 15 | **Impostazioni** (tema Auto/Chiaro/Scuro, notifiche, account, altro da decidere) — **Richiesto (sessione Sistema, v72):** mostrare il **codice sessione** da comunicare all'assistenza | ⬜ |
 | 16 | Piani e pagamenti (prima va deciso cosa è gratis e cosa a pagamento) | ⬜ |
 | 17 | Cloud (in arrivo, per ultimo) | ⬜ |
 
 ## E · Servizio
 | # | Pagina | Stato |
 |---|---|---|
-| 18 | Privacy, consenso e termini | ⬜ |
-| 19 | Errori e stati vuoti | ⬜ |
+| 18 | Privacy, consenso e termini — **Richiesto (v72):** informativa sul registro tecnico delle sessioni per tutti, anche senza account, con periodo di conservazione | ⬜ |
+| 19 | Errori e stati vuoti — **Richiesto (v72):** la schermata di errore mostra il **codice sessione** | ⬜ |
 | 20 | Aiuto e guida rapida | ⬜ |
 
 ## F · Amministrazione (solo titolare, non per gli utenti)
 | # | Pagina | Stato |
 |---|---|---|
-| 21 | ✅ prima versione 2026-12-08 (6 schede interattive; codici invito con permessi a interruttori) — **Dashboard riservata al titolare** — modalità **Base**: iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. Modalità **Avanzata** (debug e servizio clienti): ricerca di un utente o di una sessione, cronologia di eventi ed errori, browser e versione dell'app, stato dei collegamenti e dei trasferimenti. Solo conteggi ed eventi tecnici, mai il contenuto dei video. Richiesta dalla sessione Sistema (documento di sessione, voce 2026-12-07 16:33). Sezione codici invito: per chi, durata in ore, scadenza, usi massimi, permessi a interruttori (regia, camere e quante, qualità alta, slow-mo e time-lapse, trasferimento file, copia online, profili e preset), elenco con revoca | ⬜ |
+| 21 | ✅ prima versione 2026-12-08 (6 schede interattive; codici invito con permessi a interruttori) — **Dashboard riservata al titolare** — modalità **Base**: iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. Modalità **Avanzata** (debug e servizio clienti): ricerca di un utente o di una sessione, cronologia di eventi ed errori, browser e versione dell'app, stato dei collegamenti e dei trasferimenti. Solo conteggi ed eventi tecnici, mai il contenuto dei video. Richiesta dalla sessione Sistema (documento di sessione, voce 2026-12-07 16:33). Sezione codici invito: per chi, durata in ore, scadenza, usi massimi, permessi a interruttori (regia, camere e quante, qualità alta, slow-mo e time-lapse, trasferimento file, copia online, profili e preset), elenco con revoca — **Richiesto (v72):** ricerca di una sessione per codice sessione, anche per utenti anonimi | ⬜ |
 
 ## Ordine di costruzione del codice (diverso da quello dei mockup)
 1. Stile condiviso e pagine 5–13 sull'app esistente. 2. Nuovo Supabase dedicato. 3. Pagine 1, 3, 4 e privacy. 4. Accesso e account. 5. Dominio. 6. Piani e pagamenti. 7. Cloud.
