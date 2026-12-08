@@ -113,7 +113,7 @@ body{margin:0}
 .dri h3{font-size:19px;margin:10px 0 8px}.dri ul{margin:0 0 12px;padding:0 0 0 22px;font-size:17px;line-height:1.5;color:var(--mu)}.dri li{margin:2px 0}.dri p{font-size:16px;line-height:1.45;color:var(--mu)}.dri b{color:var(--tx);font-family:Jost,sans-serif}
 @media (prefers-reduced-motion:reduce){.dr,.chev{transition:none}}
 .gp{display:flex;flex-direction:column;gap:8px}.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gh b{font:700 15px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}
+.tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}.tg.coin{padding:4px 8px;display:inline-flex;align-items:center}
 .pl strong{color:var(--tx);font-weight:700}.pl>div{grid-template-columns:minmax(0,1fr)}.pl span,.pl .mr,.pl .dr{grid-column:auto}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
@@ -153,10 +153,10 @@ body{margin:0}
 <div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
 <div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>. Non costa nulla.</span></div>
 </div></div>
-<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro">A pagamento, a parte</span></div><div class="pl gl">
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl gl">
 <div><b>Più strumenti, quando servono</b><span>Si aggiungono a quello che hai, con o senza account. L’account gratuito non le include.</span>
 <button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Cosa include</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><h3>Come si ottiene</h3><p><b>Pro mensile</b> · 9–12 € al mese. Serve un account.</p><p><b>Pass a ore</b> · da 4,99 €. Anche senza account: il primo è gratis.</p></div></div>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Cosa include</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><h3>Come si ottiene</h3><p><b>Pro mensile</b> · 9–12 € al mese. Serve un account.</p><p><b>Pass a ore</b> · pagamento singolo, da 4,99 €. Anche senza account: il primo è gratis. Acquistabile in ogni momento.</p></div></div>
 </div></div></div>
 <small>Prezzi indicativi, ancora da definire.</small></div>
 </div></main>
