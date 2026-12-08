@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 74
-**Ultimo aggiornamento:** 2026-12-08 22:45
+**Versione:** 75
+**Ultimo aggiornamento:** 2026-12-08 23:30
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 23:30] Relay TURN Cloudflare collegato (r59), in attesa del segreto
+
+**Riepilogo:** L'utente ha creato l'app TURN su Cloudflare (piano gratuito, id chiave `a3ab6db8…`); ho messo online la funzione `gdc-turn` che emette credenziali a scadenza (6 h) e le pagine r59 le richiedono all'avvio; manca solo che l'utente inserisca il token come segreto `TURN_API_TOKEN`.
+
+**Cosa è stato fatto:** funzione Edge `gdc-turn` creata nel progetto GDC-project 2 (`mjcnvpwjvwrucwjptgiu`, versione 1, richiede la chiave pubblica del progetto, risponde solo all'origine github.io); `rt.js` richiede le credenziali (`loadTurn`) e le passa a camera, anteprima e trasferimento file tramite `GDC_TURN`; log "server di appoggio (TURN): N indirizzi" oppure l'errore.
+
+**Decisioni prese:** il token API non passa dalla chat né dalle pagine: sta solo come segreto della funzione. Da ricordare per il passaggio al Supabase dedicato: spostare anche la funzione `gdc-turn` (e il suo segreto) e togliere quella dal progetto condiviso con l'altra app (le altre funzioni del progetto non sono di questo lavoro: non toccarle). Limite noto: le credenziali si rinnovano solo alla riconnessione (valgono 6 h).
+
+**File consegnati/modificati:** `docs/rt.js`, `docs/camera.html`, `docs/dashboard.html` (r59), funzione `gdc-turn`, documento di sessione.
+
+---
 
 ### [2026-12-08 22:45] Requisito: server di appoggio (TURN/relay) da prevedere fin dall'inizio
 

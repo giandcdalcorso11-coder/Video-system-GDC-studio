@@ -83,6 +83,7 @@
       return rt;
     }
     if (!window.supabase) { setStatus("errore: libreria Supabase non caricata"); return rt; }
+    loadTurn(pairing, L);
     const sb = window.supabase.createClient(pairing.u, pairing.k, { realtime: { params: { eventsPerSecond: 20 } } });
     const ch = sb.channel("gdc-" + pairing.c, { config: { broadcast: { self: false }, presence: { key: id } } });
     ch.on("broadcast", { event: "*" }, (m) => onRx(m.event, m.payload));
@@ -99,6 +100,17 @@
     return rt;
   }
 
+  /* Credenziali temporanee del server di appoggio (TURN), richieste alla funzione "gdc-turn" del progetto. Se non rispondono, restano STUN e collegamento diretto. */
+  let turnAt = 0;
+  async function loadTurn(pairing, L) {
+    try {
+      if (!pairing || !pairing.u || !pairing.k || Date.now() - turnAt < 4 * 3600e3) return; turnAt = Date.now();
+      const r = await fetch(String(pairing.u).replace(/\/$/, "") + "/functions/v1/gdc-turn", { method: "POST", headers: { apikey: pairing.k, Authorization: "Bearer " + pairing.k, "Content-Type": "application/json" }, body: "{}" });
+      if (!r.ok) { turnAt = 0; L("warn", `server di appoggio (TURN) non disponibile: risposta ${r.status}`); return; }
+      const d = await r.json(); window.GDC_TURN = Array.isArray(d.iceServers) ? d.iceServers : [];
+      L("info", `server di appoggio (TURN): ${window.GDC_TURN.length} indirizzi, valgono ${Math.round((d.ttl || 0) / 3600)} h`);
+    } catch (e) { turnAt = 0; L("warn", `server di appoggio (TURN) non raggiungibile: ${e.message}`); }
+  }
   /* Configurazione WebRTC condivisa: STUN pubblico + (se presente) server TURN di rilievo in window.GDC_TURN (lista di {urls, username, credential}). */
   const iceConfig = () => ({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }].concat(Array.isArray(window.GDC_TURN) ? window.GDC_TURN : []) });
   /* Tipo di un candidato ICE senza indirizzi: host/srflx/relay, protocollo, e se l'indirizzo è nascosto (mDNS). */
