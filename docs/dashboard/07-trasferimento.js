@@ -189,10 +189,17 @@ const Xfer = {
       const pb = el.querySelector(`[data-gp="${j.id}"] i`), tx = el.querySelector(`[data-gt="${j.id}"]`); if (!pb) return;
       const pct = j.state === "ok" ? 100 : j.size ? Math.min(100, Math.round(j.got / j.size * 100)) : 0; pb.style.width = pct + "%";
       const left = j.speed > 0 && j.size > j.got ? Math.round((j.size - j.got) / j.speed) : 0;
-      tx.textContent = j.state === "in corso" || j.state === "attesa" ? `· ${pct}% · ${fmtMB(j.got)} · ${j.speed ? (j.speed * 8 / 1e6).toFixed(1) + " Mbps" : ""}${left ? " · circa " + (left >= 60 ? Math.round(left / 60) + " min" : left + " s") : ""}` : j.state === "ok" ? `· ${fmtMB(j.got)} · ${j.mbps ? j.mbps.toFixed(1) + " Mbps" : ""}` : "";
+      tx.textContent = j.state === "in corso" || j.state === "attesa" ? `· ${pct}% · ${fmtMB(j.got)} · ${j.speed ? (j.speed * 8 / 1e6).toFixed(1) + " Mbps" : ""}${left ? " · circa " + (left >= 3600 ? (left / 3600).toFixed(1) + " h" : left >= 60 ? Math.round(left / 60) + " min" : left + " s") : ""}${this.slowTxt(j, left)}` : j.state === "ok" ? `· ${fmtMB(j.got)} · ${j.mbps ? j.mbps.toFixed(1) + " Mbps" : ""}` : "";
     });
   },
   async allCams() { if (this.queueRun) return; for (const id of Object.keys(state).filter((i) => state[i] && state[i].online)) { if (!((state[id].clips || []).some((k) => k.id && k.status === "pronta"))) continue; await this.all(id); } },
+  // Avviso su rete lenta: se mancano più di 10 minuti e il file passa dal relay (o è molto lento), si consiglia di rimandare. I file restano sul telefono.
+  slowTxt(j, left) {
+    if (j.test || j.state !== "in corso" || !left || Date.now() - j.at < 15000) return "";
+    const relay = /relay/.test(j.path || ""), mbps = j.speed * 8 / 1e6;
+    if (left < 600 && !(relay && left > 300)) return "";
+    return ` · ⚠ rete lenta${relay ? " (passa da un relay)" : ""} (${mbps.toFixed(2)} Mbps): meglio rimandare, le clip restano al sicuro sul telefono`;
+  },
   refresh() { $$('[data-bind="xferUi"]').forEach((el) => { const id = el.dataset.cam; const c = camById(id); if (c) this.render(state[id], c, el); }); this.renderGlobal(); this.renderLive(); },
   render(st, c, el) {
     const id = c.id, clips = ((st && st.clips) || []).filter((k) => k.id), jobs = [...this.jobs.values()].filter((j) => j.camId === id).sort((a, b) => a.at - b.at).slice(-6);
@@ -217,7 +224,7 @@ const Xfer = {
       const pb = el.querySelector(`[data-xp="${j.id}"] i`), tx = el.querySelector(`[data-xt="${j.id}"]`); if (!pb) return;
       const pct = j.state === "ok" ? 100 : j.size ? Math.min(100, Math.round(j.got / j.size * 100)) : 0; pb.style.width = pct + "%";
       const left = j.speed > 0 && j.size > j.got ? Math.round((j.size - j.got) / j.speed) : 0;
-      tx.textContent = j.state === "in corso" || j.state === "attesa" ? `· ${pct}% · ${fmtMB(j.got)} · ${j.speed ? (j.speed * 8 / 1e6).toFixed(1) + " Mbps" : ""}${left ? " · circa " + (left >= 60 ? Math.round(left / 60) + " min" : left + " s") : ""}` : j.state === "ok" ? `· ${fmtMB(j.got)} · ${j.mbps ? j.mbps.toFixed(1) + " Mbps" : ""}` : "";
+      tx.textContent = j.state === "in corso" || j.state === "attesa" ? `· ${pct}% · ${fmtMB(j.got)} · ${j.speed ? (j.speed * 8 / 1e6).toFixed(1) + " Mbps" : ""}${left ? " · circa " + (left >= 3600 ? (left / 3600).toFixed(1) + " h" : left >= 60 ? Math.round(left / 60) + " min" : left + " s") : ""}${this.slowTxt(j, left)}` : j.state === "ok" ? `· ${fmtMB(j.got)} · ${j.mbps ? j.mbps.toFixed(1) + " Mbps" : ""}` : "";
     });
     const s = el.querySelector("[data-xs]"); if (s) {
       const all = clips.length && clips.every((k) => k.status === "inviata");
