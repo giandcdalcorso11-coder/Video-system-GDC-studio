@@ -98,5 +98,23 @@
     rt.close = () => sb.removeChannel(ch);
     return rt;
   }
-  window.GDC_RT = { Pair, connect, clean };
+
+  /* Configurazione WebRTC condivisa: STUN pubblico + (se presente) server TURN di rilievo in window.GDC_TURN (lista di {urls, username, credential}). */
+  const iceConfig = () => ({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }].concat(Array.isArray(window.GDC_TURN) ? window.GDC_TURN : []) });
+  /* Tipo di un candidato ICE senza indirizzi: host/srflx/relay, protocollo, e se l'indirizzo è nascosto (mDNS). */
+  const candKind = (x) => `${x.candidateType || "?"}${x.address && /\.local$/.test(x.address) ? "(mdns)" : ""}/${x.protocol || "?"}`;
+  /** Registra nel log che tipo di candidati hanno i due lati quando la connessione fallisce (senza scrivere indirizzi). log(livello, testo). */
+  const iceDiag = (pc, log) => {
+    pc.addEventListener("icecandidateerror", (e) => log("warn", `ICE: errore server ${String(e.url || "").replace(/\?.*$/, "")} codice ${e.errorCode} ${String(e.errorText || "").slice(0, 80)}`));
+    let done = false;
+    pc.addEventListener("connectionstatechange", async () => {
+      if (pc.connectionState !== "failed" || done) return; done = true;
+      try {
+        const loc = {}, rem = {}; let pairs = 0, turn = (window.GDC_TURN || []).length;
+        (await pc.getStats()).forEach((x) => { if (x.type === "local-candidate") loc[candKind(x)] = (loc[candKind(x)] || 0) + 1; else if (x.type === "remote-candidate") rem[candKind(x)] = (rem[candKind(x)] || 0) + 1; else if (x.type === "candidate-pair") pairs++; });
+        log("warn", `ICE fallito: candidati locali ${JSON.stringify(loc)}, remoti ${JSON.stringify(rem)}, coppie provate ${pairs}, server TURN configurati ${turn}`);
+      } catch (e) { log("warn", `ICE: diagnosi non riuscita (${e.message})`); }
+    });
+  };
+  window.GDC_RT = { Pair, connect, clean, iceConfig, iceDiag };
 })();

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 72
-**Ultimo aggiornamento:** 2026-12-08 14:00
+**Versione:** 73
+**Ultimo aggiornamento:** 2026-12-08 22:15
 
 ## Vision
 
@@ -213,6 +213,26 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 22:15] Primo test su dispositivi veri (r57): la connessione diretta tra regia e camere non si stabilisce
+
+**Riepilogo:** Nel primo test (iPad regia + iPhone 15 Plus iOS 18.7 + Android 10 telefono + tablet Android, Chrome 158 sugli Android) comandi, REC e salvataggio sul dispositivo funzionano, ma ogni connessione WebRTC diretta camera ↔ regia fallisce, quindi niente anteprima dal vivo e niente trasferimento di clip e foto.
+
+**Cosa è stato fatto:**
+
+**Bug: anteprime non visibili e clip/foto non trasferite**
+
+**Sintomo:** nella regia le anteprime sono nere; il trasferimento parte ("connecting") e dopo ~15 s va in errore ("connessione failed"), con 6 tentativi.
+**Causa (probabile, non ancora accertata):** dai log di tutte e tre le camere la segnalazione via Supabase funziona (offerta, risposta e candidati ICE arrivano), poi lo stato ICE passa da "checking" a "failed" in 15 s, sia per l'anteprima sia per i file: il percorso diretto tra i dispositivi non si apre. Nelle pagine c'è solo un server STUN pubblico e nessun TURN (relay), quindi se i dispositivi non si vedono direttamente (isolamento dei client sul Wi-Fi, rete ospite, un dispositivo sui dati mobili, mDNS bloccato) non c'è alternativa. I log non dicevano il tipo di candidati, quindi la causa esatta non è distinguibile.
+**Fix applicato:** r58: aggiunta diagnosi nei log (tipo di candidati locali e remoti, errori dei server STUN/TURN, coppie provate) e predisposto l'uso di un server TURN tramite `window.GDC_TURN`. Il TURN vero non è ancora configurato (serve un servizio con chiavi).
+
+**Dati utili dai log:** i file non sono andati persi: i REC risultano chiusi senza errori sul telefono ("errori 0") e l'opzione "elimina dopo il trasferimento" non ha cancellato nulla perché la verifica non è mai partita. Rete dichiarata dal telefono Android: wifi, effettiva 4g, ~1,6 Mbps. Wake lock rifiutato sull'iPhone (NotAllowedError). Avviso "play(): AbortError" nell'anteprima della regia alla ricostruzione delle schede.
+
+**Decisioni prese (da confermare):** aggiungere un servizio TURN (relay) come ultima strada per anteprima e file, con credenziali a scadenza breve emesse dal server (non scritte nelle pagine) quando ci sarà il Supabase dedicato; per i test usare credenziali temporanee. I file grandi passano dal relay solo se non c'è altra strada.
+
+**File consegnati/modificati:** `docs/rt.js`, `docs/xfer.js`, `docs/camera/13-anteprima.js`, `docs/dashboard/05-trasporto.js`, `docs/camera.html`, `docs/dashboard.html` (r58), documento di sessione. Le prove automatiche non sono state rieseguite (browser di prova non disponibile qui); controllata solo la sintassi.
+
+---
 
 ### [2026-12-08 14:00] Requisito: registro tecnico delle sessioni di tutti, anche senza account
 

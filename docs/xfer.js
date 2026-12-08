@@ -4,7 +4,6 @@
    e confrontano il CRC32 di quanto già ricevuto prima di continuare.
    Camera: GDC_XFER.sendFile({...}). Dashboard: GDC_XFER.receiveFile({...}) con una destinazione (cartella del PC o memoria). */
 (function () {
-  const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
   const PIECE = 60000, HIGH = 1048576, LOW = 262144; // coda piccola: i byte "inviati" sono quasi quelli arrivati, anche su reti lente
   const T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = (u8, prev) => { let c = (prev ^ 0xFFFFFFFF) >>> 0; for (let i = 0; i < u8.length; i++) c = T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -35,11 +34,12 @@
      handle (facoltativo): oggetto in cui viene messo abort() per interrompere l'invio dall'esterno. */
   async function sendFile(o) {
     const { rt, from, to, xid, name, mime, size, source, log = () => {}, onProgress = () => {}, handle = {} } = o;
-    const pc = new RTCPeerConnection(ICE), pend = [], outq = []; let dc = null, offerSent = false, lastAct = Date.now(), fin = null, watch = 0, goRes = null, dead = null, wake = null;
+    const pc = new RTCPeerConnection(GDC_RT.iceConfig()), pend = [], outq = []; let dc = null, offerSent = false, lastAct = Date.now(), fin = null, watch = 0, goRes = null, dead = null, wake = null;
     const done = new Promise((res, rej) => { fin = { res, rej }; });
     { const r = fin.rej; fin.rej = (e) => { if (!dead) dead = e; r(e); if (wake) wake(); }; } // ogni interruzione sveglia e ferma il ciclo di invio
     const goP = new Promise((res) => (goRes = res));
     const L = (l, m) => log(l, `xfer ${xid}: ${m}`);
+    GDC_RT.iceDiag(pc, L);
     handle.abort = () => fin.rej(new Error("sostituito o interrotto"));
     const cleanup = () => { clearInterval(watch); handlers.delete(xid); early.delete(xid); try { dc && dc.close(); } catch { /* ok */ } try { pc.close(); } catch { /* ok */ } };
     register(xid, async (m) => {
@@ -130,8 +130,8 @@
      La destinazione parziale viene annullata solo se o.cancelled, se il controllo finale fallisce (errore fatale) o a richiesta del chiamante. */
   function receiveFile(o) {
     const { rt, from, to, xid, makeSink: mk0, log = () => {}, onProgress = () => {}, onInfo = () => {} } = o, st = (o.state = o.state || { sink: null, got: 0, crc: 0 });
-    const pc = new RTCPeerConnection(ICE), pend = []; let hdr = null, t1 = 0, from0 = st.got, lastP = 0, lastLog = 0, chain = Promise.resolve(), lastAct = Date.now(), watch = 0, settled = false, dcRef = null;
-    const L = (l, m) => log(l, `xfer ${xid}: ${m}`);
+    const pc = new RTCPeerConnection(GDC_RT.iceConfig()), pend = []; let hdr = null, t1 = 0, from0 = st.got, lastP = 0, lastLog = 0, chain = Promise.resolve(), lastAct = Date.now(), watch = 0, settled = false, dcRef = null;
+    const L = (l, m) => log(l, `xfer ${xid}: ${m}`); GDC_RT.iceDiag(pc, L);
     const sk = (p) => Promise.resolve(p).catch((e) => { if (e && typeof e === "object") e.sink = true; throw e; }); // errori della destinazione (cartella/disco), distinti da quelli di rete
     const makeSink = (a) => sk(mk0(a));
     let fin; const done = new Promise((res, rej) => { fin = { res, rej }; });

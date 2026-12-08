@@ -144,7 +144,7 @@ const Preview = {
     try {
       if (m.kind === "offer") {
         clearInterval(e.statT); try { e.pc?.close(); } catch { /* ok */ }
-        const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] }); e.pc = pc; e.prevT = 0;
+        const pc = new RTCPeerConnection(GDC_RT.iceConfig()); GDC_RT.iceDiag(pc, (l, m) => dbg(l, "anteprima", m)); e.pc = pc; e.prevT = 0;
         pc.onicecandidate = (ev) => ev.candidate && transport.rt.send("rtc", { to: m.from, from: transport.id, kind: "cand", data: ev.candidate.toJSON() });
         pc.onconnectionstatechange = () => { dbg("info", "anteprima", `WebRTC connessione ${m.from}: ${pc.connectionState}`); if (pc.connectionState === "connected") { clearInterval(e.statT); e.statT = setInterval(() => this.stats(m.from), 5000); setTimeout(() => this.stats(m.from), 2000); } };
         pc.oniceconnectionstatechange = () => dbg("info", "anteprima", `WebRTC ICE ${m.from}: ${pc.iceConnectionState}`); pc.onsignalingstatechange = () => dbg("info", "anteprima", `WebRTC signaling: ${pc.signalingState}`);
