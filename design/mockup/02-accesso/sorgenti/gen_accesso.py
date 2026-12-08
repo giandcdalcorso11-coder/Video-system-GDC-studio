@@ -33,6 +33,7 @@ EXTRA=BACK_CSS+'''
 .gp{display:flex;flex-direction:column;gap:8px}.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gh b{font:700 15px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}.tg.coin{padding:4px 8px;display:inline-flex;align-items:center}
 .pl strong{color:var(--tx);font-weight:700}.pl>div{grid-template-columns:minmax(0,1fr)}.pl span,.pl .mr,.pl .dr{grid-column:auto}
+.soon{display:inline-block;font:700 12px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acl);border:1px solid var(--ln2);border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
@@ -54,7 +55,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
 <div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
 <div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità Slow-mo, time-lapse e scatto perpetuo utilizzabili</li><li>Cloud online per 7 giorni di tutti i tuoi video</li></ul></div></div>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità Slow-mo, time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
 </div></div></div>
 <small>Prezzi indicativi, ancora da definire.</small></div>'''
     gsvg='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'

@@ -34,7 +34,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | 14 | Le mie sessioni | ⬜ |
 | 15 | **Impostazioni** (tema Auto/Chiaro/Scuro, notifiche, account, altro da decidere) — **Richiesto (sessione Sistema, v72):** mostrare il **codice sessione** da comunicare all'assistenza | ⬜ |
 | 16 | Piani e pagamenti (prima va deciso cosa è gratis e cosa a pagamento) | ⬜ |
-| 17 | Cloud (in arrivo, per ultimo) | ⬜ |
+| 17 | Cloud (in arrivo, per ultimo) — **a fine lavoro togliere le scritte "in arrivo" (vedi Promemoria in fondo)** | ⬜ |
 
 ## E · Servizio
 | # | Pagina | Stato |
@@ -51,3 +51,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 ## Ordine di costruzione del codice (diverso da quello dei mockup)
 1. Stile condiviso e pagine 5–13 sull'app esistente. 2. Nuovo Supabase dedicato. 3. Pagine 1, 3, 4 e privacy. 4. Accesso e account. 5. Dominio. 6. Piani e pagamenti. 7. Cloud.
 Il dominio va scelto prima di creare il nuovo Supabase (indirizzi di ritorno del login e mittente email); l'acquisto può aspettare.
+
+## Promemoria: scritte "in arrivo" del cloud
+Finché il cloud non esiste, i mockup lo dicono "in arrivo" in tre punti: la Home (riquadro Cloud), la pagina Accesso (funzioni Pro, "Cloud online per 7 giorni…") e la Dashboard (permesso "Copia online"). Ogni punto ha l'attributo `data-soon="cloud"` nei sorgenti (`gen9.py`, `gen_accesso.py`, `gen_dashboard.py`).
+**Quando si disegna o si costruisce la pagina 17 (Cloud), cerca `grep -rn 'data-soon' design/` e togli tutte le scritte "in arrivo".** La riga 17 qui sopra rimanda a questo promemoria.
