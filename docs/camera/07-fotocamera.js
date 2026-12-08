@@ -42,6 +42,8 @@ async function wakeOn() {
   try { wl = await navigator.wakeLock.request("screen"); dbg("info", "wake lock schermo: attivo (lo schermo non si spegne mentre la camera è aperta)"); wl.addEventListener("release", () => { wl = null; dbg("info", "wake lock schermo: rilasciato dal sistema"); }); }
   catch (e) { dbg("warn", `wake lock non ottenuto: ${e.name}: ${e.message}`); }
 }
+// su iPhone il blocco dello schermo può essere rifiutato all'apertura: si riprova al primo tocco dell'utente
+addEventListener("pointerdown", () => { if (!wl && stream && !document.hidden) wakeOn(); }, { passive: true });
 function wakeOff() { try { wl && wl.release(); } catch { /* ok */ } wl = null; }
 let opening = false;
 async function autoOpen(why) {

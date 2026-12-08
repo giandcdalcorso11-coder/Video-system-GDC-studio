@@ -53,7 +53,9 @@ async function serieStart(o) {
 }
 function serieNext(k) { // la cadenza si misura dall'inizio: un ritardo non sposta tutte le foto successive
   clearTimeout(Serie.timer); if (!Serie.on) return;
-  const due = Serie.gs + k * Serie.int * 1000; Serie.timer = setTimeout(() => serieTick(k), Math.max(0, due - Date.now()));
+  const due = Serie.gs + k * Serie.int * 1000, end = Serie.total ? Serie.gs + Serie.total * 1000 : 0;
+  if (end && due > end + 500) { Serie.timer = setTimeout(() => serieStop("durata completata"), Math.max(0, end - Date.now())); return; } // la serie finisce allo scadere del tempo, non alla foto successiva
+  Serie.timer = setTimeout(() => serieTick(k), Math.max(0, due - Date.now()));
 }
 async function serieTick(k) {
   if (!Serie.on) return;

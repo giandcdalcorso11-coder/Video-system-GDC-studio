@@ -40,7 +40,7 @@ async function startRec() {
   };
   rec.finalize = finalize; mr.onstop = finalize; rec.lastData = start;
   // se il registratore smette di consegnare dati (microfono interrotto, sistema che lo blocca) non resto in REC per sempre: fermo e salvo ciò che c'è
-  rec.stall = setInterval(() => { if (rec.stopping || rec.done) return; const quiet = Date.now() - rec.lastData; if (quiet > 10000) { lastErr = "La registrazione si è bloccata (nessun dato da 10 s): fermata. Se c'erano cuffie o altro audio, ricollega e riprova"; dbg("error", `REC ${sid}: nessun dato da ${Math.round(quiet / 1000)} s: fermo la registrazione`, { pezzi: rec.seq, MB: +(rec.bytes / 1048576).toFixed(1), stato: mr.state }); rec.stalled = true; stopRec(); } }, 2000);
+  rec.stall = setInterval(() => { if (rec.stopping || rec.done) return; const quiet = Date.now() - rec.lastData; if (quiet > 10000) { const bg = document.hidden || (PageWatch.hidSince && PageWatch.hidSince > rec.lastData - 2000); lastErr = bg ? "La ripresa si è fermata perché la camera è andata in secondo piano o lo schermo si è spento (iPhone e iPad fermano la camera): tieni lo schermo acceso e Safari aperto" : "La registrazione si è bloccata (nessun dato da 10 s): fermata. Se c'erano cuffie o altro audio, ricollega e riprova"; dbg("error", `REC ${sid}: nessun dato da ${Math.round(quiet / 1000)} s: fermo la registrazione`, { pezzi: rec.seq, MB: +(rec.bytes / 1048576).toFixed(1), stato: mr.state }); rec.stalled = true; stopRec(); } }, 2000);
   mr.start(1000); publish();
 }
 /* il sistema (iOS) ha interrotto la cattura durante un REC chiesto dalla regia (cambio di audio, AirPods che passano da un dispositivo all'altro, ecc.):

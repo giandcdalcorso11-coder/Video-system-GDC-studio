@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 77
-**Ultimo aggiornamento:** 2026-12-09 00:40
+**Versione:** 78
+**Ultimo aggiornamento:** 2026-12-09 01:30
 
 ## Vision
 
@@ -213,6 +213,28 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-09 01:30] Prove 1-7 su dispositivi veri (r60) e correzioni r61
+
+**Riepilogo:** L'utente ha fatto le prove 1-7 (rotazione, schermo spento, riapertura, foto, time-lapse, fine sessione, spazio/batteria: spazio e batteria corrispondono); trovato che lo scatto perpetuo non si ferma allo scadere del tempo, e che su iPhone lo schermo spento ferma la camera.
+
+**Cosa è stato fatto:**
+
+**Bug: lo scatto perpetuo non si spegne quando finisce il tempo**
+
+**Sintomo:** serie "una foto ogni 20 s, per 1 min" avviata alle 21:54:51; ancora attiva (e mostrata attiva nella regia) a 71 s, fermata a mano alle 21:56:02 con 4 foto.
+**Causa (dal codice e dal log):** il controllo della durata stava dentro lo scatto successivo: dopo la foto a 60 s il prossimo giro era a 80 s, quindi la serie finiva fino a un'intera cadenza dopo il tempo (con cadenza 60 s fino a un minuto in ritardo).
+**Fix applicato (r61, non verificato su dispositivo):** la fine è ora programmata allo scadere del tempo (`serieNext` in `camera/09a-foto.js`); la foto prevista proprio allo scadere viene ancora scattata.
+
+**Limite noto: iPhone con schermo spento o Safari in secondo piano ferma la camera**
+**Sintomo/log:** alle 21:53:01 pagina nascosta durante il REC, traccia video "muta"; alle 21:53:30 la regia segnalava "La registrazione si è bloccata (nessun dato da 10 s): fermata" e la camera riprendeva in un nuovo file al ritorno (quindi un buco nel girato e due file). Il blocco dello schermo veniva rifiutato dall'iPhone (`NotAllowedError`) all'apertura.
+**Fix applicato (r61):** messaggio più chiaro quando la causa è lo schermo spento/secondo piano ("iPhone e iPad fermano la camera: tieni lo schermo acceso e Safari aperto"); nuovo tentativo di blocco dello schermo al primo tocco dell'utente. Non risolvibile del tutto: è un limite di iOS.
+
+**Altri dati:** time-lapse e foto singole funzionano (foto da 0,2-0,47 MB); le foto della serie e il time-lapse manuale sono stati scattati da regia; sessione e cambi di modo regolari.
+
+**File consegnati/modificati:** `docs/camera/09a-foto.js`, `docs/camera/02-registro.js`, `docs/camera/07-fotocamera.js`, `docs/camera/08-registrazione.js`, `docs/camera.html`, `docs/dashboard.html` (r61), documento di sessione. Le prove automatiche non sono state rieseguite (browser non disponibile); controllata la sintassi.
+
+---
 
 ### [2026-12-09 00:40] r60: avviso "rete lenta" sui trasferimenti; decisioni su anteprime e parallelo
 
