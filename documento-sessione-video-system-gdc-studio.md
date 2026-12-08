@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 71
-**Ultimo aggiornamento:** 2026-12-08 13:30
+**Versione:** 72
+**Ultimo aggiornamento:** 2026-12-08 14:00
 
 ## Vision
 
@@ -213,6 +213,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 14:00] Requisito: registro tecnico delle sessioni di tutti, anche senza account
+
+**Riepilogo:** Per l'assistenza clienti il registro tecnico (log e stato delle sessioni) va salvato per tutti gli utenti, compresi quelli senza account (anonimi, codici invito, tester), non solo per chi si è registrato.
+
+**Decisioni prese (da dettagliare alla costruzione):**
+- Ogni sessione ha un identificativo proprio e salva solo dati tecnici: dispositivi, versioni, errori, eventi di connessione, esiti dei trasferimenti. Mai video, foto o file.
+- Funziona anche per utenti anonimi e per chi entra con codice invito: l'identificativo di sessione è il filo conduttore, l'account è un'informazione in più quando c'è.
+- Il cliente può dare all'assistenza il codice della sessione (o il link) e la Dashboard Avanzata (pagina 21) la ritrova; da stabilire come si identifica chi non ha account (codice sessione mostrato nell'app, in Impostazioni e nella schermata di errore).
+- Conservazione limitata nel tempo (oggi i log di sviluppo sono cancellati dopo 7 giorni; per l'assistenza serve decidere un periodo più lungo ma definito) e dichiarata nella privacy; il consenso/informativa va nella pagina 18 anche per chi non si registra.
+- Da rivedere se: la privacy o il volume di dati impongono di raccogliere meno.
+
+**Impatto:** estende il requisito della Dashboard Base/Avanzata (v67); dipende da Supabase dedicato, privacy (pagina 18) e Dashboard (pagina 21).
+
+**File consegnati/modificati:** documento di sessione.
+
+---
 
 ### [2026-12-08 13:30] Sessione Grafica: logo animato, Home con apertura, Accesso con codice invito, Dashboard del titolare con permessi
 
