@@ -248,7 +248,7 @@ stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
-cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"home","name":"2 · Home"},{"id":"accesso","name":"3 · Accesso e registrazione"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"home","name":"2 · Home"},{"id":"accesso","name":"3 · Accesso e registrazione"},{"id":"dashboard","name":"4 · Dashboard del titolare"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -264,5 +264,9 @@ cj['order'].append('Logo-Varianti.dc.html')
 _bj=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../02-accesso/sorgenti/boards.json')
 if os.path.exists(_bj):
     for _n,_b in json.load(open(_bj)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
+_bj2=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../03-dashboard/sorgenti/boards.json')
+if os.path.exists(_bj2):
+    for _n,_b in json.load(open(_bj2)).items():
         cj['boards'][_n]=_b; cj['order'].append(_n)
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)

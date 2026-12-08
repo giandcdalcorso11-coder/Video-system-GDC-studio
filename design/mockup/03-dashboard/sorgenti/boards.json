@@ -1,0 +1,56 @@
+{
+ "Dashboard-PC-Scuro.dc.html": {
+  "page": "dashboard",
+  "x": 0,
+  "y": 0,
+  "w": 1440,
+  "h": 1500,
+  "title": "Dashboard del titolare · PC · scuro",
+  "is_interactive": true
+ },
+ "Dashboard-iPad-Scuro.dc.html": {
+  "page": "dashboard",
+  "x": 1520,
+  "y": 0,
+  "w": 820,
+  "h": 2200,
+  "title": "Dashboard del titolare · iPad · scuro",
+  "is_interactive": true
+ },
+ "Dashboard-Telefono-Scuro.dc.html": {
+  "page": "dashboard",
+  "x": 2420,
+  "y": 0,
+  "w": 390,
+  "h": 3000,
+  "title": "Dashboard del titolare · Telefono · scuro",
+  "is_interactive": true
+ },
+ "Dashboard-PC-Chiaro.dc.html": {
+  "page": "dashboard",
+  "x": 0,
+  "y": 3120,
+  "w": 1440,
+  "h": 1500,
+  "title": "Dashboard del titolare · PC · chiaro",
+  "is_interactive": true
+ },
+ "Dashboard-iPad-Chiaro.dc.html": {
+  "page": "dashboard",
+  "x": 1520,
+  "y": 3120,
+  "w": 820,
+  "h": 2200,
+  "title": "Dashboard del titolare · iPad · chiaro",
+  "is_interactive": true
+ },
+ "Dashboard-Telefono-Chiaro.dc.html": {
+  "page": "dashboard",
+  "x": 2420,
+  "y": 3120,
+  "w": 390,
+  "h": 3000,
+  "title": "Dashboard del titolare · Telefono · chiaro",
+  "is_interactive": true
+ }
+}

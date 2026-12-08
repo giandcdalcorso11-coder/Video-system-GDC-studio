@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 70
-**Ultimo aggiornamento:** 2026-12-08 01:20
+**Versione:** 71
+**Ultimo aggiornamento:** 2026-12-08 13:30
 
 ## Vision
 
@@ -15,7 +15,7 @@ Direzione di prodotto (2026-11-15): oltre allo strumento personale, l'idea è po
 
 Primi utenti terzi (2026-11-18): attività che offrono esperienze, a cui proporre il sistema come strumento per il lavoro sui social e come banco di prova reale: go-kart (camera POV al petto), escape room (camere panoramiche fisse della struttura), serate, bar, discoteche, eventi. Idea: personalizzazione in base all'attività (preset di qualità, orientamento, zoom, bilanciamento, torcia; in prospettiva logo e colori dell'attività).
 
-Content creator (2026-11-19): altro pubblico di riferimento, persone che girano contenuti e hanno bisogno di angolazioni diverse senza passare da un dispositivo all'altro per avviare e fermare le registrazioni (una regia sola comanda tutte le camere). Primo test interno previsto nello studio dell'autore, mentre progetta, stampa o assembla componenti. Il profilo (preset, impostazioni e personalizzazione salvati, da non rifare ogni volta) rientra nel piano Pro; il piano base resta "pronto all'uso", senza registrazione.
+Content creator (2026-11-19): altro pubblico di riferimento, persone che girano contenuti e hanno bisogno di angolazioni diverse senza passare da un dispositivo all'altro per avviare e fermare le registrazioni (una regia sola comanda tutte le camere). Primo test interno previsto nello studio dell'autore, mentre progetta, stampa o assembla componenti. Il profilo (preset, impostazioni e personalizzazione salvati, da non rifare ogni volta) è dell'account gratuito (cambiato il 2026-12-08: prima era nel piano Pro); le funzioni Pro (più camere, qualità alta, slow-mo e time-lapse, copia online) restano a parte; l'uso base resta "pronto all'uso", senza registrazione.
 
 ## Pipeline
 
@@ -213,6 +213,34 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 13:30] Sessione Grafica: logo animato, Home con apertura, Accesso con codice invito, Dashboard del titolare con permessi
+
+**Riepilogo:** In due giorni di lavoro grafico: marchio e animazione del logo (GDC Stuff → Ciak Stuff, caricamenti a lineette, angoli lievi), Home rifatta con apertura dal logo, pagina Accesso con campo codice invito e tendina Pro, nuova Dashboard del titolare con creazione dei codici e permessi a interruttori; profili e preset passano all'account gratuito.
+
+**Cosa è stato fatto:**
+- **Schermi dei dispositivi nella Home:** sostituiti gli omini con tre disegni (Orizzonte, Ciak, Mirino), uno per camera, e il riquadro della regia mostra lo stesso disegno della camera collegata.
+- **Logo (cartella `design/mockup/00-logo/`):** animazione da GDC Stuff (il file vero `gdc master.svg` del repo GDC-CNC-2D) a Ciak Stuff: GDC sparisce, le lineette salgono sopra STUFF e si allungano mentre STUFF si ingrandisce, la barra alta si alza con perno a sinistra, batte e CIAK si rivela con un lampo. Tinte unite, monogramma delle due lineette, due caricamenti (Si allungano e battono; Barra di caricamento a percentuale), angoli lievemente smussati su tutto. CIAK è ancora in Jost 700, solo per prova.
+- **Home (pagina 1):** apertura che parte dal logo e si apre in header e pannello Come funziona; pallino unico per il tema (Auto/Chiaro/Scuro); pulsanti Regia e Camera trasparenti, resta il riquadro in vetro; claim e titolo più grandi; tolti i due pulsanti sotto l'animazione.
+- **Bug: GDC e barre sovrapposti all'avvio dell'apertura.** Sintomo: nei primi secondi le barre larghe comparivano sopra GDC. Causa: la modalità di riempimento `both` applicava il primo fotogramma durante il ritardo dell'animazione. Fix applicato: passati a `forwards` e stato iniziale uguale a GDC Stuff; verificato nei fotogrammi.
+- **Accesso e registrazione (pagina 2):** link magico, email e password, Google, Apple; riquadro "Con o senza account" con tendina delle funzioni Pro; campo "Hai un codice invito?" con sei stati (vuoto, valido, non valido, scaduto, già usato, troppi tentativi).
+- **Dashboard riservata (pagina 21):** Base (iscritti, sessioni al giorno, camere per sessione, minuti registrati, errori principali) e Avanzata (ricerca utente o sessione, cronologia di eventi ed errori, browser e versione, stato di collegamenti e trasferimenti); sezione Codici invito con creazione (per chi, durata, scadenza, usi massimi) e permessi con profili Prova/Standard/Completo/Personalizzato e interruttori; elenco dei codici con revoca. Dati di esempio.
+- Artifact diviso in pagine: 1 Loghi, 2 Home, 3 Accesso, 4 Dashboard del titolare.
+
+**Decisioni prese:**
+- Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
+- Decisione: il pass dei codici invito parte dal primo uso (confermato da Gianluca); i codici hanno permessi a interruttori scelti dal titolare alla creazione.
+- Decisione: tema con un solo pallino (Auto/Chiaro/Scuro); apertura dell'app dal logo; caricamento a lineette come barra di avanzamento dei trasferimenti.
+- Alternative scartate: selettore a segmenti per il tema; pulsanti pieni Regia e Camera; filtro SVG per smussare gli angoli (seghettato a bassa risoluzione).
+- Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
+
+**Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
+
+**File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, questo documento.
+
+**Impatto su Vision/Pipeline:** Vision: profili e preset non più nel piano Pro (paragrafo Content creator). Pipeline invariata.
+
+---
 
 ### [2026-12-08 01:20] Confermato: il pass a ore parte dal primo uso
 
