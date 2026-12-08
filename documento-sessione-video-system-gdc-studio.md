@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 73
-**Ultimo aggiornamento:** 2026-12-08 22:15
+**Versione:** 74
+**Ultimo aggiornamento:** 2026-12-08 22:45
 
 ## Vision
 
@@ -213,6 +213,26 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-08 22:45] Requisito: server di appoggio (TURN/relay) da prevedere fin dall'inizio
+
+**Riepilogo:** Il test in hotel (Brasile) ha mostrato che su Wi-Fi con isolamento dei dispositivi la connessione diretta non si apre; l'utente non può usare né hotspot né relay per ora, quindi il relay viene messo in conto come requisito del prodotto, con costi noti.
+
+**Cosa è stato fatto:** letti i prezzi ufficiali il 2026-12-08: Cloudflare Realtime TURN = 1.000 GB gratis al mese (condivisi con SFU), poi 0,05 $/GB (STUN di Cloudflare gratuito e illimitato); Metered = 50 GB/mese gratis secondo il blog ma non confermato dalla pagina prezzi (Open Relay 20 GB/mese). Stime: anteprima mini ~0,5 Mbps a camera (~1 GB/ora con 4 camere); clip 1080p a 20 Mbps ~1,5 GB ogni 10 minuti per camera. Il relay è usato solo quando il percorso diretto non c'è. L'utente sta creando l'account Cloudflare.
+
+**Decisioni prese:**
+- Contesto: reti d'hotel, eventi e sedi con Wi-Fi isolato sono casi comuni per i clienti.
+- Decisione: usare Cloudflare Realtime TURN come relay; le credenziali a scadenza breve verranno emesse da una funzione sul server (non scritte nelle pagine); nei test, credenziali temporanee. Il costo del relay va incluso nei piani e nei limiti di Pro (vedi `docs/COSTI-E-PRICING.md`).
+- Idea da valutare: le clip possono restare sulle camere e passare alla regia più tardi su una rete senza isolamento; il relay serve soprattutto per l'anteprima dal vivo.
+- Alternative scartate: nessuna per ora (hotspot e relay non erano disponibili all'utente nel test).
+- Nota: Cloudflare compare già in `docs/COSTI-E-PRICING.md` come R2 (spazio a consumo per la copia online), un servizio diverso dal TURN; il futuro account può servire a entrambi.
+- Da rivedere se: il consumo reale del relay supera i 1.000 GB al mese o cambia il listino.
+
+**Impatto:** estende la voce v73 (primo test su dispositivi). Prossimo passo: con le chiavi Cloudflare, configurare il TURN nell'r58 (`window.GDC_TURN`) e ripetere il test da una rete con isolamento.
+
+**File consegnati/modificati:** documento di sessione.
+
+---
 
 ### [2026-12-08 22:15] Primo test su dispositivi veri (r57): la connessione diretta tra regia e camere non si stabilisce
 
