@@ -47,13 +47,14 @@ EXTRA=BACK_CSS+'''
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Cosa ottieni</h2>
 <div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
-<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
-<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>. Non costa nulla.</span></div>
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
 </div></div>
 <div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl gl">
-<div><b>Più strumenti, quando servono</b><span>Si aggiungono a quello che hai, con o senza account. L’account gratuito non le include.</span>
-<button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Cosa include</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul><h3>Come si ottiene</h3><p><b>Pro mensile</b> · 9–12 € al mese. Serve un account.</p><p><b>Pass a ore</b> · pagamento singolo, da 4,99 €. Anche senza account: il primo è gratis. Acquistabile in ogni momento.</p></div></div>
+<div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
+<div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
+<div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più camere nella stessa sessione</li><li>Qualità di registrazione alta</li><li>Slow-mo e time-lapse</li><li>Copia online per 7 giorni (in arrivo)</li></ul></div></div>
 </div></div></div>
 <small>Prezzi indicativi, ancora da definire.</small></div>'''
     gsvg='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
@@ -117,7 +118,7 @@ swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
 back: () => this.setState({ sent: false }),
 codeCls: s.cop ? 'op' : '', cexp: s.cop ? 'true' : 'false', toggleCode: () => this.setState({ cop: !s.cop }), useCode: () => this.setState({ cs: (s.cs + 1) % 6 }), tone: MS[s.cs][2], cmsg: MS[s.cs][0], csub: MS[s.cs][1],
-openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include e quanto costa', toggleMore: () => this.setState({ open: !s.open })
+openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
 };
 }
 }
