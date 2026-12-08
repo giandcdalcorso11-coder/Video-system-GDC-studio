@@ -1,16 +1,18 @@
 # Pagina 2 dell'app: Accesso e registrazione. Tre layout x due temi, interattiva (schede, link/password, "link inviato").
 # Uscita: ../../01-home/sorgenti/project/Accesso-*.dc.html, registrate nel canvas da gen9.py (pagina "accesso").
-import os,json
+import os,json,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from backbtn import BACK_HTML,BACK_CSS
 HERE=os.path.dirname(os.path.abspath(__file__))
 PROJ=os.path.join(HERE,'../../01-home/sorgenti/project')
 CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
-EXTRA='''
+EXTRA=BACK_CSS+'''
 .acc{padding:0 var(--px) 56px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;margin:14px var(--hm) 0;padding:0 16px 0 22px;border-radius:999px}
 .hd a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 19px Jost,sans-serif;letter-spacing:.14em}.hd a.lg span{font-weight:500;color:var(--mu)}
 .cols{display:flex;gap:32px;align-items:flex-start;justify-content:center;margin-top:var(--mt)}
-.fc{width:100%;max-width:520px;border-radius:32px;padding:var(--cp);display:flex;flex-direction:column;gap:18px;flex:none}
+.fc{width:100%;max-width:var(--fcw);border-radius:32px;padding:var(--cp);display:flex;flex-direction:column;gap:18px;flex:none}
 .seg2{display:flex;padding:4px;border-radius:999px;gap:4px}.seg2 button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 17px Jost,sans-serif;cursor:pointer}.seg2 button.on{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .fc h1{font-size:var(--h1);line-height:1.08;letter-spacing:-.01em;font-weight:600}.fc .sub{font-size:19px;line-height:1.4}
 .fld{display:flex;flex-direction:column;gap:8px}.fld label{font:600 15px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
@@ -42,7 +44,7 @@ EXTRA='''
 .ov{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 48px}.ov .fc{max-width:none;gap:10px}.ov h2{font-size:22px}
 .tl{margin:0}
 '''
-def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
+def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Cosa ottieni</h2>
 <div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
 <div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo, nessun cloud.</span></div>
@@ -69,9 +71,9 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
 @CSS@
 <style>@EXTRA@</style>
 </helmet>
-<div class="r {{cls}}" style="width:@W@px;min-height:@H@px;--px:@PX@px;--hm:@HM@px;--mt:@MT@px;--cp:@CP@px;--h1:@H1@px">
+<div class="r {{cls}}" style="width:@W@px;min-height:@H@px;--px:@PX@px;--hm:@HM@px;--mt:@MT@px;--cp:@CP@px;--h1:@H1@px;--fcw:@FCW@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="lg" href="#">@LOGO@CIAK <span>STUFF</span></a><div style="display:flex;align-items:center;gap:12px">@HELP@<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px">@HELP@<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:@DIR@">
 <section class="fc gl" aria-label="Accesso e registrazione">
 <div class="seg2 gl" role="group" aria-label="Accedi o crea un account"><button class="{{onIn}}" onClick="{{goIn}}">Accedi</button><button class="{{onReg}}" onClick="{{goReg}}">Crea account</button></div>
@@ -88,7 +90,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help):
 </sc-if>
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a nome@esempio.it</p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s">Reinvia tra 30 s</button><button class="lk" onClick="{{back}}">Cambia email</button></div></div></sc-if>
 <div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX"><button class="btn p" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
-<div class="free"><a href="#">Continua senza account →</a><p>Regia e camere funzionano subito, senza account.</p></div>
+<div class="free"><a href="#">Continua senza account →</a></div>
 </section>
 @RIGHT@
 </div></main>
@@ -110,7 +112,7 @@ title: s.sent ? 'Controlla la posta' : reg ? 'Crea il tuo account' : 'Accedi',
 sub: s.sent ? 'Manca un solo passo.' : reg ? 'È gratis. Ti dà i preset salvati e lo storico delle sessioni. Per girare non serve.' : 'Ritrovi i tuoi preset e il tuo storico delle sessioni.',
 isForm: !s.sent, isSent: s.sent, isPwd: s.pwd, isReg: reg, showForgot: s.pwd && !reg,
 cta: s.pwd ? (reg ? 'Crea account' : 'Accedi') : 'Mandami il link',
-swapText: s.pwd ? 'Preferisco il link via email' : 'Preferisco usare una password',
+swapText: s.pwd ? (reg ? 'Registrati con il link via email' : 'Entra con il link via email') : (reg ? 'Scegli una password' : 'Inserisci la tua password'),
 swap: () => this.setState({ pwd: !s.pwd }),
 send: () => this.setState({ sent: !s.pwd }),
 back: () => this.setState({ sent: false }),
@@ -123,7 +125,7 @@ openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.op
 </body>
 </html>
 '''
-    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@LOGO@':LOGO,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@G@':gsvg,'@A@':asvg,'@THEME@':theme}.items():
+    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@LOGO@':LOGO,'@BACK@':BACK_HTML,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@G@':gsvg,'@A@':asvg,'@THEME@':theme,'@FCW@':str(fcw)}.items():
         page=page.replace(k,v)
     return page
 def overview(theme):
@@ -156,15 +158,15 @@ renderVals() {{ return {{}}; }}
 </body>
 </html>
 '''
-LAY=[('PC',1440,980,48,24,72,36,52,True,True),('iPad',820,1280,32,20,56,32,46,False,True),('Telefono',390,1640,16,14,28,24,34,False,False)]
+LAY=[('PC',1440,980,48,24,72,36,52,True,True),('iPad',820,1000,24,20,44,28,44,True,True,424),('Telefono',390,1640,16,14,28,24,34,False,False)]
 boards={}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
-    for lay,W,H,px,hm,mt,cp,h1,cols,help_ in LAY:
+    for lay,W,H,px,hm,mt,cp,h1,cols,help_,*fc in LAY:
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'Accesso-{lay}-{thn}.dc.html'
-        open(os.path.join(PROJ,fn),'w').write(build(f'Accesso · {lay} · {thn.lower()}',W,H,th,px,hm,mt,cp,h1,cols,help_))
+        open(os.path.join(PROJ,fn),'w').write(build(f'Accesso · {lay} · {thn.lower()}',W,H,th,px,hm,mt,cp,h1,cols,help_,*(fc or [520])))
         boards[fn]={"page":"accesso","x":x,"y":row*(1640+120),"w":W,"h":H,"title":f'Accesso e registrazione · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 fo='Accesso-Codice-Stati.dc.html'

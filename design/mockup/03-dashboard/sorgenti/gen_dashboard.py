@@ -1,11 +1,13 @@
 # Pagina 21 dell'app: Dashboard riservata al titolare (Base / Avanzata) con creazione dei codici invito e permessi a interruttori.
 # Uscita: ../../01-home/sorgenti/project/Dashboard-*.dc.html, registrate nel canvas da gen9.py (pagina "dashboard").
-import os,json
+import os,json,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../02-accesso/sorgenti'))
+from backbtn import BACK_HTML,BACK_CSS
 HERE=os.path.dirname(os.path.abspath(__file__))
 PROJ=os.path.join(HERE,'../../01-home/sorgenti/project')
 CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
 LOGO='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
-EXTRA='''
+EXTRA=BACK_CSS+'''
 .db{display:flex;min-height:@H@px}
 .sb{width:240px;flex:none;padding:20px 16px;display:@SBD@;flex-direction:column;gap:6px;border-right:1px solid var(--ln)}
 .sb a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 18px Jost,sans-serif;letter-spacing:.14em;padding:6px 10px 18px}.sb a.lg span{font-weight:500;color:var(--mu)}
@@ -65,9 +67,9 @@ def build(name,W,H,theme,lay):
 </helmet>
 <div class="r {{cls}}" style="width:@W@px;min-height:@H@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="lg" href="#">@LOGO@CIAK <span>STUFF</span></a><div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<header class="hd gl">@BACK@<div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <div class="db">
-<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)"><a class="lg" href="#">@LOGO@CIAK <span>STUFF</span></a>
+<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)">@BACK@
 <button class="nv {{nPan}}" onClick="{{goPan}}">Panoramica</button><button class="nv {{nCod}}" onClick="{{goCod}}">Codici invito</button><sc-if value="{{isAdv}}" hint-placeholder-val="{{ false }}"><button class="nv {{nUte}}" onClick="{{goUte}}">Utenti e sessioni</button></sc-if>
 <small>Solo conteggi ed eventi tecnici. Mai il contenuto dei video. Ogni consultazione è registrata.</small></nav>
 <main class="mn">
@@ -171,7 +173,7 @@ ask: () => this.setState({ rev: 1 }), yes: () => this.setState({ rev: 2 }), no: 
 </body>
 </html>
 '''
-    rep={'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@LOGO@':LOGO,'@THEME@':theme}
+    rep={'@BACK@':BACK_HTML,'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@LOGO@':LOGO,'@THEME@':theme}
     for k,v in cfg.items(): rep['@'+k+'@']=str(v)
     for k,v in rep.items(): page=page.replace(k,v)
     page=page.replace('@GL@',gl)
