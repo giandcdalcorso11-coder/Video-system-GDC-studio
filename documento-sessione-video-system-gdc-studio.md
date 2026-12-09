@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 66
-**Ultimo aggiornamento:** 2026-12-06 23:10
+**Versione:** 81
+**Ultimo aggiornamento:** 2026-12-09 18:15
 
 ## Vision
 
@@ -15,7 +15,7 @@ Direzione di prodotto (2026-11-15): oltre allo strumento personale, l'idea è po
 
 Primi utenti terzi (2026-11-18): attività che offrono esperienze, a cui proporre il sistema come strumento per il lavoro sui social e come banco di prova reale: go-kart (camera POV al petto), escape room (camere panoramiche fisse della struttura), serate, bar, discoteche, eventi. Idea: personalizzazione in base all'attività (preset di qualità, orientamento, zoom, bilanciamento, torcia; in prospettiva logo e colori dell'attività).
 
-Content creator (2026-11-19): altro pubblico di riferimento, persone che girano contenuti e hanno bisogno di angolazioni diverse senza passare da un dispositivo all'altro per avviare e fermare le registrazioni (una regia sola comanda tutte le camere). Primo test interno previsto nello studio dell'autore, mentre progetta, stampa o assembla componenti. Il profilo (preset, impostazioni e personalizzazione salvati, da non rifare ogni volta) rientra nel piano Pro; il piano base resta "pronto all'uso", senza registrazione.
+Content creator (2026-11-19): altro pubblico di riferimento, persone che girano contenuti e hanno bisogno di angolazioni diverse senza passare da un dispositivo all'altro per avviare e fermare le registrazioni (una regia sola comanda tutte le camere). Primo test interno previsto nello studio dell'autore, mentre progetta, stampa o assembla componenti. Il profilo (preset, impostazioni e personalizzazione salvati, da non rifare ogni volta) è dell'account gratuito (cambiato il 2026-12-08: prima era nel piano Pro); le funzioni Pro (più camere, qualità alta, slow-mo e time-lapse, copia online) restano a parte; l'uso base resta "pronto all'uso", senza registrazione.
 
 ## Pipeline
 
@@ -213,6 +213,298 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-09 18:15] Sessione Pubblicità: strategia, piano editoriale, ricerca luoghi a Pescara e primi tre reel in motion graphics
+
+**Riepilogo:** Nella prima sessione Pubblicità sono stati definiti posizionamento e piano editoriale per il profilo Instagram @giandcdalcorso (credibilità di GDC Stuff prima di tutto, Ciak Stuff come primo prodotto "by"), una ricerca di luoghi a Pescara per la fase 1 e sono stati prodotti e approvati tre reel in motion graphics con musica ed effetti sintetici (hook con logo, a cosa serve, il QR che aggancia la camera).
+
+**Cosa è stato fatto:**
+- **Strategia** (`marketing/strategia/posizionamento-e-strategia.md`): fase 0 "si costruisce", pubblico (chi segue GDC Stuff, content creator, attività con esperienze), pilastri di contenuto, tono informale in prima persona da maker, regole di credibilità (solo ciò che esiste, "in costruzione", niente prezzi/concorrenti/numeri non confermati).
+- **Piano editoriale** (`marketing/calendario/piano-editoriale-fase-0.md`): 7 reel in ordine, ritmo libero; stile motion graphics dinamico (riferimento: video inviato da Gianluca), 120 BPM.
+- **Ricerca luoghi a Pescara** (`marketing/documenti/ricerca-luoghi-pescara.md`): go-kart (Moscufo DBM Race Track a Cappelle sul Tavo), escape room (Enigma, Escape Room Pescara a Montesilvano, myCityHunt), parco avventura di Caramanico Terme; contatti trovati solo per Majagreen (telefono da scheda italia.it), tutti da verificare. Partner da contattare solo con contatti diretti di Gianluca e solo quando l'app è provabile.
+- **Reel 01 "Sto costruendo una cosa:"** (20,3 s): barre del ciak come barra di caricamento con % (stallo al 99%), la bacchetta batte, rivelazione del logo Ciak Stuff, animazione del logo al contrario fino a GDC Stuff, "Un nuovo progetto by GDC Stuff", "Seguimi per vedere cosa sta nascendo".
+- **Reel 02 "A cosa serve"** (29 s): il problema (un REC per telefono, file ovunque), "E se bastasse un singolo tocco?", regia con tasto REC e dito che tocca, clip in una cartella "a tua scelta", cartella aperta con file "ordinati e nominati pronti da utilizzare", schermi ripresi dal mockup Home, finale con la transizione del logo da GDC Stuff a Ciak Stuff.
+- **Reel 03 "Il QR che aggancia la camera"** (23,5 s): niente app da installare, basta il browser, un QR per tutta la sessione, "fino a 8 camere", monogramma delle due barre che si rivela nel logo Ciak Stuff.
+- Audio sintetico originale (numpy, nessun diritto) con scatto di macchina fotografica, flash, ciak, pellicola che scorre, riser, battito cardiaco; i tre video approvati sono in `marketing/assets/video-finiti/`.
+
+**Decisioni prese:**
+- Contesto: come presentare il nome ancora non verificato. Decisione: il 2026-12-07 opzione B (reel senza il nome, "nuovo progetto by GDC Stuff"); il 2026-12-09 Gianluca ha deciso di mostrare il logo Ciak Stuff nei reel 01, 02 e 03 (solo nel logo, mai come "marchio" o "registrato"). Supera la decisione del 2026-12-07 (opzione B) per questi tre reel — motivo: scelta di Gianluca dopo aver visto il reel 01. Da rivedere se: la verifica EUIPO/UIBM/domini/social dà esito negativo.
+- Contesto: tono. Decisione: informale in prima persona ("sto costruendo…"). Alternative scartate: più tecnico, più ironico.
+- Contesto: obiettivo ora. Decisione: costruire la credibilità del marchio GDC Stuff; lista d'attesa e partner a Pescara solo dopo, quando l'app sarà provabile. Alternative scartate: lancio ufficiale (prematuro), frequenza fissa di pubblicazione (ritmo libero).
+- Contesto: come produrre i video. Decisione: ricreazione in HTML delle animazioni del mockup (i file `.dc.html` della sessione Grafica richiedono un runtime, `support.js`, non presente nel repository), renderizzate in MP4 con Playwright e ffmpeg, più audio sintetico. Alternative scartate: registrare lo schermo dei mockup (non apribili qui).
+- Contesto: "fino a 8 camere" nel reel 03. Decisione di Gianluca: inserirlo. Da confermare con la sessione Sistema: nei documenti non c'è un limite fissato a 8, il piano gratuito avrà dispositivi limitati e le prove su dispositivi veri arrivano a 4.
+- Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
+
+**Limiti noti e da verificare:**
+- I video non sono stati riguardati scorrendoli e l'audio non è stato ascoltato dalla sessione (controlli su fotogrammi a campione, spettrogrammi e livelli): va giudicato da Gianluca.
+- Il logo Ciak Stuff usato è la prova animata della sessione Grafica (CIAK in Jost), non il disegno definitivo: se cambia, i video vanno rigenerati dalle sorgenti (`marketing/reel/sorgenti-motion/`).
+- Le schermate nei reel sono ricreazioni del mockup, non l'app; "file ordinati e nominati" (nomi tipo Camera1_clip01) e il REC contemporaneo con un tocco sono presentati come concept: da confermare con la sessione Sistema prima di pubblicare.
+- Android: nei copioni era "ancora da provare", ma la voce del 2026-12-09 12:30 registra prove riuscite su telefono e tablet Android (comandi, REC, salvataggio, anteprime). Si può nominare Android nei prossimi reel, ricordando che il trasferimento dei file è lento sul relay (r59/r60).
+- Dati dei luoghi a Pescara presi da aggregatori web, anche datati.
+- Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 80 del ramo `claude/grafica-mockup` (che include le voci della sessione Sistema fino al 2026-12-09 12:30), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta.
+
+**File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
+
+**Impatto su Vision/Pipeline:** nessuna modifica a Vision né a Pipeline.
+
+---
+
+### [2026-12-09 12:30] Chiusura delle prove con tablet e Android; unione con la sessione Grafica
+
+**Riepilogo:** L'utente ha finito il tempo a disposizione con il tablet Android e il telefono Android; il bilancio delle prove su dispositivi veri è registrato, la r61 non è stata provata (nessun log dopo la r60) e le prove 8 e 9 restano da fare.
+
+**Cosa è stato fatto:** unito il ramo `claude/grafica-mockup` (voce Grafica del 2026-12-08 13:30 e pagine 2 e 21 dei mockup: codice invito, Dashboard del titolare) al ramo `claude/friendly-feynman-0cmnp3`; il documento di sessione unisce le due storie (Grafica ha il proprio contatore, 73; Pubblicità è alla 66 e non ha novità). Controllati i log: l'ultimo dato è del 2026-12-08 21:58 (r60).
+
+**Bilancio delle prove su dispositivi veri (r57-r60):**
+- Verificato: comandi, REC e salvataggio sul dispositivo su iPad, iPhone, telefono Android e tablet Android; anteprime dal vivo con il relay Cloudflare (anche su rete d'hotel con isolamento); rotazione, schermo spento, riapertura, foto, time-lapse, fine sessione, spazio e batteria (prove 1-7).
+- Corretto ma non verificato: scatto perpetuo che si ferma allo scadere del tempo; messaggio per schermo spento su iPhone e nuovo tentativo del blocco schermo (r61).
+- Limiti noti: trasferimento clip molto lento su rete scarsa (0,03-0,26 Mbps; si risolve con il cloud); iPhone ferma la camera con lo schermo spento (limite di iOS).
+- Da fare: prova 8 (REC lungo 15-20 minuti con tutte le camere), prova 9 (sincronizzazione battendo le mani), ripetizione dello scatto perpetuo con r61, controllo di "wake lock schermo: attivo" sull'iPhone. Il tablet e l'Android non sono più disponibili a breve: le prove future useranno iPad e iPhone.
+
+**Altri punti aperti:** da confermare all'utente la durata di conservazione dei log per l'assistenza; spostamento di `gdc-turn` e del suo segreto nel Supabase dedicato; verificare quale ramo serve GitHub Pages; aggiornare `piano-test-interno.md` (fermo a r41).
+
+**File consegnati/modificati:** documento di sessione (unito), `design/` (da Grafica, unito).
+
+---
+
+### [2026-12-09 01:30] Prove 1-7 su dispositivi veri (r60) e correzioni r61
+
+**Riepilogo:** L'utente ha fatto le prove 1-7 (rotazione, schermo spento, riapertura, foto, time-lapse, fine sessione, spazio/batteria: spazio e batteria corrispondono); trovato che lo scatto perpetuo non si ferma allo scadere del tempo, e che su iPhone lo schermo spento ferma la camera.
+
+**Cosa è stato fatto:**
+
+**Bug: lo scatto perpetuo non si spegne quando finisce il tempo**
+
+**Sintomo:** serie "una foto ogni 20 s, per 1 min" avviata alle 21:54:51; ancora attiva (e mostrata attiva nella regia) a 71 s, fermata a mano alle 21:56:02 con 4 foto.
+**Causa (dal codice e dal log):** il controllo della durata stava dentro lo scatto successivo: dopo la foto a 60 s il prossimo giro era a 80 s, quindi la serie finiva fino a un'intera cadenza dopo il tempo (con cadenza 60 s fino a un minuto in ritardo).
+**Fix applicato (r61, non verificato su dispositivo):** la fine è ora programmata allo scadere del tempo (`serieNext` in `camera/09a-foto.js`); la foto prevista proprio allo scadere viene ancora scattata.
+
+**Limite noto: iPhone con schermo spento o Safari in secondo piano ferma la camera**
+**Sintomo/log:** alle 21:53:01 pagina nascosta durante il REC, traccia video "muta"; alle 21:53:30 la regia segnalava "La registrazione si è bloccata (nessun dato da 10 s): fermata" e la camera riprendeva in un nuovo file al ritorno (quindi un buco nel girato e due file). Il blocco dello schermo veniva rifiutato dall'iPhone (`NotAllowedError`) all'apertura.
+**Fix applicato (r61):** messaggio più chiaro quando la causa è lo schermo spento/secondo piano ("iPhone e iPad fermano la camera: tieni lo schermo acceso e Safari aperto"); nuovo tentativo di blocco dello schermo al primo tocco dell'utente. Non risolvibile del tutto: è un limite di iOS.
+
+**Altri dati:** time-lapse e foto singole funzionano (foto da 0,2-0,47 MB); le foto della serie e il time-lapse manuale sono stati scattati da regia; sessione e cambi di modo regolari.
+
+**File consegnati/modificati:** `docs/camera/09a-foto.js`, `docs/camera/02-registro.js`, `docs/camera/07-fotocamera.js`, `docs/camera/08-registrazione.js`, `docs/camera.html`, `docs/dashboard.html` (r61), documento di sessione. Le prove automatiche non sono state rieseguite (browser non disponibile); controllata la sintassi.
+
+---
+
+### [2026-12-09 00:40] r60: avviso "rete lenta" sui trasferimenti; decisioni su anteprime e parallelo
+
+**Riepilogo:** Aggiunto nella regia l'avviso di rete lenta sui trasferimenti di file (tempo stimato e consiglio di rimandare); il trasferimento in parallelo viene rimandato al cloud.
+
+**Cosa è stato fatto:** `dashboard/07-trasferimento.js`: durante un trasferimento, dopo 15 s, se mancano più di 10 minuti (o più di 5 passando dal relay) compare "⚠ rete lenta (passa da un relay) (N Mbps): meglio rimandare, le clip restano al sicuro sul telefono"; le stime oltre un'ora sono in ore. Controllata solo la sintassi (prove automatiche non eseguibili qui).
+
+**Decisioni prese:** l'utente ha già tolto la spunta che teneva accese le anteprime durante i trasferimenti; il trasferimento in parallelo (più connessioni) non si fa ora e arriverà con la copia online (cloud). Da rivedere se: dopo il cloud i file diretti su rete locale restano lenti.
+
+**File consegnati/modificati:** `docs/dashboard/07-trasferimento.js`, `docs/camera.html`, `docs/dashboard.html` (r60), documento di sessione.
+
+---
+
+### [2026-12-09 00:10] Secondo test (r59, relay Cloudflare): anteprime ok, trasferimento file molto lento
+
+**Riepilogo:** Con il relay le anteprime delle tre camere arrivano (360p/640p, 15 fps, 0,2-1 Mbps), ma i trasferimenti di clip vanno a 0,03-0,26 Mbps e si bloccano ogni ~25 s; la causa più probabile è la rete dell'hotel (ritardo ~450 ms e perdita di pacchetti) combinata con il canale dati affidabile.
+
+**Cosa è stato fatto:**
+
+**Bug/limite: trasferimento file lentissimo via relay**
+
+**Sintomo:** clip da 27 MB: 0,05-0,26 Mbps, ferma per 14-25 s, "nessuna risposta per 25 secondi", ripresa dal byte successivo (CRC ok) ma sempre con lo stesso andamento; 6+ tentativi; nessun file arrivato intero.
+**Causa (probabile, non accertata):** percorso passa dal relay (`relay/prflx`, `relay/relay`), ritardo di andata e ritorno 420-530 ms, pacchetti persi nelle anteprime (centinaia). Un canale dati affidabile (SCTP) con ritardo alto e perdita scende a ~0,1-0,2 Mbps (stima di Mathis: ~150 kbps con 2% di perdita), valore coerente con le misure; il video in tempo reale regge meglio. Fermare le anteprime ha migliorato poco (0,06 → 0,23 Mbps). Rete dichiarata dall'Android: wifi, ~1,5 Mbps, 150 ms.
+**Fix applicato:** nessuno ancora. Il relay funziona (percorsi `relay/*` presenti); gli errori ICE 701 su alcune porte TURN sono secondari.
+
+**Decisioni prese (da confermare):** (1) con un percorso lento il trasferimento di file via relay non è adatto: mostrare un avviso con stima del tempo e proporre di rimandare (le clip restano sui telefoni) o di usare la copia online (R2); (2) fermare le anteprime durante i trasferimenti; (3) valutare più connessioni in parallelo per i file su reti con perdita. Da rivedere dopo una prova su rete normale.
+
+**File consegnati/modificati:** documento di sessione (nessun cambio di codice in questa voce).
+
+---
+
+### [2026-12-08 23:30] Relay TURN Cloudflare collegato (r59), in attesa del segreto
+
+**Riepilogo:** L'utente ha creato l'app TURN su Cloudflare (piano gratuito, id chiave `a3ab6db8…`); ho messo online la funzione `gdc-turn` che emette credenziali a scadenza (6 h) e le pagine r59 le richiedono all'avvio; manca solo che l'utente inserisca il token come segreto `TURN_API_TOKEN`.
+
+**Cosa è stato fatto:** funzione Edge `gdc-turn` creata nel progetto GDC-project 2 (`mjcnvpwjvwrucwjptgiu`, versione 1, richiede la chiave pubblica del progetto, risponde solo all'origine github.io); `rt.js` richiede le credenziali (`loadTurn`) e le passa a camera, anteprima e trasferimento file tramite `GDC_TURN`; log "server di appoggio (TURN): N indirizzi" oppure l'errore.
+
+**Decisioni prese:** il token API non passa dalla chat né dalle pagine: sta solo come segreto della funzione. Da ricordare per il passaggio al Supabase dedicato: spostare anche la funzione `gdc-turn` (e il suo segreto) e togliere quella dal progetto condiviso con l'altra app (le altre funzioni del progetto non sono di questo lavoro: non toccarle). Limite noto: le credenziali si rinnovano solo alla riconnessione (valgono 6 h).
+
+**File consegnati/modificati:** `docs/rt.js`, `docs/camera.html`, `docs/dashboard.html` (r59), funzione `gdc-turn`, documento di sessione.
+
+---
+
+### [2026-12-08 22:45] Requisito: server di appoggio (TURN/relay) da prevedere fin dall'inizio
+
+**Riepilogo:** Il test in hotel (Brasile) ha mostrato che su Wi-Fi con isolamento dei dispositivi la connessione diretta non si apre; l'utente non può usare né hotspot né relay per ora, quindi il relay viene messo in conto come requisito del prodotto, con costi noti.
+
+**Cosa è stato fatto:** letti i prezzi ufficiali il 2026-12-08: Cloudflare Realtime TURN = 1.000 GB gratis al mese (condivisi con SFU), poi 0,05 $/GB (STUN di Cloudflare gratuito e illimitato); Metered = 50 GB/mese gratis secondo il blog ma non confermato dalla pagina prezzi (Open Relay 20 GB/mese). Stime: anteprima mini ~0,5 Mbps a camera (~1 GB/ora con 4 camere); clip 1080p a 20 Mbps ~1,5 GB ogni 10 minuti per camera. Il relay è usato solo quando il percorso diretto non c'è. L'utente sta creando l'account Cloudflare.
+
+**Decisioni prese:**
+- Contesto: reti d'hotel, eventi e sedi con Wi-Fi isolato sono casi comuni per i clienti.
+- Decisione: usare Cloudflare Realtime TURN come relay; le credenziali a scadenza breve verranno emesse da una funzione sul server (non scritte nelle pagine); nei test, credenziali temporanee. Il costo del relay va incluso nei piani e nei limiti di Pro (vedi `docs/COSTI-E-PRICING.md`).
+- Idea da valutare: le clip possono restare sulle camere e passare alla regia più tardi su una rete senza isolamento; il relay serve soprattutto per l'anteprima dal vivo.
+- Alternative scartate: nessuna per ora (hotspot e relay non erano disponibili all'utente nel test).
+- Nota: Cloudflare compare già in `docs/COSTI-E-PRICING.md` come R2 (spazio a consumo per la copia online), un servizio diverso dal TURN; il futuro account può servire a entrambi.
+- Da rivedere se: il consumo reale del relay supera i 1.000 GB al mese o cambia il listino.
+
+**Impatto:** estende la voce v73 (primo test su dispositivi). Prossimo passo: con le chiavi Cloudflare, configurare il TURN nell'r58 (`window.GDC_TURN`) e ripetere il test da una rete con isolamento.
+
+**File consegnati/modificati:** documento di sessione.
+
+---
+
+### [2026-12-08 22:15] Primo test su dispositivi veri (r57): la connessione diretta tra regia e camere non si stabilisce
+
+**Riepilogo:** Nel primo test (iPad regia + iPhone 15 Plus iOS 18.7 + Android 10 telefono + tablet Android, Chrome 158 sugli Android) comandi, REC e salvataggio sul dispositivo funzionano, ma ogni connessione WebRTC diretta camera ↔ regia fallisce, quindi niente anteprima dal vivo e niente trasferimento di clip e foto.
+
+**Cosa è stato fatto:**
+
+**Bug: anteprime non visibili e clip/foto non trasferite**
+
+**Sintomo:** nella regia le anteprime sono nere; il trasferimento parte ("connecting") e dopo ~15 s va in errore ("connessione failed"), con 6 tentativi.
+**Causa (probabile, non ancora accertata):** dai log di tutte e tre le camere la segnalazione via Supabase funziona (offerta, risposta e candidati ICE arrivano), poi lo stato ICE passa da "checking" a "failed" in 15 s, sia per l'anteprima sia per i file: il percorso diretto tra i dispositivi non si apre. Nelle pagine c'è solo un server STUN pubblico e nessun TURN (relay), quindi se i dispositivi non si vedono direttamente (isolamento dei client sul Wi-Fi, rete ospite, un dispositivo sui dati mobili, mDNS bloccato) non c'è alternativa. I log non dicevano il tipo di candidati, quindi la causa esatta non è distinguibile.
+**Fix applicato:** r58: aggiunta diagnosi nei log (tipo di candidati locali e remoti, errori dei server STUN/TURN, coppie provate) e predisposto l'uso di un server TURN tramite `window.GDC_TURN`. Il TURN vero non è ancora configurato (serve un servizio con chiavi).
+
+**Dati utili dai log:** i file non sono andati persi: i REC risultano chiusi senza errori sul telefono ("errori 0") e l'opzione "elimina dopo il trasferimento" non ha cancellato nulla perché la verifica non è mai partita. Rete dichiarata dal telefono Android: wifi, effettiva 4g, ~1,6 Mbps. Wake lock rifiutato sull'iPhone (NotAllowedError). Avviso "play(): AbortError" nell'anteprima della regia alla ricostruzione delle schede.
+
+**Decisioni prese (da confermare):** aggiungere un servizio TURN (relay) come ultima strada per anteprima e file, con credenziali a scadenza breve emesse dal server (non scritte nelle pagine) quando ci sarà il Supabase dedicato; per i test usare credenziali temporanee. I file grandi passano dal relay solo se non c'è altra strada.
+
+**File consegnati/modificati:** `docs/rt.js`, `docs/xfer.js`, `docs/camera/13-anteprima.js`, `docs/dashboard/05-trasporto.js`, `docs/camera.html`, `docs/dashboard.html` (r58), documento di sessione. Le prove automatiche non sono state rieseguite (browser di prova non disponibile qui); controllata solo la sintassi.
+
+---
+
+### [2026-12-08 14:00] Requisito: registro tecnico delle sessioni di tutti, anche senza account
+
+**Riepilogo:** Per l'assistenza clienti il registro tecnico (log e stato delle sessioni) va salvato per tutti gli utenti, compresi quelli senza account (anonimi, codici invito, tester), non solo per chi si è registrato.
+
+**Decisioni prese (da dettagliare alla costruzione):**
+- Ogni sessione ha un identificativo proprio e salva solo dati tecnici: dispositivi, versioni, errori, eventi di connessione, esiti dei trasferimenti. Mai video, foto o file.
+- Funziona anche per utenti anonimi e per chi entra con codice invito: l'identificativo di sessione è il filo conduttore, l'account è un'informazione in più quando c'è.
+- Il cliente può dare all'assistenza il codice della sessione (o il link) e la Dashboard Avanzata (pagina 21) la ritrova; da stabilire come si identifica chi non ha account (codice sessione mostrato nell'app, in Impostazioni e nella schermata di errore).
+- Conservazione limitata nel tempo (oggi i log di sviluppo sono cancellati dopo 7 giorni; per l'assistenza serve decidere un periodo più lungo ma definito) e dichiarata nella privacy; il consenso/informativa va nella pagina 18 anche per chi non si registra.
+- Da rivedere se: la privacy o il volume di dati impongono di raccogliere meno.
+
+**Impatto:** estende il requisito della Dashboard Base/Avanzata (v67); dipende da Supabase dedicato, privacy (pagina 18) e Dashboard (pagina 21).
+
+**File consegnati/modificati:** documento di sessione.
+
+---
+
+### [2026-12-08 13:30] Sessione Grafica: logo animato, Home con apertura, Accesso con codice invito, Dashboard del titolare con permessi
+
+**Riepilogo:** In due giorni di lavoro grafico: marchio e animazione del logo (GDC Stuff → Ciak Stuff, caricamenti a lineette, angoli lievi), Home rifatta con apertura dal logo, pagina Accesso con campo codice invito e tendina Pro, nuova Dashboard del titolare con creazione dei codici e permessi a interruttori; profili e preset passano all'account gratuito.
+
+**Cosa è stato fatto:**
+- **Schermi dei dispositivi nella Home:** sostituiti gli omini con tre disegni (Orizzonte, Ciak, Mirino), uno per camera, e il riquadro della regia mostra lo stesso disegno della camera collegata.
+- **Logo (cartella `design/mockup/00-logo/`):** animazione da GDC Stuff (il file vero `gdc master.svg` del repo GDC-CNC-2D) a Ciak Stuff: GDC sparisce, le lineette salgono sopra STUFF e si allungano mentre STUFF si ingrandisce, la barra alta si alza con perno a sinistra, batte e CIAK si rivela con un lampo. Tinte unite, monogramma delle due lineette, due caricamenti (Si allungano e battono; Barra di caricamento a percentuale), angoli lievemente smussati su tutto. CIAK è ancora in Jost 700, solo per prova.
+- **Home (pagina 1):** apertura che parte dal logo e si apre in header e pannello Come funziona; pallino unico per il tema (Auto/Chiaro/Scuro); pulsanti Regia e Camera trasparenti, resta il riquadro in vetro; claim e titolo più grandi; tolti i due pulsanti sotto l'animazione.
+- **Bug: GDC e barre sovrapposti all'avvio dell'apertura.** Sintomo: nei primi secondi le barre larghe comparivano sopra GDC. Causa: la modalità di riempimento `both` applicava il primo fotogramma durante il ritardo dell'animazione. Fix applicato: passati a `forwards` e stato iniziale uguale a GDC Stuff; verificato nei fotogrammi.
+- **Accesso e registrazione (pagina 2):** link magico, email e password, Google, Apple; riquadro "Con o senza account" con tendina delle funzioni Pro; campo "Hai un codice invito?" con sei stati (vuoto, valido, non valido, scaduto, già usato, troppi tentativi).
+- **Dashboard riservata (pagina 21):** Base (iscritti, sessioni al giorno, camere per sessione, minuti registrati, errori principali) e Avanzata (ricerca utente o sessione, cronologia di eventi ed errori, browser e versione, stato di collegamenti e trasferimenti); sezione Codici invito con creazione (per chi, durata, scadenza, usi massimi) e permessi con profili Prova/Standard/Completo/Personalizzato e interruttori; elenco dei codici con revoca. Dati di esempio.
+- Artifact diviso in pagine (ordine attuale dal 2026-12-08 sera): 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione.
+- **Aggiornamenti successivi della stessa sessione (2026-12-08):**
+  - **Accesso:** "Cosa ottieni" in due gruppi: *Gratis* (senza account; con account: preset salvati e storico delle sessioni) e *Funzioni Pro* con il solo simbolo della moneta; Pro mensile (9–12 €/mese, serve un account) e Pass a ore (pagamento singolo da 4,99 €, il primo gratis, anche senza account, acquistabile in ogni momento); tendina "Cosa include Pro". Tolti "nessun cloud" e "non costa nulla". "Inserisci la tua password" al posto di "Preferisco…". iPad con modulo e riquadro affiancati. Modifiche a mano di Gianluca (consenso per l'assistenza clienti; funzioni Pro: più di 4 camere, qualità fino a 4K, slow-mo/time-lapse/scatto perpetuo, cloud 7 giorni) portate su tutte le schede.
+  - **Logo come pulsante indietro:** nelle pagine interne il logo ruota appena, le lineette si aprono in una freccia che punta indietro e la scritta si dissolve (`design/mockup/02-accesso/sorgenti/backbtn.py`, usato in Accesso e Dashboard).
+  - **Home:** logo più veloce (5 s); apertura con barre sincronizzate alla pagina.
+  - **Promemoria cloud:** le scritte "in arrivo" del cloud (Home, Accesso, Dashboard) hanno l'attributo `data-soon="cloud"`; promemoria in `design/PAGINE.md` per toglierle quando si fa la pagina 17.
+  - **Requisito v72 (registro tecnico per tutti):** annotato in `design/PAGINE.md` (pagine 15, 18, 19, 21); nei mockup non ancora applicato, in attesa di conferma diretta di Gianluca.
+- **Aggiornamenti del 2026-12-09 (stessa sessione Grafica):**
+  - **Dashboard:** tolti i permessi "Dirigere come regia" e "Collegare camere" (il flusso base è sempre incluso) e "Salvare profili e preset" (già nell'account gratuito); testi dell'utente portati su tutte le schede (Numero camere, Slow-mo, time-lapse e scatto perpetuo). Avanzata: esempi di ricerca per email e per **codice sessione** (utente senza account, "registro tecnico conservato per il periodo stabilito": periodo non deciso).
+  - **Pagina 3 "Scelta ruolo" assorbita dalla Home** (il ruolo si sceglie toccando i dispositivi). Nell'intestazione della Home: pulsante "Accedi" oppure, con account, il nome con il pannello **"Il tuo spazio"**: ultime sessioni (storico) e preset.
+  - **Editor dei preset** nel pannello: nome, tipo di attività, testi (nome del locale, come si chiamano le camere), colore, modo di partenza, qualità, camere previste, dove restano i file, permesso REC dal telefono, vista di partenza; duplica ed elimina; massimo sei. Time-lapse, qualità alta e più di 4 camere sono Pro: il preset si salva, ma quelle voci restano bloccate senza pass a ore o Pro mensile.
+  - **Pagina 4 "Entra con codice"** (6 schede): QR o codice a 8 caratteri (come 7F3K-92QD, senza O e I); **via veloce "Entra subito"** con un tocco (nome automatico "Camera N", cambiabile dopo); nome della camera facoltativo; attesa della regia (accettata o rifiutata); esiti: non trovato, conclusa, al completo, troppi tentativi. Il codice a 8 caratteri e la scadenza delle sessioni non esistono ancora nell'app.
+  - Canvas dell'artifact: pagine 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione, 5 Entra con codice.
+
+**Decisioni prese:**
+- Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
+- Decisione: il pass dei codici invito parte dal primo uso (confermato da Gianluca); i codici hanno permessi a interruttori scelti dal titolare alla creazione.
+- Decisione: tema con un solo pallino (Auto/Chiaro/Scuro); apertura dell'app dal logo; caricamento a lineette come barra di avanzamento dei trasferimenti.
+- Alternative scartate: selettore a segmenti per il tema; pulsanti pieni Regia e Camera; filtro SVG per smussare gli angoli (seghettato a bassa risoluzione).
+- Decisione (Gianluca, 2026-12-08): le funzioni Pro si usano senza account solo con il **pass a ore** (pagamento singolo, acquistabile in ogni momento); il **Pro mensile** richiede l'account. Account gratuito = preset salvati e storico delle sessioni.
+- Decisione: la Dashboard del titolare è la pagina 2 dell'artifact, con creazione dei codici invito e permessi a interruttori scelti alla creazione.
+- Decisione (Gianluca, 2026-12-09): il ruolo si sceglie solo dalla Home (pagina 3 tolta); lo storico delle sessioni e i preset stanno nel pannello "Il tuo spazio" dell'intestazione; i preset possono cambiare anche i testi; le voci Pro di un preset si salvano ma restano bloccate senza Pro.
+- Decisione (Gianluca, 2026-12-09): l'app deve restare semplice: per entrare in una sessione come camera basta un tocco ("Entra subito"); nome e personalizzazione sono facoltativi.
+- (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
+- Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
+
+**Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
+
+**File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, `design/mockup/02-accesso/sorgenti/backbtn.py`, questo documento.
+
+**Impatto su Vision/Pipeline:** Vision: profili e preset non più nel piano Pro (paragrafo Content creator). Pipeline invariata.
+
+---
+
+### [2026-12-08 01:20] Confermato: il pass a ore parte dal primo uso
+
+**Riepilogo:** L'utente ha confermato il disegno dei codici di accesso a tempo con durata contata dal primo riscatto.
+
+**Cosa è stato fatto:** registrata la conferma; il disegno della voce 2026-12-08 01:10 (v69) passa da "proposto" a **deciso** per la durata (dal primo uso, non finestra fissa). Avvisata la sessione Grafica di procedere con pagina 2 e pagina 21.
+
+**Decisioni prese:** Decisione: durata del pass dal primo riscatto. Alternativa scartata: finestra fissa a orario. Da rivedere se: servono eventi con orario preciso per molti tester insieme.
+
+**File consegnati/modificati:** documento di sessione.
+
+---
+
+### [2026-12-08 01:10] Requisito: codici di accesso a tempo (pass ad ore) nella pagina di login
+
+**Riepilogo:** Registrato il requisito di poter inserire nella pagina di login un codice che dà un pass a ore (primi test di terzi), con il disegno proposto; nulla di costruito perché la pagina di login e il Supabase dedicato non esistono ancora.
+
+**Cosa è stato fatto:** verificato che nell'app attuale non c'è alcun login (solo `auth.js` = chiave di firma della regia); il login è la pagina 2 dei mockup (sessione Grafica). Definito il disegno qui sotto.
+
+**Decisioni prese (proposte, da confermare all'utente):**
+- Campo "Hai un codice invito?" nella pagina 2, distinto dal codice di sessione a 8 caratteri della pagina 4 (prefisso o lunghezza diversi, es. `GDC-XXXX-XXXX`, senza caratteri ambigui 0/O/1/I).
+- Tabella `access_codes` (codice salvato come hash, etichetta "per chi", durata in ore, scadenza entro cui va riscattato, usi massimi, revocato sì/no) e tabella `passes` (utente, inizio, fine). Il riscatto passa da una funzione sul server (non dal browser), con limite ai tentativi contro chi prova codici a caso.
+- Il pass parte dal primo riscatto e dura le ore del codice. Allo scadere non si possono creare nuove sessioni; una sessione già avviata finisce alla sua scadenza (4/12/24 h). Il riscatto crea un utente anonimo Supabase, trasformabile in account vero senza perdere nulla.
+- Creazione, elenco usi e revoca dei codici nella Dashboard riservata (pagina 21), solo per il titolare.
+- Alternativa scartata: codici fissi scritti nell'app, perché visibili a chiunque apra la pagina.
+- Da rivedere se: si decide di far registrare sempre un'email anche ai tester.
+
+**Dipendenze:** Supabase dedicato, dominio, pagina 2 (Grafica), Dashboard (pagina 21). Ordine di costruzione: dopo "Pagine 1, 3, 4 e privacy" e insieme all'accesso e account.
+
+**File consegnati/modificati:** documento di sessione, `design/PAGINE.md`.
+
+---
+
+### [2026-12-07 16:40] Piano di prova sui dispositivi veri (iPad regia, iPhone + 2 Android) e conferma della divisione in sessioni
+
+**Riepilogo:** Preparato il piano di una prova unica con iPad come regia e tre camere (iPhone, telefono Android, tablet Android) sulla versione r57, dato il link da sviluppatore, e confermato che la sessione Grafica ha recepito la pagina 21; la prova è in attesa dell'utente.
+
+**Cosa è stato fatto:**
+- Piano di prova in 9 passi, in ordine di importanza: (1) collegamento delle tre camere; (2) orientamento durante REC (novità r57), con il tablet Android in orizzontale; (3) REC/STOP con tre camere; (4) trasferimento verso l'iPad e "Salva" (tetto 1,5 GB in memoria, nessun file doppio `_2`); (5) time-lapse con trasferimento automatico; (6) foto e scatto perpetuo; (7) sveglia e uscita da Safari su iPhone (immagine nera, ricollegamento, scheda doppia); (8) chiusura sessione con una camera in REC e una spenta; (9) video lungo con rete debole. Per l'Android: batteria dal browser, controlli zoom/torcia sul tablet, differenze di anteprima e orientamento. Il vecchio `piano-test-interno.md` è fermo a r41 e non è stato aggiornato.
+- Link per l'iPad (regia): `https://giandcdalcorso11-coder.github.io/Video-system-GDC-studio/dashboard.html?dev=1`; le camere entrano dal QR di "+ Aggiungi camera".
+- **Problema aperto: ramo pubblicato.** Il ramo principale `main` contiene solo il commit iniziale e l'app (r57) è sul ramo `claude/friendly-feynman-0cmnp3`. Da qui non si raggiunge GitHub Pages, quindi non è verificato da quale ramo viene pubblicato; l'utente deve controllare in Avanzata che compaia "camera r57" e "dashboard r57". Se non è così, va corretta la sorgente di GitHub Pages (o unito il ramo in `main`) prima della prova.
+- Confermato dalla sessione Grafica: unito il ramo (v67), aggiunto in `design/PAGINE.md` il gruppo "F · Amministrazione" con la pagina 21 (stato da fare, priorità bassa).
+
+**Decisioni prese:**
+- Per le prove: una sola prova lunga, l'utente annota le stranezze e scrive "fatto" con il numero; i log (`?dev=1`) permettono di ricostruire il resto. Per leggere i log servono modelli e versioni di Chrome/Safari dei dispositivi (richiesti all'utente).
+
+**Ancora da fare:** eseguire la prova e leggere i log; verificare la sorgente di GitHub Pages; aggiornare il piano di test interno; decidere il collegamento cliente-sessioni per il servizio clienti (insieme alla pagina 18).
+
+**File consegnati/modificati:** `documento-sessione-video-system-gdc-studio.md`.
+
+---
+
+### [2026-12-07 16:33] Requisito: pannello Dashboard con statistiche, in versione Base e Avanzata (servizio clienti)
+
+**Riepilogo:** Deciso che la versione vera avrà una Dashboard riservata al titolare con le informazioni principali su profili e utilizzi, in due modalità (Base e Avanzata, quest'ultima anche come strumento di debug e di servizio clienti); da progettare dopo account e privacy.
+
+**Cosa è stato fatto:**
+- Chiarito che oggi non esiste nulla di simile: ci sono solo i log da sviluppatore (`?dev=1`), utili alla diagnosi ma senza vista d'insieme.
+- Chiarito che i video non passano dal server, quindi le statistiche d'uso devono essere inviate dall'app come eventi.
+- Indicata la sessione Sistema (questa) come quella in cui si costruisce l'app vera; la sessione Grafica fornisce i mockup in `design/`.
+
+**Decisioni prese:**
+- Contesto: serve capire come va l'app (iscritti e utilizzi) e poter assistere i clienti. Decisione: una Dashboard con le info principali, in due tipologie. **Base:** iscritti (totale, nuovi, ultimo accesso), sessioni al giorno, camere per sessione, minuti registrati, errori principali. **Avanzata:** strumento di debug e servizio clienti: ricerca di un utente o di una sessione, cronologia degli eventi e degli errori, browser e versione dell'app usati, stato dei collegamenti e dei trasferimenti, per capire cosa è successo a un cliente.
+- Dati raccolti: solo conteggi ed eventi tecnici, mai il contenuto dei video; dichiarati nella pagina 18 (privacy e consenso); l'accesso ai dati degli utenti da parte del titolare va limitato e tracciato.
+- Primi passi: usare il pannello di Supabase per l'elenco degli iscritti e una tabella di eventi; pagina riservata disegnata come nuova **pagina 21** nei mockup; per le visite alla home uno strumento esterno senza cookie (es. Plausible).
+- Alternative scartate: dipendere solo dagli strumenti esterni (non vedono gli utilizzi dentro l'app); registrare i contenuti dei video o dati personali nei conteggi.
+- Da rivedere se: il consenso e la privacy impongono di raccogliere meno dati, o il volume di eventi supera i limiti del piano di Supabase.
+
+**File consegnati/modificati:** `documento-sessione-video-system-gdc-studio.md`.
+
+**Impatto su Vision/Pipeline:** nessuna modifica a Vision; aggiunto un requisito per la versione vera (dopo account, privacy e Supabase dedicato).
+
+---
 
 ### [2026-12-06 23:10] Nome Ciak Stuff, Home in stile Liquid Glass con i colori del marchio, riordino del repository e divisione in tre sessioni
 
