@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=44100;DUR=25.0;N=int(SR*DUR)
+SR=44100;DUR=29.0;N=int(SR*DUR)
 rng=np.random.default_rng(7)
 mix=np.zeros(N)
 def tt(d):return np.arange(int(SR*d))/SR
@@ -116,14 +116,15 @@ for bar in range(4,8):
 for i,ta in enumerate((8.7,8.95,9.2,9.45)):add(whoosh(.3,.25),ta);
 for i,tl in enumerate((9.2,9.45,9.7,9.95)):add(ping(note(81+[0,4,7,12][i]),.3),tl)
 # 11.0 REC su tutte: scatti in sequenza + colpo
-add(beep(900,.2,.4),11.0);add(sub,11.0,.5);add(flash(.3),10.65)
-for i in range(4):add(shutter(.6),11.0+i*.08)
+add(whoosh(.5,.3),10.3);add(tick(.9),10.85);add(beep(900,.2,.4),10.85);add(sub,10.85,.55);add(flash(.3),10.5)
+for i in range(4):add(shutter(.6),10.88+i*.08)
 # 13.8-16.4 file: pellicola e atterraggi
 add(whoosh(.5,.35),13.7);add(film(2.2,.5),14.2)
 for i in range(4):
     add(shutter(.5),15.3+i*.3-.0);add(clapboard(.35),15.3+i*.3)
 # 16.4-18.4 DaVinci: pad che sale + arpeggio sospeso
-add(pad([note(m) for m in chords[0]],2.4,.18),16.3)
+add(whoosh(.5,.35),16.3);add(pad([note(m) for m in chords[0]],2.4,.18),16.3)
+for i in range(4):add(tick(.5),16.8+i*.18);add(ping(note(84),.12),16.8+i*.18)
 for k in range(6):add(pluck(note([69,72,76,81,76,72][k]),.5,.14),16.5+k*.33)
 add(riser(2.0,.28),16.6)
 # 18.6 motto: tre colpi + flash
@@ -135,11 +136,19 @@ full(19.6,21.0,.9)
 add(flash(.4),20.65);add(shutter(.9),21.0);add(clapboard(.6),21.0);add(sub,21.0,.7)
 add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),21.0,.3)
 add(whoosh(.5,.3),20.9)
+# trasformazione GDC -> Ciak 22.6-25.6: pellicola, sweep, colpo a 24.1
+add(film(3.0,.5),22.6);add(fft_f(noise(3.0),lo=300,hi=1500)*np.sin(np.pi*tt(3.0)/3.0)**2*.3,22.6)
+add(pad([note(m-12) for m in chords[1]],3.0,.16),22.6)
+for k in range(6):add(tick(.25),22.6+k*.5)
+add(shutter(.9),24.1);add(clapboard(.7),24.1);add(sub,24.1,.6);add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),24.1,.28)
+add(shutter(.6),25.6);add(whoosh(.5,.3),25.5)
 # outro
 add(pad([note(m) for m in chords[0]],4.0,.16),21.0)
-for k in range(8):add(pluck(note([69,72,76,72][k%4]),.5,.12),21.5+k*.5)
-add(bass(note(45),2.0,.3),21.0);add(bass(note(45),2.0,.25),23.0)
-add(tick(.3),22.8);add(tick(.3),23.2)
+add(pad([note(m) for m in chords[0]],3.6,.16),25.4)
+for k in range(5):add(pluck(note([69,72,76,72][k%4]),.5,.12),21.5+k*.5)
+for k in range(7):add(pluck(note([69,72,76,72][k%4]),.5,.12),25.6+k*.5)
+add(bass(note(45),2.0,.3),21.0);add(bass(note(45),2.0,.25),23.0);add(bass(note(45),2.0,.3),25.6)
+add(tick(.3),26.2);add(tick(.3),26.8)
 fo=np.ones(N);i=int((DUR-1.3)*SR);fo[i:]=np.linspace(1,0,N-i);mix*=fo
 mix=np.tanh(mix*1.1);mix/=np.max(np.abs(mix))/.89
 st=np.stack([mix,mix],1);d=int(.012*SR);st[d:,1]=mix[:-d]*.98

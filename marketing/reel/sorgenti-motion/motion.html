@@ -86,6 +86,7 @@ const lin=(t,a,b)=>cl((t-a)/(b-a));
 const lerp=(a,b,k)=>a+(b-a)*k;
 const oB=x=>{const c=1.9,k=x-1;return 1+(c+1)*k*k*k+c*k*k};
 const LOGO=`__LOGO__`;
+const CLOGO=`__CLOGO__`;const CLOGO2=CLOGO;
 const REEL=new URLSearchParams(location.search).get('reel')||'1';
 // glitch pulses
 let hits=[];let TT=0;
@@ -123,7 +124,6 @@ const tcs=s=>'00:'+String(Math.floor(Math.max(0,s))).padStart(2,'0');
 function logoEl(left,top,w,fill){const e=el('div','logo',LOGO,`left:${left}px;top:${top}px;width:${w}px`);e.querySelector('svg').style.color=fill||'#F5F0E8';return e}
 // ================= REEL 1 =================
 let R1={};
-const CLOGO=`__CLOGO__`;
 if(REEL==='1'){
  card(.4,2.0,[['Sto',{w:'costruendo',c:'hi'}],['una cosa:']],{y:370,size:64,step:.18});
  R1.ld=el('div','','<svg width="400" height="233" viewBox="0 30 120 70" style="overflow:visible"><rect id="bsr" x="14" y="70" width="92" height="14" rx="4" fill="#F5F0E8"/><rect id="skr" x="14" y="46" width="92" height="14" rx="4" fill="#8DB4E8"/></svg>','position:absolute;left:70px;top:300px;opacity:0');
@@ -141,36 +141,65 @@ function pctAt(t){const pts=[[1.8,0],[3.0,37],[3.9,37],[4.6,62],[5.3,62],[6.2,91
  for(let i=1;i<pts.length;i++){if(t<=pts[i][0]){const[a,b]=[pts[i-1],pts[i]];return lerp(a[1],b[1],ss(t,a[0],b[0]))}}return 100}
 // ================= REEL 2 =================
 let R2={};
-if(REEL==='2'){
- card(.3,2.5,[['Girare','con'],[{w:'più telefoni',c:'hi'},'?']],{y:380,size:62,step:.14});
- // scene A: 3 phones in row, 2.5-6
- R2.A=[0,1,2].map(i=>mkPhone(110,196,null));
- card(2.6,4.8,[['Un',{w:'REC',c:'rd'},'per'],['ogni telefono']],{y:150,size:48,step:.14});
- card(4.8,6.4,[['…e poi i file',],[{w:'sono ovunque.',c:'hi'}]],{y:150,size:44,step:.14});
- R2.scat=[0,1,2,3,4,5].map(i=>el('div','','','position:absolute;width:30px;height:38px;border-radius:6px;background:#2B5F9E;border:1px solid rgba(255,255,255,.5);opacity:0'));
- card(6.6,8.4,[['E se',],['bastasse',{w:'un tocco?',c:'hi'}]],{y:380,size:62,step:.16});
- // scene B hub
- R2.hub=el('div','glass','<div class="abs" style="left:10px;top:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px">'+[0,1,2,3].map(i=>'<div class="tile" style="border-radius:9px;background:#2B5F9E;opacity:0"></div>').join('')+'</div>','left:170px;top:430px;width:200px;height:140px');
- R2.hubl=el('div','pill','REGIA','left:225px;top:585px');
- R2.rec=el('div','pill','● REC','left:228px;top:416px;background:#C41E3A;opacity:0;font-size:14px');
- R2.cam=[[40,230],[410,230],[40,640],[410,640]].map(([x,y],i)=>mkPhone(92,164,'Camera '+(i+1)));
- R2.lines=el('div','','','left:0;top:0');R2.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');R2.svg.setAttribute('width',540);R2.svg.setAttribute('height',960);R2.svg.style.cssText='position:absolute;left:0;top:0';G.appendChild(R2.svg);
- R2.ln=[0,1,2,3].map(i=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke-width',2);l.setAttribute('stroke-linecap','round');R2.svg.appendChild(l);const ds=[0,1,2].map(()=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',4);R2.svg.appendChild(c);return c});return{l,ds}});
- card(8.6,11.0,[['Ogni telefono',],[{w:'è una camera.',c:'hi'}]],{y:130,size:44,step:.14});
- card(11.0,13.6,[[{w:'Una',c:'hi'},'regia.'],['Tutte le camere.']],{y:100,size:46,step:.16});
- R2.fold=el('div','','<svg width="200" height="150" viewBox="0 0 200 150"><path d="M10 30 h60 l14 16 h106 v88 a8 8 0 0 1 -8 8 h-164 a8 8 0 0 1 -8 -8z" fill="#C8A96E"/><path d="M10 54 h180 v80 a8 8 0 0 1 -8 8 h-164 a8 8 0 0 1 -8 -8z" fill="#E8C547"/></svg><div style="position:absolute;left:0;width:200px;top:68px;text-align:center;font-size:22px;font-weight:700;color:#1C1713">CLIP</div>','position:absolute;left:170px;top:440px;opacity:0');
- R2.files=[0,1,2,3].map(i=>el('div','','','position:absolute;width:34px;height:42px;border-radius:6px;background:#2B5F9E;border:1px solid rgba(255,255,255,.5);opacity:0'));
- card(13.8,16.4,[['Clip originali',],[{w:'in una cartella.',c:'hi'}]],{y:130,size:46,step:.14});
- card(16.4,18.4,[['Pronte per'],[{w:'DaVinci Resolve.',c:'hi'}]],{y:130,size:46,step:.16});
- card(18.6,20.6,[[{w:'Gira',c:'hi'}],['Dirigi'],[{w:'Consegna',c:'hi'}]],{y:330,size:92,step:.35});
- R2.dim=null;R2.logo=logoEl(70,330,400,'#F5F0E8');
- card(21.4,24.4,[['Un progetto by',{w:'GDC Stuff',c:'hi'}]],{y:650,size:38,step:.15});
- R2.cons=el('div','','<span class="rd">●</span>&nbsp; IN COSTRUZIONE','position:absolute;left:0;width:540px;text-align:center;top:735px;font-size:22px;letter-spacing:.2em;font-weight:600;opacity:0');
- R2.cta=el('div','','<span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:800px;font-size:24px;font-weight:600;opacity:0');
- hits=[.3,2.6,4.8,6.6,8.6,11.0,13.8,16.4,18.6,19.0,19.4,21.0];
+const PALN=[['#2B5F9E','#C8A96E','#4A7C59'],['#4A7C59','#E8C547','#8B7355'],['#8B7355','#C8A96E','#2B5F9E'],['#8B7355','#E8C547','#4A7C59']];
+const STYPE=['A','E','C','A'];
+const GRID='<g stroke="#fff" stroke-opacity=".28" stroke-width=".4"><path d="M33.3 0V178M66.6 0V178M0 59.3H100M0 118.6H100"/></g>';
+function sceneHTML(i){
+ const [b,q,a]=PALN[i],ty=STYPE[i];
+ if(ty==='A')return `<div class="scn" style="background:linear-gradient(180deg,${b},${q} 62%)"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice"><circle class="sri" cx="68" cy="78" r="14" fill="#fff" fill-opacity=".85"/><g class="sdr"><path d="M-6 130Q25 96 54 124T110 112V178H-6Z" fill="#000" fill-opacity=".22"/><path d="M-6 148Q30 118 64 142T110 134V178H-6Z" fill="#000" fill-opacity=".38"/></g>${GRID}</svg></div>`;
+ if(ty==='C')return `<div class="scn" style="background:linear-gradient(180deg,${b},color-mix(in srgb,${b} 35%,#000))"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice"><defs><pattern id="ckp${i}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="6" height="12" fill="#F5F0E8"/><rect x="6" width="6" height="12" fill="#1C1713"/></pattern></defs><g transform="translate(18 62)"><rect x="0" y="22" width="64" height="44" rx="4" fill="#1C1713"/><rect x="6" y="36" width="52" height="2" fill="#F5F0E8" fill-opacity=".5"/><rect x="6" y="44" width="36" height="2" fill="#F5F0E8" fill-opacity=".35"/><rect x="6" y="52" width="44" height="2" fill="#F5F0E8" fill-opacity=".35"/><g class="scl"><rect x="0" y="10" width="64" height="11" rx="2" fill="url(#ckp${i})"/></g></g></svg></div>`;
+ return `<div class="scn" style="background:linear-gradient(135deg,${b},${a})"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice"><rect width="100" height="178" fill="#000" fill-opacity=".28"/>${GRID}<g class="sdr"><path d="M20 89H80" stroke="#E8C547" stroke-width=".9"/><path d="M45 89h10" stroke="#E8C547" stroke-width="1.8"/></g><rect x="35" y="150" width="30" height="14" rx="7" fill="#fff" fill-opacity=".2"/><text x="50" y="159.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="#fff">1×</text><path d="M8 20V12H16M92 20V12H84M8 158V166H16M92 158V166H84" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></svg></div>`;
 }
+const QRSVG=(()=>{let s='';const n=9,c=8;for(let a=0;a<n;a++)for(let b=0;b<n;b++){const f=(a<3&&b<3)||(a<3&&b>5)||(a>5&&b<3);const r=((a*7+b*13)%5)<2;if(f||r)s+=`<rect x="${b*c}" y="${a*c}" width="${c-1}" height="${c-1}" rx="1" fill="#F5F0E8"/>`}return s})();
+function mkPhone(w,h,label,i,withQr){
+ const d=el('div','glass','',`width:${w}px;height:${h}px;border-radius:${w*.22}px;border:1.5px solid rgba(245,240,232,.3)`);
+ d.innerHTML=`<div class="abs scr" style="left:5px;top:5px;right:5px;bottom:5px;border-radius:${w*.17}px;overflow:hidden;background:#1C1713">${sceneHTML(i)}`
+  +(withQr?`<div class="qrl abs" style="inset:0;background:#1C1713;opacity:1"><svg class="qrs" viewBox="0 0 72 72" width="${w*.62}" height="${w*.62}" style="position:absolute;left:${w*.19-5}px;top:${h*.3}px">${QRSVG}</svg><i class="c1 abs"></i><i class="c2 abs"></i><i class="c3 abs"></i><i class="c4 abs"></i></div>`:'')
+  +`<div class="abs rec" style="left:7px;top:7px;display:flex;align-items:center;gap:4px;font-size:${Math.round(w*.11)}px;font-weight:700;color:#fff;opacity:0;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:5px"><i class="dot" style="width:7px;height:7px;border-radius:50%;background:#E04560;display:block"></i><span class="tcx">00:00</span></div></div>`
+  +(label?`<div class="pill" style="left:-4px;top:${h+8}px">${label}</div>`:'');
+ if(withQr){[['c1','left:'+(w*.14)+'px;top:'+(h*.26)+'px;border-width:2px 0 0 2px'],['c2','left:'+(w*.74-5)+'px;top:'+(h*.26)+'px;border-width:2px 2px 0 0'],['c3','left:'+(w*.14)+'px;top:'+(h*.26+w*.64)+'px;border-width:0 0 2px 2px'],['c4','left:'+(w*.74-5)+'px;top:'+(h*.26+w*.64)+'px;border-width:0 2px 2px 0']].forEach(([c,css])=>{const e=d.querySelector('.'+c);e.style.cssText+=`width:12px;height:12px;border:solid #fff;${css}`;});}
+ return d;
+}
+const ptc=s=>'00:'+String(Math.floor(Math.max(0,s))).padStart(2,'0');
+// -- scena problema
+card(.3,2.5,[['Girare','con'],[{w:'più telefoni',c:'hi'},'?']],{y:380,size:62,step:.14});
+R2.A=[0,1,2].map(i=>mkPhone(110,196,null,i,false));
+card(2.6,4.8,[['Un',{w:'REC',c:'rd'},'per'],['ogni telefono']],{y:150,size:48,step:.14});
+card(4.8,6.4,[['…e poi i file'],[{w:'sono ovunque.',c:'hi'}]],{y:150,size:44,step:.14});
+R2.scat=[0,1,2,3,4,5].map(i=>el('div','','','position:absolute;width:30px;height:38px;border-radius:6px;border:1px solid rgba(255,255,255,.5);opacity:0;background:linear-gradient(180deg,'+PALN[i%3][0]+','+PALN[i%3][1]+')'));
+card(6.6,8.4,[['E se','bastasse'],['un',{w:'singolo',c:'hi'}],[{w:'tocco?',c:'hi'}]],{y:300,size:62,step:.16});
+// -- scena regia + camere
+R2.hub=el('div','glass','','left:155px;top:400px;width:230px;height:200px;border-radius:24px');
+R2.hub.innerHTML='<div class="abs" style="left:10px;top:10px;right:10px;height:128px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px">'+[0,1,2,3].map(i=>`<div class="tile" style="position:relative;border-radius:8px;overflow:hidden;opacity:0">${sceneHTML(i)}<b class="tn" style="position:absolute;left:3px;top:3px;font:700 8px Jost,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:0 3px;border-radius:3px">Cam ${i+1}</b><i class="td" style="position:absolute;right:3px;top:4px;width:5px;height:5px;border-radius:50%;background:#E04560;opacity:0"></i></div>`).join('')+'</div>'
+ +'<div id="recb" class="abs" style="left:10px;top:150px;width:104px;height:34px;border-radius:99px;border:1.5px solid rgba(245,240,232,.45);background:rgba(245,240,232,.08);display:flex;align-items:center;justify-content:center;gap:7px;font:700 15px Jost,sans-serif;letter-spacing:.06em"><i id="recd" style="width:10px;height:10px;border-radius:50%;background:#E04560;display:block"></i>REC</div>'
+ +'<div id="hubtc" class="abs mono" style="right:12px;top:157px;font:600 15px Jost,sans-serif;opacity:.8">00:00</div>';
+R2.hubl=el('div','pill','REGIA','left:236px;top:615px');
+R2.cam=[0,1,2,3].map(i=>mkPhone(92,164,'Camera '+(i+1),i,true));
+R2.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');R2.svg.setAttribute('width',540);R2.svg.setAttribute('height',960);R2.svg.style.cssText='position:absolute;left:0;top:0';G.appendChild(R2.svg);
+R2.ln=[0,1,2,3].map(i=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke-width',2);l.setAttribute('stroke-linecap','round');R2.svg.appendChild(l);const ds=[0,1,2].map(()=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',4);R2.svg.appendChild(c);return c});return{l,ds}});
+R2.tapF=el('div','','','position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(245,240,232,.85);box-shadow:0 0 0 3px rgba(245,240,232,.3),0 6px 14px rgba(0,0,0,.5);opacity:0;z-index:20');
+R2.rip=el('div','','','position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #E04560;opacity:0;z-index:19');
+card(8.6,11.0,[['Ogni telefono'],[{w:'è una camera.',c:'hi'}]],{y:130,size:44,step:.14});
+card(11.0,13.6,[['Un',{w:'singolo',c:'hi'},'tocco'],['dalla regia:'],[{w:'REC su tutte',c:'rd'}]],{y:70,size:40,step:.14});
+// -- cartella
+R2.fold=el('div','','<svg width="250" height="190" viewBox="0 0 250 190"><defs><linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B08E58"/><stop offset="1" stop-color="#8B7355"/></linearGradient><linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D36B"/><stop offset="1" stop-color="#C8A96E"/></linearGradient></defs><ellipse cx="125" cy="176" rx="100" ry="9" fill="#000" opacity=".35"/><path d="M14 30 a10 10 0 0 1 10 -10 h66 a8 8 0 0 1 6 3 l12 14 h108 a10 10 0 0 1 10 10 v114 a10 10 0 0 1 -10 10 h-202 a10 10 0 0 1 -10 -10z" fill="url(#fb)"/><rect x="34" y="42" width="180" height="100" rx="5" fill="#F5F0E8" transform="rotate(-3 124 92)"/><rect x="42" y="38" width="176" height="100" rx="5" fill="#fff" opacity=".9" transform="rotate(2 130 88)"/><path d="M14 66 a10 10 0 0 1 10 -10 h202 a10 10 0 0 1 10 10 v96 a10 10 0 0 1 -10 10 h-202 a10 10 0 0 1 -10 -10z" fill="url(#ff)"/><path d="M24 57.5 h202" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/><rect x="20" y="62" width="210" height="4" rx="2" fill="#fff" opacity=".25"/></svg><div style="position:absolute;left:0;width:250px;top:100px;text-align:center;font:700 24px Jost,sans-serif;letter-spacing:.08em;color:#1C1713">CLIP</div>','position:absolute;left:145px;top:450px;opacity:0');
+R2.files=[0,1,2,3].map(i=>el('div','','<svg width="34" height="42" viewBox="0 0 34 42"><path d="M12 14 l12 7 -12 7z" fill="#fff" fill-opacity=".9"/></svg>','position:absolute;width:34px;height:42px;border-radius:6px;border:1px solid rgba(255,255,255,.6);opacity:0;display:grid;place-items:center;background:linear-gradient(180deg,'+PALN[i][0]+','+PALN[i][1]+')'));
+card(13.8,16.4,[['Clip originali'],['in una cartella'],[{w:'a tua scelta',c:'hi'}]],{y:100,size:44,step:.14});
+// -- cartella aperta
+const NAMES=['Camera1_clip01','Camera2_clip01','Camera3_clip01','Camera4_clip01'],DUR_=['00:42','00:42','00:41','00:42'];
+R2.win=el('div','glass','<div style="position:absolute;left:0;right:0;top:0;height:46px;border-bottom:1px solid rgba(245,240,232,.15);display:flex;align-items:center;gap:7px;padding:0 16px"><i style="width:10px;height:10px;border-radius:50%;background:#E04560"></i><i style="width:10px;height:10px;border-radius:50%;background:#E8C547"></i><i style="width:10px;height:10px;border-radius:50%;background:#4A7C59"></i><span style="margin-left:12px;font:600 16px Jost,sans-serif;opacity:.85">La tua cartella</span></div>'
+ +'<div style="position:absolute;left:18px;right:18px;top:58px;display:flex;font:600 12px Jost,sans-serif;letter-spacing:.12em;opacity:.55"><span style="flex:1">NOME</span><span>DURATA</span></div>'
+ +NAMES.map((n,i)=>`<div class="row" style="position:absolute;left:14px;right:14px;top:${86+i*78}px;height:68px;border-radius:14px;background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.12);display:flex;align-items:center;gap:14px;padding:0 12px;opacity:0"><div style="position:relative;width:38px;height:52px;border-radius:7px;overflow:hidden">${sceneHTML(i)}</div><span style="flex:1;font:600 20px Jost,sans-serif">${n}</span><span class="mono" style="font:500 17px Jost,sans-serif;opacity:.7">${DUR_[i]}</span><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#4A7C59"/><path d="M6 11.5l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>`).join(''),'left:50px;top:290px;width:440px;height:410px;border-radius:26px;opacity:0');
+card(16.4,18.5,[['File ordinati e nominati'],[{w:'pronti da utilizzare',c:'hi'}]],{y:100,size:40,step:.16});
+card(18.6,20.6,[[{w:'Gira',c:'hi'}],['Dirigi'],[{w:'Consegna',c:'hi'}]],{y:330,size:92,step:.35});
+R2.cl=el('div','',CLOGO2,'');R2.cl.id='cl';
+card(21.4,28.4,[['Un progetto by',{w:'GDC Stuff',c:'hi'}]],{y:650,size:38,step:.15});
+R2.cons=el('div','','<span class="rd">●</span>&nbsp; IN COSTRUZIONE','position:absolute;left:0;width:540px;text-align:center;top:735px;font-size:22px;letter-spacing:.2em;font-weight:600;opacity:0');
+R2.cta=el('div','','<span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:800px;font-size:24px;font-weight:600;opacity:0');
+hits=[.3,2.6,4.8,6.6,8.6,10.8,11.0,13.8,16.4,18.6,18.95,19.3,21.0,22.6,25.6];
+
 // ============ render
-window.DUR=REEL==='1'?20.3:25;
+window.DUR=REEL==='1'?20.3:29;
 window.render=function(t){
  TT=t;const g=gl();
  $('orb').style.opacity=.55+.25*Math.max(0,Math.sin(t*Math.PI*2*1.0))+g*.3;
@@ -205,48 +234,85 @@ window.render=function(t){
   R1.cta.style.opacity=ss(t,18.1,18.6);
  }
  if(REEL==='2'){
-  // scene A 2.5-6.6
+  // animazioni delle scene del mockup (sole, dune, ciak)
+  document.querySelectorAll('.sdr').forEach(e=>e.style.transform=`translateX(${Math.sin(t*.63)*4}px)`);
+  document.querySelectorAll('.sri').forEach(e=>e.style.transform=`translateY(${Math.sin(t*.78)*3}px)`);
+  const cp=(t%3.2)/3.2,crot=cp<.7?-14:cp<.78?-14*(1-(cp-.7)/.08):0;
+  document.querySelectorAll('.scl').forEach(e=>{e.style.transformOrigin='18px 72px';e.style.transform=`rotate(${crot}deg)`});
+  // ---- scena A: tre telefoni (2.5-6.6)
   const aOn=ss(t,2.4,2.8)*(1-ss(t,6.4,6.7));
   R2.A.forEach((d,i)=>{const x=[50,215,380][i];const k=oB(lin(t,2.5+i*.12,2.9+i*.12));
    d.style.left=x+'px';d.style.top=(360+(1-k)*60)+'px';d.style.opacity=aOn;
    const rt=3.0+i*.6;const recv=t>rt&&t<6.4?1:0;
    d.querySelector('.rec').style.opacity=recv;d.querySelector('.dot').style.opacity=(Math.floor(t*3)%2?1:.3);
-   d.querySelector('.tcx').textContent=tcs(t-rt);
+   d.querySelector('.tcx').textContent=ptc(t-rt);
    const scatter=ss(t,4.9,5.8);
    d.style.transform=`translate(${(i-1)*scatter*40}px,${scatter*(i==1?-50:30)}px) rotate(${(i-1)*scatter*12}deg)`;
    d.style.filter=dsh;
   });
   R2.scat.forEach((f,i)=>{const k=ss(t,4.9+i*.05,5.9);const ang=i*1.05+.4;f.style.left=(255+Math.cos(ang)*k*200)+'px';f.style.top=(430+Math.sin(ang)*k*220)+'px';f.style.opacity=(k>0&&t<6.4)?Math.min(1,k*3)*(1-ss(t,6.1,6.4)):0;f.style.transform=`rotate(${k*180}deg)`;});
-  // scene B 8.4-13.8 hub & cameras, scene C rec, scene D files 13.8-18.5
+  // ---- scena B: regia + camere (8.5-13.8)
   const bOn=ss(t,8.5,9.0)*(1-ss(t,13.8,14.3));
   R2.hub.style.opacity=bOn;R2.hubl.style.opacity=bOn;
-  const recOn=ss(t,11.0,11.2)*(1-ss(t,13.6,13.8));
-  R2.rec.style.opacity=recOn*(Math.floor(t*2)%2?1:.7);R2.rec.textContent='● REC '+tcs(t-11);
+  const TAP=10.85;const recOn=ss(t,TAP,TAP+.1)*(1-ss(t,13.6,13.8));
   const hubC=[270,500];
+  // pulsante REC sulla regia
+  const rb=document.getElementById('recb');
+  const press=(t>=TAP-.1&&t<TAP+.12)?.93:1;
+  rb.style.transform=`scale(${press})`;
+  rb.style.background=recOn>.5?'#C41E3A':'rgba(245,240,232,.08)';
+  rb.style.borderColor=recOn>.5?'#E04560':'rgba(245,240,232,.45)';
+  rb.style.boxShadow=recOn>.5?'0 0 22px rgba(224,69,96,.7)':'none';
+  const rpulse=(t<TAP)?(1+.08*Math.sin(t*7))*ss(t,9.8,10.2):1;
+  if(t<TAP)rb.style.borderColor=`rgba(245,240,232,${.35+.3*Math.max(0,Math.sin(t*6))*ss(t,9.8,10.2)})`;
+  document.getElementById('hubtc').textContent=recOn>.5?ptc(t-TAP):'00:00';
+  // dito che tocca
+  const fa=ss(t,10.2,10.5)*(1-ss(t,11.2,11.5));
+  const fx=lerp(400,215,ss(t,10.2,10.8)),fy=lerp(660,569,ss(t,10.2,10.8));
+  R2.tapF.style.left=(fx-22)+'px';R2.tapF.style.top=(fy-22)+'px';R2.tapF.style.opacity=fa*bOn;
+  R2.tapF.style.transform=`scale(${(t>=TAP-.08&&t<TAP+.1)?.82:1})`;
+  const rk=lin(t,TAP,TAP+.6);R2.rip.style.left=(215-22)+'px';R2.rip.style.top=(569-22)+'px';R2.rip.style.opacity=(t>=TAP&&t<TAP+.6)?(1-rk)*.9:0;R2.rip.style.transform=`scale(${1+rk*3.2})`;
   R2.cam.forEach((d,i)=>{const pos=[[40,250],[410,250],[40,660],[410,660]][i];const t0=8.7+i*.25;const k=oB(lin(t,t0,t0+.5));
    const sx=pos[0]<270?-110:110;d.style.left=(pos[0]+(1-k)*sx)+'px';d.style.top=pos[1]+'px';d.style.opacity=bOn*Math.min(1,k);
-   d.querySelector('.rec').style.opacity=recOn;d.querySelector('.dot').style.opacity=(Math.floor(t*3)%2?1:.3);d.querySelector('.tcx').textContent=tcs(t-11);
-   d.firstChild.style.background=recOn>.5?'#8B7355':'#4A7C59';
+   const lockT=t0+.5+(i*0); const lk=ss(t,lockT,lockT+.15);
+   const ql=d.querySelector('.qrl');
+   // QR che oscilla finché non aggancia, poi sparisce e appare la scena
+   const wob=(1-lk);const qs=d.querySelector('.qrs');
+   qs.style.transform=`translate(${Math.sin(t*3.1+i)*8*wob}px,${Math.cos(t*2.3+i)*10*wob}px)`;
+   ['c1','c2','c3','c4'].forEach(c=>{d.querySelector('.'+c).style.borderColor=lk>.5?'#8DB4E8':'#fff'});
+   ql.style.opacity=1-ss(t,lockT+.35,lockT+.7);
+   d.querySelector('.rec').style.opacity=recOn;d.querySelector('.dot').style.opacity=(Math.floor(t*3)%2?1:.3);d.querySelector('.tcx').textContent=ptc(t-TAP);
    d.style.filter=dsh;
-   const cx=pos[0]+46,cy=pos[1]+82;const hxp=hubC[0]+(pos[0]<270?-95:95),hyp=hubC[1]+(pos[1]<500?-40:40);
-   const L=R2.ln[i];const lt=t0+.5;const lp=ss(t,lt,lt+.5);
+   const cx=pos[0]+46,cy=pos[1]+82;const hxp=hubC[0]+(pos[0]<270?-115:115),hyp=hubC[1]+(pos[1]<500?-60:60);
+   const L=R2.ln[i];const lt=lockT+.1;const lp=ss(t,lt,lt+.5);
    L.l.setAttribute('x1',cx);L.l.setAttribute('y1',cy);L.l.setAttribute('x2',lerp(cx,hxp,lp));L.l.setAttribute('y2',lerp(cy,hyp,lp));
    const col=recOn>.5?'#E04560':'#8DB4E8';L.l.setAttribute('stroke',col);L.l.setAttribute('stroke-opacity',lp*.9*bOn);
-   L.ds.forEach((c,q)=>{const ph=(t*.6+q/3)%1;c.setAttribute('cx',lerp(cx,hxp,ph));c.setAttribute('cy',lerp(cy,hyp,ph));c.setAttribute('fill',col);c.setAttribute('opacity',lp*bOn)});
-   R2.hub.querySelectorAll('.tile')[i].style.opacity=ss(t,lt+.3,lt+.6)*bOn;
+   const cmd=t>=TAP&&t<13.6; // il comando REC parte dalla regia
+   L.ds.forEach((c,q)=>{let ph=(t*.6+q/3)%1;if(cmd)ph=1-ph;c.setAttribute('cx',lerp(cx,hxp,ph));c.setAttribute('cy',lerp(cy,hyp,ph));c.setAttribute('fill',col);c.setAttribute('opacity',lp*bOn)});
+   const tile=R2.hub.querySelectorAll('.tile')[i];tile.style.opacity=ss(t,lockT+.5,lockT+.85)*bOn;
+   tile.querySelector('.td').style.opacity=recOn*((Math.floor(t*2)%2==0)?1:.4);
   });
-  // files
-  const fo=ss(t,13.9,14.5)*(1-ss(t,18.4,18.7));R2.fold.style.opacity=fo;R2.fold.style.transform=`translateY(${(1-ss(t,13.9,14.5))*20}px)`;
+  // ---- scena D: file nella cartella (13.8-16.4)
+  const fo=ss(t,13.9,14.5)*(1-ss(t,16.5,16.9));
+  let bump=0;[15.3,15.6,15.9,16.2].forEach(tl=>{const d=t-tl;if(d>=0&&d<.25)bump=Math.max(bump,Math.sin(d/.25*Math.PI))});
+  R2.fold.style.opacity=fo;R2.fold.style.transform=`translateY(${(1-ss(t,13.9,14.5))*20}px) scale(${1+bump*.05+(t>16.4?ss(t,16.4,16.9)*.2:0)})`;
   R2.files.forEach((f,i)=>{const t0=14.4+i*.3;const k=ss(t,t0,t0+.9);const pos=[[40,250],[410,250],[40,660],[410,660]][i];
-   f.style.left=lerp(pos[0]+30,253,k)+'px';f.style.top=(lerp(pos[1]+60,500,k)-Math.sin(k*Math.PI)*70)+'px';f.style.transform=`scale(${lerp(1,.5,k)})`;
-   f.style.opacity=ss(t,t0-.05,t0+.1)*(1-ss(t,t0+.8,t0+.95))*(t<18.5?1:0);});
-  // logo end
-  const lg=ss(t,21.0,21.8);const lgOut=1;
-  R2.logo.style.opacity=lg;R2.logo.style.transform=`translateY(${(1-lg)*20-ss(t,21.0,22)*0}px)`;R2.logo.style.filter=dsh;
-  R2.cons.style.opacity=ss(t,22.8,23.2)*(Math.floor(t*2)%2==0?1:.5);
-  R2.cta.style.opacity=ss(t,23.2,23.7);
-  if(t>=21.0&&t<21.1)$('flash').style.opacity=.5;
- }
+   f.style.left=lerp(pos[0]+30,253,k)+'px';f.style.top=(lerp(pos[1]+60,520,k)-Math.sin(k*Math.PI)*70)+'px';f.style.transform=`scale(${lerp(1,.55,k)})`;
+   f.style.opacity=ss(t,t0-.05,t0+.1)*(1-ss(t,t0+.8,t0+.95))*(t<16.5?1:0);});
+  // ---- scena E: cartella aperta (16.4-18.6)
+  const wo=ss(t,16.4,16.95)*(1-ss(t,18.4,18.65));
+  R2.win.style.opacity=wo;R2.win.style.transform=`scale(${lerp(.55,1,oB(lin(t,16.4,16.95)))})`;
+  R2.win.querySelectorAll('.row').forEach((r,i)=>{const a=ss(t,16.8+i*.18,17.1+i*.18);r.style.opacity=a;r.style.transform=`translateX(${(1-a)*26}px)`});
+  // ---- finale: logo GDC -> Ciak Stuff (21.0 / 22.6-25.6)
+  let ms=1500;if(t>=22.6)ms=lerp(1500,8000,ss(t,22.6,25.6));
+  document.getAnimations().forEach(a=>{if(R2.cl.contains(a.effect.target)){a.pause();a.currentTime=ms}});
+  const lg=ss(t,21.0,21.4);R2.cl.style.opacity=lg;R2.cl.style.filter=dsh;
+  R2.cl.style.top='300px';
+  R2.cons.style.opacity=ss(t,26.2,26.6)*(Math.floor(t*2)%2==0?1:.5);
+  R2.cta.style.opacity=ss(t,26.8,27.3);
+  if(t>=21.0&&t<21.15)$('flash').style.opacity=.55;
+}
+
  drawCards(t,g);
 };
 render(0);

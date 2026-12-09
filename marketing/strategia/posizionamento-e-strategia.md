@@ -56,4 +56,4 @@ Per reel: visualizzazioni, salvataggi, condivisioni, commenti, nuovi follower. D
 - Frequenza (per ora "prematuro"): il piano è a ritmo libero, vedi `../calendario/piano-editoriale-fase-0.md`.
 - Quando parte la fase 1 (lista d'attesa e partner).
 
-**Aggiornamento 2026-12-09:** per decisione di Gianluca il reel 01 mostra il logo Ciak Stuff (e poi torna a GDC Stuff). Il nome resta "per ora", non verificato: niente "marchio"/"registrato". Il reel 02 e i successivi restano senza nome finché non diversamente deciso.
+**Aggiornamento 2026-12-09:** per decisione di Gianluca il reel 01 mostra il logo Ciak Stuff (e poi torna a GDC Stuff). Il nome resta "per ora", non verificato: niente "marchio"/"registrato". Il reel 02 mostra il nome solo nel logo finale (transizione GDC Stuff → Ciak Stuff), per decisione di Gianluca del 2026-12-09.

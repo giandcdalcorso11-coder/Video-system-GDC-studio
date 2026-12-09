@@ -6,7 +6,7 @@ I contenuti GDC Stuff (stampante, CNC 2D) restano la serie principale; Ciak Stuf
 | # | Reel | Cosa mostra | Materiale | Stato |
 |---|---|---|---|---|
 | 01 | **Sto costruendo una cosa…** (hook + logo) | Barre del ciak come caricamento con % in suspense, logo Ciak Stuff, animazione al contrario, "un nuovo progetto by GDC Stuff" | motion graphics (prodotto) | video v5 pronto e approvato (con audio) → `../assets/video-finiti/reel-01-v5.mp4` → `../reel/reel-01-una-regia-piu-telefoni.md` |
-| 02 | **A cosa serve** | Il problema (un REC per telefono, file ovunque) e l'idea (regia, clip in una cartella per DaVinci) | motion graphics (prodotto) | video v2 pronto (con audio) → `../reel/reel-02-a-cosa-serve.md` |
+| 02 | **A cosa serve** | Il problema (un REC per telefono, file ovunque) e l'idea (regia, clip in una cartella per DaVinci) | motion graphics (prodotto) | video v3 pronto (con audio, finale con transizione del logo) → `../reel/reel-02-a-cosa-serve.md` |
 | 03 | **Il QR che aggancia la camera** | Una camera che entra: QR, aggancio, linea dati | motion graphics | da scrivere |
 | 04 | **Dal set a DaVinci** | Pipeline: camere → regia → cartella → timeline (solo il disegno, non promettere automatismi) | mockup + screen DaVinci | da scrivere |
 | 05 | **Chiaro, scuro, auto** | Tema e stile Liquid Glass: come nasce l'aspetto | mockup | da scrivere |
