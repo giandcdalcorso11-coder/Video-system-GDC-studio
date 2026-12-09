@@ -1,0 +1,8 @@
+# Pagina 6 · Regia in sessione
+
+La console della regia durante la sessione: intestazione con Base/Avanzata e tema, nome e codice della sessione, "Aggiungi camera", barra delle viste (Automatico, Scorrimento, Personalizzato), schede delle camere (anteprima, numero, REC, batteria, stato, Video/Time-lapse per camera, REC/STOP singolo), riquadro tratteggiato "Aggiungi camera" e, in basso, la barra fissa con il tempo, "Segna" e **REC tutte / STOP tutte**.
+
+- **Sorgente:** `sorgenti/gen_regia.py` (scrive `Regia-*.dc.html` in `../01-home/sorgenti/project/` e `boards.json`, registrato da `gen9.py`, pagina del canvas "7 · Regia in sessione").
+- **Come da docs/ARCHITETTURA.md:** su telefono si parte da Scorrimento (una camera alla volta, chip numerati con pallino rosso/verde), altrove da Automatico; "Personalizzato" qui mostra la griglia (spostare e ridimensionare le schede è da disegnare).
+- **Avanzata:** mostra collegamento, orologio, spazio sul PC e registro. Il dettaglio per camera è la pagina 8.
+- **Mockup:** "Esempio: la camera 3 perde il segnale" mostra lo stato di collegamento perso e ripresa automatica. Il tempo parte con REC tutte. Anteprime disegnate, non vere.
