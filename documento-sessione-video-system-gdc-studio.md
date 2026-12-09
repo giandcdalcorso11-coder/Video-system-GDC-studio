@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 79
-**Ultimo aggiornamento:** 2026-12-09 12:30
+**Versione:** 80
+**Ultimo aggiornamento:** 2026-12-09 18:11
 
 ## Vision
 
@@ -371,6 +371,12 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
   - **Home:** logo più veloce (5 s); apertura con barre sincronizzate alla pagina.
   - **Promemoria cloud:** le scritte "in arrivo" del cloud (Home, Accesso, Dashboard) hanno l'attributo `data-soon="cloud"`; promemoria in `design/PAGINE.md` per toglierle quando si fa la pagina 17.
   - **Requisito v72 (registro tecnico per tutti):** annotato in `design/PAGINE.md` (pagine 15, 18, 19, 21); nei mockup non ancora applicato, in attesa di conferma diretta di Gianluca.
+- **Aggiornamenti del 2026-12-09 (stessa sessione Grafica):**
+  - **Dashboard:** tolti i permessi "Dirigere come regia" e "Collegare camere" (il flusso base è sempre incluso) e "Salvare profili e preset" (già nell'account gratuito); testi dell'utente portati su tutte le schede (Numero camere, Slow-mo, time-lapse e scatto perpetuo). Avanzata: esempi di ricerca per email e per **codice sessione** (utente senza account, "registro tecnico conservato per il periodo stabilito": periodo non deciso).
+  - **Pagina 3 "Scelta ruolo" assorbita dalla Home** (il ruolo si sceglie toccando i dispositivi). Nell'intestazione della Home: pulsante "Accedi" oppure, con account, il nome con il pannello **"Il tuo spazio"**: ultime sessioni (storico) e preset.
+  - **Editor dei preset** nel pannello: nome, tipo di attività, testi (nome del locale, come si chiamano le camere), colore, modo di partenza, qualità, camere previste, dove restano i file, permesso REC dal telefono, vista di partenza; duplica ed elimina; massimo sei. Time-lapse, qualità alta e più di 4 camere sono Pro: il preset si salva, ma quelle voci restano bloccate senza pass a ore o Pro mensile.
+  - **Pagina 4 "Entra con codice"** (6 schede): QR o codice a 8 caratteri (come 7F3K-92QD, senza O e I); **via veloce "Entra subito"** con un tocco (nome automatico "Camera N", cambiabile dopo); nome della camera facoltativo; attesa della regia (accettata o rifiutata); esiti: non trovato, conclusa, al completo, troppi tentativi. Il codice a 8 caratteri e la scadenza delle sessioni non esistono ancora nell'app.
+  - Canvas dell'artifact: pagine 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione, 5 Entra con codice.
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
@@ -379,7 +385,9 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Alternative scartate: selettore a segmenti per il tema; pulsanti pieni Regia e Camera; filtro SVG per smussare gli angoli (seghettato a bassa risoluzione).
 - Decisione (Gianluca, 2026-12-08): le funzioni Pro si usano senza account solo con il **pass a ore** (pagamento singolo, acquistabile in ogni momento); il **Pro mensile** richiede l'account. Account gratuito = preset salvati e storico delle sessioni.
 - Decisione: la Dashboard del titolare è la pagina 2 dell'artifact, con creazione dei codici invito e permessi a interruttori scelti alla creazione.
-- Aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
+- Decisione (Gianluca, 2026-12-09): il ruolo si sceglie solo dalla Home (pagina 3 tolta); lo storico delle sessioni e i preset stanno nel pannello "Il tuo spazio" dell'intestazione; i preset possono cambiare anche i testi; le voci Pro di un preset si salvano ma restano bloccate senza Pro.
+- Decisione (Gianluca, 2026-12-09): l'app deve restare semplice: per entrare in una sessione come camera basta un tocco ("Entra subito"); nome e personalizzazione sono facoltativi.
+- (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
 
 **Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
