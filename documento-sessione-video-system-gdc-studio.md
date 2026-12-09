@@ -1,6 +1,6 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 82
+**Versione:** 83
 **Ultimo aggiornamento:** 2026-12-09 18:15
 
 ## Vision
@@ -233,7 +233,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Contesto: obiettivo ora. Decisione: costruire la credibilità del marchio GDC Stuff; lista d'attesa e partner a Pescara solo dopo, quando l'app sarà provabile. Alternative scartate: lancio ufficiale (prematuro), frequenza fissa di pubblicazione (ritmo libero).
 - Contesto: come produrre i video. Decisione: ricreazione in HTML delle animazioni del mockup (i file `.dc.html` della sessione Grafica richiedono un runtime, `support.js`, non presente nel repository), renderizzate in MP4 con Playwright e ffmpeg, più audio sintetico. Alternative scartate: registrare lo schermo dei mockup (non apribili qui).
 - Contesto: "fino a 8 camere" nel reel 03. Decisione di Gianluca: inserirlo. Da confermare con la sessione Sistema: nei documenti non c'è un limite fissato a 8, il piano gratuito avrà dispositivi limitati e le prove su dispositivi veri arrivano a 4.
-- Piano reel rivisto da Gianluca (2026-12-09, stessa sessione): **abolito il reel "Dal set a DaVinci"** (non si menziona DaVinci Resolve nei contenuti pubblici: si dice che i video sono compatibili e pronti per essere montati e editati) e **abolito il reel sul tema chiaro/scuro** (feature comuni a tutte le app, assorbito come capitolo). Nuovo reel 04 = overview dell'app (come funziona e cosa c'è dentro, con le feature esistenti); poi i **video reali di utilizzo** (non ancora esistenti, dopo il test interno). Alternative scartate: reel dedicato a DaVinci, reel dedicato al tema. Copione del reel 04 in `marketing/reel/reel-04-overview-dell-app.md` (da confermare prima di produrre).
+- Piano reel rivisto da Gianluca (2026-12-09, stessa sessione): **abolito il reel "Dal set a DaVinci"** (non si menziona DaVinci Resolve nei contenuti pubblici: si dice che i video sono compatibili e pronti per essere montati e editati) e **abolito il reel sul tema chiaro/scuro** (feature comuni a tutte le app, assorbito come capitolo). Nuovo reel 04 = overview dell'app (come funziona e cosa c'è dentro, con le feature esistenti); poi i **video reali di utilizzo** (non ancora esistenti, dopo il test interno). Alternative scartate: reel dedicato a DaVinci, reel dedicato al tema. Poi Gianluca ha chiesto **due reel da circa 20 secondi** invece di uno da 40: **reel 04 "Come puoi riprendere"** (video, time-lapse, slow-mo, foto, scatto perpetuo, zoom, torcia) e **reel 05 "E poi puoi cambiare tutto"** (nomi, qualità, viste, tema Auto/Chiaro/Scuro, sicurezza, cloud), entrambi prodotti. Slow-mo (rimandato nel prototipo) e cloud (non esiste) sono stati inseriti come richiesto ma con il badge **"IN ARRIVO"** per non promettere funzioni che l'app non ha. Copioni in `marketing/reel/reel-04-come-riprendi.md` e `reel-05-come-lo-personalizzi.md`; il copione provvisorio `reel-04-overview-dell-app.md` è stato sostituito.
 - Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
 
 **Limiti noti e da verificare:**
@@ -244,7 +244,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Dati dei luoghi a Pescara presi da aggregatori web, anche datati.
 - Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 80 del ramo `claude/grafica-mockup` (che include le voci della sessione Sistema fino al 2026-12-09 12:30), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta.
 
-**File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/reel-04-overview-dell-app.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
+**File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/reel-04-come-riprendi.md`, `marketing/reel/reel-05-come-lo-personalizzi.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
 
 **Impatto su Vision/Pipeline:** nessuna modifica a Vision né a Pipeline.
 

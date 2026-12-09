@@ -12,3 +12,5 @@ Ritmo pensato a 120 BPM (1 battuta = 0,5 s): gli stacchi cadono su multipli di 0
 **Reel 02 v3 (2026-12-09):** le schermate di telefoni e regia riprendono le scene del mockup Home (sole e dune, ciak, mirino con griglia e "1×", palette dei tre profili colore); regia con 4 riquadri e pulsante REC; cartella e cartella aperta disegnate; finale con la transizione del logo da GDC Stuff a Ciak Stuff (stessa animazione CSS della sessione Grafica, in avanti). Come per il reel 01 servono `__LOGO__` e `__CLOGO__`.
 
 **Reel 03 (2026-12-09):** stesso `motion.html` con `?reel=3`; audio da `audio-reel-03.py`. Nota: dal reel 03 le sezioni dei reel 2 e 3 sono racchiuse in `if(REEL===…)` (prima la sezione del reel 2 veniva creata anche negli altri reel: il reel 01 già pubblicato non è toccato).
+
+**Reel 04 e 05 (2026-12-09):** `?reel=4` e `?reel=5` in `motion.html`; audio da `audio-reel-04.py` / `audio-reel-05.py` (sintetico, stesse funzioni dei reel precedenti).
