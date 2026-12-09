@@ -8,7 +8,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 |---|---|---|
 | 1 | Home pubblica — scelta del ruolo dai dispositivi nella grafica | ✅ v. 2026-12-06 (da rifinire se serve) |
 | 2 | Accesso e registrazione | ✅ v. 2026-12-08 (6 schede, interattive; da rifinire se serve). **Campo "Hai un codice invito?" disegnato il 2026-12-08** (il pass parte dal primo uso, confermato secondo il documento v70) (pass a ore per i primi test di terzi) con stati vuoto, valido ("Pass attivo per 6 ore"), non valido, scaduto, già usato, troppi tentativi |
-| 3 | Scelta ruolo | ✅ prima versione 2026-12-09 (6 schede interattive; stato account di esempio: senza account, account, pass) |
+| 3 | ~~Scelta ruolo~~ — **assorbita dalla Home** (2026-12-09): il ruolo si sceglie toccando i dispositivi nella Home. Lo **storico delle sessioni e i preset** dell'account stanno nell'intestazione della Home (pulsante col nome → pannello "Il tuo spazio"; senza account resta "Accedi"). La schermata completa dello storico non è ancora una pagina: si decide con la 15 (Impostazioni) | ✅ |
 | 4 | Entra con codice | ⬜ |
 
 ## B · Regia

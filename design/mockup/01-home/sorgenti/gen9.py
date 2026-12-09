@@ -157,14 +157,24 @@ def feats(cols,gap):
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 def themectl(full):
     return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
+def acctl(full,px):
+    return ('<sc-if value="{{noAcc}}" hint-placeholder-val="{{ true }}"><a class="btn s" href="#" style="min-height:44px;padding:0 '+('18' if full else '14')+'px;font-size:16px">Accedi</a></sc-if>'
+    '<sc-if value="{{hasAcc}}" hint-placeholder-val="{{ false }}"><button class="btn s acb'+('' if full else ' ab')+'" aria-expanded="{{menuExp}}" aria-controls="spazio" aria-label="Il tuo spazio, Chiara M." onClick="{{toggleMenu}}"><span class="av" aria-hidden="true">C</span><span class="nm">Chiara M.</span></button></sc-if>')
+def spazio(full,px):
+    pos=f'right:{px//2}px;width:440px' if full else 'left:14px;right:14px'
+    return ('<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><section id="spazio" class="spz gl" role="dialog" aria-label="Il tuo spazio" style="'+pos+'">'
+    '<div class="spt"><span class="av big" aria-hidden="true">C</span><div><b class="j">Chiara M.</b><span>Account gratuito</span></div><button class="spx" aria-label="Chiudi" onClick="{{toggleMenu}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'
+    '<h3 class="j">Storico sessioni</h3><ul class="sth"><li><a href="#"><b>Ieri · 18:20</b><span>3 camere · 41 min</span></a></li><li><a href="#"><b>Sab 5 dicembre · 15:05</b><span>2 camere · 1 h 05</span></a></li><li><a href="#"><b>Ven 4 dicembre · 10:40</b><span>4 camere · 28 min</span></a></li><li><a href="#"><b>Gio 3 dicembre · 21:10</b><span>1 camera · 12 min</span></a></li></ul>'
+    '<h3 class="j">I tuoi preset</h3><div class="prs"><a href="#">Intervista</a><a href="#">Concerto</a><a href="#">Escape room</a></div>'
+    '<div class="spf"><a href="#">Impostazioni</a><a href="#">Esci</a></div></section></sc-if>')
 def header(px,full,h=76):
     nav='<nav aria-label="Principale" style="display:flex;gap:32px"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
-    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:14px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}<a class="btn s" href="#" style="min-height:44px;padding:0 {18 if full else 14}px;font-size:16px">Accedi</a></div></header>'
+    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:14px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
 def footer(px,col):
     fd='column' if col else 'row'
-    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button></div></footer>'
+    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
 CLOUD='<p data-soon="cloud" class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
 SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta tutto in DaVinci Resolve.'
@@ -194,7 +204,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":2000}}}}'>
 class Component extends DCLogic {{
-state = {{ go: true, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
+state = {{ go: true, acc: false, menu: false, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
 timer = null;
 tick() {{ const t = this.state.t + 1, N = {N}; const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
 slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
@@ -213,7 +223,7 @@ flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; f
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
-return {{ goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
+return {{ noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
 isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',
 pickRegia: () => this.setState({{ who: 'regia' }}),
 pickCamera: () => this.setState({{ who: 'camera' }}),
@@ -248,7 +258,7 @@ stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
-cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"ruolo","name":"5 · Scelta ruolo"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -268,9 +278,5 @@ if os.path.exists(_bj):
 _bj2=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../03-dashboard/sorgenti/boards.json')
 if os.path.exists(_bj2):
     for _n,_b in json.load(open(_bj2)).items():
-        cj['boards'][_n]=_b; cj['order'].append(_n)
-_bj3=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../04-scelta-ruolo/sorgenti/boards.json')
-if os.path.exists(_bj3):
-    for _n,_b in json.load(open(_bj3)).items():
         cj['boards'][_n]=_b; cj['order'].append(_n)
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
