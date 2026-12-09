@@ -198,7 +198,9 @@ body{margin:0}
 <sc-if value="{{tUte}}" hint-placeholder-val="{{ false }}">
 <p class="lead">Strumento di assistenza: cerca un utente o una sessione e guarda cosa è successo. Vedi solo eventi tecnici.</p>
 <div class="srch"><label for="q" style="position:absolute;left:-9999px">Cerca</label><input id="q" class="inp" type="search" placeholder="Email dell’utente o codice della sessione"><button class="btn p">Cerca</button></div>
-<div class="pn2 gl"><h2>Chiara M.</h2><ul class="ls"><li><span>Iscritta il</span><b>3 dicembre</b></li><li><span>Ultimo accesso</span><b>2 ore fa</b></li><li><span>Browser e app</span><b>Chrome 131 su Windows · app r58</b></li><li><span>Pass</span><b>Nessuno attivo</b></li></ul></div>
+<div class="sg gl" role="group" aria-label="Esempio di ricerca" style="margin-bottom:12px;flex-wrap:wrap"><button class="{{qAcc}}" onClick="{{setAcc}}">Esempio: email</button><button class="{{qAnon}}" onClick="{{setAnon}}">Esempio: codice sessione</button></div>
+<sc-if value="{{isAcc}}" hint-placeholder-val="{{ true }}"><div class="pn2 gl"><h2>Chiara M.</h2><ul class="ls"><li><span>Iscritta il</span><b>3 dicembre</b></li><li><span>Ultimo accesso</span><b>2 ore fa</b></li><li><span>Browser e app</span><b>Chrome 131 su Windows · app r58</b></li><li><span>Pass</span><b>Nessuno attivo</b></li></ul></div></sc-if>
+<sc-if value="{{isAnon}}" hint-placeholder-val="{{ false }}"><div class="pn2 gl"><h2>Utente senza account</h2><ul class="ls"><li><span>Chi è</span><b>Anonimo: nessuna email, trovato dal codice sessione</b></li><li><span>Browser e app</span><b>Safari 18 su iPhone · app r58</b></li><li><span>Pass</span><b>Pass a ore da 12 ore, in corso</b></li><li><span>Registro tecnico</span><b>Conservato per il periodo stabilito, poi cancellato</b></li></ul></div></sc-if>
 <div class="pn2 gl"><h2>Sessione 7F3K-92QD · 41 minuti</h2><h3 class="j" style="font-size:16px;margin:4px 0 8px;color:var(--mu)">Collegamenti e trasferimenti</h3><div class="cps"><div><b>Camera 1</b><span>collegata · 62 ms</span></div><div><b>Camera 2</b><span>collegata · 88 ms</span></div><div><b>Camera 3</b><span>persa e ripresa</span></div><div><b>Trasferimenti</b><span>3 di 3 completati</span></div></div></div>
 <div class="pn2 gl"><h2>Cronologia</h2><ul class="tm"><li><time>14:02</time>Camera 2 collegata</li><li><time>14:07</time>REC avviato su 3 camere</li><li class="er"><time>14:19</time>Camera 3: nessun dato per 25 secondi</li><li><time>14:19</time>Ripresa automatica in un nuovo file</li><li><time>14:43</time>Trasferimento della camera 2 completato, controllo CRC riuscito</li></ul></div>
 <p class="ex">Dati di esempio, solo per il mockup.</p>
@@ -208,7 +210,7 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":2200}}'>
 class Component extends DCLogic {
-state = { theme: 'dark', sys: 'dark', adv: false, tab: 'cod', hrs: 6, uses: 5, regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false, created: false, code: '', copied: false, rev: 0 };
+state = { theme: 'dark', sys: 'dark', adv: false, tab: 'cod', hrs: 6, uses: 5, regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false, created: false, code: '', copied: false, rev: 0, anon: false };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, on = (b) => b ? 'on' : '';
@@ -224,7 +226,7 @@ const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e session
 return {
 cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }),
-isAdv: s.adv, mBase: s.adv ? '' : 'on', mAdv: s.adv ? 'on' : '',
+qAcc: s.anon ? '' : 'on', qAnon: s.anon ? 'on' : '', isAcc: !s.anon, isAnon: s.anon, setAcc: () => this.setState({ anon: false }), setAnon: () => this.setState({ anon: true }), isAdv: s.adv, mBase: s.adv ? '' : 'on', mAdv: s.adv ? 'on' : '',
 setBase: () => this.setState({ adv: false, tab: s.tab === 'ute' ? 'pan' : s.tab }), setAdv: () => this.setState({ adv: true }),
 tPan: s.tab === 'pan', tCod: s.tab === 'cod', tUte: s.tab === 'ute' && s.adv,
 nPan: on(s.tab === 'pan'), nCod: on(s.tab === 'cod'), nUte: on(s.tab === 'ute'),
