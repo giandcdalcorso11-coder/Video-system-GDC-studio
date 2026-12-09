@@ -3,3 +3,4 @@
 - `video-finiti/` — video approvati da Gianluca (solo i definitivi, uno per reel; sono file da pochi MB). Le sorgenti per rigenerarli sono in `../reel/sorgenti-motion/`.
   - `reel-01-v5.mp4` — Reel 01, approvato il 2026-12-09 (20,3 s, 9:16, musica ed effetti sintetici).
 - Regola: niente file pesanti nel repository; i girati e i progetti di montaggio restano sul computer di Gianluca.
+  - `reel-02-v3.mp4` — Reel 02, approvato il 2026-12-09 (29 s, 9:16, musica ed effetti sintetici, finale con transizione GDC Stuff → Ciak Stuff).
