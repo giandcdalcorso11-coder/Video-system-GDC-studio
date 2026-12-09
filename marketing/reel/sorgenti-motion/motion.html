@@ -125,7 +125,7 @@ function logoEl(left,top,w,fill){const e=el('div','logo',LOGO,`left:${left}px;to
 let R1={};
 const CLOGO=`__CLOGO__`;
 if(REEL==='1'){
- card(.4,2.0,[['Sto',{w:'caricando',c:'hi'}],['una cosa…']],{y:370,size:64,step:.18});
+ card(.4,2.0,[['Sto',{w:'costruendo',c:'hi'}],['una cosa:']],{y:370,size:64,step:.18});
  R1.ld=el('div','','<svg width="400" height="233" viewBox="0 30 120 70" style="overflow:visible"><rect id="bsr" x="14" y="70" width="92" height="14" rx="4" fill="#F5F0E8"/><rect id="skr" x="14" y="46" width="92" height="14" rx="4" fill="#8DB4E8"/></svg>','position:absolute;left:70px;top:300px;opacity:0');
  R1.pct=el('div','mono','0%','position:absolute;left:0;width:540px;text-align:center;top:560px;font-size:120px;font-weight:700;line-height:1;opacity:0');
  R1.stat=el('div','','','position:absolute;left:0;width:540px;text-align:center;top:715px;font-size:18px;letter-spacing:.14em;font-weight:600;color:rgba(245,240,232,.7);text-transform:uppercase');
@@ -133,8 +133,8 @@ if(REEL==='1'){
  card(14.0,16.2,[['Un',{w:'nuovo',c:'hi'},'progetto']],{y:470,size:46,step:.2});
  card(15.4,18.0,[['by',{w:'GDC Stuff',c:'hi'}]],{y:525,size:54,step:.2});
  R1.cons=el('div','','<span class="rd">●</span>&nbsp; IN COSTRUZIONE','position:absolute;left:0;width:540px;text-align:center;top:640px;font-size:22px;letter-spacing:.2em;font-weight:600;opacity:0');
- R1.cta=el('div','','Segui per vedere come nasce<br><span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:760px;font-size:22px;font-weight:600;opacity:0;line-height:1.35');
- hits=[1.8,5.0,7.0,7.5,8.0,8.5,9.0,11.0,13.4,14.0,15.4];
+ R1.cta=el('div','','Seguimi per vedere<br>cosa sta nascendo<br><span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:760px;font-size:22px;font-weight:600;opacity:0;line-height:1.35');
+ hits=[1.8,5.0,7.0,7.5,8.0,8.9,9.3,11.0,13.4,14.0,15.4];
 }
 // progress curve: stalls for suspense
 function pctAt(t){const pts=[[1.8,0],[3.0,37],[3.9,37],[4.6,62],[5.3,62],[6.2,91],[7.0,99],[8.4,99],[8.5,100]];
@@ -180,14 +180,14 @@ window.render=function(t){
  $('flash').style.opacity=0;
  const dsh=`drop-shadow(${g*7}px 0 rgba(224,69,96,.9)) drop-shadow(${-g*7}px 0 rgba(141,180,232,.9))`;
  if(REEL==='1'){
-  const pc=pctAt(t),p=Math.floor(pc);const loadOn=(t>=1.8&&t<8.9)?1:0;
-  R1.ld.style.opacity=(t>=1.7&&t<9.0)?ss(t,1.7,2.1):0;
+  const pc=pctAt(t),p=Math.floor(pc);const loadOn=(t>=1.8&&t<9.3)?1:0;
+  R1.ld.style.opacity=(t>=1.7&&t<9.4)?ss(t,1.7,2.1)*(1-ss(t,9.2,9.38)):0;
   R1.ld.style.filter=dsh;
   const bs=document.getElementById('bsr'),sk=document.getElementById('skr');
   const w=92*Math.max(.001,pc/100);bs.setAttribute('width',w);sk.setAttribute('width',w);
   // bacchetta batte a 100%
-  const slap=t>=8.5&&t<8.8?(t<8.6?-24*lin(t,8.5,8.6):-24*(1-lin(t,8.6,8.7))):0;
-  sk.setAttribute('transform',`rotate(${slap} 14 53)`);
+  const rise=ss(t,8.5,8.88),hit=lin(t,8.9,8.97);const slap=t<8.9?-30*rise:-30*(1-hit*hit);
+  sk.setAttribute('transform',`rotate(${slap} 14 53)`);R1.ld.style.transform=`translateY(${(t>=8.96&&t<9.2)?(Math.sin((t-8.96)*60)*6*(1-lin(t,8.96,9.2))):0}px)`;
   R1.pct.style.opacity=loadOn;R1.pct.textContent=p+'%';
   R1.pct.style.textShadow=`${g*6}px 0 rgba(224,69,96,.9),${-g*6}px 0 rgba(141,180,232,.9)`;
   R1.pct.style.transform=`scale(${1+(t>7.0&&t<8.4?.03*Math.sin(t*14):0)})`;
@@ -196,11 +196,11 @@ window.render=function(t){
   // logo Ciak (finale) 8.9-11, poi animazione al contrario fino al logo GDC 11-13.4
   let ms=8000;if(t>=11)ms=lerp(8000,1500,ss(t,11,13.4));
   document.getAnimations().forEach(a=>{if(R1.cl.contains(a.effect.target)){a.pause();a.currentTime=ms}});
-  const lo=ss(t,8.8,8.95);R1.cl.style.opacity=lo;
-  if(t>=8.5&&t<8.9)$('flash').style.opacity=(1-lin(t,8.5,8.9))*.9;
+  const lo=ss(t,9.4,9.6);R1.cl.style.opacity=lo;
+  if(t>=8.96&&t<9.3)$('flash').style.opacity=(1-lin(t,8.96,9.3))*.85;
   const up=ss(t,13.4,14.2);
   R1.cl.style.transform=`translateY(${-up*90}px) scale(${1-up*.25})`;R1.cl.style.transformOrigin='center top';
-  R1.cl.style.filter=dsh+(t>=8.9&&t<10?` drop-shadow(0 0 ${30*(1-lin(t,8.9,10))}px #8DB4E8)`:'');
+  R1.cl.style.filter=dsh+(t>=9.3&&t<10.6?` drop-shadow(0 0 ${30*(1-lin(t,9.3,10.6))}px #8DB4E8)`:'');
   R1.cons.style.opacity=ss(t,16.6,17)*(Math.floor(t*2)%2==0?1:.5);
   R1.cta.style.opacity=ss(t,17.3,17.8);
  }
