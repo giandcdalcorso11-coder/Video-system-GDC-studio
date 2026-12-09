@@ -36,6 +36,7 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 .tc{font:700 28px Jost,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}.tcw{display:flex;flex-direction:column;line-height:1.1}.tcw small{font:600 13px Jost,sans-serif;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
 .bigb{min-height:56px;padding:0 30px;border-radius:999px;border:0;font:700 20px Jost,sans-serif;cursor:pointer;color:#fff;background:var(--rec);letter-spacing:.04em}.bigb.stp3{background:var(--tx);color:var(--bg)}
 .sgn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 17px Jost,sans-serif;cursor:pointer}
+.ttl{display:flex;align-items:center;gap:6px}.pen{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.pen:hover{color:var(--tx)}.pen.ok{background:var(--ac);color:#fff}.tin{letter-spacing:0;font:600 28px/1.1 Jost,sans-serif;height:56px;min-width:0;width:min(100%,520px);flex:none}
 .hd0{display:none!important}.msg{font:600 16px Jost,sans-serif;min-height:24px;color:var(--mu)}
 .cp .sg2 button{padding:0 12px;font-size:15px}.cp .vb{gap:6px}
 .th-dark{--rec:#E5484D}.th-light{--rec:#C62A2F}
@@ -66,7 +67,7 @@ def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full):
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <main class="con">
-<div class="top2"><div class="sess"><h1>Sessione del 9 dicembre</h1><span class="cdc">CODICE 7F3K-92QD · {{nCams}} CAMERE</span></div><button class="btn s" onClick="{{noop}}">Aggiungi camera</button></div>
+<div class="top2"><div class="sess"><sc-if value="{{isView}}" hint-placeholder-val="{{ true }}"><div class="ttl"><h1>{{title}}</h1><button class="pen" aria-label="Modifica il titolo della sessione" title="Modifica il titolo" onClick="{{startEdit}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 012.8 0l.2.2a2 2 0 010 2.8L8 19l-4 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg></button></div></sc-if><sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}"><div class="ttl"><label for="tt" style="position:absolute;left:-9999px">Titolo della sessione</label><input id="tt" class="inp tin" type="text" value="{{title}}" maxlength="60" onInput="{{inTitle}}"><button class="pen ok" aria-label="Salva il titolo" title="Salva" onClick="{{saveTitle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></sc-if><span class="cdc">CODICE 7F3K-92QD · {{nCams}} CAMERE</span></div><button class="btn s" onClick="{{noop}}">Aggiungi camera</button></div>
 <div class="vb"><div class="sg2 gl" role="group" aria-label="Vista delle camere"><button class="{{vAuto}}" aria-pressed="{{avAuto}}" onClick="{{setAuto}}">Automatico</button><button class="{{vScr}}" aria-pressed="{{avScr}}" onClick="{{setScr}}">Scorrimento</button><button class="{{vCus}}" aria-pressed="{{avCus}}" onClick="{{setCus}}">Personalizzato</button></div><span class="msg" role="status">{{msg}}</span></div>
 <sc-if value="{{isScr}}" hint-placeholder-val="{{ false }}"><div class="nav"><button class="arr gl" aria-label="Camera precedente" onClick="{{prev}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nchips" role="group" aria-label="Scegli la camera"><button class="{{n0}}" onClick="{{go0}}"><i class="{{d0}}"></i>1</button><button class="{{n1}}" onClick="{{go1}}"><i class="{{d1}}"></i>2</button><button class="{{n2}}" onClick="{{go2}}"><i class="{{d2}}"></i>3</button><button class="{{n3}}" onClick="{{go3}}"><i class="{{d3}}"></i>4</button></div><button class="arr gl" aria-label="Camera successiva" onClick="{{next}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></sc-if>
 <div class="grid">@TILES@</div>
@@ -77,7 +78,7 @@ def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { view: '@VIEW@', adv: false, sel: 0, c: [{ rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }], lost: false, t: 0, mk: 0, theme: '@THEME@', sys: 'dark' };
+state = { view: '@VIEW@', adv: false, sel: 0, c: [{ rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }], lost: false, t: 0, mk: 0, ed: false, ttl: 'Sessione del 9 dicembre', theme: '@THEME@', sys: 'dark' };
 timer = null;
 componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
 componentDidMount() { this.timer = setInterval(() => { if (this.state.c.some((x) => x.rec)) this.setState({ t: this.state.t + 1 }); }, 1000); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
@@ -87,7 +88,7 @@ const any = s.c.some((x) => x.rec), all = s.c.every((x) => x.rec || (s.lost && f
 const sec = s.t, tc = pd(Math.floor(sec / 3600)) + ':' + pd(Math.floor(sec / 60) % 60) + ':' + pd(sec % 60);
 const upd = (i, p) => st({ c: s.c.map((x, j) => (j === i ? Object.assign({}, x, p) : x)) });
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
-o.nCams = 4;
+o.nCams = 4; o.title = s.ttl; o.isView = !s.ed; o.isEdit = s.ed; o.startEdit = () => st({ ed: true }); o.inTitle = (e) => this.setState({ ttl: e.target.value }); o.saveTitle = () => st({ ed: false, ttl: (s.ttl || '').trim() || 'Sessione senza nome' });
 o.vAuto = s.view === 'auto' ? 'on' : ''; o.vScr = s.view === 'scroll' ? 'on' : ''; o.vCus = s.view === 'custom' ? 'on' : '';
 o.avAuto = String(s.view === 'auto'); o.avScr = String(s.view === 'scroll'); o.avCus = String(s.view === 'custom');
 o.setAuto = () => st({ view: 'auto' }); o.setScr = () => st({ view: 'scroll' }); o.setCus = () => st({ view: 'custom' });

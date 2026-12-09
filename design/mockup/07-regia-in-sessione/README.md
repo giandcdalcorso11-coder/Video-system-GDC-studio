@@ -5,4 +5,5 @@ La console della regia durante la sessione: intestazione con tema, nome e codice
 - **Sorgente:** `sorgenti/gen_regia.py` (scrive `Regia-*.dc.html` in `../01-home/sorgenti/project/` e `boards.json`, registrato da `gen9.py`, pagina del canvas "7 · Regia in sessione").
 - **Come da docs/ARCHITETTURA.md:** su telefono si parte da Scorrimento (una camera alla volta, chip numerati con pallino rosso/verde), altrove da Automatico; "Personalizzato" qui mostra la griglia (spostare e ridimensionare le schede è da disegnare).
 - **Niente Base/Avanzata (2026-12-09):** è un tasto di debug del titolare, non serve a chi usa l'app; resta solo nella Dashboard riservata (pagina 21), per uso interno. Un solo pulsante "Aggiungi camera", in alto. Il dettaglio per camera è la pagina 8.
+- **Titolo modificabile (2026-12-09):** la matita accanto al titolo lo trasforma in un campo; la spunta lo salva. Il codice della sessione non cambia.
 - **Mockup:** "Esempio: la camera 3 perde il segnale" mostra lo stato di collegamento perso e ripresa automatica. Il tempo parte con REC tutte. Anteprime disegnate, non vere.
