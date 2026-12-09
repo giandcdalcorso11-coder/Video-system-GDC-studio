@@ -6,3 +6,5 @@ Per rigenerare: scaricare Jost 400/600/700 come `jost-400.ttf` ecc. nella stessa
 Ritmo pensato a 120 BPM (1 battuta = 0,5 s): gli stacchi cadono su multipli di 0,5 s per agganciare la musica.
 
 **Aggiornamento 2026-12-09 (reel 01 v3):** `motion.html` include ora il logo Ciak Stuff animato, preso da `gen_logo.py` della sessione Grafica (ramo `claude/grafica-mockup`): si sostituisce anche `__CLOGO__` con l'SVG prodotto da `gen_logo.logo()` dentro un contenitore con le variabili `--fg --st --fl`. Le animazioni CSS del logo sono messe in pausa e pilotate con `currentTime` (anche all'indietro). Render: `render.js` apre `motion2.html` (il file generato dopo le sostituzioni).
+
+**Audio reel 01 (2026-12-09):** `audio-reel-01.py` genera con numpy una colonna sonora sintetica originale (120 BPM, nessun campione esterno, nessun diritto) con effetti: scatto di macchina fotografica, flash, ciak che batte, pellicola/rullino che scorre, riser e battito cardiaco durante lo stallo al 99%. Si unisce al video con ffmpeg (`-map 0:v -map 1:a`). È un primo audio sintetico: per un suono più professionale sostituirlo in DaVinci con musica e SFX scelti da Gianluca.
