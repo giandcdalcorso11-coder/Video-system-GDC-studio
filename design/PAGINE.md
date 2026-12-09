@@ -15,7 +15,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | # | Pagina | Stato |
 |---|---|---|
 | 5 | Nuova sessione | ✅ prima versione 2026-12-09 (6 schede interattive: un tocco "Crea sessione", personalizzazione facoltativa, QR e codice, camere che arrivano con Accetta/Rifiuta) |
-| 6 | Regia in sessione | ✅ prima versione 2026-12-09 (6 schede interattive: viste, schede camera, REC tutte/STOP tutte, Segna, collegamento perso). **Niente Base/Avanzata nell'app pubblica** (strumento di debug del titolare: resta solo nella Dashboard riservata, pagina 21); un solo pulsante "Aggiungi camera", in alto) |
+| 6 | Regia in sessione | ✅ prima versione 2026-12-09 (6 schede interattive: 4 viste (Automatico, Singola, Scorrimento, Personalizzato), schede camera, REC tutte/STOP tutte, Segna, collegamento perso). **Niente Base/Avanzata nell'app pubblica** (strumento di debug del titolare: resta solo nella Dashboard riservata, pagina 21); un solo pulsante "Aggiungi camera", in alto) |
 | 7 | Aggiungi camera | ⬜ |
 | 8 | Dettagli camera e impostazioni | ⬜ |
 | 9 | File e trasferimenti | ⬜ |
