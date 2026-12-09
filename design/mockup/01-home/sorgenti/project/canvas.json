@@ -14,16 +14,16 @@
    "name": "1 · Loghi"
   },
   {
+   "id": "dashboard",
+   "name": "2 · Dashboard del titolare"
+  },
+  {
    "id": "home",
-   "name": "2 · Home"
+   "name": "3 · Home"
   },
   {
    "id": "accesso",
-   "name": "3 · Accesso e registrazione"
-  },
-  {
-   "id": "dashboard",
-   "name": "4 · Dashboard del titolare"
+   "name": "4 · Accesso e registrazione"
   }
  ],
  "boards": {
@@ -113,7 +113,7 @@
    "x": 1520,
    "y": 0,
    "w": 820,
-   "h": 1280,
+   "h": 1000,
    "title": "Accesso e registrazione · iPad · scuro",
    "is_interactive": true
   },
@@ -140,7 +140,7 @@
    "x": 1520,
    "y": 1760,
    "w": 820,
-   "h": 1280,
+   "h": 1000,
    "title": "Accesso e registrazione · iPad · chiaro",
    "is_interactive": true
   },

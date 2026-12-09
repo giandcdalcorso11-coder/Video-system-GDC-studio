@@ -90,6 +90,19 @@ body{margin:0}
 </style>
 
 <style>
+.bk{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;min-height:44px;min-width:44px;font:700 19px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap}.bk:focus-visible{outline:2px solid var(--acl);outline-offset:3px;border-radius:12px}
+.bk svg{overflow:visible;transition:transform .2s}.bk:hover svg{transform:translateX(-3px)}
+.bk .wm{overflow:hidden;max-width:0;opacity:0}.bk .wm span{font-weight:500;color:var(--mu)}
+.bk .b1,.bk .b2{transform-box:fill-box}
+.bk .b2{transform-origin:0 100%;transform:translate(7px,0) rotate(-40deg) scaleX(.55)}.bk .b1{transform-origin:0 0;transform:translate(7px,-3px) rotate(40deg) scaleX(.55)}
+@media (prefers-reduced-motion:no-preference){
+.bk .b2{transform:rotate(-15deg);animation:bk2 1.3s cubic-bezier(.6,0,.3,1) .7s forwards}.bk .b1{transform:none;animation:bk1 1.3s cubic-bezier(.6,0,.3,1) .7s forwards}
+.bk .bkg{animation:bkg 1.4s ease-in-out .5s}.bk .wm{max-width:220px;opacity:1;animation:bkw 1.2s ease .7s forwards}}
+@keyframes bk2{0%,15%{transform:rotate(-15deg)}100%{transform:translate(7px,0) rotate(-40deg) scaleX(.55)}}
+@keyframes bk1{0%,15%{transform:none}100%{transform:translate(7px,-3px) rotate(40deg) scaleX(.55)}}
+@keyframes bkg{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}}
+@keyframes bkw{0%{max-width:220px;opacity:1}55%{opacity:0}100%{max-width:0;opacity:0}}
+
 .db{display:flex;min-height:3000px}
 .sb{width:240px;flex:none;padding:20px 16px;display:none;flex-direction:column;gap:6px;border-right:1px solid var(--ln)}
 .sb a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 18px Jost,sans-serif;letter-spacing:.14em;padding:6px 10px 18px}.sb a.lg span{font-weight:500;color:var(--mu)}
@@ -132,9 +145,9 @@ body{margin:0}
 </helmet>
 <div class="r {{cls}}" style="width:390px;min-height:3000px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="lg" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>CIAK <span>STUFF</span></a><div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <div class="db">
-<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)"><a class="lg" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>CIAK <span>STUFF</span></a>
+<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a>
 <button class="nv {{nPan}}" onClick="{{goPan}}">Panoramica</button><button class="nv {{nCod}}" onClick="{{goCod}}">Codici invito</button><sc-if value="{{isAdv}}" hint-placeholder-val="{{ false }}"><button class="nv {{nUte}}" onClick="{{goUte}}">Utenti e sessioni</button></sc-if>
 <small>Solo conteggi ed eventi tecnici. Mai il contenuto dei video. Ogni consultazione è registrata.</small></nav>
 <main class="mn">
@@ -161,14 +174,11 @@ body{margin:0}
 <div class="fl2"><span class="lb">Cosa può fare chi lo usa</span>
 <div class="sg gl" role="group" aria-label="Profilo dei permessi" style="flex-wrap:wrap"><button class="{{pr1}}" onClick="{{setProva}}">Prova</button><button class="{{pr2}}" onClick="{{setStd}}">Standard</button><button class="{{pr3}}" onClick="{{setFull}}">Completo</button><button class="{{pr4}}" onClick="{{noop}}">Personalizzato</button></div>
 <div class="perm gl">
-<div class="pr"><div><b>Dirigere come regia</b><span>Crea sessioni e comanda le camere.</span></div><button class="sw {{sRegia}}" role="switch" aria-checked="{{aRegia}}" aria-label="Dirigere come regia" onClick="{{tRegia}}"></button></div>
-<div class="pr"><div><b>Collegare camere</b><span>Usare telefoni come camere.</span></div><button class="sw {{sCam}}" role="switch" aria-checked="{{aCam}}" aria-label="Collegare camere" onClick="{{tCam}}"></button></div>
-<div class="pr"><div><b>Camere insieme</b><span>Quante camere nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
+<div class="pr"><div><b>Numero camere</b><span>Quante camere al massimo nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <div class="pr"><div><b>Qualità alta</b><span>Risoluzione e bitrate massimi.</span></div><button class="sw {{sQual}}" role="switch" aria-checked="{{aQual}}" aria-label="Qualità alta" onClick="{{tQual}}"></button></div>
-<div class="pr"><div><b>Slow-mo e time-lapse</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
+<div class="pr"><div><b>Slow-mo, time-lapse e scatto perpetuo</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
 <div class="pr"><div><b>Trasferire i file</b><span>Portare i file nella cartella del PC.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
-<div class="pr"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
-<div class="pr"><div><b>Salvare profili e preset</b><span>Servono un account e una scelta del titolare.</span></div><button class="sw {{sProf}}" role="switch" aria-checked="{{aProf}}" aria-label="Salvare profili e preset" onClick="{{tProf}}"></button></div>
+<div class="pr" data-soon="cloud"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
 </div></div>
 <div class="sum gl"><b>Il pass darà:</b> {{summary}}</div>
 <button class="btn p" onClick="{{create}}">Crea codice</button>
@@ -208,7 +218,7 @@ const preset = (o) => () => this.setState({ ...o, created: false });
 const is = (o) => Object.keys(o).every((k) => s[k] === o[k]);
 const PS = { regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false }, PF = { regia: true, cam: true, cams: 8, qual: true, slow: true, file: true, cloud: true, prof: true };
 const p1 = is(P), p2 = is(PS), p3 = is(PF), p4 = !(p1 || p2 || p3);
-const parts = []; if (s.regia) parts.push('dirigere come regia'); if (s.cam) parts.push('collegare fino a ' + s.cams + ' camere'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online'); if (s.prof) parts.push('salvare profili e preset');
+const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online');
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = () => { let r = ''; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; };
 const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e sessioni' };
 return {

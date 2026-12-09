@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 78
-**Ultimo aggiornamento:** 2026-12-09 01:30
+**Versione:** 79
+**Ultimo aggiornamento:** 2026-12-09 12:30
 
 ## Vision
 
@@ -214,6 +214,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ## Storico sessioni
 
+### [2026-12-09 12:30] Chiusura delle prove con tablet e Android; unione con la sessione Grafica
+
+**Riepilogo:** L'utente ha finito il tempo a disposizione con il tablet Android e il telefono Android; il bilancio delle prove su dispositivi veri è registrato, la r61 non è stata provata (nessun log dopo la r60) e le prove 8 e 9 restano da fare.
+
+**Cosa è stato fatto:** unito il ramo `claude/grafica-mockup` (voce Grafica del 2026-12-08 13:30 e pagine 2 e 21 dei mockup: codice invito, Dashboard del titolare) al ramo `claude/friendly-feynman-0cmnp3`; il documento di sessione unisce le due storie (Grafica ha il proprio contatore, 73; Pubblicità è alla 66 e non ha novità). Controllati i log: l'ultimo dato è del 2026-12-08 21:58 (r60).
+
+**Bilancio delle prove su dispositivi veri (r57-r60):**
+- Verificato: comandi, REC e salvataggio sul dispositivo su iPad, iPhone, telefono Android e tablet Android; anteprime dal vivo con il relay Cloudflare (anche su rete d'hotel con isolamento); rotazione, schermo spento, riapertura, foto, time-lapse, fine sessione, spazio e batteria (prove 1-7).
+- Corretto ma non verificato: scatto perpetuo che si ferma allo scadere del tempo; messaggio per schermo spento su iPhone e nuovo tentativo del blocco schermo (r61).
+- Limiti noti: trasferimento clip molto lento su rete scarsa (0,03-0,26 Mbps; si risolve con il cloud); iPhone ferma la camera con lo schermo spento (limite di iOS).
+- Da fare: prova 8 (REC lungo 15-20 minuti con tutte le camere), prova 9 (sincronizzazione battendo le mani), ripetizione dello scatto perpetuo con r61, controllo di "wake lock schermo: attivo" sull'iPhone. Il tablet e l'Android non sono più disponibili a breve: le prove future useranno iPad e iPhone.
+
+**Altri punti aperti:** da confermare all'utente la durata di conservazione dei log per l'assistenza; spostamento di `gdc-turn` e del suo segreto nel Supabase dedicato; verificare quale ramo serve GitHub Pages; aggiornare `piano-test-interno.md` (fermo a r41).
+
+**File consegnati/modificati:** documento di sessione (unito), `design/` (da Grafica, unito).
+
+---
+
 ### [2026-12-09 01:30] Prove 1-7 su dispositivi veri (r60) e correzioni r61
 
 **Riepilogo:** L'utente ha fatto le prove 1-7 (rotazione, schermo spento, riapertura, foto, time-lapse, fine sessione, spazio/batteria: spazio e batteria corrispondono); trovato che lo scatto perpetuo non si ferma allo scadere del tempo, e che su iPhone lo schermo spento ferma la camera.
@@ -346,18 +364,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - **Bug: GDC e barre sovrapposti all'avvio dell'apertura.** Sintomo: nei primi secondi le barre larghe comparivano sopra GDC. Causa: la modalità di riempimento `both` applicava il primo fotogramma durante il ritardo dell'animazione. Fix applicato: passati a `forwards` e stato iniziale uguale a GDC Stuff; verificato nei fotogrammi.
 - **Accesso e registrazione (pagina 2):** link magico, email e password, Google, Apple; riquadro "Con o senza account" con tendina delle funzioni Pro; campo "Hai un codice invito?" con sei stati (vuoto, valido, non valido, scaduto, già usato, troppi tentativi).
 - **Dashboard riservata (pagina 21):** Base (iscritti, sessioni al giorno, camere per sessione, minuti registrati, errori principali) e Avanzata (ricerca utente o sessione, cronologia di eventi ed errori, browser e versione, stato di collegamenti e trasferimenti); sezione Codici invito con creazione (per chi, durata, scadenza, usi massimi) e permessi con profili Prova/Standard/Completo/Personalizzato e interruttori; elenco dei codici con revoca. Dati di esempio.
-- Artifact diviso in pagine: 1 Loghi, 2 Home, 3 Accesso, 4 Dashboard del titolare.
+- Artifact diviso in pagine (ordine attuale dal 2026-12-08 sera): 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione.
+- **Aggiornamenti successivi della stessa sessione (2026-12-08):**
+  - **Accesso:** "Cosa ottieni" in due gruppi: *Gratis* (senza account; con account: preset salvati e storico delle sessioni) e *Funzioni Pro* con il solo simbolo della moneta; Pro mensile (9–12 €/mese, serve un account) e Pass a ore (pagamento singolo da 4,99 €, il primo gratis, anche senza account, acquistabile in ogni momento); tendina "Cosa include Pro". Tolti "nessun cloud" e "non costa nulla". "Inserisci la tua password" al posto di "Preferisco…". iPad con modulo e riquadro affiancati. Modifiche a mano di Gianluca (consenso per l'assistenza clienti; funzioni Pro: più di 4 camere, qualità fino a 4K, slow-mo/time-lapse/scatto perpetuo, cloud 7 giorni) portate su tutte le schede.
+  - **Logo come pulsante indietro:** nelle pagine interne il logo ruota appena, le lineette si aprono in una freccia che punta indietro e la scritta si dissolve (`design/mockup/02-accesso/sorgenti/backbtn.py`, usato in Accesso e Dashboard).
+  - **Home:** logo più veloce (5 s); apertura con barre sincronizzate alla pagina.
+  - **Promemoria cloud:** le scritte "in arrivo" del cloud (Home, Accesso, Dashboard) hanno l'attributo `data-soon="cloud"`; promemoria in `design/PAGINE.md` per toglierle quando si fa la pagina 17.
+  - **Requisito v72 (registro tecnico per tutti):** annotato in `design/PAGINE.md` (pagine 15, 18, 19, 21); nei mockup non ancora applicato, in attesa di conferma diretta di Gianluca.
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
 - Decisione: il pass dei codici invito parte dal primo uso (confermato da Gianluca); i codici hanno permessi a interruttori scelti dal titolare alla creazione.
 - Decisione: tema con un solo pallino (Auto/Chiaro/Scuro); apertura dell'app dal logo; caricamento a lineette come barra di avanzamento dei trasferimenti.
 - Alternative scartate: selettore a segmenti per il tema; pulsanti pieni Regia e Camera; filtro SVG per smussare gli angoli (seghettato a bassa risoluzione).
+- Decisione (Gianluca, 2026-12-08): le funzioni Pro si usano senza account solo con il **pass a ore** (pagamento singolo, acquistabile in ogni momento); il **Pro mensile** richiede l'account. Account gratuito = preset salvati e storico delle sessioni.
+- Decisione: la Dashboard del titolare è la pagina 2 dell'artifact, con creazione dei codici invito e permessi a interruttori scelti alla creazione.
+- Aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
 
 **Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
 
-**File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, questo documento.
+**File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, `design/mockup/02-accesso/sorgenti/backbtn.py`, questo documento.
 
 **Impatto su Vision/Pipeline:** Vision: profili e preset non più nel piano Pro (paragrafo Content creator). Pipeline invariata.
 

@@ -90,11 +90,24 @@ body{margin:0}
 </style>
 
 <style>
+.bk{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;min-height:44px;min-width:44px;font:700 19px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap}.bk:focus-visible{outline:2px solid var(--acl);outline-offset:3px;border-radius:12px}
+.bk svg{overflow:visible;transition:transform .2s}.bk:hover svg{transform:translateX(-3px)}
+.bk .wm{overflow:hidden;max-width:0;opacity:0}.bk .wm span{font-weight:500;color:var(--mu)}
+.bk .b1,.bk .b2{transform-box:fill-box}
+.bk .b2{transform-origin:0 100%;transform:translate(7px,0) rotate(-40deg) scaleX(.55)}.bk .b1{transform-origin:0 0;transform:translate(7px,-3px) rotate(40deg) scaleX(.55)}
+@media (prefers-reduced-motion:no-preference){
+.bk .b2{transform:rotate(-15deg);animation:bk2 1.3s cubic-bezier(.6,0,.3,1) .7s forwards}.bk .b1{transform:none;animation:bk1 1.3s cubic-bezier(.6,0,.3,1) .7s forwards}
+.bk .bkg{animation:bkg 1.4s ease-in-out .5s}.bk .wm{max-width:220px;opacity:1;animation:bkw 1.2s ease .7s forwards}}
+@keyframes bk2{0%,15%{transform:rotate(-15deg)}100%{transform:translate(7px,0) rotate(-40deg) scaleX(.55)}}
+@keyframes bk1{0%,15%{transform:none}100%{transform:translate(7px,-3px) rotate(40deg) scaleX(.55)}}
+@keyframes bkg{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}}
+@keyframes bkw{0%{max-width:220px;opacity:1}55%{opacity:0}100%{max-width:0;opacity:0}}
+
 .acc{padding:0 var(--px) 56px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;margin:14px var(--hm) 0;padding:0 16px 0 22px;border-radius:999px}
 .hd a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 19px Jost,sans-serif;letter-spacing:.14em}.hd a.lg span{font-weight:500;color:var(--mu)}
 .cols{display:flex;gap:32px;align-items:flex-start;justify-content:center;margin-top:var(--mt)}
-.fc{width:100%;max-width:520px;border-radius:32px;padding:var(--cp);display:flex;flex-direction:column;gap:18px;flex:none}
+.fc{width:100%;max-width:var(--fcw);border-radius:32px;padding:var(--cp);display:flex;flex-direction:column;gap:18px;flex:none}
 .seg2{display:flex;padding:4px;border-radius:999px;gap:4px}.seg2 button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 17px Jost,sans-serif;cursor:pointer}.seg2 button.on{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .fc h1{font-size:var(--h1);line-height:1.08;letter-spacing:-.01em;font-weight:600}.fc .sub{font-size:19px;line-height:1.4}
 .fld{display:flex;flex-direction:column;gap:8px}.fld label{font:600 15px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
@@ -112,6 +125,10 @@ body{margin:0}
 .dr{grid-column:1/3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.dr.op{grid-template-rows:1fr}.dr>.dri{overflow:hidden;min-height:0}
 .dri h3{font-size:19px;margin:10px 0 8px}.dri ul{margin:0 0 12px;padding:0 0 0 22px;font-size:17px;line-height:1.5;color:var(--mu)}.dri li{margin:2px 0}.dri p{font-size:16px;line-height:1.45;color:var(--mu)}.dri b{color:var(--tx);font-family:Jost,sans-serif}
 @media (prefers-reduced-motion:reduce){.dr,.chev{transition:none}}
+.gp{display:flex;flex-direction:column;gap:8px}.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gh b{font:700 15px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}.tg.coin{padding:4px 8px;display:inline-flex;align-items:center}
+.pl strong{color:var(--tx);font-weight:700}.pl>div{grid-template-columns:minmax(0,1fr)}.pl span,.pl .mr,.pl .dr{grid-column:auto}
+.soon{display:inline-block;font:700 12px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acl);border:1px solid var(--ln2);border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
 .bn small{font-size:15px;color:var(--mu)}
 .sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
 .mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}

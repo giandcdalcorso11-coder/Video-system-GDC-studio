@@ -1,11 +1,13 @@
 # Pagina 21 dell'app: Dashboard riservata al titolare (Base / Avanzata) con creazione dei codici invito e permessi a interruttori.
 # Uscita: ../../01-home/sorgenti/project/Dashboard-*.dc.html, registrate nel canvas da gen9.py (pagina "dashboard").
-import os,json
+import os,json,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../02-accesso/sorgenti'))
+from backbtn import BACK_HTML,BACK_CSS
 HERE=os.path.dirname(os.path.abspath(__file__))
 PROJ=os.path.join(HERE,'../../01-home/sorgenti/project')
 CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
 LOGO='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
-EXTRA='''
+EXTRA=BACK_CSS+'''
 .db{display:flex;min-height:@H@px}
 .sb{width:240px;flex:none;padding:20px 16px;display:@SBD@;flex-direction:column;gap:6px;border-right:1px solid var(--ln)}
 .sb a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 18px Jost,sans-serif;letter-spacing:.14em;padding:6px 10px 18px}.sb a.lg span{font-weight:500;color:var(--mu)}
@@ -65,9 +67,9 @@ def build(name,W,H,theme,lay):
 </helmet>
 <div class="r {{cls}}" style="width:@W@px;min-height:@H@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="lg" href="#">@LOGO@CIAK <span>STUFF</span></a><div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<header class="hd gl">@BACK@<div class="tools"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <div class="db">
-<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)"><a class="lg" href="#">@LOGO@CIAK <span>STUFF</span></a>
+<nav class="sb gl" aria-label="Sezioni" style="margin:14px 0 14px 14px;border-radius:28px;border:1px solid var(--ln2)">@BACK@
 <button class="nv {{nPan}}" onClick="{{goPan}}">Panoramica</button><button class="nv {{nCod}}" onClick="{{goCod}}">Codici invito</button><sc-if value="{{isAdv}}" hint-placeholder-val="{{ false }}"><button class="nv {{nUte}}" onClick="{{goUte}}">Utenti e sessioni</button></sc-if>
 <small>Solo conteggi ed eventi tecnici. Mai il contenuto dei video. Ogni consultazione è registrata.</small></nav>
 <main class="mn">
@@ -94,14 +96,11 @@ def build(name,W,H,theme,lay):
 <div class="fl2"><span class="lb">Cosa può fare chi lo usa</span>
 <div class="sg gl" role="group" aria-label="Profilo dei permessi" style="flex-wrap:wrap"><button class="{{pr1}}" onClick="{{setProva}}">Prova</button><button class="{{pr2}}" onClick="{{setStd}}">Standard</button><button class="{{pr3}}" onClick="{{setFull}}">Completo</button><button class="{{pr4}}" onClick="{{noop}}">Personalizzato</button></div>
 <div class="perm gl">
-<div class="pr"><div><b>Dirigere come regia</b><span>Crea sessioni e comanda le camere.</span></div><button class="sw {{sRegia}}" role="switch" aria-checked="{{aRegia}}" aria-label="Dirigere come regia" onClick="{{tRegia}}"></button></div>
-<div class="pr"><div><b>Collegare camere</b><span>Usare telefoni come camere.</span></div><button class="sw {{sCam}}" role="switch" aria-checked="{{aCam}}" aria-label="Collegare camere" onClick="{{tCam}}"></button></div>
-<div class="pr"><div><b>Camere insieme</b><span>Quante camere nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
+<div class="pr"><div><b>Numero camere</b><span>Quante camere al massimo nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <div class="pr"><div><b>Qualità alta</b><span>Risoluzione e bitrate massimi.</span></div><button class="sw {{sQual}}" role="switch" aria-checked="{{aQual}}" aria-label="Qualità alta" onClick="{{tQual}}"></button></div>
-<div class="pr"><div><b>Slow-mo e time-lapse</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
+<div class="pr"><div><b>Slow-mo, time-lapse e scatto perpetuo</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
 <div class="pr"><div><b>Trasferire i file</b><span>Portare i file nella cartella del PC.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
-<div class="pr"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
-<div class="pr"><div><b>Salvare profili e preset</b><span>Servono un account e una scelta del titolare.</span></div><button class="sw {{sProf}}" role="switch" aria-checked="{{aProf}}" aria-label="Salvare profili e preset" onClick="{{tProf}}"></button></div>
+<div class="pr" data-soon="cloud"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
 </div></div>
 <div class="sum gl"><b>Il pass darà:</b> {{summary}}</div>
 <button class="btn p" onClick="{{create}}">Crea codice</button>
@@ -141,7 +140,7 @@ const preset = (o) => () => this.setState({ ...o, created: false });
 const is = (o) => Object.keys(o).every((k) => s[k] === o[k]);
 const PS = { regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false }, PF = { regia: true, cam: true, cams: 8, qual: true, slow: true, file: true, cloud: true, prof: true };
 const p1 = is(P), p2 = is(PS), p3 = is(PF), p4 = !(p1 || p2 || p3);
-const parts = []; if (s.regia) parts.push('dirigere come regia'); if (s.cam) parts.push('collegare fino a ' + s.cams + ' camere'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online'); if (s.prof) parts.push('salvare profili e preset');
+const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online');
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = () => { let r = ''; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; };
 const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e sessioni' };
 return {
@@ -171,7 +170,7 @@ ask: () => this.setState({ rev: 1 }), yes: () => this.setState({ rev: 2 }), no: 
 </body>
 </html>
 '''
-    rep={'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@LOGO@':LOGO,'@THEME@':theme}
+    rep={'@BACK@':BACK_HTML,'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@LOGO@':LOGO,'@THEME@':theme}
     for k,v in cfg.items(): rep['@'+k+'@']=str(v)
     for k,v in rep.items(): page=page.replace(k,v)
     page=page.replace('@GL@',gl)
