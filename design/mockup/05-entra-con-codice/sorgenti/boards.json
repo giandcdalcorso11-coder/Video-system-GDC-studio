@@ -22,7 +22,7 @@
   "x": 2420,
   "y": 0,
   "w": 390,
-  "h": 1500,
+  "h": 1200,
   "title": "Entra con codice · Telefono · scuro",
   "is_interactive": true
  },
@@ -49,7 +49,7 @@
   "x": 2420,
   "y": 1620,
   "w": 390,
-  "h": 1500,
+  "h": 1200,
   "title": "Entra con codice · Telefono · chiaro",
   "is_interactive": true
  }

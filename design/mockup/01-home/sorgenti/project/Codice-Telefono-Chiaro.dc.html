@@ -182,7 +182,7 @@ body{margin:0}
 .nr{margin:0;padding:0}
 </style>
 </helmet>
-<div class="r {{cls}}" style="width:390px;min-height:1500px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px">
+<div class="r {{cls}}" style="width:390px;min-height:1200px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:column">
@@ -191,14 +191,15 @@ body{margin:0}
 <h1>{{title}}</h1>
 <p class="sub mut">{{sub}}</p>
 <sc-if value="{{isCode}}" hint-placeholder-val="{{ true }}">
-<button class="btn p w" onClick="{{goScan}}">Scansiona il QR</button>
+<button class="btn s w" onClick="{{goScan}}">Scansiona il QR</button>
 <div class="dv">oppure scrivi il codice</div>
 <div class="fld"><label for="cd">Codice della sessione</label><div class="cr3"><input id="cd" class="inp" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="7F3K-92QD" aria-describedby="cmsg"></div></div>
-<button class="btn s w" onClick="{{tryCode}}">Entra</button>
+<button class="btn p w" onClick="{{tryNow}}">Entra subito</button>
+<div class="row2" style="justify-content:center"><button class="lk" onClick="{{tryCustom}}">Prima voglio dare un nome alla camera</button></div>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div id="cmsg" role="status"><p class="cm {{tone}}">{{cmsg}}</p><p class="cs2">{{csub}}</p></div></sc-if>
-<p class="mock">Mockup: ogni tocco su “Entra” mostra un esito diverso (sessione trovata, codice non trovato, conclusa, al completo, troppi tentativi).</p>
+<p class="mock">Mockup: ogni tocco su “Entra subito” mostra un esito diverso (entri nella sessione, codice non trovato, conclusa, al completo, troppi tentativi).</p>
 </sc-if>
-<sc-if value="{{isScan}}" hint-placeholder-val="{{ false }}"><div class="scan"><div class="vf" role="img" aria-label="Inquadratura della fotocamera"><i></i><i></i><i></i><i></i><b></b></div><p class="mut" style="font-size:18px;text-align:center">Inquadra il QR sullo schermo della regia.</p><div class="row2" style="justify-content:center"><button class="btn s" onClick="{{foundQr}}">Esempio: QR letto</button><button class="lk" onClick="{{backCode}}">Scrivo il codice</button></div></div></sc-if>
+<sc-if value="{{isScan}}" hint-placeholder-val="{{ false }}"><div class="scan"><div class="vf" role="img" aria-label="Inquadratura della fotocamera"><i></i><i></i><i></i><i></i><b></b></div><p class="mut" style="font-size:18px;text-align:center">Inquadra il QR sullo schermo della regia.</p><div class="row2" style="justify-content:center"><button class="btn p" onClick="{{foundQr}}">Esempio: QR letto, entri subito</button><button class="lk" onClick="{{backCode}}">Scrivo il codice</button></div></div></sc-if>
 <sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
 <div class="fld"><label for="nm">Nome di questa camera</label><input id="nm" class="inp" type="text" autocomplete="off" value="Camera 3" style="letter-spacing:0"></div>
 <div class="perm gl"><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta.</span></div><div><b>I video restano qui</b><span>Sul telefono, finché non li trasferisci al PC della regia.</span></div></div>
@@ -206,25 +207,25 @@ body{margin:0}
 <div class="row2"><button class="lk" onClick="{{backCode}}">Cambia codice</button></div>
 </sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="ld" role="progressbar" aria-label="In attesa della regia"></div><p class="big">Aspetta che la regia ti accetti.</p><p class="mut" style="font-size:18px">Di solito basta qualche secondo. Tieni aperta questa pagina.</p><div class="row2"><button class="btn s" onClick="{{accept}}">Esempio: accettata</button><button class="btn s" onClick="{{refuse}}">Esempio: rifiutata</button></div><button class="lk" onClick="{{backCode}}">Annulla</button></div></sc-if>
-<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="big">Sei collegato come Camera 3.</p><p class="mut" style="font-size:18px">Ora si apre la camera: il telefono ti chiede il permesso per fotocamera e microfono.</p><button class="lk" onClick="{{backCode}}">Ricomincia (mockup)</button></div></sc-if>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="big">Sei collegato come Camera 3.</p><p class="mut" style="font-size:18px">Ora si apre la camera: il telefono ti chiede il permesso per fotocamera e microfono. Il nome lo cambi quando vuoi, dalle impostazioni della camera.</p><button class="lk" onClick="{{backCode}}">Ricomincia (mockup)</button></div></sc-if>
 <sc-if value="{{isNo}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk er" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6l14 14M20 6L6 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><p class="big">La regia non ti ha accettato.</p><p class="mut" style="font-size:18px">Può essere stato un errore. Chiedi alla regia di accettarti, poi riprova con lo stesso codice.</p><button class="btn p w" onClick="{{join}}">Riprova</button><button class="lk" onClick="{{backCode}}">Cambia codice</button></div></sc-if>
 </section>
 <div class="bn"><h2>Dove trovo il codice?</h2>
-<ol class="nr pl gl"><li><div><b>Sul PC della regia</b><span>È sotto il QR: otto caratteri, come <strong style="color:var(--tx)">7F3K-92QD</strong>.</span></div></li>
-<li><div><b>Con il QR</b><span>Tocca “Scansiona il QR” e inquadra lo schermo della regia. Il codice si scrive da solo.</span></div></li>
+<ol class="nr pl gl"><li><div><b>Sul dispositivo della regia</b><span>È sotto il QR: otto caratteri, come <strong style="color:var(--tx)">7F3K-92QD</strong>.</span></div></li>
+<li><div><b>Con il QR</b><span>Tocca “Scansiona il QR” e inquadra lo schermo della regia. Entri subito, senza scrivere niente.</span></div></li>
 <li><div><b>Dal link</b><span>Se la regia ti ha mandato un link, aprilo da questo telefono: non serve scrivere niente.</span></div></li></ol>
 <small>La regia può chiederti conferma prima di accettare il telefono. È normale.</small></div>
 </div></main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
 class Component extends DCLogic {
 state = { step: 'code', cs: 0, theme: 'light', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const MS = [['', '', ''], ['Codice non trovato.', 'Controllalo: sono otto caratteri, come 7F3K-92QD. Le lettere O e I non si usano.', 'er'], ['Sessione conclusa.', 'La regia ha chiuso questa sessione. Chiedi un nuovo codice o un nuovo QR.', 'er'], ['Sessione al completo.', 'Ha già tutte le camere che può avere. Chiedi alla regia di fare posto.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, m = MS[s.cs];
-const T = { code: ['Passo 1 di 3', 'Entra in una sessione', 'Per girare con questo telefono serve il codice della regia.'], scan: ['Passo 1 di 3', 'Scansiona il QR', 'La fotocamera legge il QR sullo schermo della regia.'], name: ['Passo 2 di 3', 'Sessione di Studio Rossi', 'Regia trovata. Dai un nome a questa camera.'], wait: ['Passo 3 di 3', 'Quasi fatto', 'La regia sta controllando.'], ok: ['Fatto', 'Collegato', 'Il telefono è una camera della sessione.'], no: ['Passo 3 di 3', 'Non accettato', 'La regia ha rifiutato questo telefono.'] }[s.step];
+const T = { code: ['Camera', 'Entra in una sessione', 'Scrivi il codice o scansiona il QR. Il nome della camera lo scegli dopo, se vuoi.'], scan: ['Camera', 'Scansiona il QR', 'Appena legge il QR, entri nella sessione.'], name: ['Facoltativo', 'Sessione di Studio Rossi', 'Regia trovata. Dai un nome a questa camera, oppure entra con quello proposto.'], wait: ['Quasi fatto', 'Quasi fatto', 'La regia sta controllando.'], ok: ['Fatto', 'Collegato', 'Il telefono è una camera della sessione.'], no: ['Non accettato', 'Non accettato', 'La regia ha rifiutato questo telefono.'] }[s.step];
 return {
 cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }),
@@ -232,8 +233,9 @@ stepText: T[0], title: T[1], sub: T[2],
 isCode: s.step === 'code', isScan: s.step === 'scan', isName: s.step === 'name', isWait: s.step === 'wait', isOk: s.step === 'ok', isNo: s.step === 'no',
 hasMsg: s.cs > 0, tone: m[2], cmsg: m[0], csub: m[1],
 goScan: () => this.setState({ step: 'scan' }), backCode: () => this.setState({ step: 'code' }),
-foundQr: () => this.setState({ step: 'name', cs: 0 }),
-tryCode: () => { const n = (s.cs + 1) % 5; this.setState(n === 0 ? { step: 'name', cs: 0 } : { cs: n }); },
+foundQr: () => this.setState({ step: 'wait', cs: 0 }),
+tryNow: () => { const n = (s.cs + 1) % 5; this.setState(n === 0 ? { step: 'wait', cs: 0 } : { cs: n }); },
+tryCustom: () => { const n = (s.cs + 1) % 5; this.setState(n === 0 ? { step: 'name', cs: 0 } : { cs: n }); },
 join: () => this.setState({ step: 'wait' }), accept: () => this.setState({ step: 'ok' }), refuse: () => this.setState({ step: 'no' })
 };
 }
