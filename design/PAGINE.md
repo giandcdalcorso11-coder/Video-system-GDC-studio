@@ -14,7 +14,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 ## B · Regia
 | # | Pagina | Stato |
 |---|---|---|
-| 5 | Nuova sessione | ⬜ |
+| 5 | Nuova sessione | ✅ prima versione 2026-12-09 (6 schede interattive: un tocco "Crea sessione", personalizzazione facoltativa, QR e codice, camere che arrivano con Accetta/Rifiuta) |
 | 6 | Regia in sessione | ⬜ |
 | 7 | Aggiungi camera | ⬜ |
 | 8 | Dettagli camera e impostazioni | ⬜ |
