@@ -28,7 +28,7 @@
 - 16,3 s: whoosh di apertura cartella e tick/ping a ogni file in elenco.
 - 18,6 / 18,95 / 19,3 s: tre colpi sul motto.
 - 21,0 s: logo GDC con flash, scatto e boom. **22,6–25,6 s: pellicola che scorre + sweep durante la trasformazione; 24,1 s scatto, ciak e botto** quando compare CIAK. Poi finale calmo con dissolvenza.
-Audio non ascoltato da me (controllato solo con spettrogramma e livelli); sostituibile in DaVinci.
+Audio non ascoltato da me (controllato solo con spettrogramma e livelli); sostituibile in fase di montaggio.
 
 ## Contenuti e limiti (credibilità)
 - Parla del **concept**: il REC con un tocco dalla regia e la consegna ordinata delle clip sono lo scopo del progetto, non "funzioni disponibili ora". "Ordinati e nominati" va confermato con la sessione Sistema (nomi e struttura dei file sono quelli mostrati nel disegno, non garantiti).

@@ -12,7 +12,7 @@ Questa cartella è il punto di riferimento della **sessione pubblicità**.
 
 ## Cosa può fare Claude e cosa no
 - Può preparare: strategia, posizionamento, piano editoriale, copioni e storyboard dei reel, testi e didascalie, hashtag, documenti di comunicazione, schede per il montaggio.
-- **Non può** pubblicare su Instagram né girare o montare i video: lo fa Gianluca (DaVinci Resolve e strumenti suoi).
+- **Non può** pubblicare su Instagram né girare o montare i video: lo fa Gianluca (con i suoi strumenti di montaggio).
 
 ## Struttura suggerita
 - `strategia/` — posizionamento, pubblico, obiettivi, canali

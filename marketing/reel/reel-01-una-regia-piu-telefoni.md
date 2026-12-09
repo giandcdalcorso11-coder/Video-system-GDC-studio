@@ -24,7 +24,7 @@ Generato da `sorgenti-motion/audio-reel-01.py`, senza campioni esterni (nessun p
 - 9–11 s: beat pieno (cassa, clap, basso, arpeggio).
 - 11–14,2 s: **rullino/pellicola che scorre** (ratchet + fruscio) con sweep; 14,2 s scatto + colpo sul ritorno a GDC Stuff.
 - 14,4–20,3 s: pad e arpeggio calmi, fade out finale.
-Limite: audio non ascoltato da me, solo controllato con spettrogramma e livelli. Se non convince, sostituire in DaVinci con musica/SFX liberi da diritti e usare i punti sopra come marcatori.
+Limite: audio non ascoltato da me, solo controllato con spettrogramma e livelli. Se non convince, sostituire in fase di montaggio con musica/SFX liberi da diritti e usare i punti sopra come marcatori.
 
 ## Didascalia (bozza)
 > Sto costruendo una cosa: 100%.

@@ -13,13 +13,13 @@
 - Lancio ufficiale: rimandato.
 
 ## 3. Posizionamento (una frase)
-> Ciak Stuff: più telefoni come camere, una regia sola, i file pronti per DaVinci Resolve. Gira · Dirigi · Consegna. By GDC Stuff.
+> Ciak Stuff: più telefoni come camere, una regia sola, i file compatibili e pronti per essere montati. Gira · Dirigi · Consegna. By GDC Stuff.
 
 Differenze da raccontare (da `docs/COMPETITOR-E-NOTE-DISTINTIVE.md`), solo quelle vere e già dimostrabili:
 - funziona dal browser, niente da installare sulle camere;
 - regia da PC o iPad;
-- consegna le **clip originali** per chi monta in DaVinci Resolve (non un montato automatico).
-Da **non** dire: 4K garantito, slow-mo, cloud, prezzi, "disponibile ora".
+- consegna le **clip originali**, compatibili e pronte per essere montate e editate con il programma che preferisci (non un montato automatico). **Non si cita DaVinci Resolve nei contenuti pubblici** (decisione di Gianluca, 2026-12-09).
+Da **non** dire: il nome di programmi di montaggio (DaVinci Resolve), 4K garantito, slow-mo, cloud, prezzi, "disponibile ora".
 
 ## 4. Pubblico (in ordine di priorità)
 1. **Chi segue già GDC Stuff** (maker, stampa 3D, CNC): costruzione e dietro le quinte.
@@ -30,7 +30,7 @@ Da **non** dire: 4K garantito, slow-mo, cloud, prezzi, "disponibile ora".
 | Pilastro | Cosa si mostra | Peso |
 |---|---|---|
 | **Si costruisce** | motion graphics dal mockup, schermate, scelte di design, prove | 50% |
-| **Il perché** | il problema di girare con più telefoni, la regia, DaVinci | 25% |
+| **Il perché** | il problema di girare con più telefoni, la regia, i file pronti per il montaggio | 25% |
 | **GDC Stuff** | stampante, CNC 2D: il marchio madre | 25% (resta la serie base) |
 
 ## 6. Tono di voce (confermato 2026-12-07)
