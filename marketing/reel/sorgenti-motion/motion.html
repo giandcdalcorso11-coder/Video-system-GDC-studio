@@ -19,6 +19,60 @@ html,body{margin:0;background:#000}
 .logo svg{width:100%;height:auto;display:block}
 .logo{position:absolute}
 .mono{font-variant-numeric:tabular-nums}
+
+
+.lb{width:1440px;height:1120px;box-sizing:border-box;padding:48px 40px;display:flex;flex-direction:column;gap:28px;background:#14110E;color:#F5F0E8;font-family:"Times New Roman",Times,serif}
+.rp{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(245,240,232,.3);background:rgba(43,95,158,.55);color:#F5F0E8;font:600 16px Jost,sans-serif;cursor:pointer}
+.sg{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(245,240,232,.25)}.sb{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:#F5F0E8;font:500 15px Jost,sans-serif;cursor:pointer}.sb.on{background:#2B5F9E}
+.lb h1{margin:0;font:600 30px Jost,sans-serif}.lb p{margin:4px 0 0;font-size:19px;opacity:.72;max-width:900px}
+.pn{border-radius:28px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pn small{position:absolute;left:20px;bottom:14px;font:500 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.dk{--fg:#F5F0E8;--st:#8DB4E8;background:#1C1713;border:1px solid rgba(245,240,232,.14)}
+.ca{--fg:#1C1713;--st:#2B5F9E;background:#F5F0E8;color:#1C1713}
+.bl{--fg:#F5F0E8;--st:#1C1713;background:#2B5F9E;color:#F5F0E8}
+.lg{display:block;width:100%;height:auto;overflow:visible}
+.big .lg{width:640px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.row .pn{height:300px}.row .lg{width:340px}
+.ics{display:flex;gap:36px;align-items:flex-end}
+.lg text{font-family:Jost,Helvetica,Arial,sans-serif;font-weight:700}
+.lg .gdc,.lg .fl{opacity:0}
+.lg .dl,.lg .dr,.lg .stf{transform-box:fill-box}
+.lg .dl,.lg .dr{transform-origin:0 50%}
+.lg .stf{transform-origin:50% 0;transform:translate(46.8px,-21.3px) scale(2.75);stroke-width:1.1px}
+.lg .lt1{transform:translate(-6px,0)}.lg .lt2{transform:translate(-14px,0)}.lg .lt3{transform:translate(-24.5px,0)}.lg .lt4{transform:translate(-34px,0)}
+.lg .dl{transform:translate(10.5px,-57.1px)}
+.lg .dl rect,.lg .dr rect{width:497px;height:11px;rx:2.6px}
+.lg .dr{transform:translate(-391.8px,-82.1px) rotate(0deg)}
+.dk{--fl:#fff}.ca{--fl:#8DB4E8}.bl{--fl:#fff}
+.lg:not(.st) .gdc{animation:gdc 8s ease-in-out 1 forwards}
+.lg:not(.st) .stf{animation:stf 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dl{animation:dl 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dr{animation:dr 8s cubic-bezier(.5,0,.2,1) 1 forwards,drc 8s linear 1 forwards}
+.lg:not(.st) .dl rect{animation:bl 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .dr rect{animation:br 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .ck{animation:ck 8s ease-out 1 forwards}
+.lg:not(.st) .fl{animation:fl 8s ease-out 1 forwards}
+.lg:not(.st) .lt1{animation:l1 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .lt2{animation:l2 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .lt3{animation:l3 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+.lg:not(.st) .lt4{animation:l4 8s cubic-bezier(.5,0,.2,1) 1 forwards}
+@keyframes gdc{0%{opacity:0;transform:translateY(8px)}7%,20%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes stf{0%{opacity:0;transform:none;stroke-width:0}7%{opacity:1}38%{opacity:1;transform:none;stroke-width:0}52%,100%{opacity:1;transform:translate(46.8px,-21.3px) scale(2.75);stroke-width:1.1px}}
+@keyframes drc{0%,38%{fill:var(--fg)}50%,100%{fill:var(--st)}}
+@keyframes l1{0%,38%{transform:none}52%,100%{transform:translate(-6px,0)}}
+@keyframes l2{0%,38%{transform:none}52%,100%{transform:translate(-14px,0)}}
+@keyframes l3{0%,38%{transform:none}52%,100%{transform:translate(-24.5px,0)}}
+@keyframes l4{0%,38%{transform:none}52%,100%{transform:translate(-34px,0)}}
+@keyframes dl{0%{opacity:0;transform:translate(0,0)}7%,28%{opacity:1;transform:translate(0,0)}38%{transform:translate(0,-57.1px)}50%,100%{opacity:1;transform:translate(10.5px,-57.1px)}}
+@keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg)}38%{transform:translate(0,-82.1px) rotate(0deg)}50%{transform:translate(-391.8px,-82.1px) rotate(0deg)}54%,58%{transform:translate(-391.8px,-82.1px) rotate(-18deg)}61%,100%{opacity:1;transform:translate(-391.8px,-82.1px) rotate(0deg)}}
+@keyframes bl{0%,38%{width:116.55px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
+@keyframes br{0%,38%{width:116.18px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
+@keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%,100%{opacity:1;filter:none}}
+@keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%,100%{opacity:0;transform:scale(1.15)}}
+.lg .fl{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){.lg:not(.st) .gdc{opacity:1}.lg:not(.st) .ck{opacity:0}.lg:not(.st) .stf{transform:none;stroke-width:0}.lg:not(.st) .lt1,.lg:not(.st) .lt2,.lg:not(.st) .lt3,.lg:not(.st) .lt4,.lg:not(.st) .dl,.lg:not(.st) .dr{transform:none}.lg:not(.st) .dl rect{width:116.55px;height:7.14px;rx:0}.lg:not(.st) .dr rect{width:116.18px;height:7.14px;rx:0}.lg:not(.st) .dr{fill:var(--fg)}}
+@media (prefers-reduced-motion:reduce){.lg:not(.st) *{animation:none!important}}
+
+#cl{position:absolute;left:50px;top:340px;width:440px;opacity:0;--fg:#F5F0E8;--st:#8DB4E8;--fl:#fff}
 </style></head><body><div id="st">
 <div id="orb2"></div><div id="orb"></div>
 <div id="G"></div>
@@ -69,22 +123,21 @@ const tcs=s=>'00:'+String(Math.floor(Math.max(0,s))).padStart(2,'0');
 function logoEl(left,top,w,fill){const e=el('div','logo',LOGO,`left:${left}px;top:${top}px;width:${w}px`);e.querySelector('svg').style.color=fill||'#F5F0E8';return e}
 // ================= REEL 1 =================
 let R1={};
+const CLOGO=`__CLOGO__`;
 if(REEL==='1'){
  card(.4,2.0,[['Sto',{w:'caricando',c:'hi'}],['una cosa…']],{y:370,size:64,step:.18});
- R1.dim=logoEl(60,300,420,'#F5F0E8');R1.dim.style.opacity=.14;
- R1.bright=logoEl(60,300,420,'#F5F0E8');
- R1.pct=el('div','mono','0%','position:absolute;left:0;width:540px;text-align:center;top:560px;font-size:120px;font-weight:700;line-height:1');
- R1.bar=el('div','','','position:absolute;left:90px;top:710px;width:360px;height:8px;border-radius:8px;background:rgba(245,240,232,.14);overflow:hidden');
- R1.fill=document.createElement('div');R1.fill.style.cssText='height:100%;width:0;background:#8DB4E8;box-shadow:0 0 14px #3F78BE';R1.bar.appendChild(R1.fill);
- R1.stat=el('div','','','position:absolute;left:0;width:540px;text-align:center;top:735px;font-size:18px;letter-spacing:.14em;font-weight:600;color:rgba(245,240,232,.7);text-transform:uppercase');
- card(9.5,11.5,[['Un',{w:'nuovo',c:'hi'},'progetto']],{y:470,size:46,step:.2});
- card(11.0,13.5,[['by',{w:'GDC Stuff',c:'hi'}]],{y:525,size:54,step:.2});
+ R1.ld=el('div','','<svg width="400" height="233" viewBox="0 30 120 70" style="overflow:visible"><rect id="bsr" x="14" y="70" width="92" height="14" rx="4" fill="#F5F0E8"/><rect id="skr" x="14" y="46" width="92" height="14" rx="4" fill="#8DB4E8"/></svg>','position:absolute;left:70px;top:300px;opacity:0');
+ R1.pct=el('div','mono','0%','position:absolute;left:0;width:540px;text-align:center;top:560px;font-size:120px;font-weight:700;line-height:1;opacity:0');
+ R1.stat=el('div','','','position:absolute;left:0;width:540px;text-align:center;top:715px;font-size:18px;letter-spacing:.14em;font-weight:600;color:rgba(245,240,232,.7);text-transform:uppercase');
+ R1.cl=el('div','',CLOGO,'');R1.cl.id='cl';
+ card(14.0,16.2,[['Un',{w:'nuovo',c:'hi'},'progetto']],{y:470,size:46,step:.2});
+ card(15.4,18.0,[['by',{w:'GDC Stuff',c:'hi'}]],{y:525,size:54,step:.2});
  R1.cons=el('div','','<span class="rd">●</span>&nbsp; IN COSTRUZIONE','position:absolute;left:0;width:540px;text-align:center;top:640px;font-size:22px;letter-spacing:.2em;font-weight:600;opacity:0');
  R1.cta=el('div','','Segui per vedere come nasce<br><span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:760px;font-size:22px;font-weight:600;opacity:0;line-height:1.35');
- hits=[1.6,5.0,7.0,7.5,8.0,8.4,9.0,9.5,11.0];
+ hits=[1.8,5.0,7.0,7.5,8.0,8.5,9.0,11.0,13.4,14.0,15.4];
 }
 // progress curve: stalls for suspense
-function pctAt(t){const pts=[[1.6,0],[3.0,37],[3.9,37],[4.6,62],[5.3,62],[6.0,91],[7.0,99],[8.6,99],[8.8,100]];
+function pctAt(t){const pts=[[1.8,0],[3.0,37],[3.9,37],[4.6,62],[5.3,62],[6.2,91],[7.0,99],[8.4,99],[8.5,100]];
  for(let i=1;i<pts.length;i++){if(t<=pts[i][0]){const[a,b]=[pts[i-1],pts[i]];return lerp(a[1],b[1],ss(t,a[0],b[0]))}}return 100}
 // ================= REEL 2 =================
 let R2={};
@@ -117,7 +170,7 @@ if(REEL==='2'){
  hits=[.3,2.6,4.8,6.6,8.6,11.0,13.8,16.4,18.6,19.0,19.4,21.0];
 }
 // ============ render
-window.DUR=REEL==='1'?15:25;
+window.DUR=REEL==='1'?19.5:25;
 window.render=function(t){
  TT=t;const g=gl();
  $('orb').style.opacity=.55+.25*Math.max(0,Math.sin(t*Math.PI*2*1.0))+g*.3;
@@ -127,28 +180,29 @@ window.render=function(t){
  $('flash').style.opacity=0;
  const dsh=`drop-shadow(${g*7}px 0 rgba(224,69,96,.9)) drop-shadow(${-g*7}px 0 rgba(141,180,232,.9))`;
  if(REEL==='1'){
-  const p=Math.floor(pctAt(t));const show=t>=1.6&&t<9.5;
-  const pre=t<1.6;
-  R1.dim.style.opacity=ss(t,1.5,2.0)*.14*(t<9?1:0);
-  const pc=pctAt(t);
-  R1.bright.style.opacity=(t>=1.5&&t<9.3)?ss(t,1.5,2):0;
-  R1.bright.style.clipPath=`inset(0 ${100-pc}% 0 0)`;
-  R1.bright.style.filter=dsh;
-  R1.pct.style.opacity=(t>=1.6&&t<9.3)?1:0;R1.pct.textContent=p+'%';
+  const pc=pctAt(t),p=Math.floor(pc);const loadOn=(t>=1.8&&t<8.9)?1:0;
+  R1.ld.style.opacity=(t>=1.7&&t<9.0)?ss(t,1.7,2.1):0;
+  R1.ld.style.filter=dsh;
+  const bs=document.getElementById('bsr'),sk=document.getElementById('skr');
+  const w=92*Math.max(.001,pc/100);bs.setAttribute('width',w);sk.setAttribute('width',w);
+  // bacchetta batte a 100%
+  const slap=t>=8.5&&t<8.8?(t<8.6?-24*lin(t,8.5,8.6):-24*(1-lin(t,8.6,8.7))):0;
+  sk.setAttribute('transform',`rotate(${slap} 14 53)`);
+  R1.pct.style.opacity=loadOn;R1.pct.textContent=p+'%';
   R1.pct.style.textShadow=`${g*6}px 0 rgba(224,69,96,.9),${-g*6}px 0 rgba(141,180,232,.9)`;
-  R1.pct.style.transform=`scale(${1+(t>6.9&&t<8.6?.03*Math.sin(t*14):0)})`;
-  R1.bar.style.opacity=(t>=1.6&&t<9.3)?1:0;R1.fill.style.width=pc+'%';
-  const stt=t<3?'caricamento':t<4.6?'quasi':t<6.0?'ultimi dettagli':t<8.6?'aspetta…':'';
-  R1.stat.textContent=stt;R1.stat.style.opacity=(t>=1.6&&t<8.6)?1:0;
-  // reveal at 8.8
-  if(t>=8.8&&t<9.5){const k=lin(t,8.8,9.5);$('flash').style.opacity=(1-ss(t,8.8,9.1))*.9*(t<9.1?1:0);
-   R1.bright.style.opacity=1;R1.bright.style.clipPath='none';R1.bright.style.filter=dsh+` drop-shadow(0 0 ${30*(1-k)}px #8DB4E8)`;R1.pct.style.opacity=0;R1.bar.style.opacity=0;R1.stat.style.opacity=0}
-  if(t>=9.5){R1.bright.style.opacity=1;R1.bright.style.clipPath='none';R1.bright.style.filter=dsh;R1.dim.style.opacity=0;
-   const up=ss(t,9.5,10.3);R1.bright.style.transform=`translateY(${-up*90}px) scale(${1-up*.25})`;
-   R1.bright.style.transformOrigin='center top';}
-  R1.cons.style.opacity=ss(t,13.0,13.4)*(Math.floor(t*2)%2==0?1:.5);
-  R1.cta.style.opacity=ss(t,13.8,14.3);
-  if(t>=14.6){const f=ss(t,14.6,15);}
+  R1.pct.style.transform=`scale(${1+(t>7.0&&t<8.4?.03*Math.sin(t*14):0)})`;
+  const stt=t<3?'caricamento':t<4.6?'quasi':t<6.2?'ultimi dettagli':t<8.4?'aspetta…':'';
+  R1.stat.textContent=stt;R1.stat.style.opacity=(t>=1.8&&t<8.4)?1:0;
+  // logo Ciak (finale) 8.9-11, poi animazione al contrario fino al logo GDC 11-13.4
+  let ms=8000;if(t>=11)ms=lerp(8000,1500,ss(t,11,13.4));
+  document.getAnimations().forEach(a=>{if(R1.cl.contains(a.effect.target)){a.pause();a.currentTime=ms}});
+  const lo=ss(t,8.8,8.95);R1.cl.style.opacity=lo;
+  if(t>=8.5&&t<8.9)$('flash').style.opacity=(1-lin(t,8.5,8.9))*.9;
+  const up=ss(t,13.4,14.2);
+  R1.cl.style.transform=`translateY(${-up*90}px) scale(${1-up*.25})`;R1.cl.style.transformOrigin='center top';
+  R1.cl.style.filter=dsh+(t>=8.9&&t<10?` drop-shadow(0 0 ${30*(1-lin(t,8.9,10))}px #8DB4E8)`:'');
+  R1.cons.style.opacity=ss(t,16.6,17)*(Math.floor(t*2)%2==0?1:.5);
+  R1.cta.style.opacity=ss(t,17.3,17.8);
  }
  if(REEL==='2'){
   // scene A 2.5-6.6

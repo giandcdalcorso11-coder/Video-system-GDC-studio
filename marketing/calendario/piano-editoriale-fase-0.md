@@ -5,7 +5,7 @@ I contenuti GDC Stuff (stampante, CNC 2D) restano la serie principale; Ciak Stuf
 
 | # | Reel | Cosa mostra | Materiale | Stato |
 |---|---|---|---|---|
-| 01 | **Sto caricando una cosa…** (hook + logo, barra di caricamento con %) | Logo GDC Stuff che si riempie, % in suspense, "un nuovo progetto by GDC Stuff" | motion graphics (prodotto) | video v2 pronto → `../reel/reel-01-una-regia-piu-telefoni.md` |
+| 01 | **Sto caricando una cosa…** (hook + logo) | Barre del ciak come caricamento con % in suspense, logo Ciak Stuff, animazione al contrario, "un nuovo progetto by GDC Stuff" | motion graphics (prodotto) | video v3 pronto → `../reel/reel-01-una-regia-piu-telefoni.md` |
 | 02 | **A cosa serve** | Il problema (un REC per telefono, file ovunque) e l'idea (regia, clip in una cartella per DaVinci) | motion graphics (prodotto) | video v1 pronto → `../reel/reel-02-a-cosa-serve.md` |
 | 03 | **Il QR che aggancia la camera** | Una camera che entra: QR, aggancio, linea dati | motion graphics | da scrivere |
 | 04 | **Dal set a DaVinci** | Pipeline: camere → regia → cartella → timeline (solo il disegno, non promettere automatismi) | mockup + screen DaVinci | da scrivere |

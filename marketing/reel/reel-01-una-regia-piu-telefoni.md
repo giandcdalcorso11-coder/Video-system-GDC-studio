@@ -1,35 +1,34 @@
-# Reel 01 — "Sto caricando una cosa…" (hook + logo)
+# Reel 01 — "Sto caricando una cosa…" (hook, barre di caricamento, logo)
 
-**Versione 2 · 2026-12-09** (sostituisce la versione "regia e telefoni", spostata nel reel 02).
-**Formato:** 9:16, 15 s, motion graphics dinamico, ritmo 120 BPM · **Stato:** video prodotto (`reel-01-v2.mp4`, in chat), senza musica.
-**Ruolo nel piano:** solo hook e logo. Dice *chi* (GDC Stuff) e che arriva *qualcosa*. A cosa serve lo spiega il reel 02. Il nome "Ciak Stuff" non compare (opzione B).
-**Stile di riferimento:** testo grande che compare parola per parola, glitch con split rosso/azzurro sugli stacchi, alone blu pulsante, stacchi netti a tempo.
+**Versione 3 · 2026-12-09.** **Formato:** 9:16, 19,5 s, motion graphics, 120 BPM · **Stato:** video prodotto (`reel-01-v3.mp4`, in chat), senza musica.
+**Decisione di Gianluca (2026-12-09):** in questo reel compare il logo **Ciak Stuff**, poi l'animazione va all'indietro e torna il logo **GDC Stuff** con "Un nuovo progetto by GDC Stuff". Sostituisce l'opzione B per questo reel.
+**Attenzione:** il nome non è ancora verificato ufficialmente (EUIPO, UIBM, domini, social). Nella didascalia e nel parlato non dire "marchio" né "registrato"; il nome compare solo nel logo.
 
 ## Storyboard
-| Tempo | Immagine | Testo | Note |
-|---|---|---|---|
-| 0–2 | nero, testo a pop | "Sto **caricando** una cosa…" | hook, glitch a 1,6 s |
-| 1,6–8,8 | logo GDC Stuff in grigio che si riempie da sinistra a destra, % in grande, barra sotto | "caricamento → quasi → ultimi dettagli → aspetta…" | la % sale a scatti: 37 (pausa) 62 (pausa) 91 → **99 bloccato** 1,6 s con glitch e tremolio = suspense |
-| 8,8–9,5 | 100%: lampo bianco, logo pieno con bagliore | — | colpo su 8,8 s |
-| 9,5–11,5 | il logo sale e rimpicciolisce | "Un **nuovo** progetto" | parola per parola |
-| 11–13,5 | | "by **GDC Stuff**" | |
-| 13–15 | | "● IN COSTRUZIONE" lampeggiante, "Segui per vedere come nasce @giandcdalcorso" | CTA unica: seguire |
+| Tempo | Immagine | Testo |
+|---|---|---|
+| 0–2 | testo a pop, glitch | "Sto **caricando** una cosa…" |
+| 1,8–8,5 | **le due barre del ciak** come barra di caricamento: si allungano con la %, la bacchetta (barra blu) resta ferma | % in grande; "caricamento → quasi → ultimi dettagli → aspetta…" |
+| (suspense) | la % sale a scatti: 37 (pausa) 62 (pausa) 91 → **99 bloccato 1,4 s** con tremolio e glitch | |
+| 8,5–8,9 | 100%: la bacchetta **batte**, lampo bianco | colpo secco su 8,5 s |
+| 8,9–11 | logo **Ciak Stuff** (CIAK + barre + STUFF) con bagliore | — |
+| 11–13,4 | **animazione del logo al contrario**: Ciak Stuff si scompone e torna il logo GDC Stuff | — |
+| 13,4–18 | il logo GDC sale e rimpicciolisce | "Un **nuovo** progetto" → "by **GDC Stuff**" |
+| 16,6–19,5 | | "● IN COSTRUZIONE" lampeggiante, "Segui per vedere come nasce @giandcdalcorso" |
 
-## Cosa serve (tutto già incluso nel video)
-- Logo GDC Stuff vero (`design/mockup/00-logo/…/gdc-master.svg`).
-- Musica da aggiungere in montaggio: ritmo 120 BPM, con un riser fino a 8,8 s e un colpo secco a 8,8 s (momento del 100%).
+## Musica (da aggiungere in montaggio)
+120 BPM: riser dal 4 al 8,5 s, colpo secco a 8,5 s (la bacchetta), un "rewind" leggero 11–13,4 s, ultimo colpo a 13,4 s.
 
 ## Didascalia (bozza)
-> Sto caricando una cosa.
-> Un nuovo progetto by GDC Stuff: ci sto lavorando e ve lo mostro mentre nasce.
+> Sto caricando una cosa… 100%.
+> Si chiama (per ora) Ciak Stuff, ma è un nuovo progetto by GDC Stuff: ci sto lavorando e ve lo mostro mentre nasce.
 > Seguimi, nei prossimi reel vi dico a cosa serve. 👀
 
 ## Hashtag
-`#GDCStuff #maker #videomaker #contentcreator #behindthescenes #motiongraphics #reel`
-
-## Aperto — da decidere con Gianluca
-L'animazione del logo della sessione Grafica (GDC → CIAK STUFF con la bacchetta che batte) **rivelerebbe il nome**: per ora non è usata (opzione B). Se vuoi svelarlo già qui, basta aggiungere quel finale al 100% al posto del logo GDC. Il nome non è ancora verificato ufficialmente.
+`#GDCStuff #CiakStuff #maker #videomaker #contentcreator #behindthescenes #motiongraphics #reel`
 
 ## Controlli prima di pubblicare
-- [ ] Nessuna parola "Ciak Stuff" né funzioni promesse.
+- [ ] Nessuna parola "marchio" o "registrato"; il nome come "per ora".
+- [ ] Nessuna funzione promessa.
 - [ ] Musica libera da diritti.
+- [ ] Il logo Ciak Stuff è ancora una **prova** della sessione Grafica (CIAK in Jost, non il disegno definitivo di Gianluca): se il logo cambia, rigenerare il video dalle sorgenti.

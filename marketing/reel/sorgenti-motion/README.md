@@ -4,3 +4,5 @@
 Per rigenerare: scaricare Jost 400/600/700 come `jost-400.ttf` ecc. nella stessa cartella e sostituire `__LOGO__` con l'SVG di `design/mockup/00-logo/sorgenti/originali/gdc-master.svg` (colore `#F5F0E8`, senza backtick). Poi `node render.js 1 reel-01.mp4`.
 È una ricreazione grafica del concept (non uno screen recording dei mockup). I video finiti non sono nel repository (file pesanti).
 Ritmo pensato a 120 BPM (1 battuta = 0,5 s): gli stacchi cadono su multipli di 0,5 s per agganciare la musica.
+
+**Aggiornamento 2026-12-09 (reel 01 v3):** `motion.html` include ora il logo Ciak Stuff animato, preso da `gen_logo.py` della sessione Grafica (ramo `claude/grafica-mockup`): si sostituisce anche `__CLOGO__` con l'SVG prodotto da `gen_logo.logo()` dentro un contenitore con le variabili `--fg --st --fl`. Le animazioni CSS del logo sono messe in pausa e pilotate con `currentTime` (anche all'indietro). Render: `render.js` apre `motion2.html` (il file generato dopo le sostituzioni).
