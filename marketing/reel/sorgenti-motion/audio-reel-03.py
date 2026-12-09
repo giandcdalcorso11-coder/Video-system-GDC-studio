@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=44100;DUR=22.5;N=int(SR*DUR)
+SR=44100;DUR=23.5;N=int(SR*DUR)
 rng=np.random.default_rng(7)
 mix=np.zeros(N)
 def tt(d):return np.arange(int(SR*d))/SR
@@ -116,15 +116,19 @@ for k,tm in enumerate((15.4,15.75,16.1)):
     add(kick(1.0),tm);add(clap(.5),tm)
     add(sine(note(57+[0,3,7][k]),.35)*np.exp(-tt(.35)/.15),tm,.4)
 add(flash(.3),15.1)
-full(16.5,17.8,.9)
-# logo Ciak 17.8
-add(flash(.4),17.45);add(shutter(.9),17.8);add(clapboard(.7),17.8);add(sub,17.8,.7)
-add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),17.8,.3);add(whoosh(.5,.3),17.7)
-# outro
-add(pad([note(m) for m in chords[0]],4.5,.16),17.8)
-for k in range(9):add(pluck(note([69,72,76,72][k%4]),.5,.12),18.3+k*.5)
-add(bass(note(45),2.0,.3),17.8);add(bass(note(45),2.0,.25),19.8)
-add(tick(.3),19.6);add(tick(.3),20.3)
+full(16.5,17.3,.9)
+# monogramma: barre, bacchetta si alza, batte a 18.0, logo a 18.45
+add(tick(.6),17.6);add(tick(.5),17.8)
+add(riser(.8,.2),17.2)
+add(flash(.4),17.65);add(clapboard(.9),18.0);add(shutter(.9),18.0);add(sub,18.0,.7)
+add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),18.0,.3)
+add(shutter(.6),18.45);add(whoosh(.5,.35),18.35)
+# 8 camere: ping ascendenti
+for k in range(4):add(ping(note(81+[0,2,4,7][k]),.3),14.5+k*.15)
+add(pad([note(m) for m in chords[0]],4.8,.16),18.45)
+for k in range(9):add(pluck(note([69,72,76,72][k%4]),.5,.12),18.95+k*.5)
+add(bass(note(45),2.0,.3),18.45);add(bass(note(45),2.0,.25),20.45)
+add(tick(.3),20.4);add(tick(.3),21.1)
 fo=np.ones(N);i=int((DUR-1.3)*SR);fo[i:]=np.linspace(1,0,N-i);mix*=fo
 mix=np.tanh(mix*1.1);mix/=np.max(np.abs(mix))/.89
 st=np.stack([mix,mix],1);d=int(.012*SR);st[d:,1]=mix[:-d]*.98
