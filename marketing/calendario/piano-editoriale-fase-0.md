@@ -5,13 +5,15 @@ I contenuti GDC Stuff (stampante, CNC 2D) restano la serie principale; Ciak Stuf
 
 | # | Reel | Cosa mostra | Materiale | Stato |
 |---|---|---|---|---|
-| 01 | **Una regia, più telefoni** (teaser, senza nome) | Motion graphics del mockup Home: dispositivi, QR, collegamenti; "nuovo progetto by GDC Stuff" | screen recording mockup 01 | scritto → `../reel/reel-01-una-regia-piu-telefoni.md` |
-| 02 | **Perché ho aperto un ciak** | Il problema: 3 telefoni in mano, 3 REC da premere. Storia in prima persona + disegno | riprese reali del set + mockup | da scrivere |
-| 03 | **Il QR che aggancia la camera** | Motion graphics dell'arrivo di una camera (animazione già nel mockup) | screen recording mockup | da scrivere |
+| 01 | **Sto caricando una cosa…** (hook + logo, barra di caricamento con %) | Logo GDC Stuff che si riempie, % in suspense, "un nuovo progetto by GDC Stuff" | motion graphics (prodotto) | video v2 pronto → `../reel/reel-01-una-regia-piu-telefoni.md` |
+| 02 | **A cosa serve** | Il problema (un REC per telefono, file ovunque) e l'idea (regia, clip in una cartella per DaVinci) | motion graphics (prodotto) | video v1 pronto → `../reel/reel-02-a-cosa-serve.md` |
+| 03 | **Il QR che aggancia la camera** | Una camera che entra: QR, aggancio, linea dati | motion graphics | da scrivere |
 | 04 | **Dal set a DaVinci** | Pipeline: camere → regia → cartella → timeline (solo il disegno, non promettere automatismi) | mockup + screen DaVinci | da scrivere |
 | 05 | **Chiaro, scuro, auto** | Tema e stile Liquid Glass: come nasce l'aspetto | mockup | da scrivere |
 | 06 | **Primo test vero** | Appena fatto il test nello studio: ripresa con 2 telefoni, regia a schermo | riprese reali | **solo dopo il test** |
 | 07 | **Il nome svelato** | Come è nato "Ciak Stuff" e il motto | logo definitivo | **solo dopo verifica del marchio** (fino ad allora il nome non si dice, vedi opzione B) |
+
+**Stile (2026-12-09):** motion graphics dinamico, testo grande parola per parola, glitch sugli stacchi, alone blu, ritmo 120 BPM. Riferimento: video inviato da Gianluca.
 
 ## Regole di ordine
 - Reel 02–05: finché il nome non è verificato restano "nuovo progetto by GDC Stuff".
