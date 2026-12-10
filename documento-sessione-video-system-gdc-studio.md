@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 79
-**Ultimo aggiornamento:** 2026-12-09 12:30
+**Versione:** 80
+**Ultimo aggiornamento:** 2026-12-10 10:00
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 10:00] r62: scatto perpetuo utilizzabile durante il REC
+
+**Riepilogo:** Su richiesta dell'utente lo scatto perpetuo è ora indipendente dal modo di ripresa: si può avviare prima o durante il REC, e il REC si ferma e riparte senza toccare la serie (e viceversa).
+
+**Cosa è stato fatto:**
+- Camera (`09a-foto.js`): la serie non si ferma più al cambio di modo (solo passando a Time-lapse); nuovo pulsante ⏱ in modo Video con contatore foto; il foglio impostazioni (⚙) è disponibile anche in Video con cadenza e durata; durante il REC le foto della serie sono JPEG a qualità 0,85 invece di 0,95 per alleggerire il telefono.
+- Camera (`09-timelapse.js`): il time-lapse rifiuta di partire con una serie in corso.
+- Regia (`13-permessi-modi.js`, `08-binding-stato.js`, `14-viste.js`): in modo Video, REC resta attivo anche con la serie in corso; STOP ferma il REC (la serie ha il suo pulsante "⏱ Scatto perpetuo / ■ Ferma scatti", con la cadenza e la durata impostate per lo scatto perpetuo della regia).
+- Versione r62 in `camera.html` e `dashboard.html`. Solo controllo di sintassi: prove automatiche non eseguibili qui.
+
+**Da verificare su dispositivi (con la prova 8):** serie accesa durante REC lungo su iPhone e iPad; fotogrammi persi nel video; foto saltate; STOP/REC dalla regia; r61 (stop a tempo dello scatto perpetuo) ancora non provata.
+
+**File consegnati/modificati:** `docs/camera/09a-foto.js`, `docs/camera/09-timelapse.js`, `docs/dashboard/13-permessi-modi.js`, `docs/dashboard/08-binding-stato.js`, `docs/dashboard/14-viste.js`, `docs/camera.html`, `docs/dashboard.html`, documento di sessione.
+
+---
 
 ### [2026-12-09 12:30] Chiusura delle prove con tablet e Android; unione con la sessione Grafica
 

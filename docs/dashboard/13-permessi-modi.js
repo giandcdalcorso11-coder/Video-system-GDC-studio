@@ -32,7 +32,8 @@ const Mode = {
   startLabel(c) { const m = this.of(c); return m === "foto" ? (this.ser.on ? "◉ Avvia scatto" : "◉ Scatta") : m === "timelapse" ? "● Avvia time-lapse" : "● REC"; },
   saveTl(id, patch) { const c = camById(id); if (!c) return; c.tl = { ...this.tl(c), ...patch }; saveCams(); },
   start(id) { const c = camById(id), st = state[id]; if (!c || !st || !st.online || st.rec || st.tl) return; if (this.of(c) === "foto") { if (this.ser.on) { if (!(st.ser && st.ser.on)) command(id, { cmd: "serie_start", int: this.ser.int, total: this.ser.total }); } else command(id, { cmd: "photo" }); return; } if (this.of(c) === "timelapse") { const t = this.tl(c); command(id, { cmd: "tl_start", mode: t.mode, int: t.int, fps: t.fps, q: t.q }); } else command(id, { cmd: "rec_start" }); },
-  stop(id) { const st = state[id]; if (!st) return; if (st.ser && st.ser.on) command(id, { cmd: "serie_stop" }); else if (st.rec) command(id, { cmd: "rec_stop" }); else if (st.tl && st.tl.stage === "shooting") command(id, { cmd: "tl_stop" }); },
+  stop(id) { const st = state[id]; if (!st) return; if (st.rec) command(id, { cmd: "rec_stop" }); else if (st.ser && st.ser.on) command(id, { cmd: "serie_stop" }); else if (st.tl && st.tl.stage === "shooting") command(id, { cmd: "tl_stop" }); },
+  serToggle(id) { const st = state[id]; if (!st || !st.online) return; if (st.ser && st.ser.on) command(id, { cmd: "serie_stop" }); else command(id, { cmd: "serie_start", int: this.ser.int, total: this.ser.total }); },
   busy(st) { return !!(st && ((st.ser && st.ser.on) || st.rec || (st.tl && st.tl.stage === "shooting"))); },
 };
 document.addEventListener("change", (e) => {
