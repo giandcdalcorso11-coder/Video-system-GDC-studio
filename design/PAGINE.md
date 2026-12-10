@@ -19,7 +19,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 | 7 | Aggiungi camera | ✅ prima versione 2026-12-09 (6 schede interattive: QR, codice, link, conferma dei telefoni nuovi, Accetta/Rifiuta/Accetta tutte, avviso Pro oltre 4 camere) |
 | 8 | Dettagli camera e impostazioni | ✅ prima versione 2026-12-10 (6 schede interattive: nome, anteprima REC/STOP, stato, Video/Time-lapse con intervallo, qualità, zoom, permessi, file della camera, scollega con conferma) |
 | 9 | File e trasferimenti | ✅ prima versione 2026-12-10 (6 schede interattive: avanzamento, clip per camera, destinazione, modo automatico/manuale/sui telefoni, disco pieno, segnali per il montaggio). **Dalla regia (6):** barra di trasferimento su ogni scheda camera, che apre questa pagina |
-| 10 | Fine sessione | ✅ prima versione 2026-12-10 (6 schede interattive: riepilogo, trasferimenti in sospeso / camera in registrazione / tutto trasferito, attesa, sessione conclusa, account o senza). Il pulsante "Termina sessione" è in alto nella regia (6) |
+| 10 | Fine sessione | ✅ prima versione 2026-12-10 (6 schede interattive: riepilogo, trasferimenti in sospeso / camera in registrazione / tutto trasferito, attesa, sessione conclusa, account o senza). Terminare a trasferimenti non finiti: pulsante "Termina comunque (non consigliato)" e schermata di avviso (clip a rischio). Il pulsante "Termina sessione" è in alto nella regia (6) |
 
 ## C · Camera
 | # | Pagina | Stato |
