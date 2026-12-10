@@ -104,8 +104,8 @@
   let turnAt = 0;
   async function loadTurn(pairing, L) {
     try {
-      if (!pairing || !pairing.u || !pairing.k || Date.now() - turnAt < 4 * 3600e3) return; turnAt = Date.now();
-      const r = await fetch(String(pairing.u).replace(/\/$/, "") + "/functions/v1/gdc-turn", { method: "POST", headers: { apikey: pairing.k, Authorization: "Bearer " + pairing.k, "Content-Type": "application/json" }, body: "{}" });
+      if (!pairing || !pairing.u || !pairing.k || Date.now() - turnAt < 3 * 3600e3) return; turnAt = Date.now();
+      const r = await fetch(String(pairing.u).replace(/\/$/, "") + "/functions/v1/gdc-turn", { method: "POST", headers: { apikey: pairing.k, Authorization: "Bearer " + pairing.k, "Content-Type": "application/json" }, body: JSON.stringify({ c: pairing.c || "" }) });
       if (!r.ok) { turnAt = 0; L("warn", `server di appoggio (TURN) non disponibile: risposta ${r.status}`); return; }
       const d = await r.json(); window.GDC_TURN = Array.isArray(d.iceServers) ? d.iceServers : [];
       L("info", `server di appoggio (TURN): ${window.GDC_TURN.length} indirizzi, valgono ${Math.round((d.ttl || 0) / 3600)} h`);

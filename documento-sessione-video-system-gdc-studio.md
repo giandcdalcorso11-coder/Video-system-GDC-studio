@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 84
-**Ultimo aggiornamento:** 2026-12-10 20:30
+**Versione:** 85
+**Ultimo aggiornamento:** 2026-12-10 22:00
 
 ## Vision
 
@@ -213,6 +213,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 22:00] Repository pubblico: rischi, decisione sui costi e difese a costo zero (r65)
+
+**Riepilogo:** Verificato che il repository è pubblico (0 stelle, nessuna visita); i rischi concreti sono il costo del relay Cloudflare e lo spam sui log, non i segreti (nel codice c'è solo la chiave pubblica di Supabase). Gianluca esclude il repository privato per contenere i costi; preparate difese gratuite.
+
+**Cosa è stato fatto:**
+- Valutazione dei rischi: relay chiamabile da chiunque abbia la chiave pubblica (oltre 1.000 GB/mese costa circa 0,05 $/GB, carta inserita); tabella `gdc_dev_logs` aperta in scrittura nel Supabase condiviso (spazio pieno = problema anche per l'altra app); strategia, costi e documento sul marchio leggibili da tutti; nessuna licenza.
+- `supabase/functions/gdc-turn/index.ts` (NON ancora pubblicata): 12 richieste all'ora per canale (o per indirizzo), 3000 al giorno in totale, credenziali da 4 ore, interruttore del titolare. `supabase/migrations/0004_limiti.sql`: tabella `turn_calls`, limiti sul registro tecnico (riga massima 2000 caratteri, 5000 righe all'ora per sessione).
+- `docs/rt.js`: la richiesta invia il canale e rinnova le credenziali ogni 3 ore. Versione r65.
+- `LICENSE`: tutti i diritti riservati; i nomi non sono marchi registrati.
+
+**Decisioni prese:**
+- Contesto: rischio di un repository pubblico. Decisione di Gianluca: **non** rendere privato il repository, per tenere i costi al minimo. Precisato che un repository privato su GitHub è gratuito e che solo GitHub Pages da un repository privato è a pagamento; Cloudflare Pages da repository privato sarebbe gratuito. Alternativa gratuita proposta: spostare i documenti riservati (strategia, marchio, costi) in un secondo repository privato. Da rivedere se: l'app cresce o la strategia diventa sensibile.
+
+**Da fare:** ok di Gianluca per pubblicare la nuova `gdc-turn` nel progetto condiviso (richiede anche la tabella `turn_calls` lì, nome senza conflitti con l'altra app); avviso di spesa su Cloudflare (a cura di Gianluca); eventuale secondo repository privato per i documenti riservati.
+
+**File consegnati/modificati:** `supabase/functions/gdc-turn/index.ts`, `supabase/migrations/0004_limiti.sql`, `supabase/README.md`, `docs/rt.js`, `docs/camera.html`, `docs/dashboard.html`, `LICENSE`, documento di sessione.
+
+---
 
 ### [2026-12-10 20:30] Marchio e dominio: ricerca su TMview, decisione di mantenere i nomi, documento per il consulto
 

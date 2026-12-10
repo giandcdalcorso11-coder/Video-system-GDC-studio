@@ -6,6 +6,7 @@ Ordine di applicazione sul progetto nuovo:
 1. `migrations/0001_controllo.sql` — interruttori di emergenza e titolari (`app_control`, `owners`, `control_log`).
 2. `migrations/0002_codici_pass.sql` — codici invito e pass a ore (`access_codes`, `passes`) e funzione di riscatto.
 3. `migrations/0003_registro_tecnico.sql` — registro tecnico per tutti (con codice sessione) e pulizia dopo N giorni.
+3b. `migrations/0004_limiti.sql` — limiti contro gli abusi: chiamate al relay (12 all'ora per canale, 3000 al giorno in totale) e dimensione del registro tecnico.
 4. Funzioni: `functions/gdc-turn` (relay Cloudflare, rispetta lo stop), `functions/redeem-code` (riscatto codice con limite di tentativi). Segreti da impostare: `TURN_API_TOKEN` (Cloudflare), eventualmente `TURN_KEY_ID`.
 5. Dopo aver creato il tuo utente (accesso Google), inserire il suo id in `owners`: `insert into owners(user_id) values ('<uuid>');`
 6. Nell'app: `docs/control.js` legge `app_control` con la chiave pubblica (fallisce in modo "aperto": se la tabella non c'è o la rete cade, l'app continua).
