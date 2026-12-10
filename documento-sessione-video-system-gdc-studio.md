@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 89
-**Ultimo aggiornamento:** 2026-12-10 00:50
+**Versione:** 90
+**Ultimo aggiornamento:** 2026-12-10 20:20
 
 ## Vision
 
@@ -214,9 +214,9 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ## Storico sessioni
 
-### [2026-12-10 00:50] Sessione Pubblicità: strategia, piano editoriale, ricerca luoghi a Pescara e primi tre reel in motion graphics
+### [2026-12-10 20:20] Sessione Pubblicità: strategia, piano editoriale, ricerca luoghi a Pescara, cinque reel in motion graphics e piano del reel 06
 
-**Riepilogo:** Nella prima sessione Pubblicità sono stati definiti posizionamento e piano editoriale per il profilo Instagram @giandcdalcorso (credibilità di GDC Stuff prima di tutto, Ciak Stuff come primo prodotto "by"), una ricerca di luoghi a Pescara per la fase 1 e sono stati prodotti e approvati cinque reel in motion graphics con musica ed effetti sintetici (hook con logo, a cosa serve, il QR che aggancia la camera, tipologie di ripresa, cosa si può cambiare); reel 01–04 approvati e salvati, il 05 in revisione.
+**Riepilogo:** Nella prima sessione Pubblicità sono stati definiti posizionamento e piano editoriale per il profilo Instagram @giandcdalcorso (credibilità di GDC Stuff prima di tutto, Ciak Stuff come primo prodotto "by"), una ricerca di luoghi a Pescara per la fase 1 e sono stati prodotti e approvati cinque reel in motion graphics con musica ed effetti sintetici (hook con logo, a cosa serve, il QR che aggancia la camera, tipologie di ripresa, cosa si può cambiare), tutti approvati e salvati, più il piano di riprese e il kit di transizioni del primo video con riprese reali (reel 06, ufficio con più camere).
 
 **Cosa è stato fatto:**
 - **Strategia** (`marketing/strategia/posizionamento-e-strategia.md`): fase 0 "si costruisce", pubblico (chi segue GDC Stuff, content creator, attività con esperienze), pilastri di contenuto, tono informale in prima persona da maker, regole di credibilità (solo ciò che esiste, "in costruzione", niente prezzi/concorrenti/numeri non confermati).
@@ -241,6 +241,9 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - **Conferme di Gianluca (2026-12-10):** (1) le misure S/M/L esistono solo nel mockup: nell'app le schede della vista Personalizzato si ridimensionano **a piacimento con le maniglie** (reel 05 v4 mostra le maniglie); (2) lo scatto perpetuo durante la ripresa è confermato (r62): il reel 04 v4 dice "anche durante una ripresa"; (3) **limite camere: 4 nel piano gratuito, fino a 8 con Pro o con pass**; il limite vero va concordato con la sessione Sistema (il reel 03 dice "fino a 8 camere" senza specificare Pro/pass).
 - **Primo video con riprese reali (2026-12-10):** Gianluca vuole un reel (06) in cui inquadra tutto l'ufficio e, con transizioni in motion graphics, la ripresa salta da una camera all'altra con il focus su ciò su cui lavora: la stampante 3D e il PC. Preparati il piano di riprese (`marketing/reel/reel-06-ufficio-multicamera.md`) e la scheda di ripresa (`marketing/documenti/scheda-riprese-ufficio.md`): 4 camere (panoramica, stampante, PC, volto/dettaglio), colpo di ciak e "Segna" per sincronizzare, transizioni da preparare (griglia → schermo intero, anello di focus, scatto + flash, glitch). Il reel va girato con l'app funzionante e pubblicato a app finita. Alternative: versione multi-vista (split screen) da tenere per un'altra uscita. Da decidere: numero di telefoni disponibili, volto sì/no, regia dal prototipo o dall'interfaccia finale.
 - **Kit di transizioni e accordo sul montaggio (2026-12-10):** preparato il kit di grafiche con sfondo trasparente per il reel 06 (etichette camera, anello di fuoco, scatto + flash, glitch, chip ×12 con barra di stampa, chiusura ciak + logo; WebM e sequenze PNG; sorgenti in `marketing/reel/sorgenti-motion/kit-transizioni/`). Gianluca invierà le riprese e **il montaggio lo farà la sessione Pubblicità** (ffmpeg + animazioni HTML; sincronizzazione con il ciak o i "Segna"; v1 da rivedere). Limite: la sessione non può guardare il video in movimento, quindi serve sempre la revisione di Gianluca.
+- **Allineamento con gli altri rami (2026-12-10, a fine sessione):** letta la copia più recente del documento (ramo `claude/friendly-feynman-0cmnp3`, versione 84): (1) **r63** — il limite di camere per sessione esiste ed è configurabile (8 per ora; 4 gratis e 8 con Pro quando ci saranno i piani): la sessione Sistema porta l'app al punto in cui "fino a 8 camere" è vero, quindi il testo del reel 03 si può mantenere (con la dicitura Pro/pass da valutare); (2) **marchio** — la ricerca su TMview (2026-12-10 20:30) ha trovato CIAK già registrato (classi 9 e 41, UE e Italia) e GDC in classi 9, 41 e 42 (UE); Gianluca ha deciso di **mantenere i nomi** e fare un consulto a Pescara. Per la Pubblicità: finché il consulto non è concluso i reel che mostrano il nome Ciak Stuff (01–05) **non vanno pubblicati**; nessuna dicitura "marchio"/"registrato"; la checklist prima di pubblicare è aggiornata. Le voci dei tre rami sono state unite senza perdere nulla.
+- **Pagina di revisione dei reel:** pubblicata una pagina privata con i cinque reel approvati e le verifiche da fare prima di pubblicarli (artifact https://claude.ai/artifact/YL5xBxgxpZ2E4MKDuEvwXB).
+- **Controllo dei video (chiarimento):** finora la sessione ha guardato solo pochi fotogrammi a campione per reel (5–10, uniti in un'unica immagine, circa uno ogni 2–4 secondi) e non ascolta l'audio (livelli, picchi, spettrogramma); per il reel 06 si userà 1 fotogramma al secondo, più i tagli rilevati automaticamente e un controllo più fitto sulle transizioni.
 - Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
 
 **Limiti noti e da verificare:**
@@ -249,11 +252,86 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Le schermate nei reel sono ricreazioni del mockup, non l'app; "file ordinati e nominati" (nomi tipo Camera1_clip01) e il REC contemporaneo con un tocco sono presentati come concept: da confermare con la sessione Sistema prima di pubblicare.
 - Android: nei copioni era "ancora da provare", ma la voce del 2026-12-09 12:30 registra prove riuscite su telefono e tablet Android (comandi, REC, salvataggio, anteprime). Si può nominare Android nei prossimi reel, ricordando che il trasferimento dei file è lento sul relay (r59/r60).
 - Dati dei luoghi a Pescara presi da aggregatori web, anche datati.
-- Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 81 del ramo `claude/grafica-mockup` (che include le voci di Sistema fino alla r62 del 2026-12-10 10:00 e quelle di Grafica sulle pagine 5-9), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta. Gli orari delle tre sessioni vengono da orologi diversi e non sono confrontabili: l'ordine delle voci segue l'ordine di inserimento.
+- Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 84 del ramo `claude/friendly-feynman-0cmnp3` (che include Sistema fino al 2026-12-10 20:30 e Grafica sulle pagine 5-9); prima era stata aggiunta sopra la versione 81 del ramo `claude/grafica-mockup` (che include le voci di Sistema fino alla r62 del 2026-12-10 10:00 e quelle di Grafica sulle pagine 5-9), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta. Gli orari delle tre sessioni vengono da orologi diversi e non sono confrontabili: l'ordine delle voci segue l'ordine di inserimento.
 
 **File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/reel-04-come-riprendi.md`, `marketing/reel/reel-05-come-lo-personalizzi.md`, `marketing/reel/reel-06-ufficio-multicamera.md`, `marketing/documenti/scheda-riprese-ufficio.md`, `marketing/assets/video-finiti/reel-04-v3.mp4`, `marketing/documenti/checklist-prima-di-pubblicare.md`, `marketing/documenti/richiesta-alla-sessione-sistema-scatto-perpetuo.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
 
 **Impatto su Vision/Pipeline:** nessuna modifica a Vision né a Pipeline.
+
+---
+
+### [2026-12-10 20:30] Marchio e dominio: ricerca su TMview, decisione di mantenere i nomi, documento per il consulto
+
+**Riepilogo:** Gianluca ha cercato su TMview "Ciak", "GDC", "Ciak stuff" e "GDC stuff": le frasi esatte non esistono, ma CIAK è già registrato in classi 9 e 41 (UE e Italia) e GDC in classi 9, 41 e 42 (UE); ha deciso di mantenere i nomi e di fare un consulto a Pescara.
+
+**Cosa è stato fatto:**
+- Lette le due ricerche PDF (Ciak 740 righe, GDC 695) e le schermate: "Ciak stuff" e "GDC stuff" (Contiene) senza risultati.
+- Marchi rilevanti: CIAK identico, UE, Visibilia Editore (classi 9, 16, 38, 41); Italia Mondadori (9, 16, 38), Personal ora Visibilia (9), Ciao Web e Cuccia (41, 42), Società Ciak e DEA (41); WIPO C.I.A.K. d.o.o. (4, 9, 40, 11); CIAKI The Space Cinema (9, 42). GDC identico: UE GDC Technology (Shenzhen) (9, 35, 37, 38, 41, 42, tecnologia per il cinema digitale), UBM e Politico (41, 42), Horiba (9, WIPO).
+- Dominio: spiegato come si sceglie e si compra (Cloudflare Registrar, `.com` come prima scelta; `.it` solo da registrar italiani); profilo social personale, sempre disponibile.
+- Cercati studi e costi a Pescara (Camera di Commercio Chieti Pescara PatLib gratuito; studi Carriero, Lunati & Mazzoni, Coviello) e importi indicativi (UIBM circa 101 € + 34 € per classe aggiuntiva; EUIPO circa 850 € + 50 € + 150 €; parcelle da verificare).
+- Scritto il documento `marchio/consulto-marchio-ciak-stuff-gdc-stuff.md` (anche .docx e .pdf) con progetto, ricerca, tabelle dei marchi, rischi, domande per il consulente, contatti, costi, passi.
+
+**Decisioni prese:**
+- Contesto: rischio di conflitto con marchi esistenti nelle classi 9/41/42. Decisione di Gianluca (2026-12-10): mantenere i nomi Ciak Stuff e GDC Stuff, rischio ritenuto basso perché brand piccoli, e fare un consulto. Alternative scartate: cambiare nome adesso. Da rivedere se: il consulente indica rischio alto, o se il prodotto cresce (pubblicità, incassi).
+- Il dominio si compra dopo il consulto (più prudente, non obbligatorio).
+
+**Aperti:** prenotare l'incontro gratuito alla Camera di Commercio; scegliere e comprare il dominio; il testo del reel 03 ("fino a 8 camere") e la pubblicazione dei reel restano dopo app finita; ricerche più approfondite (nomi simili, classi, logo) a cura del consulente.
+
+**File consegnati/modificati:** `marchio/consulto-marchio-ciak-stuff-gdc-stuff.md`, `.docx`, `.pdf`, documento di sessione.
+
+---
+
+### [2026-12-10 17:00] Dashboard del titolare e tasto di emergenza: verifica e parte preparabile (r64)
+
+**Riepilogo:** Verificato che la Dashboard del titolare (pagina 21) esiste solo come mockup e che nel codice non c'è alcun interruttore di emergenza; preparato tutto ciò che non richiede il Supabase dedicato (file SQL e funzioni non applicati, lettore degli interruttori nell'app).
+
+**Cosa è stato fatto:**
+- Verifica: nessun codice di Dashboard del titolare, codici invito o stop di emergenza in `docs/`; dati disponibili solo nel registro tecnico `gdc_dev_logs`; spese e guadagni non coperti dal mockup (mancano pagamenti e costi dei fornitori).
+- Preparato in `supabase/` (NON applicato; attende il progetto dedicato, mai sul progetto condiviso): `0001_controllo.sql` (tabella `app_control` con `stop_all`, `block_new_sessions`, `block_new_cameras`, `relay_off`, `cloud_off`, `notice`, `reload_after`; `owners`; `control_log` con ogni cambio tracciato; lettura pubblica, scrittura solo titolari), `0002_codici_pass.sql` (`access_codes` con codice in hash, `passes`, `redeem_code` con 5 tentativi sbagliati in 10 minuti), `0003_registro_tecnico.sql` (`session_logs` per codice sessione, sola scrittura per tutti, lettura titolari, pulizia dopo N giorni), funzioni `gdc-turn` (rispetta `relay_off`/`stop_all`) e `redeem-code`, `README.md` con ordine di applicazione.
+- App: `docs/control.js` legge `app_control` ogni 20 s con la chiave pubblica e fallisce aperto; mostra un avviso rosso, blocca le sessioni nuove e le camere nuove (regia) e spiega che le clip restano al sicuro; non ferma mai una registrazione. Prova automatica `34-interruttori-titolare`. Non eseguibile qui (manca il browser); controllata la sintassi.
+
+**Decisioni prese:** aspettare il Supabase dedicato prima di creare le tabelle (richiesta di Gianluca). Limite dichiarato: l'app gira nel browser di ognuno; chi è offline o ha una versione vecchia non vede gli interruttori.
+
+**Da fare:** Dashboard del titolare nel codice (interruttori, codici invito, ricerca per codice sessione, flussi di persone, spese e guadagni) quando ci saranno account, Supabase dedicato e pagamenti; decidere i giorni di conservazione del registro (proposta 30); funzione per creare i codici (solo titolari); decidere se lo stop deve anche chiudere le sessioni in corso.
+
+**File consegnati/modificati:** `supabase/` (nuova cartella), `docs/control.js`, `docs/dashboard/10-ingresso.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/34-interruttori-titolare.mjs`, documento di sessione.
+
+---
+
+### [2026-12-10 15:00] r64: pagina Nuova sessione (pagina 5) e riga dei parametri della camera in Avanzata
+
+**Riepilogo:** La pagina 5 dei mockup è nel codice (un tocco "Crea sessione", "Personalizza prima", "Sessione pronta" con QR e camere che arrivano, "Apri la regia"), e in Avanzata ogni camera mostra una riga piccola con i parametri.
+
+**Cosa è stato fatto:**
+- Unito il ramo Grafica (pagine 5-8 dei mockup, v80-81 della loro storia) nel ramo Sistema.
+- Nuovo modulo `dashboard/10a-nuova-sessione.js`: il pulsante "Nuova sessione" della Home non apre più la finestra con il testo da scrivere ma la pagina `#/nuova`. Form: "Crea sessione" (nome vuoto = sessione senza nome), "Personalizza prima" con nome, camere previste (1 fino al massimo del piano, ora 8) e "Chiedi conferma ai nuovi telefoni". Dopo la creazione (stesso meccanismo di prima: nuovo canale, nuove chiavi, elenco camere azzerato) la pagina mostra QR, "Copia il link", elenco camere con "n di N previste" e "Apri la regia". Le richieste di ingresso compaiono nella barra in alto con Accetta e Rifiuta.
+- Riga dei parametri per camera (solo in modalità Avanzata): qualità e Mbps, fps, dimensione reale, formato (H.264/HEVC/WebM), zoom, modo, minuti liberi. La camera ora invia anche `fps` e `mime`.
+- Prove: `15-sessione` aggiornata al nuovo flusso, nuova `33-nuova-sessione-parametri`. Versione r64; solo sintassi e prova 00 (96/96) eseguite.
+
+**Non ancora fatto (per mancanza di account e server):** codice a 8 caratteri (7F3K-92QD), preset salvati dell'account, "più di 4 camere è Pro" (ora c'è solo il tetto unico di 8), invio del nome della sessione ai telefoni.
+
+**Aperto:** nel mockup della regia in sessione (pagina 6) la sessione Grafica ha tolto Base/Avanzata; la riga dei parametri segue la modalità attuale e andrà rivista quando la regia sarà rifatta come pagina 6.
+
+**File consegnati/modificati:** `docs/dashboard/10a-nuova-sessione.js` (nuovo), `10-ingresso.js`, `15-router-rec.js`, `14-viste.js`, `08-binding-stato.js`, `05-trasporto.js`, `docs/camera/12-stato.js`, `docs/dashboard.html`, `docs/camera.html`, `tests/cases/15-sessione.mjs`, `tests/cases/33-nuova-sessione-parametri.mjs`, documento di sessione.
+
+---
+
+### [2026-12-10 12:00] r63: limite di camere per sessione e prove di carico; decisione sul "fino a 8 camere"
+
+**Riepilogo:** Il numero di camere non aveva alcun tetto nel codice (e la prova più grande era con 3); ora esiste un limite configurabile (8 per ora; 4 gratis e 8 Pro quando ci saranno i piani) e due prove automatiche nuove per misurare il comportamento con molte camere. I reel escono ad app finita: "fino a 8 camere" deve essere reso vero e provato prima.
+
+**Cosa è stato fatto:**
+- Risposta all'utente: limite reale mai misurato; provato al massimo con 3 camere (2026-11-26 e 2026-12-08); 4/8 erano scelte di prodotto dei mockup.
+- Dashboard: `Plan` (`dashboard/10-ingresso.js`): limite per sessione (8, o `?maxcams=N` per le prove); le camere nuove oltre il tetto sono rifiutate sia all'arrivo sia al clic su Accetta (`05-trasporto.js`, `Join.accept`); le camere già in elenco rientrano sempre; il rifiuto è nel registro. Camera: messaggio "NON accettata: la sessione ha già il numero massimo di camere (N)" (`03-identita.js`, `15-comandi.js`).
+- Prove nuove (non eseguibili qui, manca il browser): `tests/cases/30-limite-camere.mjs` e `31-carico-molte-camere.mjs` (N camere finte, anteprime, REC contemporaneo, memoria e errori; `GDC_N=12 node run.mjs '^31'`).
+- Versione r63; controllata la sintassi e la prova 00 (94/94).
+
+**Decisioni prese:**
+- Contesto: reel pubblicati solo ad app finita e funzionante (dichiarato dall'utente). Decisione: la sessione Sistema porta l'app al punto in cui "fino a 8 camere" è vero. Piano: (1) tetto per piano, (2) carico con camere finte, (3) anteprime adattive dopo la misura, (4) trasferimenti con molte camere (cloud, parallelo), (5) prova con 5–8 dispositivi veri prima del lancio. Da rivedere se: la misura mostra che 8 non regge su iPad o rete scarsa (si abbassa la promessa).
+
+**Da fare:** lanciare `31` su un PC con browser e leggere la riga [carico]; collegare il tetto ai piani (4 gratis / 8 Pro) quando esistono account e pass; mostrare "n / max camere" nella pagina Aggiungi camera (pagina 7); r62 e r61 ancora da provare sui dispositivi.
+
+**File consegnati/modificati:** `docs/dashboard/10-ingresso.js`, `docs/dashboard/05-trasporto.js`, `docs/camera/03-identita.js`, `docs/camera/15-comandi.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/30-limite-camere.mjs`, `tests/cases/31-carico-molte-camere.mjs`, documento di sessione.
 
 ---
 

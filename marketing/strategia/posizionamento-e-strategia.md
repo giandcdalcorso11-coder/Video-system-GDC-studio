@@ -36,7 +36,7 @@ Da **non** dire: il nome di programmi di montaggio (DaVinci Resolve), 4K garanti
 ## 6. Tono di voce (confermato 2026-12-07)
 Prima persona, informale, da maker: "sto costruendo", "oggi ho tolto un pulsante". Frasi corte, niente slogan da agenzia. Il "stuff" fa parte del marchio: ironia leggera sì, esagerazioni no. Alternative: più tecnico/dimostrativo, oppure più ironico. Partire informale-diretto, aggiustare dopo 3–4 reel guardando i commenti.
 
-## 7. Marchio e nome — 2026-12-07: opzione B; 2026-12-09: eccezione per il reel 01
+## 7. Marchio e nome — 2026-12-07: opzione B; 2026-12-09: il nome compare nei reel 01–05; 2026-12-10: ricerca TMview e consulto
 Finché la verifica ufficiale (EUIPO, UIBM, domini, social) non è fatta:
 - Opzione A (scartata per ora): dire "Ciak Stuff" come **nome di lavoro** ("il nome per ora è Ciak Stuff"), mai "marchio" né ®/™.
 - **Opzione B (scelta):** parlare solo di "GDC Stuff presenta un nuovo progetto" e svelare il nome dopo la verifica.
@@ -57,3 +57,5 @@ Per reel: visualizzazioni, salvataggi, condivisioni, commenti, nuovi follower. D
 - Quando parte la fase 1 (lista d'attesa e partner).
 
 **Aggiornamento 2026-12-09:** per decisione di Gianluca il reel 01 mostra il logo Ciak Stuff (e poi torna a GDC Stuff). Il nome resta "per ora", non verificato: niente "marchio"/"registrato". Il reel 02 mostra il nome solo nel logo finale (transizione GDC Stuff → Ciak Stuff), per decisione di Gianluca del 2026-12-09.
+
+**Aggiornamento 2026-12-10 (dalla sessione Sistema):** la ricerca su TMview ha trovato CIAK già registrato in classi 9 e 41 (UE e Italia) e GDC in classi 9, 41 e 42 (UE); Gianluca mantiene i nomi e farà un consulto a Pescara. **I reel con il nome non si pubblicano finché il consulto non è concluso.** Se l'esito costringe a cambiare nome, i video si rigenerano dalle sorgenti (`marketing/reel/sorgenti-motion/`) e il piano editoriale si adegua.
