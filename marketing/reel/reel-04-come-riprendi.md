@@ -20,7 +20,7 @@ Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice i
 Beat a 120 BPM per tutto il reel; a ogni capitolo whoosh + tick; beep e scatto sul REC (2,2 s); pellicola veloce sul time-lapse; swell grave sullo slow-mo; flash + scatto sulla foto (9,5 s); uno scatto per ogni foto dello scatto perpetuo; sweep che sale sullo zoom; click e ronzio sulla torcia; ciak a 18,3 s e scatto sul logo a 18,7 s. Audio non ascoltato da me.
 
 ## Credibilità
-- **Slow-mo** compare con il badge "IN ARRIVO": non è disponibile (voce di Gianluca: lo vuole nel reel; l'ho mostrato come funzione in arrivo per non promettere ciò che non c'è).
+- **Slow-mo** compare con il badge "IN ARRIVO" (la decisione del 2026-12-10 sul cloud riguarda solo il cloud: per lo slow-mo servono indicazioni; vedi checklist): non è disponibile (voce di Gianluca: lo vuole nel reel; l'ho mostrato come funzione in arrivo per non promettere ciò che non c'è).
 - Il telefono mostrato è una ricreazione del mockup (scene del mockup Home), non l'app.
 - Scatto perpetuo: il fix sulla fine del tempo è della r61, non verificato su dispositivo: ricontrollare con la sessione Sistema prima di pubblicare.
 

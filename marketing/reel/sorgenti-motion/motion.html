@@ -304,7 +304,7 @@ if(REEL==='5'){
  const SEC=['Clip recuperate se la pagina si blocca','La postazione fissa riprende da sola','Spazio sempre sotto controllo'];
  R5.c5=mk(SEC.map((x,i)=>`<div class="sr" style="position:absolute;left:18px;right:18px;top:${20+i*96}px;height:80px;border-radius:16px;background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.14);display:flex;align-items:center;gap:14px;padding:0 16px;opacity:0"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3l11 4v9c0 8-5 13-11 15C11 29 6 24 6 16V7z" fill="#2B5F9E" stroke="#8DB4E8" stroke-width="1.5"/><path d="M11 17l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span style="font:600 19px Jost,sans-serif;line-height:1.15">${x}</span></div>`).join(''));
  // c6 cloud
- R5.c6=mk('<svg style="position:absolute;left:135px;top:40px" width="180" height="140" viewBox="0 0 180 140"><path d="M50 110a30 30 0 0 1 -2 -60 42 42 0 0 1 80 8 26 26 0 0 1 4 52z" fill="rgba(141,180,232,.25)" stroke="#8DB4E8" stroke-width="4" stroke-linejoin="round"/><path d="M90 98V58M74 74l16 -16 16 16" stroke="#8DB4E8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pill" style="left:160px;top:200px;background:#C8A96E;color:#1C1713;font-size:17px;padding:7px 18px">IN ARRIVO</div>');
+ R5.c6=mk('<svg style="position:absolute;left:135px;top:40px" width="180" height="140" viewBox="0 0 180 140"><path d="M50 110a30 30 0 0 1 -2 -60 42 42 0 0 1 80 8 26 26 0 0 1 4 52z" fill="rgba(141,180,232,.25)" stroke="#8DB4E8" stroke-width="4" stroke-linejoin="round"/><path d="M90 98V58M74 74l16 -16 16 16" stroke="#8DB4E8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pill" style="left:176px;top:200px;background:rgba(43,95,158,.9);color:#fff;font-size:17px;padding:7px 18px">● ONLINE</div>');
  R5.tit={c1:'Camere',c2:'Ripresa',c3:'Viste',c4:'Impostazioni',c5:'Sicurezza',c6:'Cloud'};
  const C5=(a,b,l,s)=>{card(a,b,l,{y:95,size:50,step:.12});card(a+.35,b,s,{y:625,size:26,step:.07})};
  C5(1.8,4.0,[['Dai un nome'],[{w:'alle camere.',c:'hi'}]],[['Ognuna a modo tuo.']]);
@@ -312,7 +312,7 @@ if(REEL==='5'){
  C5(6.2,9.8,[['Cambia',{w:'vista.',c:'hi'}]],[['Automatico, scorrimento, personalizzato.']]);
  C5(9.8,12.4,[['Chiaro, scuro'],[{w:'o auto.',c:'hi'}]],[['Il tema segue te.']]);
  C5(12.4,15.6,[['Anche la',{w:'sicurezza.',c:'hi'}]],[['I tuoi file restano al sicuro.']]);
- C5(15.6,17.4,[['E il',{w:'cloud.',c:'hi'}]],[['Archiviazione online: in arrivo.']]);
+ C5(15.6,17.4,[['E il',{w:'cloud.',c:'hi'}]],[['Archiviazione a scelta, anche online.']]);
  R5.cl=null;endSetup(R5,17.6);
  hits=[.3,1.8,4.0,6.2,9.8,12.4,15.6,18.3,18.7];
 }
