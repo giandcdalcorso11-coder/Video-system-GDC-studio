@@ -1,0 +1,149 @@
+# Pagina 6 dell'app: Regia in sessione (console della regia: viste, schede delle camere, REC e STOP per tutte, Segna).
+# Uscita: ../../01-home/sorgenti/project/Regia-*.dc.html, registrate nel canvas da gen9.py (pagina "regia").
+import os,json,sys,re
+HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0,os.path.join(HERE,'../../02-accesso/sorgenti'))
+from backbtn import BACK_HTML,BACK_CSS
+PROJ=os.path.join(HERE,'../../01-home/sorgenti/project')
+CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
+_acc=open(os.path.join(HERE,'../../02-accesso/sorgenti/gen_accesso.py')).read()
+ACC_CSS=re.search(r"EXTRA=BACK_CSS\+'''(.*?)'''",_acc,re.S).group(1)
+EXTRA=BACK_CSS+ACC_CSS+'''
+.con{padding:18px var(--px) 150px;display:flex;flex-direction:column;gap:16px}
+.top2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sess{display:flex;flex-direction:column;gap:2px}.sess h1{font-size:var(--h1);font-weight:600;line-height:1.1}.sess .cdc{font:600 15px Jost,sans-serif;letter-spacing:.1em;color:var(--mu)}
+.vb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sg2{display:flex;padding:4px;border-radius:999px;gap:4px;flex-wrap:wrap}.sg2 button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 16px Jost,sans-serif;cursor:pointer}.sg2 button.on{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.grid{display:grid;grid-template-columns:var(--gc);gap:var(--gg)}
+.ct{border-radius:28px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ct.isrec{border-color:var(--rec);box-shadow:0 0 0 1px var(--rec),0 12px 34px var(--sh)}
+.pvw{position:relative;aspect-ratio:var(--ar);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 72% 28%,#fff 0 7%,transparent 7.5%),radial-gradient(ellipse 90% 60% at 25% 112%,var(--hill) 0 60%,transparent 61%),linear-gradient(var(--sky),var(--sky2))}
+.pvw .num{position:absolute;left:10px;top:10px;min-width:28px;height:28px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font:700 15px Jost,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.pvw .rc{position:absolute;right:10px;top:10px;display:none;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:rgba(0,0,0,.6);color:#fff;font:700 13px Jost,sans-serif;letter-spacing:.06em}.pvw .rc.on{display:flex}.pvw .rc i{width:10px;height:10px;border-radius:50%;background:var(--rec)}
+@media (prefers-reduced-motion:no-preference){.pvw .rc.on i{animation:bl 1.2s steps(2) infinite}}@keyframes bl{50%{opacity:.25}}
+.pvw .bt2{position:absolute;left:10px;bottom:10px;height:26px;padding:0 9px;border-radius:13px;background:rgba(0,0,0,.55);color:#fff;font:600 13px Jost,sans-serif;display:flex;align-items:center}
+.pvw .lost{position:absolute;inset:0;background:rgba(10,10,10,.72);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:600 17px Jost,sans-serif}
+.cmr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}.cmr b{font:600 20px Jost,sans-serif}.cmr span{font-size:15px;color:var(--mu)}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 2px 2px}
+.mini{display:flex;padding:3px;border-radius:999px;gap:2px;border:1px solid var(--ln2)}.mini button{min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 14px Jost,sans-serif;cursor:pointer}.mini button.on{background:var(--ac);color:#fff}
+.bsm{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:700 15px Jost,sans-serif;cursor:pointer;letter-spacing:.04em}.bsm.stp2{background:var(--rec);border-color:transparent;color:#fff}
+.th-dark .ct{background:rgba(18,18,20,.62)}.th-light .ct{background:rgba(255,255,255,.66)}
+.addt{border-radius:28px;border:2px dashed var(--ln2);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:none;color:var(--acl);font:600 19px Jost,sans-serif;cursor:pointer}.addt span{font-size:15px;color:var(--mu);font-weight:500}
+.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav .arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:none;color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nchips{display:flex;gap:8px;flex:1;justify-content:center}.nchips button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--tx);font:700 16px Jost,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.nchips button.on{background:var(--ac);color:#fff;border-color:transparent}.nchips i{width:9px;height:9px;border-radius:50%;background:var(--ok)}.nchips i.r{background:var(--rec)}
+.adv2{display:flex;gap:10px;flex-wrap:wrap}.adv2 span{padding:8px 14px;border-radius:999px;font:600 15px Jost,sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}.adv2 em{font-style:normal;color:var(--mu);font-weight:500}
+.bar{position:sticky;bottom:14px;margin:0 var(--bm);padding:12px 16px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5;flex-wrap:wrap}
+.tc{font:700 28px Jost,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}.tcw{display:flex;flex-direction:column;line-height:1.1}.tcw small{font:600 13px Jost,sans-serif;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+.bigb{min-height:56px;padding:0 30px;border-radius:999px;border:0;font:700 20px Jost,sans-serif;cursor:pointer;color:#fff;background:var(--rec);letter-spacing:.04em}.bigb.stp3{background:var(--tx);color:var(--bg)}
+.sgn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 17px Jost,sans-serif;cursor:pointer}
+.ttl{display:flex;align-items:center;gap:6px}.pen{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.pen:hover{color:var(--tx)}.pen.ok{background:var(--ac);color:#fff}.tin{letter-spacing:0;font:600 28px/1.1 Jost,sans-serif;height:56px;min-width:0;width:min(100%,520px);flex:none}
+.strip.grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--gg);padding-bottom:8px}.strip .ct{flex:0 0 min(100%,860px);scroll-snap-align:center}.sngl .pvw{max-height:430px}
+.sngl.grid{grid-template-columns:minmax(0,1fr)!important}.sngl .ct{max-width:860px;width:100%;margin:0 auto}.nav{max-width:860px;width:100%;margin:0 auto}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px;font:600 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.cbs2{display:flex;gap:6px}.cbs2 button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--tx);font:700 18px Jost,sans-serif;cursor:pointer;padding:0 10px}
+.tb{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;background:none;color:var(--tx);cursor:pointer;padding:6px 4px 2px;min-height:44px;border-radius:14px}.tb:hover{background:var(--pn)}.tb:focus-visible{outline:2px solid var(--acl)}
+.tbl{font:600 14px Jost,sans-serif;color:var(--mu)}.tbb{display:block;height:6px;border-radius:3px;background:var(--ln2);overflow:hidden}.tbb i{display:block;height:100%;border-radius:3px;background:var(--acl)}.tb.done .tbb i{background:var(--ok)}.tb.idle .tbb i{background:transparent}.tb.q .tbb i{background:transparent}
+.hd0{display:none!important}.msg{font:600 16px Jost,sans-serif;min-height:24px;color:var(--mu)}
+.cp .sg2 button{padding:0 12px;font-size:15px}.cp .vb{gap:6px}
+.th-dark{--rec:#E5484D}.th-light{--rec:#C62A2F}
+'''
+PAL=[('#4D7FB8','#C8D8EC','#2B5F9E'),('#4A7C59','#BFD9C6','#355C41'),('#C8A96E','#F0DFB8','#8B7355'),('#6C4A8F','#D7C8E8','#473062')]
+BAT=['82%','64%','91%','47%']
+def tile(i):
+    return _tile(i).replace('@I@',str(i)).replace('@N@',str(i+1))
+def _tile(i):
+    sky,sky2,hill=PAL[i]
+    return ('<article id="t%d" class="ct gl {{k%d}} {{hid%d}}" style="order:{{or%d}};grid-column:span {{sp%d}}"><sc-if value="{{isCus}}" hint-placeholder-val="{{ false }}"><div class="chd"><span>Sposta o ridimensiona</span><span class="cbs2"><button aria-label="Sposta la camera %d prima" onClick="{{mvL%d}}">‹</button><button aria-label="Sposta la camera %d dopo" onClick="{{mvR%d}}">›</button><button aria-label="Cambia la dimensione della camera %d" onClick="{{rsz%d}}">{{szT%d}}</button></span></div></sc-if><div class="pvw" style="--sky:%s;--sky2:%s;--hill:%s"><span class="num">%d</span><span class="rc {{rc%d}}"><i></i>REC</span><span class="bt2">%s</span><sc-if value="{{lost%d}}" hint-placeholder-val="{{ false }}"><div class="lost">Collegamento perso. Riprendo da solo in un nuovo file.</div></sc-if></div>'
+    '<div class="cmr"><b>Camera %d</b><span>{{s%d}}</span></div>'
+    '<div class="ctl"><div class="mini" role="group" aria-label="Modo di ripresa, camera %d"><button class="{{mV%d}}" aria-pressed="{{aV%d}}" onClick="{{hV%d}}">Video</button><button class="{{mT%d}}" aria-pressed="{{aT%d}}" onClick="{{hT%d}}">Time-lapse</button></div><button class="{{bc%d}}" onClick="{{bh%d}}">{{bt%d}}</button></div><button class="tb {{tc@I@}}" aria-label="Trasferimenti della camera @N@: {{tl@I@}}. Apri file e trasferimenti" onClick="{{noop}}"><span class="tbl">{{tl@I@}}</span><span class="tbb"><i style="width:{{tw@I@}}%%"></i></span></button></article>')%(i,i,i,i,i,i+1,i,i+1,i,i+1,i,i,sky,sky2,hill,i+1,i,BAT[i],i,i+1,i,i+1,i,i,i,i,i,i,i,i,i)
+def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full,ms=1):
+    tiles=''.join(tile(i) for i in range(4))
+    page='''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>@NAME@</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@CSS@
+<style>@EXTRA@</style>
+</helmet>
+<div class="r {{cls}} @CP@" style="width:@W@px;min-height:@H@px;--px:@PX@px;--hm:@HM@px;--h1:@H1@px;--gc:@GC@;--gg:@GG@px;--ar:@AR@;--bm:@BM@px">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<main class="con">
+<div class="top2"><div class="sess"><sc-if value="{{isView}}" hint-placeholder-val="{{ true }}"><div class="ttl"><h1>{{title}}</h1><button class="pen" aria-label="Modifica il titolo della sessione" title="Modifica il titolo" onClick="{{startEdit}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 012.8 0l.2.2a2 2 0 010 2.8L8 19l-4 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></svg></button></div></sc-if><sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}"><div class="ttl"><label for="tt" style="position:absolute;left:-9999px">Titolo della sessione</label><input id="tt" class="inp tin" type="text" value="{{title}}" maxlength="60" onInput="{{inTitle}}"><button class="pen ok" aria-label="Salva il titolo" title="Salva" onClick="{{saveTitle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></sc-if><span class="cdc">CODICE 7F3K-92QD · {{nCams}} CAMERE</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" onClick="{{noop}}">Aggiungi camera</button><button class="btn s" style="color:var(--rec)" onClick="{{noop}}">Termina sessione</button></div></div>
+<div class="vb"><div class="sg2 gl" role="group" aria-label="Vista delle camere"><button class="{{vAuto}}" aria-pressed="{{avAuto}}" onClick="{{setAuto}}">Automatico</button><button class="{{vSgl}}" aria-pressed="{{avSgl}}" onClick="{{setSgl}}">Singola</button><button class="{{vScr}}" aria-pressed="{{avScr}}" onClick="{{setScr}}">Scorrimento</button><button class="{{vCus}}" aria-pressed="{{avCus}}" onClick="{{setCus}}">Personalizzato</button></div><span class="msg" role="status">{{msg}}</span><sc-if value="{{isCus}}" hint-placeholder-val="{{ false }}"><button class="lk" onClick="{{resetCus}}">Ripristina disposizione</button></sc-if></div>
+<sc-if value="{{isScr}}" hint-placeholder-val="{{ false }}"><div class="nav"><button class="arr gl" aria-label="Camera precedente" onClick="{{prev}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nchips" role="group" aria-label="Scegli la camera"><button class="{{n0}}" onClick="{{go0}}"><i class="{{d0}}"></i>1</button><button class="{{n1}}" onClick="{{go1}}"><i class="{{d1}}"></i>2</button><button class="{{n2}}" onClick="{{go2}}"><i class="{{d2}}"></i>3</button><button class="{{n3}}" onClick="{{go3}}"><i class="{{d3}}"></i>4</button></div><button class="arr gl" aria-label="Camera successiva" onClick="{{next}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></sc-if>
+<div class="grid {{gridCls}}">@TILES@</div>
+<p class="msg" style="font-weight:500"><button class="lk" onClick="{{loseCam}}">{{loseText}}</button></p>
+</main>
+<div class="bar gl" role="group" aria-label="Comandi per tutte le camere"><div class="tcw"><small>{{tcLabel}}</small><span class="tc">{{tc}}</span></div><button class="sgn" onClick="{{mark}}" aria-label="Segna un punto per il montaggio">Segna</button><button class="bigb {{bigCls}}" onClick="{{recAll}}">{{recText}}</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
+class Component extends DCLogic {
+state = { view: '@VIEW@', adv: false, sel: 0, tx: 0, c: [{ rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }], lost: false, t: 0, mk: 0, ed: false, ord: [0, 1, 2, 3], siz: [1, 1, 1, 1], ttl: 'Sessione del 9 dicembre', theme: '@THEME@', sys: 'dark' };
+timer = null;
+componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+componentDidMount() { this.timer = setInterval(() => { const a = this.state.c.some((x) => x.rec); this.setState(a ? { t: this.state.t + 1, tx: this.state.tx + 1 } : { tx: this.state.tx + 1 }); }, 1000); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
+renderVals() {
+const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), pd = (x) => String(x).padStart(2, '0');
+const any = s.c.some((x) => x.rec), all = s.c.every((x) => x.rec || (s.lost && false));
+const sec = s.t, tc = pd(Math.floor(sec / 3600)) + ':' + pd(Math.floor(sec / 60) % 60) + ':' + pd(sec % 60);
+const upd = (i, p) => st({ c: s.c.map((x, j) => (j === i ? Object.assign({}, x, p) : x)) });
+const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
+o.nCams = 4; o.isCus = s.view === 'custom'; o.gridCls = s.view === 'single' ? 'sngl' : s.view === 'scroll' ? 'strip' : ''; const MS = @MS@;
+o.resetCus = () => st({ ord: [0, 1, 2, 3], siz: [1, 1, 1, 1] });
+for (let i = 0; i < 4; i++) { const cus = s.view === 'custom'; o['or' + i] = cus ? s.ord[i] : i; o['sp' + i] = cus ? Math.min(MS, s.siz[i]) : 1; o['szT' + i] = ['S', 'M', 'L'][Math.min(MS, s.siz[i]) - 1];
+o['rsz' + i] = () => st({ siz: s.siz.map((v, j) => (j === i ? (v >= MS ? 1 : v + 1) : v)) });
+const mv = (d) => () => { const p = s.ord[i], k = s.ord.findIndex((q) => q === p + d); if (k < 0) return; st({ ord: s.ord.map((q, j) => (j === i ? p + d : j === k ? p : q)) }); };
+o['mvL' + i] = mv(-1); o['mvR' + i] = mv(1); } o.title = s.ttl; o.isView = !s.ed; o.isEdit = s.ed; o.startEdit = () => st({ ed: true }); o.inTitle = (e) => this.setState({ ttl: e.target.value }); o.saveTitle = () => st({ ed: false, ttl: (s.ttl || '').trim() || 'Sessione senza nome' });
+o.vAuto = s.view === 'auto' ? 'on' : ''; o.vScr = s.view === 'scroll' ? 'on' : ''; o.vCus = s.view === 'custom' ? 'on' : '';
+o.vSgl = s.view === 'single' ? 'on' : ''; o.avSgl = String(s.view === 'single'); o.setSgl = () => st({ view: 'single' }); o.avAuto = String(s.view === 'auto'); o.avScr = String(s.view === 'scroll'); o.avCus = String(s.view === 'custom');
+o.setAuto = () => st({ view: 'auto' }); o.setScr = () => st({ view: 'scroll' }); o.setCus = () => st({ view: 'custom' });
+o.isScr = s.view === 'scroll' || s.view === 'single';
+const strip = () => document.querySelector('.strip'); o.prev = () => { if (s.view === 'scroll') { const e = strip(); if (e) e.scrollBy({ left: -e.clientWidth * 0.8, behavior: 'smooth' }); } else st({ sel: (s.sel + 3) % 4 }); }; o.next = () => { if (s.view === 'scroll') { const e = strip(); if (e) e.scrollBy({ left: e.clientWidth * 0.8, behavior: 'smooth' }); } else st({ sel: (s.sel + 1) % 4 }); };
+for (let i = 0; i < 4; i++) {
+const x = s.c[i], lostNow = s.lost && i === 2 && x.rec;
+o['hid' + i] = s.view !== 'single' || s.sel === i ? '' : 'hd0'; o['n' + i] = s.view === 'single' && s.sel === i ? 'on' : ''; o['go' + i] = () => { if (s.view === 'scroll') { const e = document.getElementById('t' + i); if (e) e.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } else st({ sel: i }); }; o['d' + i] = x.rec ? 'r' : '';
+o['k' + i] = x.rec ? 'isrec' : ''; o['rc' + i] = x.rec ? 'on' : ''; o['lost' + i] = lostNow;
+o['s' + i] = lostNow ? 'Collegamento perso' : x.rec ? (x.m === 'T' ? 'Time-lapse in ripresa' : 'In ripresa') : 'Pronta';
+o['mV' + i] = x.m === 'V' ? 'on' : ''; o['mT' + i] = x.m === 'T' ? 'on' : ''; o['aV' + i] = String(x.m === 'V'); o['aT' + i] = String(x.m === 'T');
+o['hV' + i] = () => upd(i, { m: 'V' }); o['hT' + i] = () => upd(i, { m: 'T' });
+o['bc' + i] = 'bsm' + (x.rec ? ' stp2' : ''); o['bt' + i] = x.rec ? 'STOP' : 'REC'; o['bh' + i] = () => upd(i, { rec: !x.rec });
+}
+const P0 = Math.min(100, 62 + s.tx * 3), P1 = Math.min(100, 18 + s.tx * 2), P2 = P0 >= 100 ? Math.min(100, (s.tx - 12) * 3) : 0;
+const TR = [[P0, P0 < 100 ? 'Trasferimento ' + P0 + '%' : 'Tutto trasferito', P0 < 100 ? '' : 'done'], [P1, P1 < 100 ? 'Trasferimento ' + P1 + '%' : 'Tutto trasferito', P1 < 100 ? '' : 'done'], [P2, P0 < 100 ? 'In coda · 1 clip' : P2 < 100 ? 'Trasferimento ' + P2 + '%' : 'Tutto trasferito', P0 < 100 ? 'q' : P2 < 100 ? '' : 'done'], [100, 'Tutto trasferito', 'done']];
+for (let i = 0; i < 4; i++) { const r = s.c[i].rec; o['tw' + i] = r ? 0 : TR[i][0]; o['tl' + i] = r ? 'In ripresa: i file partono dopo lo STOP' : TR[i][1]; o['tc' + i] = r ? 'idle' : TR[i][2]; }
+o.tc = tc; o.tcLabel = any ? 'Registrazione' : 'Pronto'; o.recText = any ? 'STOP tutte' : 'REC tutte'; o.bigCls = any ? 'stp3' : '';
+o.recAll = () => st({ c: s.c.map((x) => Object.assign({}, x, { rec: !any })), t: any ? s.t : 0 });
+o.mark = () => st({ mk: s.mk + 1 });
+o.msg = s.mk > 0 ? 'Segnato (' + s.mk + '): il punto resta nella clip di ogni camera che registra.' : (any ? 'REC avviato su tutte le camere.' : 'Tutte le camere sono pronte.');
+o.loseText = s.lost ? 'Esempio: la camera 3 torna online' : 'Esempio: la camera 3 perde il segnale'; o.loseCam = () => st({ lost: !s.lost });
+return o;
+}
+}
+</script>
+</body>
+</html>
+'''
+    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@H1@':str(h1),'@GC@':gc,'@GG@':str(gg),'@AR@':ar,'@BM@':str(bm),'@BACK@':BACK_HTML,'@THEME@':theme,'@VIEW@':view,'@CP@':('cp' if view=='scroll' else ''),'@MS@':str(ms),'@TILES@':tiles}.items():
+        page=page.replace(k,v)
+    return page
+# nome, W, H, px, hm, h1, colonne, gap, aspect ratio, vista, margine barra
+LAY=[('PC',1440,1000,48,24,40,'repeat(3,minmax(0,1fr))',20,'16/9','auto',48),
+     ('iPad',820,1280,24,20,34,'repeat(2,minmax(0,1fr))',16,'16/10','auto',24),
+     ('Telefono',390,1100,16,14,28,'minmax(0,1fr)',12,'3/4','scroll',14)]
+boards={}
+for th,row in (('dark',0),('light',1)):
+    x=0
+    for lay,W,H,px,hm,h1,gc,gg,ar,view,bm in LAY:
+        thn='Scuro' if th=='dark' else 'Chiaro'
+        fn=f'Regia-{lay}-{thn}.dc.html'
+        open(os.path.join(PROJ,fn),'w').write(build(f'Regia in sessione · {lay} · {thn.lower()}',W,H,th,px,hm,h1,gc,gg,ar,view,bm,lay=='PC',{'PC':3,'iPad':2,'Telefono':1}[lay]))
+        boards[fn]={"page":"regia","x":x,"y":row*(1400+120),"w":W,"h":H,"title":f'Regia in sessione · {lay} · {thn.lower()}',"is_interactive":True}
+        x+=W+80
+json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)

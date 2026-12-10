@@ -8,18 +8,18 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 |---|---|---|
 | 1 | Home pubblica — scelta del ruolo dai dispositivi nella grafica | ✅ v. 2026-12-06 (da rifinire se serve) |
 | 2 | Accesso e registrazione | ✅ v. 2026-12-08 (6 schede, interattive; da rifinire se serve). **Campo "Hai un codice invito?" disegnato il 2026-12-08** (il pass parte dal primo uso, confermato secondo il documento v70) (pass a ore per i primi test di terzi) con stati vuoto, valido ("Pass attivo per 6 ore"), non valido, scaduto, già usato, troppi tentativi |
-| 3 | Scelta ruolo | ⬜ |
-| 4 | Entra con codice | ⬜ |
+| 3 | ~~Scelta ruolo~~ — **assorbita dalla Home** (2026-12-09): il ruolo si sceglie toccando i dispositivi nella Home. Lo **storico delle sessioni e i preset** dell'account stanno nell'intestazione della Home (pulsante col nome → pannello "Il tuo spazio"; senza account resta "Accedi"). **Editor dei preset** (2026-12-09), nello stesso pannello: nome, tipo di attività, testi (nome del locale, come si chiamano le camere), colore, modo di partenza, qualità, camere previste, dove restano i file, permesso REC dal telefono, vista di partenza; time-lapse, qualità alta e più di 4 camere sono Pro (il preset si salva, quelle voci restano bloccate finché non c'è un pass o il Pro mensile); si può duplicare ed eliminare. La schermata completa dello storico non è ancora una pagina: si decide con la 15 (Impostazioni) | ✅ |
+| 4 | Entra con codice | ✅ prima versione 2026-12-09 (6 schede interattive: QR o codice, **via veloce "Entra subito" con un tocco**, nome della camera facoltativo, attesa della regia, 4 esiti d'errore) |
 
 ## B · Regia
 | # | Pagina | Stato |
 |---|---|---|
-| 5 | Nuova sessione | ⬜ |
-| 6 | Regia in sessione | ⬜ |
-| 7 | Aggiungi camera | ⬜ |
-| 8 | Dettagli camera e impostazioni | ⬜ |
-| 9 | File e trasferimenti | ⬜ |
-| 10 | Fine sessione | ⬜ |
+| 5 | Nuova sessione | ✅ prima versione 2026-12-09 (6 schede interattive: un tocco "Crea sessione", personalizzazione facoltativa, QR e codice, camere che arrivano con Accetta/Rifiuta) |
+| 6 | Regia in sessione | ✅ prima versione 2026-12-09 (6 schede interattive: 4 viste (Automatico, Singola, Scorrimento, Personalizzato), schede camera, REC tutte/STOP tutte, Segna, collegamento perso). **Niente Base/Avanzata nell'app pubblica** (strumento di debug del titolare: resta solo nella Dashboard riservata, pagina 21); un solo pulsante "Aggiungi camera", in alto) |
+| 7 | Aggiungi camera | ✅ prima versione 2026-12-09 (6 schede interattive: QR, codice, link, conferma dei telefoni nuovi, Accetta/Rifiuta/Accetta tutte, avviso Pro oltre 4 camere) |
+| 8 | Dettagli camera e impostazioni | ✅ prima versione 2026-12-10 (6 schede interattive: nome, anteprima REC/STOP, stato, Video/Time-lapse con intervallo, qualità, zoom, permessi, file della camera, scollega con conferma) |
+| 9 | File e trasferimenti | ✅ prima versione 2026-12-10 (6 schede interattive: avanzamento, clip per camera, destinazione, modo automatico/manuale/sui telefoni, disco pieno, segnali per il montaggio). **Dalla regia (6):** barra di trasferimento su ogni scheda camera, che apre questa pagina |
+| 10 | Fine sessione | ✅ prima versione 2026-12-10 (6 schede interattive: riepilogo, trasferimenti in sospeso / camera in registrazione / tutto trasferito, attesa, sessione conclusa, account o senza). Il pulsante "Termina sessione" è in alto nella regia (6) |
 
 ## C · Camera
 | # | Pagina | Stato |
