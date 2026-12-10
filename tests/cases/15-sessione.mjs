@@ -21,13 +21,17 @@ export async function run() {
     await dash.fill("#sessName", "Set di domenica"); await dash.dispatchEvent("#sessName", "change");
     await dash.keyboard.press("Escape"); await sleep(300); // la finestra si chiude: il pulsante 'Nuova sessione' è in home
     // annullo la nuova sessione: non cambia niente
-    dash.once("dialog", (d) => d.dismiss());
-    await dash.click("#sessNewHome"); await sleep(800);
+    await dash.click("#sessNewHome"); await t.until(() => dash.evaluate(() => !!document.getElementById("nuCreate")));
+    t.check("'Nuova sessione' apre la pagina con 'Crea sessione' e 'Personalizza prima'", await dash.evaluate(() => !!document.getElementById("nuCreate") && !!document.getElementById("nuPers")));
+    await dash.evaluate(() => { location.hash = "#/"; }); await sleep(800);
     const s2 = await stato();
     t.check("annullando, canale, chiavi e camere restano", s2.c === s0.c && s2.p === s0.p && s2.cams === "camA", JSON.stringify(s2));
     // nuova sessione con nome
-    dash.once("dialog", (d) => d.accept("Partita di padel"));
-    await Promise.all([dash.waitForEvent("load", { timeout: 20000 }).catch(() => {}), dash.click("#sessNewHome")]);
+    await dash.click("#sessNewHome"); await t.until(() => dash.evaluate(() => !!document.getElementById("nuPers")));
+    await dash.click("#nuPers"); await dash.fill("#nuName", "Partita di padel");
+    await Promise.all([dash.waitForEvent("load", { timeout: 20000 }).catch(() => {}), dash.click("#nuCreate")]);
+    t.check("dopo la creazione compare 'Sessione pronta' con il QR", await t.until(() => dash.evaluate(() => !!document.getElementById("nuovaReady") && !!document.querySelector("#qrImg svg")), 20000));
+    await dash.click("#nuOpen"); await sleep(800);
     await t.until(async () => { try { return !!(await dash.evaluate(() => window.Session && Session.cur && document.querySelector("#sessTxt"))); } catch { return false; } });
     await sleep(1500);
     const s3 = await stato();

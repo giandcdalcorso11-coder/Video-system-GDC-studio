@@ -40,6 +40,7 @@ function showHome() {
               <div class="warn" data-bind="batWarn" data-cam="${c.id}"></div></div>
             <div class="kv"><small>Memoria camera</small><span data-bind="free" data-cam="${c.id}"></span></div>
             <div class="kv"><small>Registrazione</small><span data-bind="timer" data-cam="${c.id}"></span></div>
+            <div class="kv params" data-bind="params" data-cam="${c.id}" hidden></div>
             ${REAL ? `<div class="kv"><small>Modo</small><span data-bind="modeTxt" data-cam="${c.id}"></span></div>` : ""}
           </div>
         </div>

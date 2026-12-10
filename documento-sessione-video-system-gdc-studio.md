@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 81
-**Ultimo aggiornamento:** 2026-12-10 12:00
+**Versione:** 82
+**Ultimo aggiornamento:** 2026-12-10 15:00
 
 ## Vision
 
@@ -213,6 +213,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 15:00] r64: pagina Nuova sessione (pagina 5) e riga dei parametri della camera in Avanzata
+
+**Riepilogo:** La pagina 5 dei mockup è nel codice (un tocco "Crea sessione", "Personalizza prima", "Sessione pronta" con QR e camere che arrivano, "Apri la regia"), e in Avanzata ogni camera mostra una riga piccola con i parametri.
+
+**Cosa è stato fatto:**
+- Unito il ramo Grafica (pagine 5-8 dei mockup, v80-81 della loro storia) nel ramo Sistema.
+- Nuovo modulo `dashboard/10a-nuova-sessione.js`: il pulsante "Nuova sessione" della Home non apre più la finestra con il testo da scrivere ma la pagina `#/nuova`. Form: "Crea sessione" (nome vuoto = sessione senza nome), "Personalizza prima" con nome, camere previste (1 fino al massimo del piano, ora 8) e "Chiedi conferma ai nuovi telefoni". Dopo la creazione (stesso meccanismo di prima: nuovo canale, nuove chiavi, elenco camere azzerato) la pagina mostra QR, "Copia il link", elenco camere con "n di N previste" e "Apri la regia". Le richieste di ingresso compaiono nella barra in alto con Accetta e Rifiuta.
+- Riga dei parametri per camera (solo in modalità Avanzata): qualità e Mbps, fps, dimensione reale, formato (H.264/HEVC/WebM), zoom, modo, minuti liberi. La camera ora invia anche `fps` e `mime`.
+- Prove: `15-sessione` aggiornata al nuovo flusso, nuova `33-nuova-sessione-parametri`. Versione r64; solo sintassi e prova 00 (96/96) eseguite.
+
+**Non ancora fatto (per mancanza di account e server):** codice a 8 caratteri (7F3K-92QD), preset salvati dell'account, "più di 4 camere è Pro" (ora c'è solo il tetto unico di 8), invio del nome della sessione ai telefoni.
+
+**Aperto:** nel mockup della regia in sessione (pagina 6) la sessione Grafica ha tolto Base/Avanzata; la riga dei parametri segue la modalità attuale e andrà rivista quando la regia sarà rifatta come pagina 6.
+
+**File consegnati/modificati:** `docs/dashboard/10a-nuova-sessione.js` (nuovo), `10-ingresso.js`, `15-router-rec.js`, `14-viste.js`, `08-binding-stato.js`, `05-trasporto.js`, `docs/camera/12-stato.js`, `docs/dashboard.html`, `docs/camera.html`, `tests/cases/15-sessione.mjs`, `tests/cases/33-nuova-sessione-parametri.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 12:00] r63: limite di camere per sessione e prove di carico; decisione sul "fino a 8 camere"
 
