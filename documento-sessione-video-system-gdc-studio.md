@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 80
-**Ultimo aggiornamento:** 2026-12-10 10:00
+**Versione:** 81
+**Ultimo aggiornamento:** 2026-12-10 12:00
 
 ## Vision
 
@@ -213,6 +213,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 12:00] r63: limite di camere per sessione e prove di carico; decisione sul "fino a 8 camere"
+
+**Riepilogo:** Il numero di camere non aveva alcun tetto nel codice (e la prova più grande era con 3); ora esiste un limite configurabile (8 per ora; 4 gratis e 8 Pro quando ci saranno i piani) e due prove automatiche nuove per misurare il comportamento con molte camere. I reel escono ad app finita: "fino a 8 camere" deve essere reso vero e provato prima.
+
+**Cosa è stato fatto:**
+- Risposta all'utente: limite reale mai misurato; provato al massimo con 3 camere (2026-11-26 e 2026-12-08); 4/8 erano scelte di prodotto dei mockup.
+- Dashboard: `Plan` (`dashboard/10-ingresso.js`): limite per sessione (8, o `?maxcams=N` per le prove); le camere nuove oltre il tetto sono rifiutate sia all'arrivo sia al clic su Accetta (`05-trasporto.js`, `Join.accept`); le camere già in elenco rientrano sempre; il rifiuto è nel registro. Camera: messaggio "NON accettata: la sessione ha già il numero massimo di camere (N)" (`03-identita.js`, `15-comandi.js`).
+- Prove nuove (non eseguibili qui, manca il browser): `tests/cases/30-limite-camere.mjs` e `31-carico-molte-camere.mjs` (N camere finte, anteprime, REC contemporaneo, memoria e errori; `GDC_N=12 node run.mjs '^31'`).
+- Versione r63; controllata la sintassi e la prova 00 (94/94).
+
+**Decisioni prese:**
+- Contesto: reel pubblicati solo ad app finita e funzionante (dichiarato dall'utente). Decisione: la sessione Sistema porta l'app al punto in cui "fino a 8 camere" è vero. Piano: (1) tetto per piano, (2) carico con camere finte, (3) anteprime adattive dopo la misura, (4) trasferimenti con molte camere (cloud, parallelo), (5) prova con 5–8 dispositivi veri prima del lancio. Da rivedere se: la misura mostra che 8 non regge su iPad o rete scarsa (si abbassa la promessa).
+
+**Da fare:** lanciare `31` su un PC con browser e leggere la riga [carico]; collegare il tetto ai piani (4 gratis / 8 Pro) quando esistono account e pass; mostrare "n / max camere" nella pagina Aggiungi camera (pagina 7); r62 e r61 ancora da provare sui dispositivi.
+
+**File consegnati/modificati:** `docs/dashboard/10-ingresso.js`, `docs/dashboard/05-trasporto.js`, `docs/camera/03-identita.js`, `docs/camera/15-comandi.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/30-limite-camere.mjs`, `tests/cases/31-carico-molte-camere.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 10:00] r62: scatto perpetuo utilizzabile durante il REC
 

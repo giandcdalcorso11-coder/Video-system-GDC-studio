@@ -32,7 +32,7 @@ const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfo
 const MOCK = new URLSearchParams(location.search).has("mock");
 { const v = new URLSearchParams(location.search).get("as"); if (v !== null) store.set("gdc.audioSess", v === "0" ? "" : "play-and-record"); } // prova: ?as=1 chiede a iOS la sessione audio "play-and-record", ?as=0 la toglie
 const OS = (() => { const m = navigator.userAgent.match(/OS (\d+)[_.](\d+)(?:[_.](\d+))?/); return m ? `iOS ${m[1]}.${m[2]}${m[3] ? "." + m[3] : ""}` : IS_IPAD ? "iPadOS" : navigator.platform; })();
-let joinState = "attesa", joinAt = Date.now();
+let joinState = "attesa", joinAt = Date.now(), joinWhy = "";
 /* a quale sessione della regia appartiene ogni clip: il nome arriva dalla regia, la clip se lo porta dietro anche dopo un cambio di sessione */
 let sessName = store.get("gdc.sessName", ""); const clipSess = store.get("gdc.clipSess", {});
 const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };
@@ -45,7 +45,7 @@ function clipFile(s, ext) {
   const a = safeN(label), b = safeN(cfg.name), parts = [a, b && b !== a ? b : ""].filter(Boolean);
   return `${parts.length ? parts.join("_") : "camera"}_${stamp}${s.kind === "timelapse" ? "_timelapse" : s.grp ? "_serie_" + String(s.idx || 0).padStart(4, "0") : s.kind === "foto" ? "_foto" + String(s.start % 1000).padStart(3, "0") : ""}${ext ? "." + ext : ""}`;
 }
-const joinText = () => joinState === "ok" ? "accettata" : joinState === "no" ? "NON accettata dalla regia: chiedi di rientrare" : (Date.now() - joinAt > 10000 ? "in attesa della risposta della regia (può servire una conferma)" : "collegamento…");
+const joinText = () => joinState === "ok" ? "accettata" : joinState === "no" ? (joinWhy ? "NON accettata: " + joinWhy : "NON accettata dalla regia: chiedi di rientrare") : (Date.now() - joinAt > 10000 ? "in attesa della risposta della regia (può servire una conferma)" : "collegamento…");
 let stream = null, recording = null, standby = false, lastErr = "", pairing = null, lastTapT = 0, storageMode = "indexeddb";
 const bat = { level: null, charging: null, at: 0 };
 try { if (!localStorage.getItem("gdc.batfix1")) { localStorage.removeItem("gdc.bat." + ID); localStorage.setItem("gdc.batfix1", "1"); } } catch { /* ok */ }

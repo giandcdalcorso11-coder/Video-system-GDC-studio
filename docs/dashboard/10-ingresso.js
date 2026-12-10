@@ -26,16 +26,19 @@ const Session = {
     location.reload();
   },
 };
+/* Numero massimo di camere della sessione: per ora un valore unico (8); con i piani sarà 4 gratis e 8 con Pro o pass. Per le prove: ?maxcams=N */
+const Plan = { max: (() => { const q = Number(new URLSearchParams(location.search).get("maxcams")); return q >= 1 && q <= 64 ? Math.round(q) : 8; })(), full: {}, isFull() { return cameras.length >= this.max; },
+  refuse(m) { const now = Date.now(); if (!this.full[m.id]) { this.full[m.id] = now; dbg("warn", "camere", `ingresso rifiutato per limite camere (${cameras.length}/${this.max}): ${m.id}`, { device: m.device, name: m.name }); log("", `“${m.name || m.id}” non può entrare: la sessione ha già ${this.max} camere`); } Join.deny(m.id, "full"); } };
 const Join = {
   approve: store.get("gdc.approve", true), pending: {}, ok: new Set(), rejected: new Set(store.get("gdc.rejected", [])), greeted: {}, denied: {}, qrOpen: store.get("gdc.qrOpen", false),
   hold(m) {
     const now = Date.now(), p = this.pending[m.id]; this.pending[m.id] = { m, first: p ? p.first : now, seen: now };
     if (!p) { dbg("info", "camere", `richiesta di ingresso da ${m.id}`, { device: m.device, name: m.name, os: m.os, batteria: m.battery }); log("", `“${m.name || m.id}” (${m.device || "telefono"}) chiede di entrare`); this.render(); }
   },
-  accept(id) { const p = this.pending[id]; if (!p) return; delete this.pending[id]; this.ok.add(id); dbg("info", "camere", `accettata ${id}`); transport.onCamState(p.m); /* crea la camera (con il suo numero) e le comunica l'ingresso */ if (camById(id)) { this.greeted[id] = 0; this.greet(id); } this.render(); },
+  accept(id) { const p = this.pending[id]; if (!p) return; delete this.pending[id]; if (Plan.isFull()) { Plan.refuse(p.m); this.render(); return; } this.ok.add(id); dbg("info", "camere", `accettata ${id}`); transport.onCamState(p.m); /* crea la camera (con il suo numero) e le comunica l'ingresso */ if (camById(id)) { this.greeted[id] = 0; this.greet(id); } this.render(); },
   reject(id) { delete this.pending[id]; this.rejected.add(id); store.set("gdc.rejected", [...this.rejected]); this.denied[id] = Date.now(); transport.send(id, { cmd: "join_result", ok: false }); dbg("info", "camere", `rifiutata ${id}`); log("", "Telefono rifiutato"); this.render(); if (curDetail == null) route(); },
   greet(id) { const now = Date.now(); if (now - (this.greeted[id] || 0) > 60000) { this.greeted[id] = now; transport.send(id, { cmd: "join_result", ok: true, label: labelOf(id), session: Session.cur.name || "" }); } },
-  deny(id) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false }); } },
+  deny(id, why) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false, ...(why ? { why, max: Plan.max } : {}) }); } },
   sweep() { const now = Date.now(); let ch = false; for (const id in this.pending) if (now - this.pending[id].seen > 8000) { delete this.pending[id]; ch = true; } if (ch) this.render(); },
   render() {
     let el = $("#joinBar"); if (!el) { el = document.createElement("div"); el.id = "joinBar"; const v = $("#view"); v.parentNode.insertBefore(el, v); }
