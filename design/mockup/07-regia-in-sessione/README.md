@@ -8,3 +8,5 @@ La console della regia durante la sessione: intestazione con tema, nome e codice
 - **Niente Base/Avanzata (2026-12-09):** è un tasto di debug del titolare, non serve a chi usa l'app; resta solo nella Dashboard riservata (pagina 21), per uso interno. Un solo pulsante "Aggiungi camera", in alto. Il dettaglio per camera è la pagina 8.
 - **Titolo modificabile (2026-12-09):** la matita accanto al titolo lo trasforma in un campo; la spunta lo salva. Il codice della sessione non cambia.
 - **Mockup:** "Esempio: la camera 3 perde il segnale" mostra lo stato di collegamento perso e ripresa automatica. Il tempo parte con REC tutte. Anteprime disegnate, non vere.
+
+- **Trasferimenti (2026-12-10):** ogni scheda camera ha in basso una barra di avanzamento dei trasferimenti (in coda, percentuale, "Tutto trasferito"; "In ripresa: i file partono dopo lo STOP" mentre registra). Toccandola si apre la pagina 9, File e trasferimenti.

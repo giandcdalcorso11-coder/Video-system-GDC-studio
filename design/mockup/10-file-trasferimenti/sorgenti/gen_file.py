@@ -1,0 +1,137 @@
+# Pagina 9 dell'app: File e trasferimenti (destinazione, modo, avanzamento per clip, segnali per il montaggio).
+# Uscita: ../../01-home/sorgenti/project/File-*.dc.html, registrate nel canvas da gen9.py (pagina "file").
+import os,json,sys,re
+HERE=os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0,os.path.join(HERE,'../../02-accesso/sorgenti'))
+from backbtn import BACK_HTML,BACK_CSS
+PROJ=os.path.join(HERE,'../../01-home/sorgenti/project')
+CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
+_acc=open(os.path.join(HERE,'../../02-accesso/sorgenti/gen_accesso.py')).read()
+ACC_CSS=re.search(r"EXTRA=BACK_CSS\+'''(.*?)'''",_acc,re.S).group(1)
+_ag=open(os.path.join(HERE,'../../08-aggiungi-camera/sorgenti/gen_aggiungi.py')).read()
+SW=re.search(r"\.sw\{position:relative.*?\n",_ag).group(0)
+EXTRA=BACK_CSS+ACC_CSS+SW+'''
+.pg2{padding:18px var(--px) 60px;display:flex;flex-direction:@DIR@;gap:20px;align-items:flex-start}
+.mainc{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;width:100%}.side{display:flex;flex-direction:column;gap:14px;width:@SIDEW@;max-width:100%;flex:none}
+.pg2 h1{font-size:var(--h1);font-weight:600;line-height:1.1}.pg2 h2{font-size:22px;font-weight:600}.sb2{font-size:18px;color:var(--mu);margin:0}
+.card{border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bar2{height:10px;border-radius:5px;background:var(--ln2);overflow:hidden}.bar2 i{display:block;height:100%;border-radius:5px;background:var(--acl);transition:width .6s}.bar2.ok i{background:var(--ok)}
+@media (prefers-reduced-motion:reduce){.bar2 i{transition:none}}
+.sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 18px Jost,sans-serif}.sum span:last-child{color:var(--mu);font-weight:500}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.cg{font:700 14px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:8px 0 0}
+.fr{display:flex;flex-direction:column;gap:6px;padding:12px 4px;border-top:1px solid var(--ln)}.fr:first-child{border-top:0}
+.fr .nm{font:600 16px Jost,sans-serif;word-break:break-all}.fr .st{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--mu)}.fr .st.ok{color:var(--ok)}
+.pl3{display:flex;padding:4px;border-radius:999px;gap:4px;flex-wrap:wrap;border:1px solid var(--ln2)}.pl3 button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 15px Jost,sans-serif;cursor:pointer}.pl3 button.on{background:var(--ac);color:#fff}
+.swr{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 17px Jost,sans-serif;min-height:44px}.swr small{display:block;font:500 15px "Times New Roman",serif;color:var(--mu)}
+.bsm{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 15px Jost,sans-serif;cursor:pointer}.bsm.p{background:var(--ac);color:#fff;border-color:transparent}
+.ban{border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.chp{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:600 15px Jost,sans-serif;border:1px solid var(--ln2);align-self:flex-start}.chp i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.pth{font:600 17px Jost,sans-serif;word-break:break-word}
+.th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
+.hd{margin-bottom:0}
+'''
+def rows():
+    out=''
+    for i in range(5):
+        out+=('<sc-if value="{{h%d}}" hint-placeholder-val="{{ false }}"><p class="cg">{{ct%d}}</p></sc-if><div class="fr"><span class="nm">{{fn%d}}</span><div class="st {{sc%d}}"><span>{{ss%d}} · {{sz%d}}</span><sc-if value="{{b%d}}" hint-placeholder-val="{{ false }}"><button class="bsm" onClick="{{go%d}}">Invia ora</button></sc-if></div><sc-if value="{{r%d}}" hint-placeholder-val="{{ false }}"><div class="bar2"><i style="width:{{w%d}}%%"></i></div></sc-if></div>')%((i,)*10)
+    return out
+ROWS=rows()
+def build(name,W,H,theme,px,hm,h1,cols,sidew):
+    page='''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>@NAME@</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+@CSS@
+<style>@EXTRA@</style>
+</helmet>
+<div class="r {{cls}}" style="width:@W@px;min-height:@H@px;--px:@PX@px;--hm:@HM@px;--h1:@H1@px">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<main class="pg2">
+<div class="mainc">
+<h1>File e trasferimenti</h1><p class="sb2">Sessione del 9 dicembre</p>
+<section class="card gl" aria-label="Avanzamento">
+<div class="sum"><span>{{doneT}}</span><span>{{gbT}}</span></div>
+<div class="bar2 {{allOk}}" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%"></i></div>
+<p class="sb2" style="font-size:16px">{{etaT}}</p>
+<sc-if value="{{disk}}" hint-placeholder-val="{{ false }}"><div class="ban" role="alert"><span><strong>La cartella non risponde.</strong> Disco scollegato o pieno: i trasferimenti sono in pausa e ripartono da soli appena torna disponibile. I file restano sempre sul telefono finché non sono arrivati e controllati.</span><div class="acts"><button class="bsm p" onClick="{{fixDisk}}">Riprova adesso</button></div></div></sc-if>
+<div class="acts"><button class="bsm p" onClick="{{toggleRun}}">{{runText}}</button><sc-if value="{{isManual}}" hint-placeholder-val="{{ false }}"><button class="bsm" onClick="{{noop}}">Trasferisci tutto</button></sc-if><button class="bsm" onClick="{{breakDisk}}">{{diskText}}</button></div>
+</section>
+<section class="card gl" aria-label="Clip">
+@ROWS@
+</section>
+</div>
+<div class="side">
+<section class="card gl" aria-label="Dove vanno i file"><h2>Dove vanno i file</h2>
+<div class="pl3" role="group" aria-label="Destinazione"><button class="{{dF}}" aria-pressed="{{adF}}" onClick="{{setF}}">Cartella del computer</button><button class="{{dM}}" aria-pressed="{{adM}}" onClick="{{setM}}">Memoria del dispositivo</button></div>
+<sc-if value="{{isF}}" hint-placeholder-val="{{ true }}"><span class="pth">Documenti › Ciak › 9 dicembre</span><span class="chp"><i></i>Cartella pronta · prova riuscita</span><div class="acts"><button class="bsm" onClick="{{noop}}">Cambia cartella</button></div></sc-if>
+<sc-if value="{{isM}}" hint-placeholder-val="{{ false }}"><span class="pth">In attesa di Salva · 0,8 di 1,5 GB</span><p class="sb2" style="font-size:16px">Su iPad e Safari i file restano nella memoria finché non tocchi Salva. Il tetto è 1,5 GB.</p><div class="acts"><button class="bsm p" onClick="{{noop}}">Salva i file</button></div></sc-if>
+</section>
+<section class="card gl" aria-label="Quando partono"><h2>Quando partono</h2>
+<div class="pl3" role="group" aria-label="Modo dei trasferimenti"><button class="{{mA}}" aria-pressed="{{amA}}" onClick="{{setA}}">Automatico</button><button class="{{mM}}" aria-pressed="{{amM}}" onClick="{{setMn}}">Manuale</button><button class="{{mT}}" aria-pressed="{{amT}}" onClick="{{setT}}">Tieni sui telefoni</button></div>
+<p class="sb2" style="font-size:16px">{{modeNote}}</p>
+<div class="swr"><span>Elimina dal telefono dopo il controllo<small>Il telefono tiene solo ciò che non è ancora arrivato.</small></span><button class="sw {{sDel}}" role="switch" aria-checked="{{aDel}}" aria-label="Elimina dal telefono dopo il controllo" onClick="{{tDel}}"></button></div>
+<div class="swr"><span>Anteprima durante i trasferimenti<small>Può rallentare i file.</small></span><button class="sw {{sPrev}}" role="switch" aria-checked="{{aPrev}}" aria-label="Anteprima durante i trasferimenti" onClick="{{tPrev}}"></button></div>
+</section>
+<section class="card gl" aria-label="Segnali per il montaggio"><h2>Segnali per il montaggio</h2><p class="sb2" style="font-size:16px">3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p><div class="acts"><button class="bsm" onClick="{{noop}}">Esporta CSV</button><button class="bsm" onClick="{{noop}}">Marcatori per DaVinci Resolve</button></div></section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
+class Component extends DCLogic {
+CL = [{ c: 1, n: 'Camera1_Intervista_2026-12-09_18-02-11.mp4', g: 1.4 }, { c: 1, n: 'Camera1_Intervista_2026-12-09_18-20-45.mp4', g: 0.9 }, { c: 2, n: 'Camera2_Intervista_2026-12-09_18-02-14.mp4', g: 1.1 }, { c: 3, n: 'Camera3_Intervista_2026-12-09_18-02-12.mp4', g: 0.6 }, { c: 4, n: 'Camera4_Intervista_2026-12-09_18-03-30.mp4', g: 0.5 }];
+state = { p: [100, 62, 18, 0, 100], dest: 'F', mode: 'A', run: true, disk: false, del: false, prev: true, theme: '@THEME@', sys: 'dark' };
+timer = null;
+componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+componentDidMount() { this.timer = setInterval(() => this.tick(), 800); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
+active(p) { const cams = []; this.CL.forEach((c, i) => { if (p[i] < 100 && !cams.some((a) => a.c === c.c)) cams.push({ c: c.c, i }); }); return cams.slice(0, 2).map((a) => a.i); }
+tick() { const s = this.state; if (!s.run || s.disk || s.mode === 'T') return; const p = s.p.slice(); this.active(p).forEach((i) => { p[i] = Math.min(100, p[i] + 4); }); this.setState({ p }); }
+renderVals() {
+const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CL = this.CL;
+const act = this.active(s.p), o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
+const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100), f = (x) => x.toFixed(1).replace('.', ',');
+o.doneT = done + ' di ' + CL.length + ' clip trasferite'; o.gbT = f(gb) + ' GB di ' + f(tot) + ' GB'; o.pct = pct; o.allOk = done === CL.length ? 'ok' : '';
+o.etaT = done === CL.length ? 'Tutto arrivato e controllato.' : s.mode === 'T' ? 'I file restano sui telefoni: si scaricano dopo.' : s.disk ? 'In pausa: la cartella non risponde.' : s.run ? 'Mancano circa ' + Math.max(1, Math.round((tot - gb) * 1.2)) + ' min · fino a 2 camere insieme' : 'In pausa.';
+o.disk = s.disk; o.fixDisk = () => st({ disk: false }); o.breakDisk = () => st({ disk: !s.disk }); o.diskText = s.disk ? 'Esempio: il disco torna' : 'Esempio: disco pieno';
+o.runText = s.run ? 'Pausa' : 'Riprendi'; o.toggleRun = () => st({ run: !s.run }); o.isManual = s.mode === 'M';
+for (let i = 0; i < CL.length; i++) {
+const v = s.p[i], isDone = v >= 100, running = act.includes(i) && s.run && !s.disk && s.mode !== 'T';
+o['h' + i] = i === 0 || CL[i - 1].c !== CL[i].c; o['ct' + i] = 'Camera ' + CL[i].c; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB';
+o['ss' + i] = isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sul telefono' : s.disk ? 'In pausa' : running ? 'In trasferimento · ' + v + '%' : 'In coda';
+o['sc' + i] = isDone ? 'ok' : ''; o['r' + i] = !isDone && v > 0; o['w' + i] = v; o['b' + i] = !isDone && !running;
+o['go' + i] = () => { const p = s.p.slice(); p[i] = Math.max(p[i], 4); st({ p, run: true, mode: s.mode === 'T' ? 'A' : s.mode }); };
+}
+o.isF = s.dest === 'F'; o.isM = s.dest === 'M'; o.dF = s.dest === 'F' ? 'on' : ''; o.dM = s.dest === 'M' ? 'on' : ''; o.adF = String(s.dest === 'F'); o.adM = String(s.dest === 'M'); o.setF = () => st({ dest: 'F' }); o.setM = () => st({ dest: 'M' });
+o.mA = s.mode === 'A' ? 'on' : ''; o.mM = s.mode === 'M' ? 'on' : ''; o.mT = s.mode === 'T' ? 'on' : ''; o.amA = String(s.mode === 'A'); o.amM = String(s.mode === 'M'); o.amT = String(s.mode === 'T');
+o.setA = () => st({ mode: 'A', run: true }); o.setMn = () => st({ mode: 'M' }); o.setT = () => st({ mode: 'T' });
+o.modeNote = { A: 'Ogni clip pronta parte da sola quando la camera non registra: una per camera, al massimo due camere insieme.', M: 'Decidi tu: parte solo quando tocchi “Trasferisci tutto” o “Invia ora”.', T: 'Nessun trasferimento automatico e nessuna eliminazione: scarichi tutto dopo.' }[s.mode];
+o.sDel = s.del ? 'on' : ''; o.aDel = String(s.del); o.tDel = () => st({ del: !s.del }); o.sPrev = s.prev ? 'on' : ''; o.aPrev = String(s.prev); o.tPrev = () => st({ prev: !s.prev });
+return o;
+}
+}
+</script>
+</body>
+</html>
+'''
+    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA.replace('@DIR@','row' if cols else 'column').replace('@SIDEW@',str(sidew)),'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@H1@':str(h1),'@BACK@':BACK_HTML,'@THEME@':theme,'@ROWS@':ROWS}.items():
+        page=page.replace(k,v)
+    return page
+LAY=[('PC',1440,1300,48,24,42,True,440),('iPad',820,1900,24,20,34,False,820),('Telefono',390,2300,16,14,30,False,390)]
+boards={}
+for th,row in (('dark',0),('light',1)):
+    x=0
+    for lay,W,H,px,hm,h1,cols,sidew in LAY:
+        thn='Scuro' if th=='dark' else 'Chiaro'
+        fn=f'File-{lay}-{thn}.dc.html'
+        open(os.path.join(PROJ,fn),'w').write(build(f'File e trasferimenti · {lay} · {thn.lower()}',W,H,th,px,hm,h1,cols,sidew))
+        boards[fn]={"page":"file","x":x,"y":row*(2300+120),"w":W,"h":H,"title":f'File e trasferimenti · {lay} · {thn.lower()}',"is_interactive":True}
+        x+=W+80
+json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)

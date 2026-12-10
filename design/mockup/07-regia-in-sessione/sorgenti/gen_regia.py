@@ -40,6 +40,8 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 .strip.grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--gg);padding-bottom:8px}.strip .ct{flex:0 0 min(100%,860px);scroll-snap-align:center}.sngl .pvw{max-height:430px}
 .sngl.grid{grid-template-columns:minmax(0,1fr)!important}.sngl .ct{max-width:860px;width:100%;margin:0 auto}.nav{max-width:860px;width:100%;margin:0 auto}
 .chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px;font:600 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}.cbs2{display:flex;gap:6px}.cbs2 button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--tx);font:700 18px Jost,sans-serif;cursor:pointer;padding:0 10px}
+.tb{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;background:none;color:var(--tx);cursor:pointer;padding:6px 4px 2px;min-height:44px;border-radius:14px}.tb:hover{background:var(--pn)}.tb:focus-visible{outline:2px solid var(--acl)}
+.tbl{font:600 14px Jost,sans-serif;color:var(--mu)}.tbb{display:block;height:6px;border-radius:3px;background:var(--ln2);overflow:hidden}.tbb i{display:block;height:100%;border-radius:3px;background:var(--acl)}.tb.done .tbb i{background:var(--ok)}.tb.idle .tbb i{background:transparent}.tb.q .tbb i{background:transparent}
 .hd0{display:none!important}.msg{font:600 16px Jost,sans-serif;min-height:24px;color:var(--mu)}
 .cp .sg2 button{padding:0 12px;font-size:15px}.cp .vb{gap:6px}
 .th-dark{--rec:#E5484D}.th-light{--rec:#C62A2F}
@@ -47,10 +49,12 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 PAL=[('#4D7FB8','#C8D8EC','#2B5F9E'),('#4A7C59','#BFD9C6','#355C41'),('#C8A96E','#F0DFB8','#8B7355'),('#6C4A8F','#D7C8E8','#473062')]
 BAT=['82%','64%','91%','47%']
 def tile(i):
+    return _tile(i).replace('@I@',str(i)).replace('@N@',str(i+1))
+def _tile(i):
     sky,sky2,hill=PAL[i]
     return ('<article id="t%d" class="ct gl {{k%d}} {{hid%d}}" style="order:{{or%d}};grid-column:span {{sp%d}}"><sc-if value="{{isCus}}" hint-placeholder-val="{{ false }}"><div class="chd"><span>Sposta o ridimensiona</span><span class="cbs2"><button aria-label="Sposta la camera %d prima" onClick="{{mvL%d}}">‹</button><button aria-label="Sposta la camera %d dopo" onClick="{{mvR%d}}">›</button><button aria-label="Cambia la dimensione della camera %d" onClick="{{rsz%d}}">{{szT%d}}</button></span></div></sc-if><div class="pvw" style="--sky:%s;--sky2:%s;--hill:%s"><span class="num">%d</span><span class="rc {{rc%d}}"><i></i>REC</span><span class="bt2">%s</span><sc-if value="{{lost%d}}" hint-placeholder-val="{{ false }}"><div class="lost">Collegamento perso. Riprendo da solo in un nuovo file.</div></sc-if></div>'
     '<div class="cmr"><b>Camera %d</b><span>{{s%d}}</span></div>'
-    '<div class="ctl"><div class="mini" role="group" aria-label="Modo di ripresa, camera %d"><button class="{{mV%d}}" aria-pressed="{{aV%d}}" onClick="{{hV%d}}">Video</button><button class="{{mT%d}}" aria-pressed="{{aT%d}}" onClick="{{hT%d}}">Time-lapse</button></div><button class="{{bc%d}}" onClick="{{bh%d}}">{{bt%d}}</button></div></article>')%(i,i,i,i,i,i+1,i,i+1,i,i+1,i,i,sky,sky2,hill,i+1,i,BAT[i],i,i+1,i,i+1,i,i,i,i,i,i,i,i,i)
+    '<div class="ctl"><div class="mini" role="group" aria-label="Modo di ripresa, camera %d"><button class="{{mV%d}}" aria-pressed="{{aV%d}}" onClick="{{hV%d}}">Video</button><button class="{{mT%d}}" aria-pressed="{{aT%d}}" onClick="{{hT%d}}">Time-lapse</button></div><button class="{{bc%d}}" onClick="{{bh%d}}">{{bt%d}}</button></div><button class="tb {{tc@I@}}" aria-label="Trasferimenti della camera @N@: {{tl@I@}}. Apri file e trasferimenti" onClick="{{noop}}"><span class="tbl">{{tl@I@}}</span><span class="tbb"><i style="width:{{tw@I@}}%%"></i></span></button></article>')%(i,i,i,i,i,i+1,i,i+1,i,i+1,i,i,sky,sky2,hill,i+1,i,BAT[i],i,i+1,i,i+1,i,i,i,i,i,i,i,i,i)
 def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full,ms=1):
     tiles=''.join(tile(i) for i in range(4))
     page='''<!doctype html>
@@ -81,10 +85,10 @@ def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full,ms=1):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { view: '@VIEW@', adv: false, sel: 0, c: [{ rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }], lost: false, t: 0, mk: 0, ed: false, ord: [0, 1, 2, 3], siz: [1, 1, 1, 1], ttl: 'Sessione del 9 dicembre', theme: '@THEME@', sys: 'dark' };
+state = { view: '@VIEW@', adv: false, sel: 0, tx: 0, c: [{ rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }, { rec: false, m: 'V' }], lost: false, t: 0, mk: 0, ed: false, ord: [0, 1, 2, 3], siz: [1, 1, 1, 1], ttl: 'Sessione del 9 dicembre', theme: '@THEME@', sys: 'dark' };
 timer = null;
 componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
-componentDidMount() { this.timer = setInterval(() => { if (this.state.c.some((x) => x.rec)) this.setState({ t: this.state.t + 1 }); }, 1000); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
+componentDidMount() { this.timer = setInterval(() => { const a = this.state.c.some((x) => x.rec); this.setState(a ? { t: this.state.t + 1, tx: this.state.tx + 1 } : { tx: this.state.tx + 1 }); }, 1000); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), pd = (x) => String(x).padStart(2, '0');
 const any = s.c.some((x) => x.rec), all = s.c.every((x) => x.rec || (s.lost && false));
@@ -111,6 +115,9 @@ o['mV' + i] = x.m === 'V' ? 'on' : ''; o['mT' + i] = x.m === 'T' ? 'on' : ''; o[
 o['hV' + i] = () => upd(i, { m: 'V' }); o['hT' + i] = () => upd(i, { m: 'T' });
 o['bc' + i] = 'bsm' + (x.rec ? ' stp2' : ''); o['bt' + i] = x.rec ? 'STOP' : 'REC'; o['bh' + i] = () => upd(i, { rec: !x.rec });
 }
+const P0 = Math.min(100, 62 + s.tx * 3), P1 = Math.min(100, 18 + s.tx * 2), P2 = P0 >= 100 ? Math.min(100, (s.tx - 12) * 3) : 0;
+const TR = [[P0, P0 < 100 ? 'Trasferimento ' + P0 + '%' : 'Tutto trasferito', P0 < 100 ? '' : 'done'], [P1, P1 < 100 ? 'Trasferimento ' + P1 + '%' : 'Tutto trasferito', P1 < 100 ? '' : 'done'], [P2, P0 < 100 ? 'In coda · 1 clip' : P2 < 100 ? 'Trasferimento ' + P2 + '%' : 'Tutto trasferito', P0 < 100 ? 'q' : P2 < 100 ? '' : 'done'], [100, 'Tutto trasferito', 'done']];
+for (let i = 0; i < 4; i++) { const r = s.c[i].rec; o['tw' + i] = r ? 0 : TR[i][0]; o['tl' + i] = r ? 'In ripresa: i file partono dopo lo STOP' : TR[i][1]; o['tc' + i] = r ? 'idle' : TR[i][2]; }
 o.tc = tc; o.tcLabel = any ? 'Registrazione' : 'Pronto'; o.recText = any ? 'STOP tutte' : 'REC tutte'; o.bigCls = any ? 'stp3' : '';
 o.recAll = () => st({ c: s.c.map((x) => Object.assign({}, x, { rec: !any })), t: any ? s.t : 0 });
 o.mark = () => st({ mk: s.mk + 1 });
