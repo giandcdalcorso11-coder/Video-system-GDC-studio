@@ -1,6 +1,6 @@
 # Reel 05 — "E puoi cambiare tutto" (nomi, qualità, viste, tema, sicurezza, cloud)
 
-**Versione 4 · 2026-12-10** · 9:16, 27 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-05-v4.mp4`, in chat). Secondo dei due reel "overview". Una finestra di regia al centro cambia contenuto capitolo dopo capitolo.
+**Versione 4 · 2026-12-10, approvata e salvata in `../assets/video-finiti/reel-05-v4.mp4`** · 9:16, 27 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-05-v4.mp4`, in chat). Secondo dei due reel "overview". Una finestra di regia al centro cambia contenuto capitolo dopo capitolo.
 **Cambi della v3 (richieste di Gianluca):** tolto il "poi" dalla prima frase; viste spiegate meglio con animazioni dedicate (ora quattro, come nei mockup più recenti); il tema ha "Puoi modificare il tema:" sopra; ogni capitolo parte con **"Puoi…"** (idea di Gianluca, ripresa dal titolo "E puoi cambiare tutto").
 
 ## Storyboard

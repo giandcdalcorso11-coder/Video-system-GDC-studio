@@ -1,6 +1,6 @@
 # Reel 04 — "Come puoi riprendere" (tipologie di ripresa)
 
-**Versione 4 · 2026-12-10** (aggiunto "anche durante una ripresa": confermato da Gianluca, implementato nella r62; la v3 è approvata e salvata in `../assets/video-finiti/reel-04-v3.mp4`, la v4 la sostituirà dopo l'OK) (foto sotto la scritta; torcia con cono di luce reale) — v2:  (Slow Motion senza "in arrivo", pillole dello scatto perpetuo, torcia più lenta e separata dal fuoco) · 9:16, 24,8 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v4.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
+**Versione 4 · 2026-12-10** (aggiunto "anche durante una ripresa": confermato da Gianluca, implementato nella r62; la v3 è approvata e salvata in `../assets/video-finiti/reel-04-v3.mp4`, la v4, approvata il 2026-12-10, la sostituisce in `assets`) (foto sotto la scritta; torcia con cono di luce reale) — v2:  (Slow Motion senza "in arrivo", pillole dello scatto perpetuo, torcia più lenta e separata dal fuoco) · 9:16, 24,8 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v4.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
 Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice il nome del modo, una riga sotto lo spiega.
 
 ## Storyboard
