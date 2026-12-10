@@ -1,6 +1,6 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 86
+**Versione:** 87
 **Ultimo aggiornamento:** 2026-12-10 00:50
 
 ## Vision
@@ -238,6 +238,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - **Reel 04 rivisto (2026-12-10):** il ralenti diventa **"Slow Motion"** e, come il cloud, **compare come esistente** (niente "in arrivo": reel pubblicati ad app finita; da verificare con la sessione Sistema perché nel prototipo era rimandato per il limite dei 120/240 fps del browser). **Scatto perpetuo:** aggiunte le pillole "ogni 20 s" e "per 10 minuti" e la frase "tutto modificabile secondo le tue esigenze"; Gianluca chiederà alla sessione Sistema di permettere lo scatto perpetuo **anche durante una ripresa** (come la foto singola) per poterlo scrivere nel reel (richiesta preparata in `marketing/documenti/richiesta-alla-sessione-sistema-scatto-perpetuo.md`). **Torcia** rallentata e separata da un nuovo capitolo "Fuoco ed esposizione" (prima si confondevano).
 - **Reel 04 approvato (2026-12-10)** e salvato in `marketing/assets/video-finiti/reel-04-v3.mp4` (con le correzioni: foto sotto la scritta, cono di luce della torcia). **Reel 05 rivisto:** tolto il "poi"; ogni capitolo parte con "Puoi…" (idea di Gianluca: collega il titolo "E puoi cambiare tutto" ai capitoli); il tema ha "Puoi modificare il tema:" sopra; le **viste** sono spiegate con quattro animazioni, ricavate dai documenti degli altri rami: nei mockup pagina 6 (Grafica) le viste sono **Automatico, Singola, Scorrimento a striscia e Personalizzato con misura S/M/L**, mentre il prototipo (Sistema) ha tre viste (Automatico, Scorrimento, Personalizzato con spostamento e ridimensionamento): da verificare che Singola e S/M/L esistano nell'app finale.
 - **Scatto perpetuo durante la ripresa:** la sessione Sistema ha implementato la **r62** (2026-12-10 10:00): la serie si può avviare prima o durante il REC. Da provare su dispositivi (prova 8); poi si aggiunge "anche durante una ripresa" al reel 04. Supera la voce "da implementare" qui sopra.
+- **Conferme di Gianluca (2026-12-10):** (1) le misure S/M/L esistono solo nel mockup: nell'app le schede della vista Personalizzato si ridimensionano **a piacimento con le maniglie** (reel 05 v4 mostra le maniglie); (2) lo scatto perpetuo durante la ripresa è confermato (r62): il reel 04 v4 dice "anche durante una ripresa"; (3) **limite camere: 4 nel piano gratuito, fino a 8 con Pro o con pass**; il limite vero va concordato con la sessione Sistema (il reel 03 dice "fino a 8 camere" senza specificare Pro/pass).
 - Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
 
 **Limiti noti e da verificare:**

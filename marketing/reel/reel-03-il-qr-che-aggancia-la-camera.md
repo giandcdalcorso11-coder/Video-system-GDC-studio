@@ -31,7 +31,7 @@ Audio non ascoltato da me, controllato solo con livelli.
 ## Contenuti e limiti (credibilità)
 - "Niente app da installare" e "basta il browser" vengono dalla Vision del progetto (uso senza installare nulla), ma **non si nomina nessun sistema** (iPhone/Android/PC): l'uso su Android è ancora da provare (`docs/COMPETITOR-E-NOTE-DISTINTIVE.md`).
 - Il QR e la scansione sono un disegno basato sul concept e sul mockup Home, non l'app funzionante; l'indirizzo nella barra è solo "https://…".
-- **"Fino a 8 camere" è un numero indicato da Gianluca (2026-12-09)**: nei documenti del progetto non c'è un limite fissato a 8; da confermare con la sessione Sistema (e vedere come si concilia con i limiti del piano gratuito) prima di pubblicare.
+- **"Fino a 8 camere"** (Gianluca, 2026-12-09/10): il piano gratuito ha **4 camere**; **8 con Pro o con pass**; il limite vero va concordato con la sessione Sistema. Se il reel non lo precisa, può far credere che 8 siano gratuite: valutare "fino a 8 camere" con la dicitura Pro/pass o accettare l'ambiguità.
 - Il QR è **uno per tutta la sessione** (non uno per camera): il testo e la grafica lo mostrano.
 
 ## Didascalia (bozza)

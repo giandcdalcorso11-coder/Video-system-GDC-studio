@@ -107,7 +107,7 @@ add(whoosh(.3,.3),10.0);add(tick(.7),10.1)
 for tw in (10.8,11.5):add(whoosh(.35,.3),tw);add(tick(.7),tw+.3)
 add(whoosh(.3,.3),12.4);add(tick(.7),12.5)
 add(tick(.9),13.2);add(whoosh(.5,.25),13.2);add(tick(.9),13.7)
-add(tick(.9),14.1);add(ping(note(81),.25),14.1);add(tick(.9),14.6);add(ping(note(88),.3),14.6)
+add(tick(.9),13.9);tt_=tt(1.0);add(np.sin(2*np.pi*np.cumsum(400+900*(tt_/1.0))/SR)*np.sin(np.pi*tt_/1.0)*.14,13.95);add(ping(note(88),.3),14.9)
 # tema
 add(tick(.9),15.6);add(flash(.3),15.75);add(tick(.9),16.3);add(tick(.9),16.9);add(ping(note(84),.2),16.9)
 # sicurezza
