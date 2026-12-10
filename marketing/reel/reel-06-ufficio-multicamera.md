@@ -29,14 +29,23 @@ Versione a 3 camere: A, B, C (D si sostituisce con un movimento della A o con un
 
 Ritmo: stacchi sulle battute (0,5 / 1 s); le transizioni durano 0,3–0,6 s e si fanno **sull'azione** (ugello che parte, tasto premuto, testa che si gira) per nascondere il salto.
 
-## 3. Grafiche in motion graphics da preparare (le faccio io, in sorgenti HTML come i reel precedenti)
+## 3. Grafiche in motion graphics: kit PRONTO (2026-12-10)
 1. **Barre del ciak e logo** (chiusura, già pronte).
 2. **Transizione "griglia → schermo intero"** (riquadro che si espande).
 3. **Anello di focus** giallo con angoli del mirino (come nelle schermate dell'app), con sfocatura del resto.
 4. **Etichette camera** "Camera N · Nome" con pallino REC e timecode, in sovrimpressione.
 5. **Scatto + flash** (transizione secca) e **glitch rosso/azzurro**.
 6. **Chip "×12"** e barra di avanzamento della stampa.
-Le consegno come clip con sfondo trasparente (formato da concordare per il tuo montaggio: sequenza di PNG o WebM con trasparenza) oppure le applico io a un montaggio di prova se mi mandi le clip.
+**Kit pronto** (clip con sfondo trasparente, 1080×1920, 30 fps; WebM e sequenze PNG, consegnati in chat; sorgenti in `sorgenti-motion/kit-transizioni/`): etichette camera 1–4 (REC, timecode, "Camera N · Nome"), anello di fuoco, scatto + flash, glitch, chip ×12 con barra "Stampa", chiusura ciak + logo. Gli effetti che toccano l'immagine (sfocatura attorno al fuoco, riquadro che si espande, zoom, scambio di camera) si fanno sul video in montaggio.
+
+## 3b. Il montaggio lo faccio io (accordo 2026-12-10)
+Gianluca invia le clip; io le monto con ffmpeg e le animazioni HTML:
+1. **Sincronizzazione** dei take con il colpo di ciak (picco audio) o con i marcatori di "Segna".
+2. **Taglio** sulla struttura del punto 2, con stacchi sulle battute e transizioni sull'azione.
+3. **Effetti sul video** (zoom/espansione del riquadro, sfocatura del fuoco, time-lapse ×12) e **sovrapposizione** del kit.
+4. **Audio**: ambiente dei telefoni dove serve e musica sintetica a 120 BPM con gli effetti (scatto, flash, ciak).
+5. Consegna di una **v1 da rivedere**, poi le correzioni (come per i reel 01–05).
+**Limiti da sapere:** non posso guardare il video in movimento, controllo fotogrammi a campione e livelli audio; quindi la tua revisione resta indispensabile. Per i file: meglio mandare solo i take scelti (60–90 s per camera) in 1080p verticale; se pesano troppo, mandane una copia più leggera e tieni gli originali. Le clip restano nella sessione: niente dati sensibili a schermo.
 
 ## 4. Come si gira (scheda in `../documenti/scheda-riprese-ufficio.md`)
 - Una **sessione unica di ripresa continua** con tutte le camere in REC dalla regia: **2–3 take da 60–90 s** in cui fai davvero ciò che mostri (lavori al PC, la stampante stampa).

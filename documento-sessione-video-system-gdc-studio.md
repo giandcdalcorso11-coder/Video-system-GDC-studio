@@ -1,6 +1,6 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 88
+**Versione:** 89
 **Ultimo aggiornamento:** 2026-12-10 00:50
 
 ## Vision
@@ -240,6 +240,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - **Scatto perpetuo durante la ripresa:** la sessione Sistema ha implementato la **r62** (2026-12-10 10:00): la serie si può avviare prima o durante il REC. Da provare su dispositivi (prova 8); poi si aggiunge "anche durante una ripresa" al reel 04. Supera la voce "da implementare" qui sopra.
 - **Conferme di Gianluca (2026-12-10):** (1) le misure S/M/L esistono solo nel mockup: nell'app le schede della vista Personalizzato si ridimensionano **a piacimento con le maniglie** (reel 05 v4 mostra le maniglie); (2) lo scatto perpetuo durante la ripresa è confermato (r62): il reel 04 v4 dice "anche durante una ripresa"; (3) **limite camere: 4 nel piano gratuito, fino a 8 con Pro o con pass**; il limite vero va concordato con la sessione Sistema (il reel 03 dice "fino a 8 camere" senza specificare Pro/pass).
 - **Primo video con riprese reali (2026-12-10):** Gianluca vuole un reel (06) in cui inquadra tutto l'ufficio e, con transizioni in motion graphics, la ripresa salta da una camera all'altra con il focus su ciò su cui lavora: la stampante 3D e il PC. Preparati il piano di riprese (`marketing/reel/reel-06-ufficio-multicamera.md`) e la scheda di ripresa (`marketing/documenti/scheda-riprese-ufficio.md`): 4 camere (panoramica, stampante, PC, volto/dettaglio), colpo di ciak e "Segna" per sincronizzare, transizioni da preparare (griglia → schermo intero, anello di focus, scatto + flash, glitch). Il reel va girato con l'app funzionante e pubblicato a app finita. Alternative: versione multi-vista (split screen) da tenere per un'altra uscita. Da decidere: numero di telefoni disponibili, volto sì/no, regia dal prototipo o dall'interfaccia finale.
+- **Kit di transizioni e accordo sul montaggio (2026-12-10):** preparato il kit di grafiche con sfondo trasparente per il reel 06 (etichette camera, anello di fuoco, scatto + flash, glitch, chip ×12 con barra di stampa, chiusura ciak + logo; WebM e sequenze PNG; sorgenti in `marketing/reel/sorgenti-motion/kit-transizioni/`). Gianluca invierà le riprese e **il montaggio lo farà la sessione Pubblicità** (ffmpeg + animazioni HTML; sincronizzazione con il ciak o i "Segna"; v1 da rivedere). Limite: la sessione non può guardare il video in movimento, quindi serve sempre la revisione di Gianluca.
 - Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
 
 **Limiti noti e da verificare:**
