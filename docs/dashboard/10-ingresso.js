@@ -16,6 +16,7 @@ const Session = {
     }
   },
   async begin(name) {
+    if (window.GDC_CTRL && GDC_CTRL.blocks("sessione")) { alert("Non si possono creare nuove sessioni in questo momento. " + GDC_CTRL.why()); return; }
     const old = { nome: this.cur.name, camere: cameras.length };
     await this.notifyEnd();
     this.cur = { name: String(name || "").replace(/[<>&"]/g, "").trim().slice(0, 60), start: Date.now(), ...(this.cur.activity ? { activity: this.cur.activity, venue: this.cur.venue || "", color: this.cur.color || "", pub: !!this.cur.pub } : {}) }; this.save();
@@ -27,7 +28,7 @@ const Session = {
   },
 };
 /* Numero massimo di camere della sessione: per ora un valore unico (8); con i piani sarà 4 gratis e 8 con Pro o pass. Per le prove: ?maxcams=N */
-const Plan = { max: (() => { const q = Number(new URLSearchParams(location.search).get("maxcams")); return q >= 1 && q <= 64 ? Math.round(q) : 8; })(), full: {}, isFull() { return cameras.length >= this.max; },
+const Plan = { max: (() => { const q = Number(new URLSearchParams(location.search).get("maxcams")); return q >= 1 && q <= 64 ? Math.round(q) : 8; })(), full: {}, isFull() { return cameras.length >= this.max || !!(window.GDC_CTRL && GDC_CTRL.blocks("camera")); },
   refuse(m) { const now = Date.now(); if (!this.full[m.id]) { this.full[m.id] = now; dbg("warn", "camere", `ingresso rifiutato per limite camere (${cameras.length}/${this.max}): ${m.id}`, { device: m.device, name: m.name }); log("", `“${m.name || m.id}” non può entrare: la sessione ha già ${this.max} camere`); } Join.deny(m.id, "full"); } };
 const Join = {
   approve: store.get("gdc.approve", true), pending: {}, ok: new Set(), rejected: new Set(store.get("gdc.rejected", [])), greeted: {}, denied: {}, qrOpen: store.get("gdc.qrOpen", false),

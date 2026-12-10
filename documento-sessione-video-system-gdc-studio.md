@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 82
-**Ultimo aggiornamento:** 2026-12-10 15:00
+**Versione:** 83
+**Ultimo aggiornamento:** 2026-12-10 17:00
 
 ## Vision
 
@@ -213,6 +213,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 17:00] Dashboard del titolare e tasto di emergenza: verifica e parte preparabile (r64)
+
+**Riepilogo:** Verificato che la Dashboard del titolare (pagina 21) esiste solo come mockup e che nel codice non c'è alcun interruttore di emergenza; preparato tutto ciò che non richiede il Supabase dedicato (file SQL e funzioni non applicati, lettore degli interruttori nell'app).
+
+**Cosa è stato fatto:**
+- Verifica: nessun codice di Dashboard del titolare, codici invito o stop di emergenza in `docs/`; dati disponibili solo nel registro tecnico `gdc_dev_logs`; spese e guadagni non coperti dal mockup (mancano pagamenti e costi dei fornitori).
+- Preparato in `supabase/` (NON applicato; attende il progetto dedicato, mai sul progetto condiviso): `0001_controllo.sql` (tabella `app_control` con `stop_all`, `block_new_sessions`, `block_new_cameras`, `relay_off`, `cloud_off`, `notice`, `reload_after`; `owners`; `control_log` con ogni cambio tracciato; lettura pubblica, scrittura solo titolari), `0002_codici_pass.sql` (`access_codes` con codice in hash, `passes`, `redeem_code` con 5 tentativi sbagliati in 10 minuti), `0003_registro_tecnico.sql` (`session_logs` per codice sessione, sola scrittura per tutti, lettura titolari, pulizia dopo N giorni), funzioni `gdc-turn` (rispetta `relay_off`/`stop_all`) e `redeem-code`, `README.md` con ordine di applicazione.
+- App: `docs/control.js` legge `app_control` ogni 20 s con la chiave pubblica e fallisce aperto; mostra un avviso rosso, blocca le sessioni nuove e le camere nuove (regia) e spiega che le clip restano al sicuro; non ferma mai una registrazione. Prova automatica `34-interruttori-titolare`. Non eseguibile qui (manca il browser); controllata la sintassi.
+
+**Decisioni prese:** aspettare il Supabase dedicato prima di creare le tabelle (richiesta di Gianluca). Limite dichiarato: l'app gira nel browser di ognuno; chi è offline o ha una versione vecchia non vede gli interruttori.
+
+**Da fare:** Dashboard del titolare nel codice (interruttori, codici invito, ricerca per codice sessione, flussi di persone, spese e guadagni) quando ci saranno account, Supabase dedicato e pagamenti; decidere i giorni di conservazione del registro (proposta 30); funzione per creare i codici (solo titolari); decidere se lo stop deve anche chiudere le sessioni in corso.
+
+**File consegnati/modificati:** `supabase/` (nuova cartella), `docs/control.js`, `docs/dashboard/10-ingresso.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/34-interruttori-titolare.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 15:00] r64: pagina Nuova sessione (pagina 5) e riga dei parametri della camera in Avanzata
 
