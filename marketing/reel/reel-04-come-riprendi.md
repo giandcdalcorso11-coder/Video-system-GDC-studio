@@ -1,6 +1,6 @@
 # Reel 04 — "Come puoi riprendere" (tipologie di ripresa)
 
-**Versione 1 · 2026-12-09** · 9:16, 22 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v1.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
+**Versione 2 · 2026-12-10** (Slow Motion senza "in arrivo", pillole dello scatto perpetuo, torcia più lenta e separata dal fuoco) · 9:16, 24,8 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v2.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
 Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice il nome del modo, una riga sotto lo spiega.
 
 ## Storyboard
@@ -9,23 +9,25 @@ Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice i
 | 0,3–1,8 | hook | testo | "Come puoi **riprendere**?" | — |
 | 1,8–4,2 | **Video** | REC con timecode | "REC e STOP, da una camera o da tutte." | prototipo |
 | 4,2–6,6 | **Time-lapse** | scena velocissima, chip ×24 | "Ore compresse in pochi secondi." | prototipo |
-| 6,6–9,0 | **Slow-mo** | scena lentissima, chip ×0,25, **badge IN ARRIVO** | "Il ralenti arriverà." | **rimandato** (dal browser non esistono i 120/240 fps, solo 60 dove il telefono li dà): mostrato come "in arrivo" |
+| 6,6–9,0 | **Slow Motion** | scena lentissima, chip ×0,25 | "Ogni dettaglio, al rallentatore." | **da implementare** (decisione 2026-12-10: i reel si pubblicano a app finita: niente "in arrivo") |
 | 9,0–11,4 | **Foto** | flash + scatto, la foto esce come polaroid | "Uno scatto, quando vuoi." | prototipo |
-| 11,4–14,6 | **Scatto perpetuo** | 6 foto che si allineano una dopo l'altra, "ogni 20 s" | "Foto a cadenza regolare." | prototipo (fix r61 non ancora verificato su dispositivo) |
+| 11,4–14,6 | **Scatto perpetuo** | 6 foto in fila; pillole "ogni 20 s" e "per 10 minuti" che poi cambiano (ogni 30 s, per 20 minuti) con un lampo giallo | "Foto a cadenza regolare. Tutto modificabile secondo le tue esigenze." | prototipo (fix r61 da verificare); **"anche durante una ripresa" da aggiungere quando la sessione Sistema lo avrà implementato** |
 | 14,6–16,0 | **Zoom** | l'immagine si avvicina, chip ×1,0 → ×2,2 | "Avvicini senza muoverti." | prototipo |
-| 16,0–17,5 | **Torcia** (+ fuoco, esposizione) | bagliore della torcia, chip Fuoco / Esposizione | "E quando serve: fuoco, esposizione." | prototipo, solo se il telefono li offre |
-| 17,6–22 | chiusura | barre → bacchetta batte → logo Ciak Stuff | "Un progetto by GDC Stuff · ● IN COSTRUZIONE · @giandcdalcorso" | — |
+| 16,0–18,4 | **Torcia** (2,4 s, solo torcia) | la scena è al buio, compare una torcia, si accende (click, bagliore, cono di luce) e la scena si illumina | "Accende la luce quando c'è buio." | prototipo, solo se il telefono la offre |
+| 18,4–20,4 | **Fuoco ed esposizione** (capitolo separato) | l'immagine è sfocata, il riquadro del fuoco si aggancia (giallo), uno slider a lato cambia l'esposizione | "Tocca per mettere a fuoco, regola la luce come vuoi." | prototipo, solo se il telefono li offre |
+| 20,4–24,8 | chiusura | barre → bacchetta batte → logo Ciak Stuff | "Un progetto by GDC Stuff · ● IN COSTRUZIONE · @giandcdalcorso" | — |
 
 ## Audio (sintetico, `sorgenti-motion/audio-reel-04.py`)
-Beat a 120 BPM per tutto il reel; a ogni capitolo whoosh + tick; beep e scatto sul REC (2,2 s); pellicola veloce sul time-lapse; swell grave sullo slow-mo; flash + scatto sulla foto (9,5 s); uno scatto per ogni foto dello scatto perpetuo; sweep che sale sullo zoom; click e ronzio sulla torcia; ciak a 18,3 s e scatto sul logo a 18,7 s. Audio non ascoltato da me.
+Beat a 120 BPM; whoosh + tick a ogni capitolo; beep e scatto sul REC (2,2 s); pellicola veloce sul time-lapse; swell grave sullo slow motion; flash + scatto sulla foto (9,5 s); uno scatto per ogni foto dello scatto perpetuo e un tick quando le pillole cambiano valore (13,2 e 13,7 s); sweep che sale sullo zoom; sulla torcia drone nel buio, **click e luce a 16,95 s**; sul fuoco beep di aggancio a 19,2 s e tick dello slider; ciak a 21,1 s e scatto sul logo a 21,5 s. Audio non ascoltato da me.
 
 ## Credibilità
-- **Slow-mo** compare con il badge "IN ARRIVO" (la decisione del 2026-12-10 sul cloud riguarda solo il cloud: per lo slow-mo servono indicazioni; vedi checklist): non è disponibile (voce di Gianluca: lo vuole nel reel; l'ho mostrato come funzione in arrivo per non promettere ciò che non c'è).
+- **Slow Motion** compare come funzione esistente (decisione di Gianluca, 2026-12-10, come il cloud): **non pubblicare il reel finché non esiste** (vedi `../documenti/checklist-prima-di-pubblicare.md`). Nota tecnica: nel prototipo il ralenti era rimandato perché dal browser non esistono i 120/240 fps (solo 60 dove il telefono li dà): il reel va allineato a ciò che l'app farà davvero.
 - Il telefono mostrato è una ricreazione del mockup (scene del mockup Home), non l'app.
-- Scatto perpetuo: il fix sulla fine del tempo è della r61, non verificato su dispositivo: ricontrollare con la sessione Sistema prima di pubblicare.
+- Scatto perpetuo: fix della fine del tempo (r61) non ancora verificato su dispositivo; i valori mostrati (20 s, 10 minuti, 30 s, 20 minuti) sono esempi di impostazioni modificabili.
+- Il riquadro del fuoco e lo slider dell'esposizione dipendono da ciò che il telefono dichiara (controlli avanzati "solo se il telefono li offre").
 
 ## Didascalia (bozza)
-> Come puoi riprendere con Ciak Stuff? Video, time-lapse, foto, scatto perpetuo, zoom, torcia… e il ralenti in arrivo.
+> Come puoi riprendere con Ciak Stuff? Video, time-lapse, slow motion, foto, scatto perpetuo, zoom, torcia, fuoco ed esposizione… slow motion.
 > Un progetto by GDC Stuff, ancora in costruzione. Qual è la modalità che useresti di più? 👇
 
 ## Hashtag

@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=44100;DUR=22.0;N=int(SR*DUR)
+SR=44100;DUR=24.8;N=int(SR*DUR)
 rng=np.random.default_rng(7)
 mix=np.zeros(N)
 def tt(d):return np.arange(int(SR*d))/SR
@@ -90,28 +90,34 @@ def full(t0,t1,g=1.0,arp=True):
                 ai=(beat*2+h)%8;ar=[chords[bi][i%3]+12*(i//3) for i in range(8)]
                 add(pluck(note(ar[ai]+12),.25,.22*g),t+h*B/2)
         t+=B
-OUTWAV='audio4.wav'
+OUTWAV='audio4.wav';E=2.8
 add(pad([note(m) for m in chords[0]],2.0,.1),0);add(whoosh(.5,.3),.3)
 for k in range(3):add(tick(.3),.5+k*.2)
-full(1.8,17.5,.75)
+full(1.8,20.4,.75)
 add(pad([note(m) for m in chords[0]],3.0,.12),1.8)
-for x in (1.8,4.2,6.6,9.0,11.4,14.6,16.0):add(whoosh(.35,.28),x-.12);add(tick(.5),x)
+for x in (1.8,4.2,6.6,9.0,11.4,14.6,16.0,18.4):add(whoosh(.35,.28),x-.12);add(tick(.5),x)
 add(beep(1500,.09,.35),2.2);add(shutter(.4),2.22);add(bass(note(33),.5,.25),2.2)
 add(film(2.3,.38),4.3)
 add(fft_f(noise(2.2),hi=500)*np.sin(np.pi*tt(2.2)/2.2)**2*.5,6.7);add(pad([note(m-12) for m in chords[1]],2.4,.16),6.6)
 add(flash(.4),9.1);add(shutter(.9),9.5);add(sub,9.5,.35)
 for i in range(6):add(shutter(.5),11.9+i*.38)
+add(tick(.9),13.2);add(ping(note(84),.2),13.2);add(tick(.9),13.7);add(ping(note(88),.2),13.7)
 t=tt(1.1);add(np.sin(2*np.pi*np.cumsum(300+1400*(t/1.1)**2)/SR)*np.sin(np.pi*t/1.1)*.18,14.8)
-add(tick(.9),16.15);add(sine(120,1.2)*np.sin(np.pi*tt(1.2)/1.2)*.2,16.15);add(ping(note(88),.2),16.2)
-# chiusura comune: barre, bacchetta (18.3), logo (18.7)
-add(tick(.6),17.9);add(tick(.5),18.1);add(riser(.8,.2),17.5)
-add(flash(.4),17.95);add(clapboard(.9),18.3);add(shutter(.9),18.3);add(sub,18.3,.7)
-add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),18.3,.3)
-add(shutter(.6),18.7);add(whoosh(.5,.35),18.6)
-add(pad([note(m) for m in chords[0]],3.6,.16),18.7)
-for k in range(7):add(pluck(note([69,72,76,72][k%4]),.5,.12),19.2+k*.5)
-add(bass(note(45),2.0,.3),18.7);add(bass(note(45),1.5,.25),20.7)
-add(tick(.3),20.4);add(tick(.3),21.1)
+# torcia: buio (drone), click di accensione a 16.95, luce
+add(pad([note(m-12) for m in [57,60,63]],1.0,.14),16.0)
+add(tick(1.0),16.95);add(beep(700,.12,.35),16.95);add(sine(110,1.4)*np.sin(np.pi*tt(1.4)/1.4)*.25,16.95);add(ping(note(93),.25),17.0)
+# fuoco ed esposizione: reticolo, aggancio a 19.2, slider
+add(whoosh(.5,.25),18.5);add(beep(1900,.07,.3),19.2);add(tick(.9),19.2)
+for k in range(6):add(tick(.3),19.5+k*.1)
+# chiusura comune con offset E
+add(tick(.6),17.9+E);add(tick(.5),18.1+E);add(riser(.8,.2),17.5+E)
+add(flash(.4),17.95+E);add(clapboard(.9),18.3+E);add(shutter(.9),18.3+E);add(sub,18.3+E,.7)
+add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),18.3+E,.3)
+add(shutter(.6),18.7+E);add(whoosh(.5,.35),18.6+E)
+add(pad([note(m) for m in chords[0]],3.6,.16),18.7+E)
+for k in range(7):add(pluck(note([69,72,76,72][k%4]),.5,.12),19.2+E+k*.5)
+add(bass(note(45),2.0,.3),18.7+E);add(bass(note(45),1.5,.25),20.7+E)
+add(tick(.3),20.4+E);add(tick(.3),21.1+E)
 fo=np.ones(N);i=int((DUR-1.3)*SR);fo[i:]=np.linspace(1,0,N-i);mix*=fo
 mix=np.tanh(mix*1.1);mix/=np.max(np.abs(mix))/.89
 st=np.stack([mix,mix],1);d=int(.012*SR);st[d:,1]=mix[:-d]*.98

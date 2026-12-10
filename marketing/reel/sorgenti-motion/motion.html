@@ -238,14 +238,14 @@ if(REEL==='3'){
 }
 
 // ================= REEL 4 e 5: chiusura comune =================
-function endSetup(R,t0){ // t0 = inizio barre (17.6)
+function endSetup(R,t0,o=0){ // t0 = inizio barre (17.6)
  R.bars=el('div','','<svg width="400" height="233" viewBox="0 30 120 70" style="overflow:visible"><rect id="bsx" x="14" y="70" width="92" height="14" rx="4" fill="#F5F0E8"/><rect id="skx" x="14" y="46" width="92" height="14" rx="4" fill="#8DB4E8"/></svg>','position:absolute;left:70px;top:340px;opacity:0');
  R.cl=el('div','',CLOGO,'');R.cl.id='cl';
  R.cons=el('div','','<span class="rd">●</span>&nbsp; IN COSTRUZIONE','position:absolute;left:0;width:540px;text-align:center;top:735px;font-size:22px;letter-spacing:.2em;font-weight:600;opacity:0');
  R.cta=el('div','','<span style="color:#8DB4E8">@giandcdalcorso</span>','position:absolute;left:0;width:540px;text-align:center;top:800px;font-size:24px;font-weight:600;opacity:0');
- card(19.2,22,[['Un progetto by',{w:'GDC Stuff',c:'hi'}]],{y:650,size:38,step:.15});
+ card(19.2+o,22+o,[['Un progetto by',{w:'GDC Stuff',c:'hi'}]],{y:650,size:38,step:.15});
 }
-function endRender(R,t,dsh){
+function endRender(R,t,dsh,o=0){t=t-o;
  const bo=ss(t,17.6,17.85)*(1-ss(t,18.55,18.72));R.bars.style.opacity=bo;R.bars.style.filter=dsh;
  const rise=ss(t,17.85,18.25),hit=lin(t,18.25,18.32);const sl=t<18.25?-30*rise:-30*(1-hit*hit);
  document.getElementById('skx').setAttribute('transform',`rotate(${sl} 14 53)`);
@@ -263,24 +263,31 @@ if(REEL==='4'){
  card(.3,1.8,[['Come puoi'],[{w:'riprendere',c:'hi'},'?']],{y:370,size:64,step:.16});
  R4.ph=mkPhone(170,300,null,0,false);R4.ph.style.opacity=0;
  R4.flash=el('div','','','position:absolute;left:190px;top:255px;width:160px;height:290px;border-radius:30px;background:#fff;opacity:0;z-index:5');
- R4.torch=el('div','','','position:absolute;left:230px;top:210px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,200,.95),rgba(255,230,150,.35) 40%,rgba(255,230,150,0) 70%);opacity:0;z-index:6');
+ R4.dark=el('div','','','position:absolute;left:190px;top:255px;width:160px;height:290px;border-radius:30px;background:rgba(5,5,8,.82);opacity:0;z-index:5');
+ R4.warm=el('div','','','position:absolute;left:190px;top:255px;width:160px;height:290px;border-radius:30px;background:radial-gradient(circle at 80% 20%,rgba(255,236,170,.55),rgba(255,236,170,0) 70%);opacity:0;z-index:5;mix-blend-mode:screen');
+ R4.beam=el('div','','','position:absolute;left:300px;top:150px;width:260px;height:300px;background:linear-gradient(200deg,rgba(255,240,190,.55),rgba(255,240,190,0) 70%);clip-path:polygon(78% 0,100% 6%,0% 100%,20% 100%);opacity:0;z-index:6;transform-origin:100% 0');
+ R4.fl=el('div','','<svg width="60" height="150" viewBox="0 0 60 150"><rect x="14" y="40" width="32" height="100" rx="10" fill="#2B2F36" stroke="#8DB4E8" stroke-width="3"/><rect x="6" y="14" width="48" height="30" rx="6" fill="#3A404A" stroke="#8DB4E8" stroke-width="3"/><circle cx="30" cy="22" r="11" id="flens" fill="#555"/><rect x="25" y="70" width="10" height="26" rx="5" fill="#8DB4E8"/></svg>','position:absolute;left:408px;top:130px;transform:rotate(55deg);opacity:0;z-index:7');
+ R4.ret=el('div','','<i style="position:absolute;inset:0;border:2.5px solid #E8C547;border-radius:4px"></i>','position:absolute;width:64px;height:64px;opacity:0;z-index:7');
+ R4.exs=el('div','','<div style="position:absolute;left:12px;top:0;bottom:0;width:4px;border-radius:4px;background:rgba(245,240,232,.4)"></div><div id="exk" style="position:absolute;left:0;top:90px;width:28px;height:28px;border-radius:50%;background:#E8C547;box-shadow:0 0 16px rgba(232,197,71,.8)"></div>','position:absolute;left:380px;top:300px;width:28px;height:200px;opacity:0;z-index:7');
  R4.badge=el('div','pill','IN ARRIVO','left:215px;top:575px;background:#C8A96E;color:#1C1713;font-size:15px;padding:6px 14px;opacity:0;z-index:7');
  R4.chip=el('div','pill','×24','left:300px;top:268px;background:rgba(0,0,0,.55);font-size:16px;opacity:0;z-index:7');
  R4.zchip=el('div','pill','×1,0','left:300px;top:268px;background:rgba(0,0,0,.55);font-size:16px;opacity:0;z-index:7');
  R4.pol=el('div','','','position:absolute;width:64px;height:78px;background:#F5F0E8;border-radius:5px;padding:5px 5px 14px;box-sizing:border-box;opacity:0;z-index:8;box-shadow:0 6px 14px rgba(0,0,0,.5)');R4.pol.innerHTML='<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:2px">'+sceneHTML(0)+'</div>';
  R4.row=[0,1,2,3,4,5].map(i=>{const e=el('div','','','position:absolute;width:62px;height:76px;background:#F5F0E8;border-radius:5px;padding:5px 5px 13px;box-sizing:border-box;opacity:0;z-index:8;box-shadow:0 6px 14px rgba(0,0,0,.5)');e.innerHTML='<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:2px">'+sceneHTML(i%4)+'</div>';return e});
- R4.cad=el('div','pill','ogni 20 s','left:222px;top:575px;background:rgba(43,95,158,.85);font-size:16px;opacity:0;z-index:7');
+ R4.cad=el('div','pill','ogni 20 s','left:147px;top:575px;background:rgba(43,95,158,.85);font-size:16px;opacity:0;z-index:7');
+ R4.cad2=el('div','pill','per 10 minuti','left:253px;top:575px;background:rgba(43,95,158,.85);font-size:16px;opacity:0;z-index:7');
  R4.fz=el('div','',' ','position:absolute;left:0;width:540px;text-align:center;top:600px;opacity:0;z-index:7');R4.fz.innerHTML='<span class="pill" style="position:static;display:inline-block;margin:0 5px;background:rgba(245,240,232,.14)">Fuoco</span><span class="pill" style="position:static;display:inline-block;margin:0 5px;background:rgba(245,240,232,.14)">Esposizione</span>';
- const C=(a,b,l,s)=>{card(a,b,l,{y:95,size:60,step:.12});card(a+.35,b,s,{y:650,size:26,step:.07})};
+ const C=(a,b,l,s,sz=60,ssz=26)=>{card(a,b,l,{y:95,size:sz,step:.12});card(a+.35,b,s,{y:650,size:ssz,step:.07})};
  C(1.8,4.2,[[{w:'Video',c:'hi'}]],[['REC e STOP, da una camera o da tutte.']]);
  C(4.2,6.6,[[{w:'Time-lapse',c:'hi'}]],[['Ore compresse in pochi secondi.']]);
- C(6.6,9.0,[[{w:'Slow-mo',c:'hi'}]],[['Il ralenti arriverà.']]);
+ C(6.6,9.0,[[{w:'Slow Motion',c:'hi'}]],[['Ogni dettaglio, al rallentatore.']]);
  C(9.0,11.4,[[{w:'Foto',c:'hi'}]],[['Uno scatto, quando vuoi.']]);
- C(11.4,14.6,[[{w:'Scatto perpetuo',c:'hi'}]],[['Foto a cadenza regolare.']]);
+ C(11.4,14.6,[[{w:'Scatto perpetuo',c:'hi'}]],[['Foto a cadenza regolare.'],['Tutto modificabile secondo le tue esigenze.']],60,25);
  C(14.6,16.0,[[{w:'Zoom',c:'hi'}]],[['Avvicini senza muoverti.']]);
- C(16.0,17.5,[[{w:'Torcia',c:'hi'}]],[['E quando serve: fuoco, esposizione.']]);
- R4.cl=null;endSetup(R4,17.6);
- hits=[.3,1.8,4.2,6.6,9.0,11.4,14.6,16.0,18.3,18.7];
+ C(16.0,18.4,[[{w:'Torcia',c:'hi'}]],[['Accende la luce quando c\'è buio.']]);
+ C(18.4,20.4,[['Fuoco',{w:'ed esposizione',c:'hi'}]],[['Tocca per mettere a fuoco,'],['regola la luce come vuoi.']],50,26);
+ R4.cl=null;endSetup(R4,17.6,2.8);
+ hits=[.3,1.8,4.2,6.6,9.0,11.4,14.6,16.0,18.4,21.1,21.5];
 }
 // ================= REEL 5: come lo personalizzi =================
 let R5={};
@@ -304,7 +311,7 @@ if(REEL==='5'){
  const SEC=['Clip recuperate se la pagina si blocca','La postazione fissa riprende da sola','Spazio sempre sotto controllo'];
  R5.c5=mk(SEC.map((x,i)=>`<div class="sr" style="position:absolute;left:18px;right:18px;top:${20+i*96}px;height:80px;border-radius:16px;background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.14);display:flex;align-items:center;gap:14px;padding:0 16px;opacity:0"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3l11 4v9c0 8-5 13-11 15C11 29 6 24 6 16V7z" fill="#2B5F9E" stroke="#8DB4E8" stroke-width="1.5"/><path d="M11 17l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span style="font:600 19px Jost,sans-serif;line-height:1.15">${x}</span></div>`).join(''));
  // c6 cloud
- R5.c6=mk('<svg style="position:absolute;left:135px;top:40px" width="180" height="140" viewBox="0 0 180 140"><path d="M50 110a30 30 0 0 1 -2 -60 42 42 0 0 1 80 8 26 26 0 0 1 4 52z" fill="rgba(141,180,232,.25)" stroke="#8DB4E8" stroke-width="4" stroke-linejoin="round"/><path d="M90 98V58M74 74l16 -16 16 16" stroke="#8DB4E8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pill" style="left:176px;top:200px;background:rgba(43,95,158,.9);color:#fff;font-size:17px;padding:7px 18px">● ONLINE</div>');
+ R5.c6=mk('<svg style="position:absolute;left:135px;top:40px" width="180" height="140" viewBox="0 0 180 140"><path d="M50 110a30 30 0 0 1 -2 -60 42 42 0 0 1 80 8 26 26 0 0 1 4 52z" fill="rgba(141,180,232,.25)" stroke="#8DB4E8" stroke-width="4" stroke-linejoin="round"/><path d="M90 98V58M74 74l16 -16 16 16" stroke="#8DB4E8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pill" style="left:160px;top:200px;background:#C8A96E;color:#1C1713;font-size:17px;padding:7px 18px">IN ARRIVO</div>');
  R5.tit={c1:'Camere',c2:'Ripresa',c3:'Viste',c4:'Impostazioni',c5:'Sicurezza',c6:'Cloud'};
  const C5=(a,b,l,s)=>{card(a,b,l,{y:95,size:50,step:.12});card(a+.35,b,s,{y:625,size:26,step:.07})};
  C5(1.8,4.0,[['Dai un nome'],[{w:'alle camere.',c:'hi'}]],[['Ognuna a modo tuo.']]);
@@ -312,13 +319,13 @@ if(REEL==='5'){
  C5(6.2,9.8,[['Cambia',{w:'vista.',c:'hi'}]],[['Automatico, scorrimento, personalizzato.']]);
  C5(9.8,12.4,[['Chiaro, scuro'],[{w:'o auto.',c:'hi'}]],[['Il tema segue te.']]);
  C5(12.4,15.6,[['Anche la',{w:'sicurezza.',c:'hi'}]],[['I tuoi file restano al sicuro.']]);
- C5(15.6,17.4,[['E il',{w:'cloud.',c:'hi'}]],[['Archiviazione a scelta, anche online.']]);
+ C5(15.6,17.4,[['E il',{w:'cloud.',c:'hi'}]],[['Archiviazione online: in arrivo.']]);
  R5.cl=null;endSetup(R5,17.6);
  hits=[.3,1.8,4.0,6.2,9.8,12.4,15.6,18.3,18.7];
 }
 
 // ============ render
-window.DUR=REEL==='1'?20.3:REEL==='2'?29:REEL==='3'?23.5:22;
+window.DUR=REEL==='1'?20.3:REEL==='2'?29:REEL==='3'?23.5:REEL==='4'?24.8:22;
 window.render=function(t){
  TT=t;const g=gl();
  $('orb').style.opacity=.55+.25*Math.max(0,Math.sin(t*Math.PI*2*1.0))+g*.3;
@@ -496,8 +503,8 @@ window.render=function(t){
   let S=0;{let a=0;const bp=[0,4.2,6.6,9.0,99];for(let i=0;i<4;i++){const lo=bp[i],hi=Math.min(t,bp[i+1]);if(hi>lo)S+=(hi-lo)*spd(lo+.01)}}
   document.querySelectorAll('.sdr').forEach(e=>e.style.transform=`translateX(${Math.sin(S*.63)*4}px)`);
   document.querySelectorAll('.sri').forEach(e=>e.style.transform=`translateY(${Math.sin(S*.78)*7}px)`);
-  const ph=R4.ph;const po=ss(t,1.4,1.9)*(1-ss(t,17.4,17.7));
-  const chT=[1.8,4.2,6.6,9.0,11.4,14.6,16.0];let bump=0;chT.forEach(x=>{const d=t-x;if(d>=0&&d<.3)bump=Math.max(bump,Math.sin(d/.3*Math.PI))});
+  const ph=R4.ph;const po=ss(t,1.4,1.9)*(1-ss(t,20.2,20.5));
+  const chT=[1.8,4.2,6.6,9.0,11.4,14.6,16.0,18.4];let bump=0;chT.forEach(x=>{const d=t-x;if(d>=0&&d<.3)bump=Math.max(bump,Math.sin(d/.3*Math.PI))});
   ph.style.left='185px';ph.style.top='250px';ph.style.opacity=po;ph.style.filter=dsh;
   ph.style.transform=`scale(${lerp(.85,1,oB(lin(t,1.4,1.9)))+bump*.04})`;
   // REC (video)
@@ -506,7 +513,7 @@ window.render=function(t){
   // time-lapse chip e lancetta
   R4.chip.style.opacity=(t>=4.5&&t<6.5)?1:0;
   // slow-mo
-  R4.badge.style.opacity=ss(t,6.9,7.2)*(1-ss(t,8.8,9.0));R4.badge.style.transform=`scale(${1+.05*Math.sin(t*6)})`;
+  R4.badge.style.opacity=0;
   R4.chip.textContent=t<6.6?'×24':'×0,25';R4.chip.style.opacity=((t>=4.5&&t<6.5)||(t>=6.8&&t<8.9))?1:0;
   // foto singola
   const fp=lin(t,9.5,9.8);R4.flash.style.opacity=(t>=9.5&&t<9.9)?(1-fp)*.95:0;
@@ -514,18 +521,38 @@ window.render=function(t){
   const pk=ss(t,9.7,10.3);R4.pol.style.left=lerp(255,238,pk)+'px';R4.pol.style.top=lerp(380,600,pk)+'px';R4.pol.style.transform=`scale(${lerp(.6,1.15,pk)}) rotate(${lerp(-8,3,pk)}deg)`;
   // scatto perpetuo: 6 polaroid in fila + flash leggero a ogni scatto
   let fl2=0;R4.row.forEach((e,i)=>{const t0=11.9+i*.38;const k=oB(lin(t,t0,t0+.25));const on=t>=t0&&t<14.5;
-   e.style.opacity=on?Math.min(1,k):0;e.style.left=(24+i*84)+'px';e.style.top=(700+(1-k)*30)+'px';e.style.transform=`rotate(${(i%2?3:-3)}deg) scale(${.9+.1*k})`;
+   e.style.opacity=on?Math.min(1,k):0;e.style.left=(24+i*84)+'px';e.style.top=(745+(1-k)*30)+'px';e.style.transform=`rotate(${(i%2?3:-3)}deg) scale(${.9+.1*k})`;
    const d=t-t0;if(d>=0&&d<.2)fl2=Math.max(fl2,1-d/.2)});
-  R4.cad.style.opacity=(t>=11.7&&t<14.5)?1:0;
+  R4.cad.style.opacity=(t>=11.7&&t<14.5)?1:0;R4.cad2.style.opacity=(t>=11.8&&t<14.5)?1:0;
+  R4.cad.textContent=t<13.2?'ogni 20 s':'ogni 30 s';R4.cad2.textContent=t<13.7?'per 10 minuti':'per 20 minuti';
+  [[R4.cad,13.2],[R4.cad2,13.7]].forEach(([e,t0])=>{const d=t-t0;const hl=(d>=0&&d<.5)?1-d/.5:0;e.style.boxShadow=`0 0 ${hl*18}px rgba(232,197,71,${hl})`;e.style.background=hl>0?`rgba(${Math.round(lerp(43,200,hl))},${Math.round(lerp(95,169,hl))},${Math.round(lerp(158,110,hl))},.9)`:'rgba(43,95,158,.85)'});
   if(t>=11.9&&t<14.5)R4.flash.style.opacity=fl2*.4;
   // zoom
   const zk=ss(t,14.8,15.9);const sc=lerp(1,2.2,zk);
   ph.querySelectorAll('.scn').forEach(e=>{e.style.transform=`scale(${t>=14.6&&t<17.5?(t<16?sc:lerp(2.2,1.2,ss(t,16.0,16.6))):1})`});
   R4.zchip.textContent='×'+(1+(sc-1)).toFixed(1).replace('.',',');R4.zchip.style.opacity=(t>=14.7&&t<16.0)?1:0;
-  // torcia
-  const tk=ss(t,16.15,16.3)*(1-ss(t,17.3,17.5));R4.torch.style.opacity=tk*(0.85+.15*Math.sin(t*20));
-  R4.fz.style.opacity=ss(t,16.9,17.2)*(1-ss(t,17.4,17.6));
-  endRender(R4,t,dsh);
+  // torcia 16.0-18.4: scena al buio -> accensione torcia (16.9) -> scena illuminata
+  ph.querySelectorAll('.scn').forEach(e=>{e.style.filter=(t>=18.4)?`blur(${t<19.2?6*(1-ss(t,18.6,19.2)):0}px) brightness(${t<19.6?1:1+0*0})`:''});
+  const dk=ss(t,16.1,16.5)*(1-ss(t,16.95,17.2));
+  const darkAll=(t>=16.0&&t<17.0)?ss(t,16.1,16.5):(t>=17.0&&t<18.4?1-ss(t,16.95,17.25):0);
+  R4.dark.style.opacity=(t>=16.0&&t<18.4)?(t<16.95?ss(t,16.1,16.5):1-ss(t,16.95,17.25)):0;
+  const fa=ss(t,16.3,16.6)*(1-ss(t,18.1,18.4));
+  const on=ss(t,16.95,17.1);
+  R4.fl.style.opacity=fa;R4.fl.style.filter=`drop-shadow(0 0 ${on*24}px rgba(255,240,190,${on}))`;
+  document.getElementById('flens').setAttribute('fill',on>.5?'#FFF3C4':'#555');
+  R4.beam.style.opacity=on*(1-ss(t,18.1,18.4))*(0.9+.1*Math.sin(t*14));
+  R4.warm.style.opacity=on*(1-ss(t,18.1,18.4));
+  // fuoco + esposizione 18.4-20.4
+  const fk=ss(t,18.5,18.8)*(1-ss(t,20.1,20.4));
+  const lock=ss(t,19.2,19.4);
+  R4.ret.style.opacity=fk;R4.ret.style.left=lerp(246,276,ss(t,18.6,19.2))+'px';R4.ret.style.top=lerp(360,290,ss(t,18.6,19.2))+'px';
+  R4.ret.style.transform=`scale(${lerp(1.5,1,ss(t,18.6,19.2))+(t>=19.2&&t<19.45?.12*Math.sin((t-19.2)/.25*Math.PI):0)})`;
+  R4.ret.firstChild.style.borderColor=lock>.5?'#E8C547':'rgba(255,255,255,.8)';
+  R4.exs.style.opacity=ss(t,19.4,19.7)*(1-ss(t,20.1,20.4));
+  const ex=ss(t,19.5,19.9)*(1-ss(t,19.9,20.3)*0)+0;const ey=t<19.8?lerp(90,40,ss(t,19.5,19.8)):lerp(40,130,ss(t,19.85,20.2));
+  document.getElementById('exk').style.top=ey+'px';
+  if(t>=19.4){const br=1+(90-ey)/90*.35;ph.querySelectorAll('.scn').forEach(e=>{e.style.filter=`brightness(${br.toFixed(2)})`});}
+  endRender(R4,t,dsh,2.8);
 }
 
  if(REEL==='5'){

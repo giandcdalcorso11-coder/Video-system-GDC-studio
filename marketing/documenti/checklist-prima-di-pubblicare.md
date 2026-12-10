@@ -1,12 +1,14 @@
 # Checklist prima di pubblicare i reel
 
-**Versione 1 · 2026-12-10.** Decisione di Gianluca (2026-12-10): i reel sono **preparati per il momento in cui l'app sarà finita e completa**, quindi il **cloud compare come se esistesse** (senza badge "in arrivo"). Per questo, **prima di pubblicare** ogni reel va verificato punto per punto: se una funzione mostrata non esiste ancora, il reel non va online (o si rigenera senza quella parte, dalle sorgenti in `../reel/sorgenti-motion/`).
+**Versione 2 · 2026-12-10.** Decisione di Gianluca (2026-12-10): i reel sono **preparati per il momento in cui l'app sarà finita e completa**, quindi **cloud e Slow Motion compaiono come se esistessero** (senza badge "in arrivo"). Per questo, **prima di pubblicare** ogni reel va verificato punto per punto: se una funzione mostrata non esiste ancora, il reel non va online (o si rigenera senza quella parte, dalle sorgenti in `../reel/sorgenti-motion/`).
 
 ## Funzioni mostrate nei reel e da verificare (stato al 2026-12-10)
 | Funzione / affermazione | Dove | Stato oggi | Serve prima di pubblicare |
 |---|---|---|---|
 | **Cloud / archiviazione online** | reel 05 (capitolo "E il cloud") | non esiste (mockup, pagina 17 "in arrivo") | cloud funzionante; testo "Archiviazione a scelta, anche online" coerente con ciò che fa (es. durata, limiti) |
-| **Slow-mo** | reel 04 (con badge "IN ARRIVO") | **rimandato**: dal browser non esistono 120/240 fps (solo 60 dove il telefono li dà) | decidere con la sessione Sistema: se esce, si toglie il badge; se non esce **il capitolo va tolto** (non si può mostrare come esistente) |
+| **Slow Motion** | reel 04 (capitolo "Slow Motion", senza badge dal 2026-12-10) | **rimandato** nel prototipo: dal browser non esistono 120/240 fps (solo 60 dove il telefono li dà) | **deve esistere** prima di pubblicare il reel 04; altrimenti il capitolo va tolto e il reel rigenerato |
+| **Scatto perpetuo anche durante una ripresa** | reel 04 (da aggiungere nel testo) | richiesta alla sessione Sistema (2026-12-10); oggi lo scatto perpetuo parte solo quando non si registra | quando è implementato, aggiungere "anche durante una ripresa" al capitolo e rigenerare |
+| **Scatto perpetuo: intervallo e durata modificabili** (es. ogni 20 s per 10 minuti) | reel 04 | nel prototipo l'intervallo è impostabile e la durata anche "senza limite" | confermare che i valori mostrati rientrano nelle opzioni reali |
 | **Fino a 8 camere** | reel 03 | numero indicato da Gianluca; nei documenti non c'è un limite a 8; prove fatte con 4 dispositivi | confermare il limite reale (e quello del piano gratuito) |
 | **REC su tutte con un tocco dalla regia** | reel 02 | prototipo ok (comandi e REC provati su dispositivi veri) | nessuna novità richiesta |
 | **File ordinati e nominati** (nomi tipo Camera1_clip01) | reel 02 | nel prototipo i nomi sono `Camera<N>_<nome>_<data>_<ora>.mp4` | allineare l'esempio al formato reale |
