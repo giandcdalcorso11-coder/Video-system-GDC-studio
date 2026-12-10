@@ -10,3 +10,4 @@ La console della regia durante la sessione: intestazione con tema, nome e codice
 - **Mockup:** "Esempio: la camera 3 perde il segnale" mostra lo stato di collegamento perso e ripresa automatica. Il tempo parte con REC tutte. Anteprime disegnate, non vere.
 
 - **Trasferimenti (2026-12-10):** ogni scheda camera ha in basso una barra di avanzamento dei trasferimenti (in coda, percentuale, "Tutto trasferito"; "In ripresa: i file partono dopo lo STOP" mentre registra). Toccandola si apre la pagina 9, File e trasferimenti.
+- **Termina sessione (2026-12-10):** pulsante accanto ad "Aggiungi camera", apre la pagina 10, Fine sessione.
