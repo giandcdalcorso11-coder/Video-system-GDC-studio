@@ -11,8 +11,9 @@ I contenuti GDC Stuff (stampante, CNC 2D) restano la serie principale; Ciak Stuf
 | 04 | **Come puoi riprendere** (overview 1: tipologie di ripresa) | Video, time-lapse, Slow Motion, foto, scatto perpetuo (pillole modificabili), zoom, torcia, fuoco ed esposizione | motion graphics (prodotto) | video v4 approvato e salvato → `../reel/reel-04-come-riprendi.md` |
 | 05 | **E puoi cambiare tutto** (overview 2: modifiche) | Nomi, qualità, 4 viste (Automatico, Singola, Scorrimento, Personalizzato), tema Auto/Chiaro/Scuro, sicurezza, cloud (mostrato come esistente); ogni capitolo parte con "Puoi…" | motion graphics (prodotto) | video v3 pronto → `../reel/reel-05-come-lo-personalizzi.md` |
 | ~~(ex 05)~~ | ~~Chiaro, scuro, auto~~ | **Abolito (2026-12-09)** come reel a sé: il tema è un capitolo del nuovo reel 05 | — | assorbito |
-| 06 | **Primo test vero / usi reali** | Video reali di utilizzo (non ancora esistenti): test nello studio, poi attività | riprese reali | da fare dopo il test interno |
-| 07 | **Il nome svelato** | Come è nato "Ciak Stuff" e il motto (il nome è già comparso nei reel 01–03) | logo definitivo | solo dopo verifica del marchio |
+| 06 | **Il mio ufficio, tante camere** (primo video con riprese reali) | Panoramica dell'ufficio, salti di camera con transizioni in motion graphics, focus su stampante 3D e PC; chiusura con la regia | riprese reali + motion graphics | piano di riprese pronto → `../reel/reel-06-ufficio-multicamera.md`, scheda `../documenti/scheda-riprese-ufficio.md` |
+| 07 | **Usi reali con attività** (go-kart, escape room…) | Video reali con partner | riprese reali | fase 1, dopo la lista contatti |
+| 08 | **Il nome svelato** | Come è nato "Ciak Stuff" e il motto (il nome è già comparso nei reel 01–03) | logo definitivo | solo dopo verifica del marchio |
 
 **Stile (2026-12-09):** motion graphics dinamico, testo grande parola per parola, glitch sugli stacchi, alone blu, ritmo 120 BPM. Riferimento: video inviato da Gianluca.
 
