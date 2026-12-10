@@ -1,6 +1,6 @@
 # Reel 04 — "Come puoi riprendere" (tipologie di ripresa)
 
-**Versione 2 · 2026-12-10** (Slow Motion senza "in arrivo", pillole dello scatto perpetuo, torcia più lenta e separata dal fuoco) · 9:16, 24,8 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v2.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
+**Versione 3 · 2026-12-10** (foto sotto la scritta; torcia con cono di luce reale) — v2:  (Slow Motion senza "in arrivo", pillole dello scatto perpetuo, torcia più lenta e separata dal fuoco) · 9:16, 24,8 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-04-v3.mp4`, in chat). Primo dei due reel "overview" (decisione di Gianluca: due reel da ~20 s, un filone sulle **tipologie di riprese**, l'altro sulle **modifiche e le impostazioni**).
 Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice il nome del modo, una riga sotto lo spiega.
 
 ## Storyboard
@@ -10,10 +10,10 @@ Un telefono al centro cambia modo capitolo dopo capitolo; il testo grande dice i
 | 1,8–4,2 | **Video** | REC con timecode | "REC e STOP, da una camera o da tutte." | prototipo |
 | 4,2–6,6 | **Time-lapse** | scena velocissima, chip ×24 | "Ore compresse in pochi secondi." | prototipo |
 | 6,6–9,0 | **Slow Motion** | scena lentissima, chip ×0,25 | "Ogni dettaglio, al rallentatore." | **da implementare** (decisione 2026-12-10: i reel si pubblicano a app finita: niente "in arrivo") |
-| 9,0–11,4 | **Foto** | flash + scatto, la foto esce come polaroid | "Uno scatto, quando vuoi." | prototipo |
+| 9,0–11,4 | **Foto** | flash + scatto, la foto esce come polaroid e si ferma sotto la scritta | "Uno scatto, quando vuoi." | prototipo |
 | 11,4–14,6 | **Scatto perpetuo** | 6 foto in fila; pillole "ogni 20 s" e "per 10 minuti" che poi cambiano (ogni 30 s, per 20 minuti) con un lampo giallo | "Foto a cadenza regolare. Tutto modificabile secondo le tue esigenze." | prototipo (fix r61 da verificare); **"anche durante una ripresa" da aggiungere quando la sessione Sistema lo avrà implementato** |
 | 14,6–16,0 | **Zoom** | l'immagine si avvicina, chip ×1,0 → ×2,2 | "Avvicini senza muoverti." | prototipo |
-| 16,0–18,4 | **Torcia** (2,4 s, solo torcia) | la scena è al buio, compare una torcia, si accende (click, bagliore, cono di luce) e la scena si illumina | "Accende la luce quando c'è buio." | prototipo, solo se il telefono la offre |
+| 16,0–18,4 | **Torcia** (2,4 s, solo torcia) | la scena è al buio, compare una torcia di lato rivolta verso il telefono, si accende (click, bagliore) e un cono di luce che parte dalla lente illumina la scena | "Accende la luce quando c'è buio." | prototipo, solo se il telefono la offre |
 | 18,4–20,4 | **Fuoco ed esposizione** (capitolo separato) | l'immagine è sfocata, il riquadro del fuoco si aggancia (giallo), uno slider a lato cambia l'esposizione | "Tocca per mettere a fuoco, regola la luce come vuoi." | prototipo, solo se il telefono li offre |
 | 20,4–24,8 | chiusura | barre → bacchetta batte → logo Ciak Stuff | "Un progetto by GDC Stuff · ● IN COSTRUZIONE · @giandcdalcorso" | — |
 
