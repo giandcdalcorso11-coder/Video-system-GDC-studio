@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 80
-**Ultimo aggiornamento:** 2026-12-09 18:11
+**Versione:** 81
+**Ultimo aggiornamento:** 2026-12-10 10:00
 
 ## Vision
 
@@ -214,6 +214,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ## Storico sessioni
 
+### [2026-12-10 10:00] r62: scatto perpetuo utilizzabile durante il REC
+
+**Riepilogo:** Su richiesta dell'utente lo scatto perpetuo è ora indipendente dal modo di ripresa: si può avviare prima o durante il REC, e il REC si ferma e riparte senza toccare la serie (e viceversa).
+
+**Cosa è stato fatto:**
+- Camera (`09a-foto.js`): la serie non si ferma più al cambio di modo (solo passando a Time-lapse); nuovo pulsante ⏱ in modo Video con contatore foto; il foglio impostazioni (⚙) è disponibile anche in Video con cadenza e durata; durante il REC le foto della serie sono JPEG a qualità 0,85 invece di 0,95 per alleggerire il telefono.
+- Camera (`09-timelapse.js`): il time-lapse rifiuta di partire con una serie in corso.
+- Regia (`13-permessi-modi.js`, `08-binding-stato.js`, `14-viste.js`): in modo Video, REC resta attivo anche con la serie in corso; STOP ferma il REC (la serie ha il suo pulsante "⏱ Scatto perpetuo / ■ Ferma scatti", con la cadenza e la durata impostate per lo scatto perpetuo della regia).
+- Versione r62 in `camera.html` e `dashboard.html`. Solo controllo di sintassi: prove automatiche non eseguibili qui.
+
+**Da verificare su dispositivi (con la prova 8):** serie accesa durante REC lungo su iPhone e iPad; fotogrammi persi nel video; foto saltate; STOP/REC dalla regia; r61 (stop a tempo dello scatto perpetuo) ancora non provata.
+
+**File consegnati/modificati:** `docs/camera/09a-foto.js`, `docs/camera/09-timelapse.js`, `docs/dashboard/13-permessi-modi.js`, `docs/dashboard/08-binding-stato.js`, `docs/dashboard/14-viste.js`, `docs/camera.html`, `docs/dashboard.html`, documento di sessione.
+
+---
+
 ### [2026-12-09 12:30] Chiusura delle prove con tablet e Android; unione con la sessione Grafica
 
 **Riepilogo:** L'utente ha finito il tempo a disposizione con il tablet Android e il telefono Android; il bilancio delle prove su dispositivi veri è registrato, la r61 non è stata provata (nessun log dopo la r60) e le prove 8 e 9 restano da fare.
@@ -377,6 +393,13 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
   - **Editor dei preset** nel pannello: nome, tipo di attività, testi (nome del locale, come si chiamano le camere), colore, modo di partenza, qualità, camere previste, dove restano i file, permesso REC dal telefono, vista di partenza; duplica ed elimina; massimo sei. Time-lapse, qualità alta e più di 4 camere sono Pro: il preset si salva, ma quelle voci restano bloccate senza pass a ore o Pro mensile.
   - **Pagina 4 "Entra con codice"** (6 schede): QR o codice a 8 caratteri (come 7F3K-92QD, senza O e I); **via veloce "Entra subito"** con un tocco (nome automatico "Camera N", cambiabile dopo); nome della camera facoltativo; attesa della regia (accettata o rifiutata); esiti: non trovato, conclusa, al completo, troppi tentativi. Il codice a 8 caratteri e la scadenza delle sessioni non esistono ancora nell'app.
   - Canvas dell'artifact: pagine 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione, 5 Entra con codice.
+- **Aggiornamenti del 2026-12-10 (stessa sessione Grafica):**
+  - **Pagina 5 "Nuova sessione"** (canvas 6): un tocco "Crea sessione"; personalizzazione facoltativa dietro "Personalizza prima" (nome della sessione, preset di partenza, camere previste, "Chiedi conferma ai nuovi telefoni"); poi QR, codice a 8 caratteri e camere che arrivano (Accetta/Rifiuta).
+  - **Pagina 6 "Regia in sessione"** (canvas 7): schede delle camere con REC/STOP singolo e Video/Time-lapse per camera, barra fissa con tempo, "Segna" e REC tutte/STOP tutte; quattro viste (Automatico, **Singola**, Scorrimento a striscia, Personalizzato con spostamento e misura S/M/L); titolo della sessione modificabile con la matita (il codice resta). **Tolti Base/Avanzata** (tasto di debug, resta solo nella Dashboard riservata) e il riquadro "Aggiungi camera" duplicato. **Barra dei trasferimenti** su ogni scheda camera, che apre la pagina 9.
+  - **Pagina 7 "Aggiungi camera"** (canvas 8): finestra con QR, codice, link, conferma dei telefoni nuovi, Accetta/Rifiuta/Accetta tutte; oltre 4 camere è Pro (avviso con "Vedi i pass").
+  - **Pagina 8 "Dettagli camera"** (canvas 9): nome con matita, anteprima, stato, Video/Time-lapse con intervallo, qualità, zoom, permessi (REC dal telefono, postazione fissa), file della camera, scollega con conferma.
+  - **Pagina 9 "File e trasferimenti"** (canvas 10): avanzamento totale e per clip, avviso se la cartella non risponde, destinazione (cartella o memoria del dispositivo), modo Automatico/Manuale/Tieni sui telefoni, eliminazione dal telefono, anteprima durante i trasferimenti, segnali per il montaggio.
+  - Canvas dell'artifact: 10 pagine (1 Loghi, 2 Dashboard, 3 Home, 4 Accesso, 5 Entra con codice, 6 Nuova sessione, 7 Regia in sessione, 8 Aggiungi camera, 9 Dettagli camera, 10 File e trasferimenti).
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
@@ -387,10 +410,12 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Decisione: la Dashboard del titolare è la pagina 2 dell'artifact, con creazione dei codici invito e permessi a interruttori scelti alla creazione.
 - Decisione (Gianluca, 2026-12-09): il ruolo si sceglie solo dalla Home (pagina 3 tolta); lo storico delle sessioni e i preset stanno nel pannello "Il tuo spazio" dell'intestazione; i preset possono cambiare anche i testi; le voci Pro di un preset si salvano ma restano bloccate senza Pro.
 - Decisione (Gianluca, 2026-12-09): l'app deve restare semplice: per entrare in una sessione come camera basta un tocco ("Entra subito"); nome e personalizzazione sono facoltativi.
+- Decisione (Gianluca, 2026-12-10): Base/Avanzata non serve a chi usa l'app (strumento di debug del titolare): resta solo nella Dashboard riservata; nella regia un solo pulsante "Aggiungi camera", in alto; i trasferimenti sono visibili dalla regia con una barra su ogni camera, che porta alla pagina File e trasferimenti.
+- Decisione (Gianluca, 2026-12-10): il titolo della sessione si modifica con una matita; il codice della sessione non cambia.
 - (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
 
-**Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
+**Limiti noti e da verificare (aggiunti il 2026-12-10):** il limite di 4 camere gratuite nei mockup va confermato; il QR è disegnato a caso; i collegamenti tra pagine (apri la regia, vedi i file, vedi i pass) non sono ancora attivi; il trascinamento libero delle schede (Personalizzato) non è disegnato; sul telefono la pagina File e trasferimenti è molto lunga. **Limiti precedenti:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
 
 **File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, `design/mockup/02-accesso/sorgenti/backbtn.py`, questo documento.
 

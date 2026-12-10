@@ -46,6 +46,7 @@ function showHome() {
         <div class="card-f">
           <button class="primary" data-bind="recBtn" data-cam="${c.id}" data-act="rec_start">● REC</button>
           <button data-bind="stopBtn" data-cam="${c.id}" data-act="rec_stop">■ STOP</button>
+          <button data-bind="serBtn" data-cam="${c.id}" data-act="ser_toggle" hidden>⏱ Scatto perpetuo</button>
           <button class="ghost" data-go="${c.id}">Dettagli</button>
         </div>
       </article>`).join("")}
@@ -64,7 +65,7 @@ function showHome() {
     if (e.target.closest("#unpair")) { if (confirm("Scollego questa dashboard dal canale?")) { GDC_RT.Pair.clear(); location.reload(); } return; }
     if (e.target.closest("#pairBtn")) { const p = GDC_RT.Pair.decode($("#pairTxt").value); if (!p) { alert("Codice non valido"); return; } GDC_RT.Pair.save(p); location.reload(); return; }
     const act = e.target.closest("[data-act]");
-    if (act) { const a = act.dataset.act; if (REAL && a === "rec_start") Mode.start(act.dataset.cam); else if (REAL && a === "rec_stop") Mode.stop(act.dataset.cam); else command(act.dataset.cam, { cmd: a }); return; }
+    if (act) { const a = act.dataset.act; if (REAL && a === "rec_start") Mode.start(act.dataset.cam); else if (REAL && a === "ser_toggle") Mode.serToggle(act.dataset.cam); else if (REAL && a === "rec_stop") Mode.stop(act.dataset.cam); else command(act.dataset.cam, { cmd: a }); return; }
     const go = e.target.closest("[data-go]");
     if (go) location.hash = "#/cam/" + go.dataset.go;
     if (e.target.closest("#addCam")) addCamera();
@@ -88,6 +89,7 @@ function showDetail(id) {
             <div class="btns">
               <button class="primary" data-bind="recBtn" data-cam="${id}" data-act="rec_start">● REC</button>
               <button data-bind="stopBtn" data-cam="${id}" data-act="rec_stop">■ STOP</button>
+          <button data-bind="serBtn" data-cam="${id}" data-act="ser_toggle" hidden>⏱ Scatto perpetuo</button>
               ${REAL ? `<label class="f" data-cam="${id}" style="margin:0;display:flex;gap:6px;align-items:center">Modo <select id="modeSel" data-bind="modeUi" data-cam="${id}"><option value="video">Video</option><option value="foto">Foto</option><option value="timelapse">Time-lapse</option></select></label>` : ""}
               ${REAL ? `<button class="ghost" data-bind="standbyBtn" data-cam="${id}" data-act="standby">Schermo nero</button>` : `<button class="ghost" data-cam="${id}" data-act="webcam">Usa webcam di questo PC (test)</button>`}
             </div>
@@ -170,6 +172,7 @@ function showDetail(id) {
     else if (act === "tl_stop") command(id, { cmd: "tl_stop" });
     else if (REAL && act === "rec_start") Mode.start(id);
     else if (REAL && act === "rec_stop") Mode.stop(id);
+    else if (REAL && act === "ser_toggle") Mode.serToggle(id);
     else command(id, { cmd: act });
   };
   const rename = () => {

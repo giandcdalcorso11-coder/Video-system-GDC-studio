@@ -8,6 +8,7 @@ function tlState() { return tl ? { stage: tl.stage, mode: tl.mode, frames: tl.ke
 const loadBmp = async (b) => { if (window.createImageBitmap) return createImageBitmap(b); const i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); return i; };
 async function tlStart(o) {
   if (tl) { dbg("warn", "time-lapse già in corso"); return false; }
+  if (typeof Serie !== "undefined" && Serie.on) { lastErr = "Scatto perpetuo in corso: fermalo prima del time-lapse"; dbg("warn", "tl_start rifiutato: scatto perpetuo in corso"); publish(); return false; }
   if (recording) { lastErr = "Registrazione in corso: fermala prima del time-lapse"; dbg("warn", "tl_start rifiutato: REC in corso"); publish(); return false; }
   if (!stream) { try { await openCam(); } catch { return false; } }
   const sid = "t" + Date.now().toString(36); tagClip(sid);

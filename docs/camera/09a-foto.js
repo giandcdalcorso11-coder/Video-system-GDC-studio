@@ -11,7 +11,7 @@ const Photo = { n: 0, last: 0, busy: false, count: 0 };
 function setCapMode(m, src, serie) {
   m = CAPS.includes(m) ? m : "video"; const sr = serie === undefined ? capSerie : !!serie;
   if (m === capMode && sr === capSerie) { capUi(); return; }
-  if (m !== capMode && Serie.on) serieStop("cambio modo");
+  if (m === "timelapse" && Serie.on) serieStop("cambio modo"); // lo scatto perpetuo continua anche passando a Video (e durante il REC): si ferma solo per il time-lapse
   capMode = m; capSerie = sr; store.set("gdc.capMode", m); store.set("gdc.capSerie", sr);
   dbg("info", `modo di ripresa: ${m}${m === "foto" ? (sr ? " (scatto perpetuo)" : " (singolo)") : ""}${src ? ` (da ${src})` : ""}`); capUi(); try { publish(); } catch { /* ok */ }
 }
@@ -22,7 +22,7 @@ async function snapPhoto(src, meta) {
   if (!vt || vt.readyState !== "live") { lastErr = "Foto non scattata: la camera non è aperta"; dbg("warn", "foto: camera non aperta"); publish(); return null; }
   if (vt.muted || !v.videoWidth || !v.videoHeight) { lastErr = "Foto non scattata: la camera è silenziata dal sistema (sveglia, chiamata o altra app)"; dbg("warn", "foto: traccia silenziata o video senza dimensioni", { muta: vt.muted, w: v.videoWidth }); publish(); return null; }
   const t0 = performance.now(), w = v.videoWidth, h = v.videoHeight, c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h);
-  const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.95)); c.width = c.height = 0;
+  const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", recording ? 0.85 : 0.95)); c.width = c.height = 0;
   if (!blob || !blob.size) throw new Error("immagine vuota");
   const start = Date.now(), sid = "p" + start.toString(36) + ((++Photo.n) % 36).toString(36) + (meta ? "_" + meta.idx : "");
   await db.putChunk(`${sid}:000001`, blob);
@@ -85,17 +85,18 @@ function capUi() {
   document.querySelectorAll("#capBar [data-cap]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cap === capMode)));
   const sh = $("shutter"), set = $("capSetBtn"), cnt = $("capCnt"), tlOn = !!(tl && tl.stage === "shooting");
   if (sh) { sh.hidden = capMode === "video"; sh.classList.toggle("on", capMode === "foto" ? Serie.on : capMode === "timelapse" ? tlOn : false); sh.setAttribute("aria-label", capMode === "foto" ? (capSerie ? (Serie.on ? "Ferma lo scatto perpetuo" : "Avvia lo scatto perpetuo") : "Scatta una foto") : capMode === "timelapse" ? (tlOn ? "Ferma il time-lapse" : "Avvia il time-lapse") : ""); sh.classList.toggle("ser", capMode !== "video" && (capMode === "timelapse" || capSerie)); }
-  if (set) set.hidden = capMode === "video";
-  if (cnt) { const t = capMode === "foto" && (Serie.on || Serie.n) ? `${Serie.n} foto${Serie.skipped ? " · " + Serie.skipped + " saltate" : ""}${Serie.on && Serie.total ? " · " + fmtLeft(serieState().left) : ""}` : capMode === "timelapse" && tl && tl.stage ? `${tl.keys ? tl.keys.length : 0} immagini` : ""; cnt.textContent = t; cnt.hidden = !t; }
+  if (set) set.hidden = false;
+  const sb = $("serBtn"); if (sb) { sb.hidden = capMode !== "video"; sb.classList.toggle("on", Serie.on); sb.setAttribute("aria-pressed", String(Serie.on)); sb.setAttribute("aria-label", Serie.on ? "Ferma lo scatto perpetuo" : "Avvia lo scatto perpetuo"); }
+  if (cnt) { const t = (capMode === "foto" ? (Serie.on || Serie.n) : capMode === "video" && Serie.on) ? `${Serie.n} foto${Serie.skipped ? " · " + Serie.skipped + " saltate" : ""}${Serie.on && Serie.total ? " · " + fmtLeft(serieState().left) : ""}` : capMode === "timelapse" && tl && tl.stage ? `${tl.keys ? tl.keys.length : 0} immagini` : ""; cnt.textContent = t; cnt.hidden = !t; }
   const sheet = $("capSheet"); if (sheet && !sheet.hidden) capSheetFill();
 }
 const fmtLeft = (sec) => sec == null ? "" : sec >= 60 ? `${Math.floor(sec / 60)} min ${sec % 60} s` : `${sec} s`;
 function capSheetFill() {
-  const sh = $("capSheet"); if (!sh) return; const f = capMode === "foto";
-  sh.querySelector("[data-ctitle]").textContent = f ? "Foto" : "Time-lapse";
-  sh.querySelector("[data-cforfoto]").hidden = !f; sh.querySelector("[data-cfortl]").hidden = f;
+  const sh = $("capSheet"); if (!sh) return; const f = capMode === "foto", v = capMode === "video";
+  sh.querySelector("[data-ctitle]").textContent = v ? "Scatto perpetuo" : f ? "Foto" : "Time-lapse";
+  sh.querySelector("[data-cforfoto]").hidden = capMode === "timelapse"; sh.querySelector("[data-cfortl]").hidden = capMode !== "timelapse"; sh.querySelector("[data-cmodeseg]").hidden = v;
   sh.querySelectorAll("[data-cser]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.cser === "1") === capSerie)));
-  sh.querySelector("[data-cserbox]").hidden = !(f && capSerie);
+  sh.querySelector("[data-cserbox]").hidden = !(v || (f && capSerie));
   const iv = sh.querySelector("#capInt"), tt = sh.querySelector("#capTot"); const PI = [1, 2, 5, 10, 30, 60], PT = [0, 300, 900, 1800, 3600];
   if (document.activeElement !== iv) iv.value = PI.includes(SerCfg.int) ? String(SerCfg.int) : "x"; if (document.activeElement !== tt) tt.value = PT.includes(SerCfg.total) ? String(SerCfg.total) : "x";
   sh.querySelector("#capIntX").hidden = iv.value !== "x"; sh.querySelector("#capTotX").hidden = tt.value !== "x";
@@ -117,6 +118,9 @@ function capSheetFill() {
 #capBar #shutter:active{transform:scale(.92)}
 #capBar #shutter[hidden],#capBar #capSetBtn[hidden],#capBar #capCnt[hidden]{display:none}
 #capBar #capSetBtn{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;margin:0;padding:0;cursor:pointer;backdrop-filter:blur(6px)}
+#capBar #serBtn{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;margin:0;padding:0;cursor:pointer;backdrop-filter:blur(6px)}
+#capBar #serBtn[hidden]{display:none}
+#capBar #serBtn.on{background:#FF5A4A}
 #capBar #capCnt{pointer-events:none;background:#000b;color:#fff;border-radius:999px;padding:4px 12px;font:600 12px/1.4 system-ui,sans-serif}
 #stage .stLive{bottom:112px !important}
 #capSheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;background:#14171c;color:#F3F4F6;border:1px solid #2C313A;border-radius:18px;padding:14px;font:14px/1.4 system-ui,sans-serif;max-height:92%;overflow:auto;pointer-events:auto}
@@ -138,11 +142,11 @@ function capSheetFill() {
   }
   const st = $("stage"); if (!st || $("capBar")) return;
   const bar = document.createElement("div"); bar.id = "capBar";
-  bar.innerHTML = `<span id="capCnt" hidden></span><div class="capRow"><button id="capSetBtn" aria-label="Impostazioni di scatto" hidden>⚙</button><button id="shutter" aria-label="Scatta una foto" hidden></button><span style="width:44px"></span></div><div class="capSeg" role="group" aria-label="Modo di ripresa"><button data-cap="video" aria-pressed="true">VIDEO</button><button data-cap="foto" aria-pressed="false">FOTO</button><button data-cap="timelapse" aria-pressed="false">TIME-LAPSE</button></div>`;
+  bar.innerHTML = `<span id="capCnt" hidden></span><div class="capRow"><button id="capSetBtn" aria-label="Impostazioni di scatto" hidden>⚙</button><button id="shutter" aria-label="Scatta una foto" hidden></button><button id="serBtn" aria-label="Avvia lo scatto perpetuo" aria-pressed="false" hidden>⏱</button></div><div class="capSeg" role="group" aria-label="Modo di ripresa"><button data-cap="video" aria-pressed="true">VIDEO</button><button data-cap="foto" aria-pressed="false">FOTO</button><button data-cap="timelapse" aria-pressed="false">TIME-LAPSE</button></div>`;
   st.appendChild(bar);
   const sheet = document.createElement("div"); sheet.id = "capSheet"; sheet.hidden = true;
   sheet.innerHTML = `<h3 data-ctitle>Foto</h3>
-<div data-cforfoto><div class="r"><div class="seg" role="group" aria-label="Tipo di scatto"><button data-cser="0">Scatto singolo</button><button data-cser="1">Scatto perpetuo</button></div></div>
+<div data-cforfoto><div class="r" data-cmodeseg><div class="seg" role="group" aria-label="Tipo di scatto"><button data-cser="0">Scatto singolo</button><button data-cser="1">Scatto perpetuo</button></div></div>
 <div data-cserbox><div class="r"><label>Una foto ogni<select id="capInt"><option value="1">1 secondo</option><option value="2">2 secondi</option><option value="5">5 secondi</option><option value="10">10 secondi</option><option value="30">30 secondi</option><option value="60">1 minuto</option><option value="x">Altro…</option></select></label><label id="capIntX" hidden>Secondi (da 1)<input type="number" id="capIntV" min="1" max="3600" inputmode="numeric"></label></div>
 <div class="r"><label>Durata totale<select id="capTot"><option value="0">Infinito</option><option value="300">5 minuti</option><option value="900">15 minuti</option><option value="1800">30 minuti</option><option value="3600">1 ora</option><option value="x">Altro…</option></select></label><label id="capTotX" hidden>Minuti<input type="number" id="capTotV" min="1" max="1440" inputmode="numeric"></label></div>
 <div class="hint">Con "Infinito" lo scatto continua finché non lo fermi o lo spazio sul telefono sta per finire. Tieni lo schermo acceso.</div></div></div>
@@ -152,6 +156,7 @@ function capSheetFill() {
   bar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cap]"); if (b) { setCapMode(b.dataset.cap, "telefono"); return; }
     if (e.target.closest("#capSetBtn")) { sheet.hidden = !sheet.hidden; if (!sheet.hidden) capSheetFill(); return; }
+    if (e.target.closest("#serBtn")) { Serie.on ? serieStop("fermato sul telefono") : serieStart({ int: SerCfg.int, total: SerCfg.total }); setTimeout(capUi, 300); return; }
     if (e.target.closest("#shutter")) {
       if (capMode === "foto" && capSerie) { Serie.on ? serieStop("fermato sul telefono") : serieStart({ int: SerCfg.int, total: SerCfg.total }); }
       else if (capMode === "foto") takePhoto("telefono");
@@ -174,7 +179,7 @@ function capSheetFill() {
     saveSerCfg(); capSheetFill();
   });
   let x0 = null; // scorrimento orizzontale come sull'iPhone: a sinistra il modo successivo, a destra il precedente
-  bar.addEventListener("pointerdown", (e) => { if (e.target.closest("#shutter,#capSetBtn")) return; x0 = e.clientX; });
+  bar.addEventListener("pointerdown", (e) => { if (e.target.closest("#shutter,#capSetBtn,#serBtn")) return; x0 = e.clientX; });
   bar.addEventListener("pointerup", (e) => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 30) { const i = CAPS.indexOf(capMode) + (dx < 0 ? 1 : -1); if (i >= 0 && i < CAPS.length) setCapMode(CAPS[i], "telefono"); } });
   setInterval(capUi, 700); capUi();
 })();
