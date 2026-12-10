@@ -1,30 +1,39 @@
-# Reel 05 — "E poi puoi cambiare tutto" (modifiche, viste, qualità, tema, sicurezza, cloud)
+# Reel 05 — "E puoi cambiare tutto" (nomi, qualità, viste, tema, sicurezza, cloud)
 
-**Versione 2 · 2026-12-10** (il cloud compare senza "in arrivo") · 9:16, 22 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-05-v2.mp4`, in chat). Secondo dei due reel "overview". Una finestra di regia al centro cambia contenuto capitolo dopo capitolo (e il tema chiaro/scuro/auto è uno dei capitoli, come deciso).
+**Versione 3 · 2026-12-10** · 9:16, 27 s, motion graphics, 120 BPM, musica ed effetti sintetici · **Stato:** video prodotto (`reel-05-v3.mp4`, in chat). Secondo dei due reel "overview". Una finestra di regia al centro cambia contenuto capitolo dopo capitolo.
+**Cambi della v3 (richieste di Gianluca):** tolto il "poi" dalla prima frase; viste spiegate meglio con animazioni dedicate (ora quattro, come nei mockup più recenti); il tema ha "Puoi modificare il tema:" sopra; ogni capitolo parte con **"Puoi…"** (idea di Gianluca, ripresa dal titolo "E puoi cambiare tutto").
 
 ## Storyboard
-| Tempo | Capitolo | Immagine | Testo | Stato reale |
+| Tempo | Capitolo | Titolo | Animazione | Stato reale |
 |---|---|---|---|---|
-| 0,3–1,8 | hook | testo | "E poi puoi **cambiare** tutto." | — |
-| 1,8–4,0 | **Nomi** | i riquadri delle camere, i nomi si riscrivono (Ingresso, Pista, Box, Panoramica) | "Dai un nome alle camere. Ognuna a modo tuo." | prototipo (nome scelto sul telefono) |
-| 4,0–6,2 | **Qualità** | selettore 720p / 1080p / 4K, "4K dove il telefono la offre" | "Scegli la qualità." | prototipo (opzioni 720p/1080p/4K) |
-| 6,2–9,8 | **Viste** | Automatico → Scorrimento → Personalizzato (riquadri che si spostano e si ridimensionano) | "Cambia vista." | prototipo |
-| 9,8–12,4 | **Tema** | selettore Auto / Chiaro / Scuro, la finestra diventa chiara e torna scura | "Chiaro, scuro o auto. Il tema segue te." | mockup (pagina Impostazioni) |
-| 12,4–15,6 | **Sicurezza** | tre scudi spuntati: clip recuperate, postazione fissa, spazio sotto controllo | "Anche la sicurezza. I tuoi file restano al sicuro." | prototipo (recupero clip, postazione fissa, controllo spazio) |
-| 15,6–17,4 | **Cloud** | nuvola con freccia e pillola "● ONLINE" | "E il cloud. Archiviazione a scelta, anche online." | **non esiste ancora** (decisione di Gianluca: i reel sono preparati per quando l'app sarà finita) → vedi `../documenti/checklist-prima-di-pubblicare.md` |
-| 17,6–22 | chiusura | barre → bacchetta batte → logo Ciak Stuff | "Un progetto by GDC Stuff · ● IN COSTRUZIONE · @giandcdalcorso" | — |
+| 0,3–1,8 | hook | "E **puoi** cambiare tutto." | testo | — |
+| 1,8–3,9 | Nomi | "Puoi dare un nome alle camere." | i nomi si riscrivono (Ingresso, Pista, Box, Panoramica) | prototipo |
+| 3,9–5,8 | Qualità | "Puoi scegliere la qualità." | selettore 720p / 1080p / 4K | prototipo (4K dove il telefono lo dà) |
+| 5,8–8,0 | Viste · **Automatico** | "Puoi cambiare vista." + "la griglia si adatta a quante camere hai" | 2 → 4 → 6 schede, la griglia si riorganizza | prototipo |
+| 8,0–10,0 | **Singola** | "una camera a tutto schermo, scegli quale" | una camera grande e le altre in miniatura; il dito tocca una miniatura e diventa la camera grande | mockup pagina 6 |
+| 10,0–12,4 | **Scorrimento** | "una striscia di camere, scorri per cambiare" | la striscia scorre con due scorrimenti del dito, contatore "x di 4" | prototipo/mockup |
+| 12,4–15,0 | **Personalizzato** | "sposta le schede e scegli la misura S, M o L" | il dito trascina una scheda, poi le misure S → M → L ridimensionano una scheda | prototipo (spostamento e ridimensionamento) / mockup (misure S, M, L) |
+| 15,0–17,4 | Tema | "Puoi modificare il tema: chiaro, scuro o auto." | selettore Auto / Chiaro / Scuro, la finestra cambia colore | mockup (Impostazioni) |
+| 17,4–20,2 | Sicurezza | "Puoi stare tranquillo." | tre scudi spuntati: clip recuperate, postazione fissa, spazio sotto controllo | prototipo |
+| 20,2–22,2 | Cloud | "Puoi archiviare anche online." | nuvola con freccia e pillola "● ONLINE" | **non esiste ancora** |
+| 22,6–27 | chiusura | barre → bacchetta → logo Ciak Stuff · "Un progetto by GDC Stuff · ● IN COSTRUZIONE · @giandcdalcorso" | | — |
+
+## Aggiornamenti letti dai documenti degli altri rami (2026-12-10)
+- Mockup pagina 6 "Regia in sessione" (Grafica): **quattro viste** — Automatico, **Singola**, Scorrimento a striscia, Personalizzato con spostamento e **misura S/M/L**.
+- Prototipo (Sistema): tre viste (Automatico, Scorrimento, Personalizzato con spostamento e ridimensionamento, Calamita, "Ripristina disposizione"). **La vista Singola e le misure S/M/L sono nei mockup**: devono esistere nell'app finale prima di pubblicare (vedi checklist).
+- Nei mockup il Personalizzato "con trascinamento libero" non è ancora disegnato e il limite gratuito è 4 camere: da tenere d'occhio per "fino a 8" (reel 03).
 
 ## Credibilità
-- **Cloud**: mostrato come esistente, per decisione di Gianluca (2026-12-10): i reel si pubblicano quando l'app sarà completa. **Non pubblicare questo reel finché il cloud non esiste davvero** (checklist in `../documenti/checklist-prima-di-pubblicare.md`).
-- **"I tuoi file restano al sicuro"**: va inteso come protezioni già nel prototipo (clip recuperate, file che restano sul telefono finché non sono arrivati e verificati); non è una promessa di sicurezza generale né di privacy: da non ampliare in didascalia.
-- "4K dove il telefono la offre": nessuna promessa di 4K garantito.
-- I nomi delle camere (Ingresso, Pista, Box, Panoramica) sono esempi.
+- **Cloud** mostrato come esistente (decisione di Gianluca, 2026-12-10): non pubblicare finché non esiste (`../documenti/checklist-prima-di-pubblicare.md`).
+- **"I tuoi file restano al sicuro"** = protezioni già nel prototipo; non ampliare in didascalia.
+- "4K dove il telefono la offre": nessuna promessa di 4K garantito. I nomi delle camere sono esempi.
+- Le schermate sono ricreazioni del mockup, non l'app.
 
 ## Audio (sintetico, `sorgenti-motion/audio-reel-05.py`)
-Beat a 120 BPM; whoosh + tick a ogni capitolo; tick di "battitura" per i nomi; ping ascendenti sulla qualità; ticks sulle viste; click sul tema; ping e scatto a ogni scudo; sweep morbido sul cloud; ciak a 18,3 s e scatto sul logo a 18,7 s. Audio non ascoltato da me.
+Beat a 120 BPM; whoosh + tick a ogni capitolo; battitura per i nomi; ping ascendenti sulla qualità; per le viste: tick e ping quando le schede si aggiungono, whoosh a ogni cambio vista, tap sulla miniatura, due swipe, trascinamento e tap su S/M/L; click sul tema e lampo sul chiaro; ping e scatto a ogni scudo; sweep morbido sul cloud; ciak a 23,3 s e scatto sul logo a 23,7 s. Audio non ascoltato da me.
 
 ## Didascalia (bozza)
-> E poi puoi cambiare tutto: nomi delle camere, qualità, viste, tema chiaro/scuro/auto, e tante protezioni per non perdere i file. Anche l'archiviazione online.
+> E puoi cambiare tutto: dai un nome alle camere, scegli la qualità, cambia vista (automatico, singola, scorrimento, personalizzato), modifica il tema chiaro, scuro o auto. E puoi stare tranquillo: i file restano al sicuro. Anche online.
 > Un progetto by GDC Stuff, ancora in costruzione. Cosa cambieresti per primo? 👇
 
 ## Hashtag

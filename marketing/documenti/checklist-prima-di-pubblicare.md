@@ -7,7 +7,7 @@
 |---|---|---|---|
 | **Cloud / archiviazione online** | reel 05 (capitolo "E il cloud") | non esiste (mockup, pagina 17 "in arrivo") | cloud funzionante; testo "Archiviazione a scelta, anche online" coerente con ciò che fa (es. durata, limiti) |
 | **Slow Motion** | reel 04 (capitolo "Slow Motion", senza badge dal 2026-12-10) | **rimandato** nel prototipo: dal browser non esistono 120/240 fps (solo 60 dove il telefono li dà) | **deve esistere** prima di pubblicare il reel 04; altrimenti il capitolo va tolto e il reel rigenerato |
-| **Scatto perpetuo anche durante una ripresa** | reel 04 (da aggiungere nel testo) | richiesta alla sessione Sistema (2026-12-10); oggi lo scatto perpetuo parte solo quando non si registra | quando è implementato, aggiungere "anche durante una ripresa" al capitolo e rigenerare |
+| **Scatto perpetuo anche durante una ripresa** | reel 04 (da aggiungere nel testo) | **implementato nella r62** (sessione Sistema, 2026-12-10): serie avviabile prima o durante il REC; **non ancora provato su dispositivi** (prova 8) | dopo la prova su dispositivi, aggiungere "anche durante una ripresa" al capitolo del reel 04 e rigenerare |
 | **Scatto perpetuo: intervallo e durata modificabili** (es. ogni 20 s per 10 minuti) | reel 04 | nel prototipo l'intervallo è impostabile e la durata anche "senza limite" | confermare che i valori mostrati rientrano nelle opzioni reali |
 | **Fino a 8 camere** | reel 03 | numero indicato da Gianluca; nei documenti non c'è un limite a 8; prove fatte con 4 dispositivi | confermare il limite reale (e quello del piano gratuito) |
 | **REC su tutte con un tocco dalla regia** | reel 02 | prototipo ok (comandi e REC provati su dispositivi veri) | nessuna novità richiesta |
@@ -16,7 +16,8 @@
 | **Scatto perpetuo** | reel 04 | fix r61 sulla fine del tempo non ancora verificato su dispositivo | prova su dispositivo |
 | **QR uno per sessione, niente app, solo browser** | reel 03 | vero nel prototipo | confermare "Entra con codice" e "Entra subito" se mostrati |
 | **Qualità 720p / 1080p / 4K** | reel 05 | opzioni nel prototipo, 4K solo dove il telefono lo dà | testo "4K dove il telefono la offre" resta |
-| **Tema Auto / Chiaro / Scuro, viste, nomi camere** | reel 05 | prototipo/mockup | verificare nell'app finale |
+| **Viste: Automatico, Singola, Scorrimento, Personalizzato con misure S/M/L** | reel 05 | prototipo: Automatico, Scorrimento, Personalizzato (sposta/ridimensiona); **Singola e misure S/M/L solo nei mockup** (pagina 6) | verificare che esistano nell'app finale con questi nomi |
+| **Tema Auto / Chiaro / Scuro, nomi camere** | reel 05 | prototipo/mockup | verificare nell'app finale |
 | **Sicurezza** (clip recuperate, postazione fissa, spazio) | reel 05 | prototipo | non estendere a promesse generali di privacy |
 | **Logo Ciak Stuff definitivo** | reel 01–05 | è la prova animata (CIAK in Jost) | se il logo cambia, rigenerare i video |
 | **Nome Ciak Stuff libero/registrabile** | reel 01–05 | **non verificato** (EUIPO, UIBM, domini, store, social) | verifica completata prima di pubblicare i reel che mostrano il nome; mai scrivere "marchio"/"registrato" senza verifica |

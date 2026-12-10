@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 85
-**Ultimo aggiornamento:** 2026-12-09 18:15
+**Versione:** 86
+**Ultimo aggiornamento:** 2026-12-10 00:50
 
 ## Vision
 
@@ -214,9 +214,9 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ## Storico sessioni
 
-### [2026-12-09 18:15] Sessione Pubblicità: strategia, piano editoriale, ricerca luoghi a Pescara e primi tre reel in motion graphics
+### [2026-12-10 00:50] Sessione Pubblicità: strategia, piano editoriale, ricerca luoghi a Pescara e primi tre reel in motion graphics
 
-**Riepilogo:** Nella prima sessione Pubblicità sono stati definiti posizionamento e piano editoriale per il profilo Instagram @giandcdalcorso (credibilità di GDC Stuff prima di tutto, Ciak Stuff come primo prodotto "by"), una ricerca di luoghi a Pescara per la fase 1 e sono stati prodotti e approvati tre reel in motion graphics con musica ed effetti sintetici (hook con logo, a cosa serve, il QR che aggancia la camera).
+**Riepilogo:** Nella prima sessione Pubblicità sono stati definiti posizionamento e piano editoriale per il profilo Instagram @giandcdalcorso (credibilità di GDC Stuff prima di tutto, Ciak Stuff come primo prodotto "by"), una ricerca di luoghi a Pescara per la fase 1 e sono stati prodotti e approvati cinque reel in motion graphics con musica ed effetti sintetici (hook con logo, a cosa serve, il QR che aggancia la camera, tipologie di ripresa, cosa si può cambiare); reel 01–04 approvati e salvati, il 05 in revisione.
 
 **Cosa è stato fatto:**
 - **Strategia** (`marketing/strategia/posizionamento-e-strategia.md`): fase 0 "si costruisce", pubblico (chi segue GDC Stuff, content creator, attività con esperienze), pilastri di contenuto, tono informale in prima persona da maker, regole di credibilità (solo ciò che esiste, "in costruzione", niente prezzi/concorrenti/numeri non confermati).
@@ -236,6 +236,8 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Piano reel rivisto da Gianluca (2026-12-09, stessa sessione): **abolito il reel "Dal set a DaVinci"** (non si menziona DaVinci Resolve nei contenuti pubblici: si dice che i video sono compatibili e pronti per essere montati e editati) e **abolito il reel sul tema chiaro/scuro** (feature comuni a tutte le app, assorbito come capitolo). Nuovo reel 04 = overview dell'app (come funziona e cosa c'è dentro, con le feature esistenti); poi i **video reali di utilizzo** (non ancora esistenti, dopo il test interno). Alternative scartate: reel dedicato a DaVinci, reel dedicato al tema. Poi Gianluca ha chiesto **due reel da circa 20 secondi** invece di uno da 40: **reel 04 "Come puoi riprendere"** (video, time-lapse, slow-mo, foto, scatto perpetuo, zoom, torcia) e **reel 05 "E poi puoi cambiare tutto"** (nomi, qualità, viste, tema Auto/Chiaro/Scuro, sicurezza, cloud), entrambi prodotti. Slow-mo (rimandato nel prototipo) e cloud (non esiste) sono stati inseriti come richiesto ma con il badge **"IN ARRIVO"** per non promettere funzioni che l'app non ha. Copioni in `marketing/reel/reel-04-come-riprendi.md` e `reel-05-come-lo-personalizzi.md`; il copione provvisorio `reel-04-overview-dell-app.md` è stato sostituito.
 - **Reel preparati per l'app finita (2026-12-10):** Gianluca ha deciso che il **cloud compare nei reel come se esistesse** (reel 05, senza badge "in arrivo"), perché i video saranno pubblicati quando l'app sarà completa. Condizione: prima di pubblicare si verifica ogni funzione mostrata con `marketing/documenti/checklist-prima-di-pubblicare.md` (cloud, slow-mo, fino a 8 camere, nomi dei file, scatto perpetuo r61, logo e nome verificati). Il badge "in arrivo" dello slow-mo (reel 04) resta in attesa di indicazioni (limite tecnico del browser). Supera, per il cloud, la scelta del 2026-12-09 di mostrarlo come "in arrivo" — motivo: tempi di pubblicazione dopo il completamento dell'app. Da rivedere se: il cloud non esce o esce con limiti diversi da quelli mostrati.
 - **Reel 04 rivisto (2026-12-10):** il ralenti diventa **"Slow Motion"** e, come il cloud, **compare come esistente** (niente "in arrivo": reel pubblicati ad app finita; da verificare con la sessione Sistema perché nel prototipo era rimandato per il limite dei 120/240 fps del browser). **Scatto perpetuo:** aggiunte le pillole "ogni 20 s" e "per 10 minuti" e la frase "tutto modificabile secondo le tue esigenze"; Gianluca chiederà alla sessione Sistema di permettere lo scatto perpetuo **anche durante una ripresa** (come la foto singola) per poterlo scrivere nel reel (richiesta preparata in `marketing/documenti/richiesta-alla-sessione-sistema-scatto-perpetuo.md`). **Torcia** rallentata e separata da un nuovo capitolo "Fuoco ed esposizione" (prima si confondevano).
+- **Reel 04 approvato (2026-12-10)** e salvato in `marketing/assets/video-finiti/reel-04-v3.mp4` (con le correzioni: foto sotto la scritta, cono di luce della torcia). **Reel 05 rivisto:** tolto il "poi"; ogni capitolo parte con "Puoi…" (idea di Gianluca: collega il titolo "E puoi cambiare tutto" ai capitoli); il tema ha "Puoi modificare il tema:" sopra; le **viste** sono spiegate con quattro animazioni, ricavate dai documenti degli altri rami: nei mockup pagina 6 (Grafica) le viste sono **Automatico, Singola, Scorrimento a striscia e Personalizzato con misura S/M/L**, mentre il prototipo (Sistema) ha tre viste (Automatico, Scorrimento, Personalizzato con spostamento e ridimensionamento): da verificare che Singola e S/M/L esistano nell'app finale.
+- **Scatto perpetuo durante la ripresa:** la sessione Sistema ha implementato la **r62** (2026-12-10 10:00): la serie si può avviare prima o durante il REC. Da provare su dispositivi (prova 8); poi si aggiunge "anche durante una ripresa" al reel 04. Supera la voce "da implementare" qui sopra.
 - Il QR è uno per tutta la sessione, non per camera (correzione di Gianluca, recepita nel reel 03).
 
 **Limiti noti e da verificare:**
@@ -244,11 +246,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Le schermate nei reel sono ricreazioni del mockup, non l'app; "file ordinati e nominati" (nomi tipo Camera1_clip01) e il REC contemporaneo con un tocco sono presentati come concept: da confermare con la sessione Sistema prima di pubblicare.
 - Android: nei copioni era "ancora da provare", ma la voce del 2026-12-09 12:30 registra prove riuscite su telefono e tablet Android (comandi, REC, salvataggio, anteprime). Si può nominare Android nei prossimi reel, ricordando che il trasferimento dei file è lento sul relay (r59/r60).
 - Dati dei luoghi a Pescara presi da aggregatori web, anche datati.
-- Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 80 del ramo `claude/grafica-mockup` (che include le voci della sessione Sistema fino al 2026-12-09 12:30), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta.
+- Il documento di sessione sul ramo `claude/marketing-instagram` era fermo alla versione 66: questa voce è stata aggiunta sopra la versione 81 del ramo `claude/grafica-mockup` (che include le voci di Sistema fino alla r62 del 2026-12-10 10:00 e quelle di Grafica sulle pagine 5-9), così nessuna voce è andata persa; all'unione dei rami la copia più recente di questo file va tenuta. Gli orari delle tre sessioni vengono da orologi diversi e non sono confrontabili: l'ordine delle voci segue l'ordine di inserimento.
 
-**File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/reel-04-come-riprendi.md`, `marketing/reel/reel-05-come-lo-personalizzi.md`, `marketing/documenti/checklist-prima-di-pubblicare.md`, `marketing/documenti/richiesta-alla-sessione-sistema-scatto-perpetuo.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
+**File consegnati/modificati:** `marketing/strategia/posizionamento-e-strategia.md`, `marketing/calendario/piano-editoriale-fase-0.md`, `marketing/documenti/ricerca-luoghi-pescara.md`, `marketing/reel/reel-01-una-regia-piu-telefoni.md`, `marketing/reel/reel-02-a-cosa-serve.md`, `marketing/reel/reel-03-il-qr-che-aggancia-la-camera.md`, `marketing/reel/reel-04-come-riprendi.md`, `marketing/reel/reel-05-come-lo-personalizzi.md`, `marketing/assets/video-finiti/reel-04-v3.mp4`, `marketing/documenti/checklist-prima-di-pubblicare.md`, `marketing/documenti/richiesta-alla-sessione-sistema-scatto-perpetuo.md`, `marketing/reel/sorgenti-motion/` (motion.html, render.js, audio-reel-01/02/03.py, README), `marketing/assets/README.md`, `marketing/assets/video-finiti/reel-01-v5.mp4`, `reel-02-v3.mp4`, `reel-03-v2.mp4`, `documento-sessione-video-system-gdc-studio.md`.
 
 **Impatto su Vision/Pipeline:** nessuna modifica a Vision né a Pipeline.
+
+---
+
+### [2026-12-10 10:00] r62: scatto perpetuo utilizzabile durante il REC
+
+**Riepilogo:** Su richiesta dell'utente lo scatto perpetuo è ora indipendente dal modo di ripresa: si può avviare prima o durante il REC, e il REC si ferma e riparte senza toccare la serie (e viceversa).
+
+**Cosa è stato fatto:**
+- Camera (`09a-foto.js`): la serie non si ferma più al cambio di modo (solo passando a Time-lapse); nuovo pulsante ⏱ in modo Video con contatore foto; il foglio impostazioni (⚙) è disponibile anche in Video con cadenza e durata; durante il REC le foto della serie sono JPEG a qualità 0,85 invece di 0,95 per alleggerire il telefono.
+- Camera (`09-timelapse.js`): il time-lapse rifiuta di partire con una serie in corso.
+- Regia (`13-permessi-modi.js`, `08-binding-stato.js`, `14-viste.js`): in modo Video, REC resta attivo anche con la serie in corso; STOP ferma il REC (la serie ha il suo pulsante "⏱ Scatto perpetuo / ■ Ferma scatti", con la cadenza e la durata impostate per lo scatto perpetuo della regia).
+- Versione r62 in `camera.html` e `dashboard.html`. Solo controllo di sintassi: prove automatiche non eseguibili qui.
+
+**Da verificare su dispositivi (con la prova 8):** serie accesa durante REC lungo su iPhone e iPad; fotogrammi persi nel video; foto saltate; STOP/REC dalla regia; r61 (stop a tempo dello scatto perpetuo) ancora non provata.
+
+**File consegnati/modificati:** `docs/camera/09a-foto.js`, `docs/camera/09-timelapse.js`, `docs/dashboard/13-permessi-modi.js`, `docs/dashboard/08-binding-stato.js`, `docs/dashboard/14-viste.js`, `docs/camera.html`, `docs/dashboard.html`, documento di sessione.
 
 ---
 
@@ -415,6 +433,13 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
   - **Editor dei preset** nel pannello: nome, tipo di attività, testi (nome del locale, come si chiamano le camere), colore, modo di partenza, qualità, camere previste, dove restano i file, permesso REC dal telefono, vista di partenza; duplica ed elimina; massimo sei. Time-lapse, qualità alta e più di 4 camere sono Pro: il preset si salva, ma quelle voci restano bloccate senza pass a ore o Pro mensile.
   - **Pagina 4 "Entra con codice"** (6 schede): QR o codice a 8 caratteri (come 7F3K-92QD, senza O e I); **via veloce "Entra subito"** con un tocco (nome automatico "Camera N", cambiabile dopo); nome della camera facoltativo; attesa della regia (accettata o rifiutata); esiti: non trovato, conclusa, al completo, troppi tentativi. Il codice a 8 caratteri e la scadenza delle sessioni non esistono ancora nell'app.
   - Canvas dell'artifact: pagine 1 Loghi, 2 Dashboard del titolare, 3 Home, 4 Accesso e registrazione, 5 Entra con codice.
+- **Aggiornamenti del 2026-12-10 (stessa sessione Grafica):**
+  - **Pagina 5 "Nuova sessione"** (canvas 6): un tocco "Crea sessione"; personalizzazione facoltativa dietro "Personalizza prima" (nome della sessione, preset di partenza, camere previste, "Chiedi conferma ai nuovi telefoni"); poi QR, codice a 8 caratteri e camere che arrivano (Accetta/Rifiuta).
+  - **Pagina 6 "Regia in sessione"** (canvas 7): schede delle camere con REC/STOP singolo e Video/Time-lapse per camera, barra fissa con tempo, "Segna" e REC tutte/STOP tutte; quattro viste (Automatico, **Singola**, Scorrimento a striscia, Personalizzato con spostamento e misura S/M/L); titolo della sessione modificabile con la matita (il codice resta). **Tolti Base/Avanzata** (tasto di debug, resta solo nella Dashboard riservata) e il riquadro "Aggiungi camera" duplicato. **Barra dei trasferimenti** su ogni scheda camera, che apre la pagina 9.
+  - **Pagina 7 "Aggiungi camera"** (canvas 8): finestra con QR, codice, link, conferma dei telefoni nuovi, Accetta/Rifiuta/Accetta tutte; oltre 4 camere è Pro (avviso con "Vedi i pass").
+  - **Pagina 8 "Dettagli camera"** (canvas 9): nome con matita, anteprima, stato, Video/Time-lapse con intervallo, qualità, zoom, permessi (REC dal telefono, postazione fissa), file della camera, scollega con conferma.
+  - **Pagina 9 "File e trasferimenti"** (canvas 10): avanzamento totale e per clip, avviso se la cartella non risponde, destinazione (cartella o memoria del dispositivo), modo Automatico/Manuale/Tieni sui telefoni, eliminazione dal telefono, anteprima durante i trasferimenti, segnali per il montaggio.
+  - Canvas dell'artifact: 10 pagine (1 Loghi, 2 Dashboard, 3 Home, 4 Accesso, 5 Entra con codice, 6 Nuova sessione, 7 Regia in sessione, 8 Aggiungi camera, 9 Dettagli camera, 10 File e trasferimenti).
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
@@ -425,10 +450,12 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Decisione: la Dashboard del titolare è la pagina 2 dell'artifact, con creazione dei codici invito e permessi a interruttori scelti alla creazione.
 - Decisione (Gianluca, 2026-12-09): il ruolo si sceglie solo dalla Home (pagina 3 tolta); lo storico delle sessioni e i preset stanno nel pannello "Il tuo spazio" dell'intestazione; i preset possono cambiare anche i testi; le voci Pro di un preset si salvano ma restano bloccate senza Pro.
 - Decisione (Gianluca, 2026-12-09): l'app deve restare semplice: per entrare in una sessione come camera basta un tocco ("Entra subito"); nome e personalizzazione sono facoltativi.
+- Decisione (Gianluca, 2026-12-10): Base/Avanzata non serve a chi usa l'app (strumento di debug del titolare): resta solo nella Dashboard riservata; nella regia un solo pulsante "Aggiungi camera", in alto; i trasferimenti sono visibili dalla regia con una barra su ogni camera, che porta alla pagina File e trasferimenti.
+- Decisione (Gianluca, 2026-12-10): il titolo della sessione si modifica con una matita; il codice della sessione non cambia.
 - (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
 
-**Limiti noti e da verificare:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
+**Limiti noti e da verificare (aggiunti il 2026-12-10):** il limite di 4 camere gratuite nei mockup va confermato; il QR è disegnato a caso; i collegamenti tra pagine (apri la regia, vedi i file, vedi i pass) non sono ancora attivi; il trascinamento libero delle schede (Personalizzato) non è disegnato; sul telefono la pagina File e trasferimenti è molto lunga. **Limiti precedenti:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
 
 **File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, `design/mockup/02-accesso/sorgenti/backbtn.py`, questo documento.
 

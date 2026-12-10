@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=44100;DUR=22.0;N=int(SR*DUR)
+SR=44100;DUR=27.0;N=int(SR*DUR)
 rng=np.random.default_rng(7)
 mix=np.zeros(N)
 def tt(d):return np.arange(int(SR*d))/SR
@@ -90,30 +90,40 @@ def full(t0,t1,g=1.0,arp=True):
                 ai=(beat*2+h)%8;ar=[chords[bi][i%3]+12*(i//3) for i in range(8)]
                 add(pluck(note(ar[ai]+12),.25,.22*g),t+h*B/2)
         t+=B
-OUTWAV='audio5.wav'
+OUTWAV='audio5.wav';E=5.0
 add(pad([note(m) for m in chords[0]],2.0,.1),0);add(whoosh(.5,.3),.3)
 for k in range(3):add(tick(.3),.5+k*.2)
-full(1.8,17.5,.7)
+full(1.8,22.6,.7)
 add(pad([note(m) for m in chords[0]],3.0,.12),1.8)
-for x in (1.8,4.0,6.2,9.8,12.4,15.6):add(whoosh(.35,.28),x-.12);add(tick(.5),x)
+for x in (1.8,3.9,5.8,15.0,17.4,20.2):add(whoosh(.35,.28),x-.12);add(tick(.5),x)
 for i in range(4):
     for k in range(6):add(tick(.25),2.3+i*.4+k*.1)
-add(tick(.9),4.4);add(ping(note(76),.25),4.4);add(tick(.9),4.8);add(ping(note(81),.25),4.8);add(tick(.9),5.4);add(ping(note(88),.3),5.4)
-add(whoosh(.3,.3),7.2);add(whoosh(.3,.3),8.4);add(tick(.7),7.3);add(tick(.7),8.5)
-for k in range(4):add(tick(.4),8.9+k*.1)
-add(tick(.9),10.4);add(flash(.3),10.55);add(tick(.9),11.1);add(tick(.9),11.7);add(ping(note(84),.2),11.7)
-for i in range(3):add(ping(note(81+[0,4,7][i]),.35),12.9+i*.8);add(shutter(.3),12.9+i*.8)
-t=tt(1.2);add(np.sin(2*np.pi*np.cumsum(500+700*(t/1.2))/SR)*np.sin(np.pi*t/1.2)*.15,15.7)
-add(pad([note(m+12) for m in chords[0]],2.0,.12),15.7)
-# chiusura comune: barre, bacchetta (18.3), logo (18.7)
-add(tick(.6),17.9);add(tick(.5),18.1);add(riser(.8,.2),17.5)
-add(flash(.4),17.95);add(clapboard(.9),18.3);add(shutter(.9),18.3);add(sub,18.3,.7)
-add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),18.3,.3)
-add(shutter(.6),18.7);add(whoosh(.5,.35),18.6)
-add(pad([note(m) for m in chords[0]],3.6,.16),18.7)
-for k in range(7):add(pluck(note([69,72,76,72][k%4]),.5,.12),19.2+k*.5)
-add(bass(note(45),2.0,.3),18.7);add(bass(note(45),1.5,.25),20.7)
-add(tick(.3),20.4);add(tick(.3),21.1)
+add(tick(.9),4.2);add(ping(note(76),.25),4.2);add(tick(.9),4.7);add(ping(note(81),.25),4.7);add(tick(.9),5.2);add(ping(note(88),.3),5.2)
+# viste
+add(tick(.8),6.4);add(ping(note(79),.2),6.9);add(tick(.8),6.9);add(ping(note(83),.2),7.2);add(tick(.8),7.2);add(ping(note(86),.25),7.7)
+add(whoosh(.3,.3),8.0);add(tick(.7),8.1)
+add(tick(.9),9.2);add(ping(note(84),.25),9.2);add(whoosh(.35,.3),9.4)
+add(whoosh(.3,.3),10.0);add(tick(.7),10.1)
+for tw in (10.8,11.5):add(whoosh(.35,.3),tw);add(tick(.7),tw+.3)
+add(whoosh(.3,.3),12.4);add(tick(.7),12.5)
+add(tick(.9),13.2);add(whoosh(.5,.25),13.2);add(tick(.9),13.7)
+add(tick(.9),14.1);add(ping(note(81),.25),14.1);add(tick(.9),14.6);add(ping(note(88),.3),14.6)
+# tema
+add(tick(.9),15.6);add(flash(.3),15.75);add(tick(.9),16.3);add(tick(.9),16.9);add(ping(note(84),.2),16.9)
+# sicurezza
+for i in range(3):add(ping(note(81+[0,4,7][i]),.35),17.7+i*.8);add(shutter(.3),17.7+i*.8)
+# cloud
+t=tt(1.2);add(np.sin(2*np.pi*np.cumsum(500+700*(t/1.2))/SR)*np.sin(np.pi*t/1.2)*.15,20.3)
+add(pad([note(m+12) for m in chords[0]],2.0,.12),20.2)
+# chiusura comune con offset E
+add(tick(.6),17.9+E);add(tick(.5),18.1+E);add(riser(.8,.2),17.5+E)
+add(flash(.4),17.95+E);add(clapboard(.9),18.3+E);add(shutter(.9),18.3+E);add(sub,18.3+E,.7)
+add(fft_f(noise(1.2),hi=3000)*np.exp(-tt(1.2)/.35),18.3+E,.3)
+add(shutter(.6),18.7+E);add(whoosh(.5,.35),18.6+E)
+add(pad([note(m) for m in chords[0]],3.6,.16),18.7+E)
+for k in range(7):add(pluck(note([69,72,76,72][k%4]),.5,.12),19.2+E+k*.5)
+add(bass(note(45),2.0,.3),18.7+E);add(bass(note(45),1.5,.25),20.7+E)
+add(tick(.3),20.4+E);add(tick(.3),21.1+E)
 fo=np.ones(N);i=int((DUR-1.3)*SR);fo[i:]=np.linspace(1,0,N-i);mix*=fo
 mix=np.tanh(mix*1.1);mix/=np.max(np.abs(mix))/.89
 st=np.stack([mix,mix],1);d=int(.012*SR);st[d:,1]=mix[:-d]*.98

@@ -5,3 +5,4 @@
 - Regola: niente file pesanti nel repository; i girati e i progetti di montaggio restano sul computer di Gianluca.
   - `reel-02-v3.mp4` — Reel 02, approvato il 2026-12-09 (29 s, 9:16, musica ed effetti sintetici, finale con transizione GDC Stuff → Ciak Stuff).
   - `reel-03-v2.mp4` — Reel 03, approvato il 2026-12-09 (23,5 s, 9:16, QR per tutta la sessione, "fino a 8 camere" da confermare, monogramma e logo Ciak Stuff).
+  - `reel-04-v3.mp4` — Reel 04, approvato il 2026-12-10 (24,8 s, 9:16, tipologie di ripresa; Slow Motion mostrato come funzione esistente).
