@@ -9,7 +9,7 @@ CSS=open(os.path.join(HERE,'../../01-home/sorgenti/css9.css')).read()
 _acc=open(os.path.join(HERE,'../../02-accesso/sorgenti/gen_accesso.py')).read()
 ACC_CSS=re.search(r"EXTRA=BACK_CSS\+'''(.*?)'''",_acc,re.S).group(1)
 EXTRA=BACK_CSS+ACC_CSS+'''
-.con{padding:18px var(--px) 230px;display:flex;flex-direction:column;gap:16px}
+.con{flex:1;min-height:0;overflow-y:auto;padding:18px var(--px) 230px;display:flex;flex-direction:column;gap:16px}
 .top2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sess{display:flex;flex-direction:column;gap:2px}.sess h1{font-size:var(--h1);font-weight:600;line-height:1.1}.sess .cdc{font:600 15px Jost,sans-serif;letter-spacing:.1em;color:var(--mu)}
 .vb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -32,7 +32,7 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 .nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nav .arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:none;color:var(--tx);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .nchips{display:flex;gap:8px;flex:1;justify-content:center}.nchips button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);background:none;color:var(--tx);font:700 16px Jost,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.nchips button.on{background:var(--ac);color:#fff;border-color:transparent}.nchips i{width:9px;height:9px;border-radius:50%;background:var(--ok)}.nchips i.r{background:var(--rec)}
 .adv2{display:flex;gap:10px;flex-wrap:wrap}.adv2 span{padding:8px 14px;border-radius:999px;font:600 15px Jost,sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}.adv2 em{font-style:normal;color:var(--mu);font-weight:500}
-.bar{position:sticky;bottom:14px;width:fit-content;max-width:calc(100% - 2*var(--bm));margin:0 auto;padding:10px 14px;border-radius:36px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:5;flex-wrap:wrap}.bgp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.bsep{width:1px;height:40px;background:var(--ln2)}.bsm.ic{display:inline-flex;align-items:center;gap:8px}@media (max-width:900px){.bsep{display:none}.bar{padding:12px}}
+.bar{position:absolute;left:0;right:0;bottom:14px;width:fit-content;max-width:calc(100% - 2*var(--bm));margin:0 auto;padding:10px 14px;border-radius:36px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:5;flex-wrap:wrap}.bgp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.bsep{width:1px;height:40px;background:var(--ln2)}.bsm.ic{display:inline-flex;align-items:center;gap:8px}@media (max-width:900px){.bsep{display:none}.bar{padding:12px}}
 .tc{font:700 28px Jost,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}.tcw{display:flex;flex-direction:column;line-height:1.1}.tcw small{font:600 13px Jost,sans-serif;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
 .bigb{min-height:56px;padding:0 30px;border-radius:999px;border:0;font:700 20px Jost,sans-serif;cursor:pointer;color:#fff;background:var(--rec);letter-spacing:.04em}.bigb.stp3{background:var(--tx);color:var(--bg)}
 .sgn{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 17px Jost,sans-serif;cursor:pointer}
@@ -74,7 +74,7 @@ def build(name,W,H,theme,px,hm,h1,gc,gg,ar,view,bm,full,ms=1):
 @CSS@
 <style>@EXTRA@</style>
 </helmet>
-<div class="r {{cls}} @CP@" style="width:@W@px;min-height:@H@px;--px:@PX@px;--hm:@HM@px;--h1:@H1@px;--gc:@GC@;--gg:@GG@px;--ar:@AR@;--bm:@BM@px">
+<div class="r {{cls}} @CP@" style="width:@W@px;height:@H@px;display:flex;flex-direction:column;--px:@PX@px;--hm:@HM@px;--h1:@H1@px;--gc:@GC@;--gg:@GG@px;--ar:@AR@;--bm:@BM@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
 <main class="con">
