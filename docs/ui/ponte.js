@@ -39,6 +39,12 @@ const CiakBridge = (() => {
     "scegli-regia": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
     "scegli-camera": () => { location.href = "camera.html"; },
     "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
+    // nuova sessione (05)
+    "crea-sessione": (p) => { if (typeof PubUI !== "undefined") PubUI.createFrom(p); },
+    "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
+    "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
+    "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
+    "indietro": () => { if (typeof PubUI !== "undefined") { PubUI.step = "home"; PubUI.sync(); } },
     "inizia-sessione": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
@@ -65,19 +71,31 @@ const CiakBridge = (() => {
   }
   const fmt = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
   const xferPct = (id) => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && j.camId === id && (j.state === "in corso" || j.state === "attesa")); if (!js.length) return null; const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.min(100, Math.round(g / sz * 100)) : 0; };
-  const BUILD = { regia: statoRegia, home: () => ({ bind: { account: "no" }, liste: {} }) };
+  function statoNuova() {
+    const cams = cameras, pend = T(() => Object.keys(Join.pending), []);
+    return {
+      bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", "nome-sessione": T(() => Session.cur.name || "", ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
+      liste: {
+        preset: T(() => GDC_PUB.PRESETS.map((x) => ({ id: x.id, nome: x.name, nota: x.note, camere: 3 })), []),
+        camere: cams.map((c, i) => ({ id: c.id, nome: T(() => camTitle(c), c.name || c.id), stato: "collegata" })).concat(pend.map((id) => ({ id, nome: T(() => Join.pending[id].m.name || id, id), stato: "in-attesa" }))),
+      },
+    };
+  }
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: () => ({ bind: { account: "no" }, liste: {} }) };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
+    const want = store.get("gdc.pvPronta", false) === true ? "nuova" : "regia";
     let box = document.getElementById("pvRegia");
+    if (box && on && box.dataset.s !== want) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== box.dataset.s)); box.remove(); box = null; }
     if (!on) { if (box) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
     if (box) return;
-    box = document.createElement("div"); box.id = "pvRegia"; box.style.cssText = "position:fixed;inset:0;z-index:35;background:#1C1713";
+    box = document.createElement("div"); box.id = "pvRegia"; box.dataset.s = want; box.style.cssText = "position:fixed;inset:0;z-index:35;background:#1C1713";
     const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:36;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px";
     x.onclick = () => { const h = document.getElementById("modeHost"); if (h) { box.style.display = box.style.display === "none" ? "" : "none"; h.scrollIntoView(); } };
     document.body.appendChild(box);
-    const m = mount(box, "regia", "ui/06-regia.html", { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
-    dbg("info", "ui", "Preview: regia dalla schermata 06 di Grafica");
+    const m = mount(box, want, want === "nuova" ? "ui/05-nuova-sessione.html" : "ui/06-regia.html", { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
+    dbg("info", "ui", `Preview: ${want === "nuova" ? "nuova sessione (05)" : "regia (06)"} dalla schermata di Grafica`);
   }
   setInterval(syncRegia, 700); addEventListener("hashchange", syncRegia);
 
@@ -89,7 +107,12 @@ const CiakBridge = (() => {
     const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
   }
   function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s }, "*"); }
-  function slots(m) { // mette i <video> dell'app nei segnaposto della schermata
+  function qr(m) {
+    const d = T(() => m.frame.contentDocument, null); if (!d) return;
+    d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => { const k = T(() => Join.link(), ""); if (!k || sl.dataset.ciakQr === k) return; try { const q = qrcode(0, "L"); q.addData(k); q.make(); sl.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const sv = sl.querySelector("svg"); if (sv) { sv.style.width = "100%"; sv.style.height = "100%"; } sl.dataset.ciakQr = k; } catch { /* ok */ } });
+  }
+  function slots(m) {
+    qr(m); // mette i <video> dell'app nei segnaposto della schermata
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
     d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => { const id = sl.dataset.id; if (sl.dataset.ciakFilled === id) return; const v = document.querySelector(`#homeGrid [data-cam="${id}"] video`); if (v) { sl.appendChild(v); sl.dataset.ciakFilled = id; } });
   }

@@ -25,46 +25,24 @@ const PubUI = {
     const host = document.getElementById("modeHost"), v = document.getElementById("view"); if (!host || !v || !v.parentNode) return;
     if (show) { if (host.previousElementSibling !== v) v.parentNode.insertBefore(host, v.nextSibling); } else if (host.nextElementSibling !== v) v.parentNode.insertBefore(host, v);
   },
+  /* schermata di Grafica (docs/ui) a tutto schermo dentro #pubHome, collegata dal ponte */
+  ui(el, key, file) {
+    if (el.dataset.ui === key) return;
+    el.dataset.ui = key; el.innerHTML = ""; el.style.padding = "0";
+    CiakBridge.mounted.splice(0, CiakBridge.mounted.length, ...CiakBridge.mounted.filter((m) => m.nome !== key));
+    const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0"; el.appendChild(h);
+    const th = store.get("gdc.pvTheme", "auto"); CiakBridge.mount(h, key, file, { tema: th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto" });
+    const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:41;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px"; x.onclick = () => GDC_DEV.setMode("base"); el.appendChild(x);
+  },
   render(el) {
-    const e = GDC_PUB.esc, s = this.sel, P = GDC_PUB;
-    if (this.step === "home" && typeof CiakBridge !== "undefined") {
-      // Home di Grafica (docs/ui/01-home.html), collegata dal ponte
-      el.classList.remove("nv"); if (el.dataset.ui === "home") return;
-      el.dataset.ui = "home"; el.innerHTML = ""; el.style.padding = "0";
-      CiakBridge.mounted.splice(0, CiakBridge.mounted.length, ...CiakBridge.mounted.filter((m) => m.nome !== "home"));
-      const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0"; el.appendChild(h);
-      const th = store.get("gdc.pvTheme", "auto"); CiakBridge.mount(h, "home", "ui/01-home.html", { tema: th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto" });
-      const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:41;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px"; x.onclick = () => GDC_DEV.setMode("base"); el.appendChild(x);
-      return;
-    }
-    delete el.dataset.ui; el.style.padding = "";
-    if (this.step === "tipo") {
-      const nm = s.venue || "Il tuo locale", hex = (P.COLORS.find((c) => c.id === s.color) || {}).hex;
-      el.innerHTML = `${this.top("Regia", "Indietro")}<div class="pb-main"><div class="pb-cols"><div><span class="pb-step">PASSO 1 DI 2 · FACOLTATIVO</span><h2>Che cosa riprendi?</h2><p class="sub">Scegli un tipo di attività: imposta da solo diciture e impostazioni di partenza. Puoi cambiare tutto dopo.</p>
-        <div class="pb-types">${P.PRESETS.map((p) => `<button class="pb-type" data-pre="${p.id}" aria-pressed="${s.preset === p.id}"><b>${e(p.name)}</b><span>${e(p.note)}</span></button>`).join("")}</div>
-        <div class="pb-row"><div style="flex:1;min-width:220px"><label class="f" for="pubVenue">Nome del locale o del progetto (facoltativo)</label><input type="text" id="pubVenue" maxlength="60" value="${e(s.venue)}" placeholder="Es. Padel Club Lido"></div><div><span class="f" style="display:block;font-size:13px;color:#A9B0BB;margin-bottom:8px">Colore</span><div class="pb-cols-c">${P.COLORS.map((c) => `<button class="col" data-col="${c.id}" aria-label="${e(c.name)}" aria-pressed="${s.color === c.id}" style="background:${c.hex}"></button>`).join("")}</div></div></div></div>
-        <div><div class="pb-prev"><span class="lb">ANTEPRIMA</span><div style="display:flex;align-items:center;gap:10px"><span id="pubPrevDot" style="width:12px;height:12px;border-radius:50%;background:${hex}"></span><b class="pb-h" id="pubPrevName" style="font-size:17px">${e(nm)}</b></div><div class="pb-fake"><i></i></div><div class="pb-btnrow"><div id="pubPrevRec" style="background:${hex};color:#0E1013;border-color:${hex}">● REC</div><div>Dettagli</div></div></div>
-        <p class="pb-note" style="margin:12px 0 0">Nome e colore arrivano anche ai telefoni delle camere. Il logo verrà dopo.</p>
-        <div class="pb-pro" style="margin-top:14px">Con il piano Pro i tuoi preset e la tua personalizzazione restano salvati: non li rifai ogni volta.</div></div></div>
-        <div style="max-width:560px;margin-top:8px"><button class="pb-cta" id="pubNext">Continua</button><button class="pb-ghost" id="pubSkip">Salta: parti subito</button></div></div>`;
-      el.querySelector("#pubBack").onclick = () => { this.step = "home"; this.render(el); };
-      el.querySelectorAll("[data-pre]").forEach((b) => (b.onclick = () => { s.preset = b.dataset.pre; el.querySelectorAll("[data-pre]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
-      el.querySelector("#pubVenue").oninput = (ev) => { s.venue = ev.target.value; el.querySelector("#pubPrevName").textContent = s.venue || "Il tuo locale"; };
-      el.querySelectorAll("[data-col]").forEach((b) => (b.onclick = () => { s.color = b.dataset.col; const h = (P.COLORS.find((c) => c.id === s.color) || {}).hex; el.querySelectorAll("[data-col]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); el.querySelector("#pubPrevDot").style.background = h; const r = el.querySelector("#pubPrevRec"); r.style.background = h; r.style.borderColor = h; P.applyTheme(s.color); }));
-      el.querySelector("#pubNext").onclick = () => { this.step = "nuova"; this.render(el); el.scrollTop = 0; };
-      el.querySelector("#pubSkip").onclick = () => { this.create(); };
-    } else {
-      el.innerHTML = `${this.top("Regia", "Indietro")}<div class="pb-main"><div style="padding-top:24px;max-width:560px"><span class="pb-step">PASSO 2 DI 2</span><h2>Nuova sessione</h2><p class="sub">Ogni telefono che entra diventa una camera che puoi comandare da qui.</p></div>
-        <div class="pb-form"><div><label class="f" for="pubName">Nome della sessione</label><input type="text" id="pubName" maxlength="60" value="${e(s.name)}" placeholder="Es. Set di domenica"></div>
-        <div><span class="f" style="display:block;font-size:13px;color:#A9B0BB;margin-bottom:8px">Per quanto resta valida</span><div class="pb-seg">${P.HOURS.map((h) => `<button data-h="${h}" aria-pressed="${s.hours === h}">${h} ore</button>`).join("")}</div></div>
-        <button class="pb-sw" id="pubAppr" aria-pressed="${s.approve}"><span><b>Approvo ogni camera che entra</b><span class="d">Chi ha il QR non entra finché non tocchi Accetta.</span></span><span class="k"></span></button>
-        <div><button class="pb-cta" id="pubGo" style="margin-top:0">Crea la sessione e mostra il QR</button></div></div></div>`;
-      el.querySelector("#pubBack").onclick = () => { this.step = "tipo"; this.render(el); };
-      el.querySelector("#pubName").oninput = (ev) => { s.name = ev.target.value; };
-      el.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => { s.hours = Number(b.dataset.h); el.querySelectorAll("[data-h]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
-      el.querySelector("#pubAppr").onclick = (ev) => { s.approve = !s.approve; ev.currentTarget.setAttribute("aria-pressed", String(s.approve)); };
-      el.querySelector("#pubGo").onclick = () => this.create();
-    }
+    if (typeof CiakBridge === "undefined") { el.textContent = "Schermate non caricate"; return; }
+    if (this.step === "home") this.ui(el, "home", "ui/01-home.html"); else this.ui(el, "nuova", "ui/05-nuova-sessione.html");
+  },
+  /* dal modulo "Nuova sessione" di Grafica: p = { nome, preset, camere, comandi, conferma } */
+  createFrom(p) {
+    const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "generico";
+    store.set("gdc.camsExpected", Math.max(1, Math.min(64, Number(p.camere) || 3))); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
+    this.create();
   },
   create() {
     const s = this.sel, clean = (v) => String(v || "").replace(/[<>&"]/g, "").trim().slice(0, 60), d = new Date(), now = Date.now();
