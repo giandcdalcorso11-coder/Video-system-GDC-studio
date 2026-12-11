@@ -80,7 +80,7 @@ def build(name,W,H,theme,px,hm,h1,cols,sidew):
 <div class="swr"><span>Elimina dal telefono dopo il controllo<small>Il telefono tiene solo ciò che non è ancora arrivato.</small></span><button class="sw {{sDel}}" role="switch" aria-checked="{{aDel}}" aria-label="Elimina dal telefono dopo il controllo" onClick="{{tDel}}"></button></div>
 <div class="swr"><span>Anteprima durante i trasferimenti<small>Può rallentare i file.</small></span><button class="sw {{sPrev}}" role="switch" aria-checked="{{aPrev}}" aria-label="Anteprima durante i trasferimenti" onClick="{{tPrev}}"></button></div>
 </section>
-<section class="card gl" aria-label="Segnali per il montaggio"><h2>Segnali per il montaggio</h2><p class="sb2" style="font-size:16px">3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p><div class="acts"><button class="bsm" onClick="{{noop}}">Esporta CSV</button><button class="bsm" onClick="{{noop}}">Marcatori per DaVinci Resolve</button></div></section>
+<section class="card gl" aria-label="Segnali per il montaggio"><h2>Segnali per il montaggio</h2><p class="sb2" style="font-size:16px">3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p><div class="acts"><button class="bsm" onClick="{{noop}}">Esporta CSV</button></div></section>
 </div>
 </main>
 </div>

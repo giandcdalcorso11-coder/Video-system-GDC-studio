@@ -50,19 +50,20 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <div class="stt"><div><b>1 h 05</b><span>Durata</span></div><div><b>4</b><span>Camere</span></div><div><b>5</b><span>Clip registrate</span></div><div><b>3</b><span>Punti segnati</span></div></div>
 <sc-if value="{{isAsk}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{recNow}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert"><strong>Una camera sta ancora registrando.</strong> Terminando, tutte le camere si fermano e la clip in corso viene chiusa e salvata.</p><button class="btn p w" onClick="{{endNow}}">Ferma tutto e termina</button></sc-if>
-<sc-if value="{{pendNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status"><strong>2 clip sono ancora sui telefoni</strong> (1,1 GB). Se aspetti, arrivano e vengono controllate prima di chiudere.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti, poi termina</button><button class="btn s w" onClick="{{endNow}}">Termina adesso: i file restano sui telefoni</button></sc-if>
+<sc-if value="{{pendNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status"><strong>2 clip sono ancora sui telefoni</strong> (1,1 GB). Se aspetti, arrivano e vengono controllate prima di chiudere.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti, poi termina</button><button class="btn s w" style="color:var(--rec)" onClick="{{askSure}}">Termina comunque (non consigliato)</button></sc-if>
 <sc-if value="{{cleanNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status">Tutte le clip sono già arrivate e controllate sul PC.</p><button class="btn p w" onClick="{{endNow}}">Termina la sessione</button></sc-if>
 <div class="row2" style="justify-content:center"><button class="lk" onClick="{{noop}}">Torna alla regia</button></div>
 <p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cycleCase}}">Esempio: {{caseText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{toggleAcc}}">{{accText}}</button></p>
 </sc-if>
+<sc-if value="{{isSure}}" hint-placeholder-val="{{ false }}"><div class="wait"><p class="warn" role="alert"><strong>Non è una buona idea.</strong> Se termini adesso, 2 clip (1,1 GB) restano solo sui telefoni. Se un telefono si spegne, si blocca o libera la memoria, quelle clip si possono perdere. Dopo la fine il codice non è più valido: per scaricarle dovrai farlo dalla pagina File e trasferimenti, con i telefoni accesi e vicini.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti</button><button class="btn s w" style="color:var(--rec)" onClick="{{endLeft}}">Sì, termina comunque</button></div></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="bar3" role="progressbar" aria-label="Trasferimenti in corso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%%"></i></div><p class="big">Trasferimento {{pct}}%</p><p class="mut" style="font-size:18px">Tieni aperta la pagina. Quando tutto è arrivato e controllato, la sessione si chiude da sola.</p><button class="lk" onClick="{{endNow}}">Termina adesso senza aspettare</button></div></sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div>
 <span class="pth">Documenti › Ciak › 9 dicembre</span>
-<sc-if value="{{leftover}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status">2 clip (1,1 GB) restano sui telefoni. Scaricale quando vuoi dalla pagina File e trasferimenti, anche dopo la fine.</p></sc-if>
+<sc-if value="{{leftover}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert"><strong>Attenzione:</strong> 2 clip (1,1 GB) sono solo sui telefoni. Tieni i telefoni accesi e scaricale appena puoi dalla pagina File e trasferimenti.</p></sc-if>
 <sc-if value="{{hasAcc}}" hint-placeholder-val="{{ true }}"><p class="mut" style="font-size:18px;margin:0">Salvata nel tuo storico.</p><button class="btn s w" onClick="{{noop}}">Salva queste impostazioni come preset</button></sc-if>
 <sc-if value="{{noAcc}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Senza account resta solo la cartella sul PC. <a href="#" style="color:var(--acl)">Crea un account gratuito</a> per tenere lo storico delle sessioni.</p></sc-if>
 <button class="btn s w" onClick="{{noop}}">Apri la cartella</button>
-<p class="mk2"><button class="lk" onClick="{{noop}}">Esporta i segnali (CSV)</button><button class="lk" onClick="{{noop}}">Marcatori per DaVinci Resolve</button></p>
+<p class="mk2"><button class="lk" onClick="{{noop}}">Esporta i segnali (CSV)</button></p>
 <button class="btn p w" onClick="{{again}}">Nuova sessione</button>
 </div></sc-if>
 </section>
@@ -78,16 +79,16 @@ componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
 componentDidMount() { this.timer = setInterval(() => { const s = this.state; if (s.step !== 'wait') return; const n = Math.min(100, s.pct + 6); this.setState(n >= 100 ? { pct: 100, step: 'done', left: false } : { pct: n }); }, 600); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CAS = ['ci sono ancora trasferimenti', 'sta ancora registrando', 'tutto già trasferito'];
-const T = { ask: ['Fine sessione', 'Terminare la sessione?', 'Sessione del 9 dicembre. Il codice 7F3K-92QD smetterà di funzionare.'], wait: ['Quasi fatto', 'Aspetto i file', 'La sessione si chiude appena tutto è arrivato.'], done: ['Fatto', 'Sessione conclusa', 'Il codice non è più valido.'] }[s.step];
+const T = { ask: ['Fine sessione', 'Terminare la sessione?', 'Sessione del 9 dicembre. Il codice 7F3K-92QD smetterà di funzionare.'], wait: ['Quasi fatto', 'Aspetto i file', 'La sessione si chiude appena tutto è arrivato.'], sure: ['Attenzione', 'Terminare adesso?', 'I trasferimenti non sono finiti.'], done: ['Fatto', 'Sessione conclusa', 'Il codice non è più valido.'] }[s.step];
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.stepText = T[0]; o.title = T[1]; o.sub = T[2];
-o.isAsk = s.step === 'ask'; o.isWait = s.step === 'wait'; o.isDone = s.step === 'done';
+o.isAsk = s.step === 'ask'; o.isSure = s.step === 'sure'; o.askSure = () => st({ step: 'sure' }); o.endLeft = () => st({ step: 'done', left: true }); o.isWait = s.step === 'wait'; o.isDone = s.step === 'done';
 o.pendNow = s.cas === 0; o.recNow = s.cas === 1; o.cleanNow = s.cas === 2;
 o.caseText = CAS[(s.cas + 1) % 3]; o.cycleCase = () => st({ cas: (s.cas + 1) % 3 });
 o.hasAcc = s.acc; o.noAcc = !s.acc; o.accText = s.acc ? 'senza account' : 'con account'; o.toggleAcc = () => st({ acc: !s.acc });
 o.pct = s.pct; o.leftover = s.left;
 o.waitEnd = () => st({ step: 'wait', pct: 62 });
-o.endNow = () => st({ step: 'done', left: s.cas === 0 || s.step === 'wait' });
+o.endNow = () => st({ step: 'done', left: s.step === 'wait' });
 o.again = () => st({ step: 'ask', cas: 0, pct: 62, left: false });
 return o;
 }

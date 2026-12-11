@@ -75,6 +75,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <sc-if value="{{noAcc}}" hint-placeholder-val="{{ false }}"><p class="sm2">I preset salvati ti aspettano con un account gratuito. <a href="#" style="color:var(--acl)">Accedi o crea un account</a></p></sc-if></div>
 <div class="swr"><span>Camere previste@COIN@</span><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <sc-if value="{{camPro}}" hint-placeholder-val="{{ false }}"><p class="sm2" role="status">Più di 4 camere è una funzione Pro: puoi sceglierle, ma restano bloccate finché non hai un pass a ore o il Pro mensile.</p></sc-if>
+<div class="swr"><span>Comandi sui telefoni (REC, STOP e foto)</span><button class="sw {{sCmd}}" role="switch" aria-checked="{{aCmd}}" aria-label="Comandi sui telefoni: REC, STOP e foto" onClick="{{tCmd}}"></button></div>
 <div class="swr"><span>Chiedi conferma ai nuovi telefoni</span><button class="sw {{sConf}}" role="switch" aria-checked="{{aConf}}" aria-label="Chiedi conferma ai nuovi telefoni" onClick="{{tConf}}"></button></div>
 </div></div></div></div>
 <p class="mock">Mockup: “Esempio” cambia lo stato dell’account.</p>
@@ -102,7 +103,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { live: false, pers: false, acc: true, preset: 0, cams: 3, conf: true, cp: false, c1: 0, c2: 0, theme: '@THEME@', sys: 'dark' };
+state = { live: false, pers: false, acc: true, preset: 0, cams: 3, conf: true, cmd: false, cp: false, c1: 0, c2: 0, theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const NT = ['', 'Intervista: 3 camere, file sui telefoni, REC solo dalla regia.', 'Concerto: 4 camere, file al PC in automatico, vista a scorrimento.', 'Escape room: 4 camere, file sui telefoni, REC anche dal telefono.'];
@@ -115,7 +116,7 @@ o.hasAcc = s.acc; o.noAcc = !s.acc; o.toggleAcc = () => st({ acc: !s.acc }); o.a
 [0, 1, 2, 3].forEach((i) => { o['p' + i] = s.preset === i ? 'on' : ''; o['a' + i] = String(s.preset === i); o['pick' + i] = () => st({ preset: i, cams: i === 0 ? s.cams : [3, 3, 4, 4][i] }); });
 o.presetNote = NT[s.preset];
 o.cams = s.cams; o.camUp = () => st({ cams: Math.min(8, s.cams + 1) }); o.camDown = () => st({ cams: Math.max(1, s.cams - 1) }); o.camPro = s.cams > 4;
-o.sConf = s.conf ? 'on' : ''; o.aConf = String(s.conf); o.tConf = () => st({ conf: !s.conf });
+o.sCmd = s.cmd ? 'on' : ''; o.aCmd = String(s.cmd); o.tCmd = () => st({ cmd: !s.cmd }); o.sConf = s.conf ? 'on' : ''; o.aConf = String(s.conf); o.tConf = () => st({ conf: !s.conf });
 const k = (c) => c !== 0;
 o.c1 = k(s.c1); o.c2 = k(s.c2); o.c1ok = s.c1 === 2; o.c1wait = s.c1 === 1; o.c2ok = s.c2 === 2; o.c2wait = s.c2 === 1; o.noCam = s.c1 === 0 && s.c2 === 0;
 const n = (s.c1 === 2 ? 1 : 0) + (s.c2 === 2 ? 1 : 0);

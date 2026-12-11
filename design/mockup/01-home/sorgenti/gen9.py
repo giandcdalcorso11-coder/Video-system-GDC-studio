@@ -138,12 +138,12 @@ def scenes():
     s1=f'''<div class="scene gl"><span class="lid" style="left:50%;margin-left:-85px;top:26px;width:170px;height:112px;border-radius:10px"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0">{qr(60)}</span></span><span class="base" style="left:50%;margin-left:-100px;top:138px;width:200px;height:8px"></span><span class="j" style="left:0;right:0;top:162px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">Sulla regia compare il QR</span></div>'''
     s2=f'''<div class="scene gl"><span class="body" style="left:50%;margin-left:-48px;top:14px;width:96px;height:182px;border-radius:20px"><span class="vf" style="position:absolute;inset:8px;width:auto;height:auto"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0">{qr(44)}</span><span class="scan" style="position:absolute"></span></span></span></div>'''
     mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{scene(KIND[k],'on','--b:%s;--q:%s;--a:%s'%cam_pal(k),k)}</span></span>' for k in range(3))
-    s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per DaVinci Resolve</span></div>'''
+    s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
     return [s1,s2,s3]
 STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
 ('Inquadra con i telefoni','Ogni telefono inquadra il QR e diventa una camera. Non c’è nulla da installare.'),
-('Gira e scarica','Avvii e fermi da un solo punto. I file si portano in DaVinci Resolve.')]
-FEATS=[('Verticale 9:16','Ogni camera registra in verticale, pronto per i social.'),('Video, Foto e Time-lapse','Scegli la modalità dal selettore su ogni camera.'),('File ordinati','Nomi chiari per camera, pronti per l’importazione in DaVinci Resolve.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
+('Gira e scarica','Avvii e fermi da un solo punto. I file si portano sul PC, pronti per il montaggio.')]
+FEATS=[('Verticale 9:16','Ogni camera registra in verticale, pronto per i social.'),('Video, Foto e Time-lapse','Scegli la modalità dal selettore su ogni camera.'),('File ordinati','Nomi chiari per camera, pronti per il montaggio.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
 def steps(mode):
     sc_=scenes()
     items=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
@@ -181,7 +181,7 @@ def editor():
     '<h3 class="j">Ripresa</h3><div class="fld"><span class="lb">Modo di partenza</span>'+pills('mode',['Video','Time-lapse'],'Modo di partenza',pro=(1,))+'</div>'
     '<div class="fld"><span class="lb">Qualità</span>'+pills('q',['Standard','Alta'],'Qualità',pro=(1,))+'</div>'
     '<div class="swr"><span>Camere previste</span><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{dCams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>'
-    '<h3 class="j">File e permessi</h3><div class="fld"><span class="lb">Dove restano i file</span>'+pills('files',['Sui telefoni','Al PC, in automatico'],'Dove restano i file')+'</div>'+sw('rec','Il telefono può avviare e fermare il REC')+
+    '<h3 class="j">File e permessi</h3><div class="fld"><span class="lb">Dove restano i file</span>'+pills('files',['Sui telefoni','Al PC, in automatico'],'Dove restano i file')+'</div>'+sw('rec','Il telefono può usare REC, STOP e foto')+
     '<h3 class="j">Regia</h3><div class="fld"><span class="lb">Vista di partenza</span>'+pills('view',['Automatico','Scorrimento'],'Vista di partenza')+'</div>'
     '<sc-if value="{{hasPro}}" hint-placeholder-val="{{ false }}"><p class="pnote" role="status">{{proWhy}} Il preset si salva lo stesso: quelle voci restano bloccate finché non hai un pass a ore o il Pro mensile.</p></sc-if>'
     '<div class="pfoot"><button class="btn p" onClick="{{savePreset}}">Salva preset</button><button class="btn s" onClick="{{backList}}">Annulla</button></div>'
@@ -205,7 +205,7 @@ def footer(px,col):
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
 CLOUD='<p data-soon="cloud" class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
-SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta tutto in DaVinci Resolve.'
+SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6):
     return f'''<!doctype html>
 <html lang="it">
@@ -289,7 +289,7 @@ stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
-cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -337,5 +337,17 @@ if os.path.exists(_bj9):
 _bj10=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../11-fine-sessione/sorgenti/boards.json')
 if os.path.exists(_bj10):
     for _n,_b in json.load(open(_bj10)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
+_bj11=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../12-collegamento-permessi/sorgenti/boards.json')
+if os.path.exists(_bj11):
+    for _n,_b in json.load(open(_bj11)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
+_bj12=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../13-camera-in-ripresa/sorgenti/boards.json')
+if os.path.exists(_bj12):
+    for _n,_b in json.load(open(_bj12)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
+_bj13=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../14-invio-file-camera/sorgenti/boards.json')
+if os.path.exists(_bj13):
+    for _n,_b in json.load(open(_bj13)).items():
         cj['boards'][_n]=_b; cj['order'].append(_n)
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)
