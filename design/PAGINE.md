@@ -24,7 +24,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 ## C · Camera
 | # | Pagina | Stato |
 |---|---|---|
-| 11 | Collegamento e permessi | ⬜ |
+| 11 | Collegamento e permessi | ✅ prima versione 2026-12-11 (6 schede interattive: permessi fotocamera e microfono, pronta a riprendere, permesso negato, solo microfono negato) |
 | 12 | Camera in ripresa | ⬜ |
 | 13 | Invio file e fine sessione | ⬜ |
 
