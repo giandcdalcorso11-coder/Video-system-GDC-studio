@@ -1,6 +1,8 @@
 # Esporta i mockup in pagine HTML autonome per la webapp: docs/anteprima/NN-nome.html + index.html + font/.
 # Uso: python3 esporta.py   (scrive in ../anteprima-prova; per la webapp: USCITA=<cartella> python3 esporta.py)
 import os,re,json,shutil,html
+if 'docs/anteprima' in os.environ.get('USCITA','').replace('\\','/'):
+    raise SystemExit("Esportazione verso docs/anteprima disattivata: le anteprime statiche sono state rimosse (decisione di Gianluca, 2026-12-11). Le schermate nuove vanno nel formato del contratto (design/mockup/ui-sorgenti).")
 HERE=os.path.dirname(os.path.abspath(__file__))
 SRC=os.path.join(HERE,'../01-home/sorgenti/project')
 OUT=os.path.normpath(os.path.join(HERE,os.environ.get('USCITA','../anteprima-prova')))

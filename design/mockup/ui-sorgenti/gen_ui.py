@@ -46,6 +46,8 @@ def build_all():
     import gen_regia_ui
     import gen_home_ui
     open(os.path.join(OUT,'01-home.html'),'w',encoding='utf-8').write(gen_home_ui.build(page))
+    import gen_nuova_ui
+    open(os.path.join(OUT,'05-nuova-sessione.html'),'w',encoding='utf-8').write(gen_nuova_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
     print('ok ->',OUT)
 if __name__=='__main__': build_all()
