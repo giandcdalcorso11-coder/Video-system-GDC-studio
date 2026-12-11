@@ -1,0 +1,70 @@
+/* Motore minimo per le pagine delle anteprime (formato "DC" dei mockup): {{valori}}, <sc-if>, <sc-for>, onClick/onInput, setState. Nessuna dipendenza. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  class DCLogic {
+    constructor() { this.state = this.state || {}; this.props = {}; }
+    setState(u) { var n = typeof u === 'function' ? u(this.state) : u; this.state = Object.assign({}, this.state, n); this.__r && this.__r(); }
+  }
+  window.DCLogic = DCLogic;
+  var RE = /\{\{\s*([\w$.]+)\s*\}\}/g;
+  function get(path, sc) { if (path === 'true') return true; if (path === 'false') return false; var p = path.split('.'), v = sc[p[0]]; for (var i = 1; i < p.length && v != null; i++) v = v[p[i]]; return v; }
+  function str(v) { return v == null ? '' : String(v); }
+  function interp(s, sc) { return s.replace(RE, function (_, p) { return str(get(p, sc)); }); }
+  function whole(s) { var m = /^\s*\{\{\s*([\w$.]+)\s*\}\}\s*$/.exec(s); return m ? m[1] : null; }
+  // Costruisce un DocumentFragment "vero" dal template e dai valori
+  function build(node, sc, out, hand) {
+    for (var c = node.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { out.appendChild(document.createTextNode(interp(c.nodeValue, sc))); continue; }
+      if (c.nodeType !== 1) continue;
+      var tag = c.localName;
+      if (tag === 'sc-if') { var w = whole(c.getAttribute('value') || ''); var ok = w ? get(w, sc) : false; if (ok) build(c, sc, out, hand); continue; }
+      if (tag === 'sc-for') {
+        var lw = whole(c.getAttribute('list') || ''), list = lw ? get(lw, sc) : [], as = c.getAttribute('as') || 'item';
+        (list || []).forEach(function (it, ix) { var s2 = Object.assign({}, sc); s2[as] = it; s2.index = ix; build(c, s2, out, hand); });
+        continue;
+      }
+      var el = c.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(c.namespaceURI, c.localName) : document.createElement(c.localName);
+      for (var i = 0; i < c.attributes.length; i++) {
+        var a = c.attributes[i], n = a.name;
+        if (/^on[a-z]+$/.test(n)) { var fp = whole(a.value); var f = fp ? get(fp, sc) : null; if (typeof f === 'function') (el.__h = el.__h || {})[n.slice(2)] = f; continue; }
+        if (n.indexOf('hint-') === 0) continue;
+        var val = interp(a.value, sc);
+        el.setAttribute(n, val);
+        if (n === 'value' && (c.localName === 'input' || c.localName === 'textarea')) el.value = val;
+      }
+      build(c, sc, el, hand);
+      out.appendChild(el);
+    }
+  }
+  // Aggiorna il DOM esistente confrontandolo con quello nuovo (così restano scorrimento, focus e animazioni)
+  function patch(oldP, newP) {
+    var o = oldP.firstChild, n = newP.firstChild;
+    while (n) {
+      var nn = n.nextSibling;
+      if (!o) { oldP.appendChild(n); n = nn; continue; }
+      else if (o.nodeType !== n.nodeType || (o.nodeType === 1 && (o.localName !== n.localName || o.namespaceURI !== n.namespaceURI))) { oldP.replaceChild(n, o); o = n.nextSibling; n = nn; continue; }
+      else if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
+      else {
+        var k; for (k = o.attributes.length - 1; k >= 0; k--) { var an = o.attributes[k].name; if (!n.hasAttribute(an)) o.removeAttribute(an); }
+        for (k = 0; k < n.attributes.length; k++) { var at = n.attributes[k]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+        if (o.localName === 'input' || o.localName === 'textarea') { if (o.value !== n.value && document.activeElement !== o) o.value = n.value; }
+        o.__h = n.__h; patch(o, n);
+      }
+      o = o.nextSibling; n = nn;
+    }
+    while (o) { var nx = o.nextSibling; oldP.removeChild(o); o = nx; }
+  }
+  function boot() {
+    var dc = $('template[data-x]'); if (!dc) return;
+    var tmpl = dc.content; var helm = tmpl.querySelector('helmet'); if (helm) { while (helm.firstChild) document.head.appendChild(helm.firstChild); helm.remove(); } dc.remove();
+    var sc = $('script[data-dc-script]'); var code = sc ? sc.textContent : '';
+    var Comp = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
+    var inst = new Comp(); var root = document.createElement('div'); root.id = 'dc-root'; document.body.appendChild(root);
+    var render = function () { var vals = inst.renderVals ? inst.renderVals() : {}; var frag = document.createElement('div'); build(tmpl, vals, frag); patch(root, frag); };
+    inst.__r = render; render();
+    ['click', 'input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { for (var t = e.target; t && t !== document; t = t.parentNode) { if (t.__h && t.__h[ev]) { t.__h[ev].call(inst, e); break; } } }, true); });
+    if (inst.componentDidMount) inst.componentDidMount();
+    addEventListener('pagehide', function () { if (inst.componentWillUnmount) inst.componentWillUnmount(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

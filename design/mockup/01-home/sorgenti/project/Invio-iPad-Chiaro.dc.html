@@ -232,7 +232,7 @@ tick() { const s = this.state; if (s.step !== 'send' || s.paused || s.keep) retu
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CL = this.CL, f = (x) => x.toFixed(1).replace('.', ',');
 const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100);
-const T = { send: ['Invio dei file', 'Sto mandando i file alla regia', 'Tieni aperta questa pagina e il telefono acceso.'], done: ['Fatto', 'File consegnati', 'La regia ha ricevuto tutto.'], end: ['Sessione terminata', 'La regia ha terminato la sessione', 'Il codice non è più valido.'] }[s.step];
+const T = { send: ['Invio dei file', 'Sto mandando i file alla regia', 'Tieni aperta questa pagina e il telefono acceso. Percorso: diretto.'], done: ['Fatto', 'File consegnati', 'La regia ha ricevuto tutto.'], end: ['Sessione terminata', 'La regia ha terminato la sessione', 'Il codice non è più valido.'] }[s.step];
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.stepText = T[0]; o.title = T[1]; o.sub = T[2];
 o.isSend = s.step === 'send'; o.isDone = s.step === 'done'; o.isEnd = s.step === 'end';

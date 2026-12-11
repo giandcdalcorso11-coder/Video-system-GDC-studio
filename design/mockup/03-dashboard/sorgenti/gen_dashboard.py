@@ -98,7 +98,7 @@ def build(name,W,H,theme,lay):
 <div class="perm gl">
 <div class="pr"><div><b>Numero camere</b><span>Quante camere al massimo nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <div class="pr"><div><b>Qualità alta</b><span>Risoluzione e bitrate massimi.</span></div><button class="sw {{sQual}}" role="switch" aria-checked="{{aQual}}" aria-label="Qualità alta" onClick="{{tQual}}"></button></div>
-<div class="pr"><div><b>Slow-mo, time-lapse e scatto perpetuo</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
+<div class="pr"><div><b>Rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
 <div class="pr"><div><b>Trasferire i file</b><span>Portare i file nella cartella del PC.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
 <div class="pr" data-soon="cloud"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
 </div></div>
@@ -142,7 +142,7 @@ const preset = (o) => () => this.setState({ ...o, created: false });
 const is = (o) => Object.keys(o).every((k) => s[k] === o[k]);
 const PS = { regia: true, cam: true, cams: 4, qual: true, slow: false, file: true, cloud: false, prof: false }, PF = { regia: true, cam: true, cams: 8, qual: true, slow: true, file: true, cloud: true, prof: true };
 const p1 = is(P), p2 = is(PS), p3 = is(PF), p4 = !(p1 || p2 || p3);
-const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('slow-mo e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online');
+const parts = []; parts.push('fino a ' + s.cams + ' camere insieme'); if (s.qual) parts.push('qualità alta'); if (s.slow) parts.push('rallentatore 2× e time-lapse'); if (s.file) parts.push('trasferire i file'); if (s.cloud) parts.push('copia online');
 const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = () => { let r = ''; for (let i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; return r; };
 const titles = { pan: 'Panoramica', cod: 'Codici invito', ute: 'Utenti e sessioni' };
 return {

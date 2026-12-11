@@ -216,6 +216,10 @@ body{margin:0}
 <div class="swr"><span>Elimina dal telefono dopo il controllo<small>Il telefono tiene solo ciò che non è ancora arrivato.</small></span><button class="sw {{sDel}}" role="switch" aria-checked="{{aDel}}" aria-label="Elimina dal telefono dopo il controllo" onClick="{{tDel}}"></button></div>
 <div class="swr"><span>Anteprima durante i trasferimenti<small>Può rallentare i file.</small></span><button class="sw {{sPrev}}" role="switch" aria-checked="{{aPrev}}" aria-label="Anteprima durante i trasferimenti" onClick="{{tPrev}}"></button></div>
 </section>
+<section class="card gl" aria-label="Percorso dei file"><h2>Percorso dei file</h2>
+<div class="pl3" role="group" aria-label="Percorso dei file, per tutte le camere"><button class="{{rA}}" aria-pressed="{{arA}}" onClick="{{setRA}}">Automatico</button><button class="{{rD}}" aria-pressed="{{arD}}" onClick="{{setRD}}">Solo diretto</button><button class="{{rR}}" aria-pressed="{{arR}}" onClick="{{setRR}}">Sempre tramite relay</button></div>
+<p class="sb2" style="font-size:16px">{{routeNote}}</p><span class="chp"><i></i>{{routeNow}}</span>
+</section>
 <section class="card gl" aria-label="Segnali per il montaggio"><h2>Segnali per il montaggio</h2><p class="sb2" style="font-size:16px">3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p><div class="acts"><button class="bsm" onClick="{{noop}}">Esporta CSV</button></div></section>
 </div>
 </main>
@@ -224,7 +228,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
 class Component extends DCLogic {
 CL = [{ c: 1, n: 'Camera1_Intervista_2026-12-09_18-02-11.mp4', g: 1.4 }, { c: 1, n: 'Camera1_Intervista_2026-12-09_18-20-45.mp4', g: 0.9 }, { c: 2, n: 'Camera2_Intervista_2026-12-09_18-02-14.mp4', g: 1.1 }, { c: 3, n: 'Camera3_Intervista_2026-12-09_18-02-12.mp4', g: 0.6 }, { c: 4, n: 'Camera4_Intervista_2026-12-09_18-03-30.mp4', g: 0.5 }];
-state = { p: [100, 62, 18, 0, 100], dest: 'F', mode: 'A', run: true, disk: false, del: false, prev: true, theme: 'light', sys: 'dark' };
+state = { p: [100, 62, 18, 0, 100], dest: 'F', mode: 'A', route: 'A', run: true, disk: false, del: false, prev: true, theme: 'light', sys: 'dark' };
 timer = null;
 componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
 componentDidMount() { this.timer = setInterval(() => this.tick(), 800); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
@@ -245,6 +249,9 @@ o['ss' + i] = isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sul te
 o['sc' + i] = isDone ? 'ok' : ''; o['r' + i] = !isDone && v > 0; o['w' + i] = v; o['b' + i] = !isDone && !running;
 o['go' + i] = () => { const p = s.p.slice(); p[i] = Math.max(p[i], 4); st({ p, run: true, mode: s.mode === 'T' ? 'A' : s.mode }); };
 }
+o.rA = s.route === 'A' ? 'on' : ''; o.rD = s.route === 'D' ? 'on' : ''; o.rR = s.route === 'R' ? 'on' : ''; o.arA = String(s.route === 'A'); o.arD = String(s.route === 'D'); o.arR = String(s.route === 'R'); o.setRA = () => st({ route: 'A' }); o.setRD = () => st({ route: 'D' }); o.setRR = () => st({ route: 'R' });
+o.routeNote = { A: 'Prima il collegamento diretto. Il relay parte da solo solo se la rete lo blocca. È la scelta consigliata.', D: 'Mai il relay. Se la rete blocca il collegamento diretto, il trasferimento non parte e i file restano sul telefono.', R: 'Per le Wi-Fi che bloccano il collegamento diretto. È più lento e consuma traffico del servizio.' }[s.route];
+o.routeNow = { A: 'Ora: diretto su tutte le camere', D: 'Ora: diretto su tutte le camere', R: 'Ora: tramite relay su tutte le camere' }[s.route];
 o.isF = s.dest === 'F'; o.isM = s.dest === 'M'; o.dF = s.dest === 'F' ? 'on' : ''; o.dM = s.dest === 'M' ? 'on' : ''; o.adF = String(s.dest === 'F'); o.adM = String(s.dest === 'M'); o.setF = () => st({ dest: 'F' }); o.setM = () => st({ dest: 'M' });
 o.mA = s.mode === 'A' ? 'on' : ''; o.mM = s.mode === 'M' ? 'on' : ''; o.mT = s.mode === 'T' ? 'on' : ''; o.amA = String(s.mode === 'A'); o.amM = String(s.mode === 'M'); o.amT = String(s.mode === 'T');
 o.setA = () => st({ mode: 'A', run: true }); o.setMn = () => st({ mode: 'M' }); o.setT = () => st({ mode: 'T' });
