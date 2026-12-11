@@ -55,6 +55,13 @@ const BIND = {
   orient: (st, c, el) => { el.textContent = st.orient; },
   viewAr: (st, c, el) => { el.classList.toggle("land", !!st.land); },
   recBtn: (st, c, el) => { const m = Mode.of(c), single = m === "foto" && !Mode.ser.on; el.disabled = !st.online || (!single && (m === "video" ? !!(st.rec || st.tl) : Mode.busy(st))) || (m === "timelapse" && !!st.tl); const t = Mode.startLabel(c); if (el.textContent !== t) el.textContent = t; },
+  // parametri della camera in una riga piccola (solo in Avanzata): qualità, fps, dimensione reale, formato, zoom, modo
+  params: (st, c, el) => {
+    const on = Views.pro() && st.online; el.hidden = !on; if (!on) return;
+    const z = st.zoom && st.zoom.native && st.zoom.cur ? `zoom ${Number(st.zoom.cur).toFixed(1)}×` : "", codec = /hvc|hev/.test(st.mime) ? "HEVC" : /avc|mp4/.test(st.mime) ? "H.264" : /webm/.test(st.mime) ? "WebM" : "";
+    const t = [st.bps ? `${String(st.res).split(" · ")[0]} · ${Math.round(st.bps / 1e6)} Mbps` : "", st.fps ? `${st.fps} fps` : "", st.vw ? `${st.vw}×${st.vh}` : "", codec, z, st.cap && st.cap !== "video" ? st.cap : "", st.space && st.space.known ? `${st.space.minLeft} min liberi` : ""].filter(Boolean).join(" · ");
+    if (el.textContent !== t) el.textContent = t; el.style.cssText = "font-size:11px;color:var(--muted,#999);line-height:1.3";
+  },
   stopBtn: (st, c, el) => { el.disabled = !Mode.busy(st); },
   serBtn: (st, c, el) => { const on = !!(st.ser && st.ser.on); el.disabled = !st.online || !!st.tl; el.hidden = Mode.of(c) !== "video"; const t = on ? "■ Ferma scatti" : "⏱ Scatto perpetuo"; if (el.textContent !== t) el.textContent = t; el.classList.toggle("on", on); },
   modeUi: (st, c, el) => { if (document.activeElement !== el) el.value = Mode.of(c); el.disabled = !st.online || Mode.busy(st); },

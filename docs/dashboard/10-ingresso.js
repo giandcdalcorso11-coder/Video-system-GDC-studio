@@ -16,6 +16,7 @@ const Session = {
     }
   },
   async begin(name) {
+    if (window.GDC_CTRL && GDC_CTRL.blocks("sessione")) { alert("Non si possono creare nuove sessioni in questo momento. " + GDC_CTRL.why()); return; }
     const old = { nome: this.cur.name, camere: cameras.length };
     await this.notifyEnd();
     this.cur = { name: String(name || "").replace(/[<>&"]/g, "").trim().slice(0, 60), start: Date.now(), ...(this.cur.activity ? { activity: this.cur.activity, venue: this.cur.venue || "", color: this.cur.color || "", pub: !!this.cur.pub } : {}) }; this.save();
@@ -26,16 +27,19 @@ const Session = {
     location.reload();
   },
 };
+/* Numero massimo di camere della sessione: per ora un valore unico (8); con i piani sarà 4 gratis e 8 con Pro o pass. Per le prove: ?maxcams=N */
+const Plan = { max: (() => { const q = Number(new URLSearchParams(location.search).get("maxcams")); return q >= 1 && q <= 64 ? Math.round(q) : 8; })(), full: {}, isFull() { return cameras.length >= this.max || !!(window.GDC_CTRL && GDC_CTRL.blocks("camera")); },
+  refuse(m) { const now = Date.now(); if (!this.full[m.id]) { this.full[m.id] = now; dbg("warn", "camere", `ingresso rifiutato per limite camere (${cameras.length}/${this.max}): ${m.id}`, { device: m.device, name: m.name }); log("", `“${m.name || m.id}” non può entrare: la sessione ha già ${this.max} camere`); } Join.deny(m.id, "full"); } };
 const Join = {
   approve: store.get("gdc.approve", true), pending: {}, ok: new Set(), rejected: new Set(store.get("gdc.rejected", [])), greeted: {}, denied: {}, qrOpen: store.get("gdc.qrOpen", false),
   hold(m) {
     const now = Date.now(), p = this.pending[m.id]; this.pending[m.id] = { m, first: p ? p.first : now, seen: now };
     if (!p) { dbg("info", "camere", `richiesta di ingresso da ${m.id}`, { device: m.device, name: m.name, os: m.os, batteria: m.battery }); log("", `“${m.name || m.id}” (${m.device || "telefono"}) chiede di entrare`); this.render(); }
   },
-  accept(id) { const p = this.pending[id]; if (!p) return; delete this.pending[id]; this.ok.add(id); dbg("info", "camere", `accettata ${id}`); transport.onCamState(p.m); /* crea la camera (con il suo numero) e le comunica l'ingresso */ if (camById(id)) { this.greeted[id] = 0; this.greet(id); } this.render(); },
+  accept(id) { const p = this.pending[id]; if (!p) return; delete this.pending[id]; if (Plan.isFull()) { Plan.refuse(p.m); this.render(); return; } this.ok.add(id); dbg("info", "camere", `accettata ${id}`); transport.onCamState(p.m); /* crea la camera (con il suo numero) e le comunica l'ingresso */ if (camById(id)) { this.greeted[id] = 0; this.greet(id); } this.render(); },
   reject(id) { delete this.pending[id]; this.rejected.add(id); store.set("gdc.rejected", [...this.rejected]); this.denied[id] = Date.now(); transport.send(id, { cmd: "join_result", ok: false }); dbg("info", "camere", `rifiutata ${id}`); log("", "Telefono rifiutato"); this.render(); if (curDetail == null) route(); },
   greet(id) { const now = Date.now(); if (now - (this.greeted[id] || 0) > 60000) { this.greeted[id] = now; transport.send(id, { cmd: "join_result", ok: true, label: labelOf(id), session: Session.cur.name || "" }); } },
-  deny(id) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false }); } },
+  deny(id, why) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false, ...(why ? { why, max: Plan.max } : {}) }); } },
   sweep() { const now = Date.now(); let ch = false; for (const id in this.pending) if (now - this.pending[id].seen > 8000) { delete this.pending[id]; ch = true; } if (ch) this.render(); },
   render() {
     let el = $("#joinBar"); if (!el) { el = document.createElement("div"); el.id = "joinBar"; const v = $("#view"); v.parentNode.insertBefore(el, v); }
@@ -60,7 +64,7 @@ const Join = {
 document.addEventListener("click", async (e) => {
   const j = e.target.closest("[data-jn]"); if (j) { if (j.dataset.jn === "all") { Object.keys(Join.pending).forEach((id) => Join.accept(id)); return; } j.dataset.jn === "acc" ? Join.accept(j.dataset.id) : Join.reject(j.dataset.id); return; }
   if (e.target.closest("#qrBtn")) { Join.qrOpen = !Join.qrOpen; store.set("gdc.qrOpen", Join.qrOpen); const bx = $("#qrBox"); if (bx) bx.hidden = !Join.qrOpen; e.target.closest("#qrBtn").textContent = Join.qrOpen ? "Nascondi QR" : "Mostra QR"; Join.draw(); return; }
-  if (e.target.closest("#sessNewHome")) { const n = prompt("Nuova sessione. Il QR cambia: i telefoni collegati ora dovranno rientrare con il nuovo QR (le clip restano sui telefoni).\n\nScrivi il nome della nuova sessione, oppure lascia vuoto:", ""); if (n !== null) Session.begin(n); return; }
+  if (e.target.closest("#sessNewHome")) { store.set("gdc.nuovaReady", false); location.hash = "#/nuova"; return; }
   if (e.target.closest("#qrCopy")) { try { await navigator.clipboard.writeText(Join.link()); e.target.textContent = "Copiato ✓"; } catch { e.target.textContent = "Copia non riuscita"; } return; }
   if (e.target.closest("#rejClr")) { Join.rejected.clear(); store.set("gdc.rejected", []); dbg("info", "camere", "rifiuti dimenticati"); route(); }
 });

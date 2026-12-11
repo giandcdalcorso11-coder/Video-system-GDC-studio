@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 81
-**Ultimo aggiornamento:** 2026-12-10 10:00
+**Versione:** 85
+**Ultimo aggiornamento:** 2026-12-10 22:00
 
 ## Vision
 
@@ -213,6 +213,100 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-10 22:00] Repository pubblico: rischi, decisione sui costi e difese a costo zero (r65)
+
+**Riepilogo:** Verificato che il repository è pubblico (0 stelle, nessuna visita); i rischi concreti sono il costo del relay Cloudflare e lo spam sui log, non i segreti (nel codice c'è solo la chiave pubblica di Supabase). Gianluca esclude il repository privato per contenere i costi; preparate difese gratuite.
+
+**Cosa è stato fatto:**
+- Valutazione dei rischi: relay chiamabile da chiunque abbia la chiave pubblica (oltre 1.000 GB/mese costa circa 0,05 $/GB, carta inserita); tabella `gdc_dev_logs` aperta in scrittura nel Supabase condiviso (spazio pieno = problema anche per l'altra app); strategia, costi e documento sul marchio leggibili da tutti; nessuna licenza.
+- `supabase/functions/gdc-turn/index.ts` (NON ancora pubblicata): 12 richieste all'ora per canale (o per indirizzo), 3000 al giorno in totale, credenziali da 4 ore, interruttore del titolare. `supabase/migrations/0004_limiti.sql`: tabella `turn_calls`, limiti sul registro tecnico (riga massima 2000 caratteri, 5000 righe all'ora per sessione).
+- `docs/rt.js`: la richiesta invia il canale e rinnova le credenziali ogni 3 ore. Versione r65.
+- `LICENSE`: tutti i diritti riservati; i nomi non sono marchi registrati.
+
+**Decisioni prese:**
+- Contesto: rischio di un repository pubblico. Decisione di Gianluca: **non** rendere privato il repository, per tenere i costi al minimo. Precisato che un repository privato su GitHub è gratuito e che solo GitHub Pages da un repository privato è a pagamento; Cloudflare Pages da repository privato sarebbe gratuito. Alternativa gratuita proposta: spostare i documenti riservati (strategia, marchio, costi) in un secondo repository privato. Da rivedere se: l'app cresce o la strategia diventa sensibile.
+
+**Da fare:** ok di Gianluca per pubblicare la nuova `gdc-turn` nel progetto condiviso (richiede anche la tabella `turn_calls` lì, nome senza conflitti con l'altra app); avviso di spesa su Cloudflare (a cura di Gianluca); eventuale secondo repository privato per i documenti riservati.
+
+**File consegnati/modificati:** `supabase/functions/gdc-turn/index.ts`, `supabase/migrations/0004_limiti.sql`, `supabase/README.md`, `docs/rt.js`, `docs/camera.html`, `docs/dashboard.html`, `LICENSE`, documento di sessione.
+
+---
+
+### [2026-12-10 20:30] Marchio e dominio: ricerca su TMview, decisione di mantenere i nomi, documento per il consulto
+
+**Riepilogo:** Gianluca ha cercato su TMview "Ciak", "GDC", "Ciak stuff" e "GDC stuff": le frasi esatte non esistono, ma CIAK è già registrato in classi 9 e 41 (UE e Italia) e GDC in classi 9, 41 e 42 (UE); ha deciso di mantenere i nomi e di fare un consulto a Pescara.
+
+**Cosa è stato fatto:**
+- Lette le due ricerche PDF (Ciak 740 righe, GDC 695) e le schermate: "Ciak stuff" e "GDC stuff" (Contiene) senza risultati.
+- Marchi rilevanti: CIAK identico, UE, Visibilia Editore (classi 9, 16, 38, 41); Italia Mondadori (9, 16, 38), Personal ora Visibilia (9), Ciao Web e Cuccia (41, 42), Società Ciak e DEA (41); WIPO C.I.A.K. d.o.o. (4, 9, 40, 11); CIAKI The Space Cinema (9, 42). GDC identico: UE GDC Technology (Shenzhen) (9, 35, 37, 38, 41, 42, tecnologia per il cinema digitale), UBM e Politico (41, 42), Horiba (9, WIPO).
+- Dominio: spiegato come si sceglie e si compra (Cloudflare Registrar, `.com` come prima scelta; `.it` solo da registrar italiani); profilo social personale, sempre disponibile.
+- Cercati studi e costi a Pescara (Camera di Commercio Chieti Pescara PatLib gratuito; studi Carriero, Lunati & Mazzoni, Coviello) e importi indicativi (UIBM circa 101 € + 34 € per classe aggiuntiva; EUIPO circa 850 € + 50 € + 150 €; parcelle da verificare).
+- Scritto il documento `marchio/consulto-marchio-ciak-stuff-gdc-stuff.md` (anche .docx e .pdf) con progetto, ricerca, tabelle dei marchi, rischi, domande per il consulente, contatti, costi, passi.
+
+**Decisioni prese:**
+- Contesto: rischio di conflitto con marchi esistenti nelle classi 9/41/42. Decisione di Gianluca (2026-12-10): mantenere i nomi Ciak Stuff e GDC Stuff, rischio ritenuto basso perché brand piccoli, e fare un consulto. Alternative scartate: cambiare nome adesso. Da rivedere se: il consulente indica rischio alto, o se il prodotto cresce (pubblicità, incassi).
+- Il dominio si compra dopo il consulto (più prudente, non obbligatorio).
+
+**Aperti:** prenotare l'incontro gratuito alla Camera di Commercio; scegliere e comprare il dominio; il testo del reel 03 ("fino a 8 camere") e la pubblicazione dei reel restano dopo app finita; ricerche più approfondite (nomi simili, classi, logo) a cura del consulente.
+
+**File consegnati/modificati:** `marchio/consulto-marchio-ciak-stuff-gdc-stuff.md`, `.docx`, `.pdf`, documento di sessione.
+
+---
+
+### [2026-12-10 17:00] Dashboard del titolare e tasto di emergenza: verifica e parte preparabile (r64)
+
+**Riepilogo:** Verificato che la Dashboard del titolare (pagina 21) esiste solo come mockup e che nel codice non c'è alcun interruttore di emergenza; preparato tutto ciò che non richiede il Supabase dedicato (file SQL e funzioni non applicati, lettore degli interruttori nell'app).
+
+**Cosa è stato fatto:**
+- Verifica: nessun codice di Dashboard del titolare, codici invito o stop di emergenza in `docs/`; dati disponibili solo nel registro tecnico `gdc_dev_logs`; spese e guadagni non coperti dal mockup (mancano pagamenti e costi dei fornitori).
+- Preparato in `supabase/` (NON applicato; attende il progetto dedicato, mai sul progetto condiviso): `0001_controllo.sql` (tabella `app_control` con `stop_all`, `block_new_sessions`, `block_new_cameras`, `relay_off`, `cloud_off`, `notice`, `reload_after`; `owners`; `control_log` con ogni cambio tracciato; lettura pubblica, scrittura solo titolari), `0002_codici_pass.sql` (`access_codes` con codice in hash, `passes`, `redeem_code` con 5 tentativi sbagliati in 10 minuti), `0003_registro_tecnico.sql` (`session_logs` per codice sessione, sola scrittura per tutti, lettura titolari, pulizia dopo N giorni), funzioni `gdc-turn` (rispetta `relay_off`/`stop_all`) e `redeem-code`, `README.md` con ordine di applicazione.
+- App: `docs/control.js` legge `app_control` ogni 20 s con la chiave pubblica e fallisce aperto; mostra un avviso rosso, blocca le sessioni nuove e le camere nuove (regia) e spiega che le clip restano al sicuro; non ferma mai una registrazione. Prova automatica `34-interruttori-titolare`. Non eseguibile qui (manca il browser); controllata la sintassi.
+
+**Decisioni prese:** aspettare il Supabase dedicato prima di creare le tabelle (richiesta di Gianluca). Limite dichiarato: l'app gira nel browser di ognuno; chi è offline o ha una versione vecchia non vede gli interruttori.
+
+**Da fare:** Dashboard del titolare nel codice (interruttori, codici invito, ricerca per codice sessione, flussi di persone, spese e guadagni) quando ci saranno account, Supabase dedicato e pagamenti; decidere i giorni di conservazione del registro (proposta 30); funzione per creare i codici (solo titolari); decidere se lo stop deve anche chiudere le sessioni in corso.
+
+**File consegnati/modificati:** `supabase/` (nuova cartella), `docs/control.js`, `docs/dashboard/10-ingresso.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/34-interruttori-titolare.mjs`, documento di sessione.
+
+---
+
+### [2026-12-10 15:00] r64: pagina Nuova sessione (pagina 5) e riga dei parametri della camera in Avanzata
+
+**Riepilogo:** La pagina 5 dei mockup è nel codice (un tocco "Crea sessione", "Personalizza prima", "Sessione pronta" con QR e camere che arrivano, "Apri la regia"), e in Avanzata ogni camera mostra una riga piccola con i parametri.
+
+**Cosa è stato fatto:**
+- Unito il ramo Grafica (pagine 5-8 dei mockup, v80-81 della loro storia) nel ramo Sistema.
+- Nuovo modulo `dashboard/10a-nuova-sessione.js`: il pulsante "Nuova sessione" della Home non apre più la finestra con il testo da scrivere ma la pagina `#/nuova`. Form: "Crea sessione" (nome vuoto = sessione senza nome), "Personalizza prima" con nome, camere previste (1 fino al massimo del piano, ora 8) e "Chiedi conferma ai nuovi telefoni". Dopo la creazione (stesso meccanismo di prima: nuovo canale, nuove chiavi, elenco camere azzerato) la pagina mostra QR, "Copia il link", elenco camere con "n di N previste" e "Apri la regia". Le richieste di ingresso compaiono nella barra in alto con Accetta e Rifiuta.
+- Riga dei parametri per camera (solo in modalità Avanzata): qualità e Mbps, fps, dimensione reale, formato (H.264/HEVC/WebM), zoom, modo, minuti liberi. La camera ora invia anche `fps` e `mime`.
+- Prove: `15-sessione` aggiornata al nuovo flusso, nuova `33-nuova-sessione-parametri`. Versione r64; solo sintassi e prova 00 (96/96) eseguite.
+
+**Non ancora fatto (per mancanza di account e server):** codice a 8 caratteri (7F3K-92QD), preset salvati dell'account, "più di 4 camere è Pro" (ora c'è solo il tetto unico di 8), invio del nome della sessione ai telefoni.
+
+**Aperto:** nel mockup della regia in sessione (pagina 6) la sessione Grafica ha tolto Base/Avanzata; la riga dei parametri segue la modalità attuale e andrà rivista quando la regia sarà rifatta come pagina 6.
+
+**File consegnati/modificati:** `docs/dashboard/10a-nuova-sessione.js` (nuovo), `10-ingresso.js`, `15-router-rec.js`, `14-viste.js`, `08-binding-stato.js`, `05-trasporto.js`, `docs/camera/12-stato.js`, `docs/dashboard.html`, `docs/camera.html`, `tests/cases/15-sessione.mjs`, `tests/cases/33-nuova-sessione-parametri.mjs`, documento di sessione.
+
+---
+
+### [2026-12-10 12:00] r63: limite di camere per sessione e prove di carico; decisione sul "fino a 8 camere"
+
+**Riepilogo:** Il numero di camere non aveva alcun tetto nel codice (e la prova più grande era con 3); ora esiste un limite configurabile (8 per ora; 4 gratis e 8 Pro quando ci saranno i piani) e due prove automatiche nuove per misurare il comportamento con molte camere. I reel escono ad app finita: "fino a 8 camere" deve essere reso vero e provato prima.
+
+**Cosa è stato fatto:**
+- Risposta all'utente: limite reale mai misurato; provato al massimo con 3 camere (2026-11-26 e 2026-12-08); 4/8 erano scelte di prodotto dei mockup.
+- Dashboard: `Plan` (`dashboard/10-ingresso.js`): limite per sessione (8, o `?maxcams=N` per le prove); le camere nuove oltre il tetto sono rifiutate sia all'arrivo sia al clic su Accetta (`05-trasporto.js`, `Join.accept`); le camere già in elenco rientrano sempre; il rifiuto è nel registro. Camera: messaggio "NON accettata: la sessione ha già il numero massimo di camere (N)" (`03-identita.js`, `15-comandi.js`).
+- Prove nuove (non eseguibili qui, manca il browser): `tests/cases/30-limite-camere.mjs` e `31-carico-molte-camere.mjs` (N camere finte, anteprime, REC contemporaneo, memoria e errori; `GDC_N=12 node run.mjs '^31'`).
+- Versione r63; controllata la sintassi e la prova 00 (94/94).
+
+**Decisioni prese:**
+- Contesto: reel pubblicati solo ad app finita e funzionante (dichiarato dall'utente). Decisione: la sessione Sistema porta l'app al punto in cui "fino a 8 camere" è vero. Piano: (1) tetto per piano, (2) carico con camere finte, (3) anteprime adattive dopo la misura, (4) trasferimenti con molte camere (cloud, parallelo), (5) prova con 5–8 dispositivi veri prima del lancio. Da rivedere se: la misura mostra che 8 non regge su iPad o rete scarsa (si abbassa la promessa).
+
+**Da fare:** lanciare `31` su un PC con browser e leggere la riga [carico]; collegare il tetto ai piani (4 gratis / 8 Pro) quando esistono account e pass; mostrare "n / max camere" nella pagina Aggiungi camera (pagina 7); r62 e r61 ancora da provare sui dispositivi.
+
+**File consegnati/modificati:** `docs/dashboard/10-ingresso.js`, `docs/dashboard/05-trasporto.js`, `docs/camera/03-identita.js`, `docs/camera/15-comandi.js`, `docs/camera.html`, `docs/dashboard.html`, `tests/cases/30-limite-camere.mjs`, `tests/cases/31-carico-molte-camere.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 10:00] r62: scatto perpetuo utilizzabile durante il REC
 

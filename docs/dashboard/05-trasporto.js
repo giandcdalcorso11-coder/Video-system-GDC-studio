@@ -63,6 +63,7 @@ class RealtimeTransport {
   onCamState(m) {
     if (!m || !/^[A-Za-z0-9_-]{3,40}$/.test(String(m.id))) return; const now = Date.now(); this.seen[m.id] = now; let isNew = false;
     let cam = camById(m.id);
+    if (REAL && !cam && Plan.isFull()) { Plan.refuse(m); return; }
     if (REAL && !cam && !Join.ok.has(m.id)) { if (Join.rejected.has(m.id)) { Join.deny(m.id); return; } if (Join.approve) { Join.hold(m); return; } }
     if (REAL && cam) { Join.greet(m.id); Clock.maybe(m.id); Perm.sync(cam, { localRec: !!m.localRec }); if (now - (cam.seen || 0) > 60000) { cam.seen = now; saveCams(); } }
     if (!cam) {
@@ -77,7 +78,7 @@ class RealtimeTransport {
       if (cam.rep !== nm) { cam.rep = nm; ch2 = true; } if (ch2) { saveCams(); if (typeof refresh === "function") refresh(); } }
     const st = this.s[m.id] || this.blank(), before = { orientLost: st.orientLost, land: st.land, online: st.online, rec: st.rec, camReady: st.camReady, standby: st.standby, err: st.err, res: st.res, storage: st.storage, tlStage: st.tlStage, cap: st.cap };
     Object.assign(st, { cap: m.cap === "foto" || m.cap === "timelapse" ? m.cap : "video", capSer: !!m.capSer, ser: m.ser || null, photos: m.photos || 0, online: true, rec: !!m.rec, recSid: m.recSid || null, station: !!m.station, localRec: !!m.localRec, recStart: now - (m.recMs || 0), battery: m.battery ?? null, charging: m.charging ?? null, batAt: m.batAt || 0, zoom: m.zoom || null, pro: m.pro || null, space: m.space || null, bufMB: m.bufMB, maxBufMB: m.maxBufMB, bps: m.bps,
-      res: `${m.res} · ${Math.round(m.bps / 1e6)} Mbps`, orient: m.vh ? `${m.vh >= m.vw ? "Verticale" : "Orizzontale"} ${m.vw}×${m.vh}${m.orientLost ? " · ruotata durante REC" : ""}` : "—", land: !!(m.vw && m.vh && m.vw > m.vh), orientLost: !!m.orientLost, clips: m.clips || [], clipsTot: m.clipsTot || (m.clips || []).length, camReady: !!m.camReady, standby: !!m.standby, err: m.err || "", storage: m.storage || "", tl: m.tl || null, tlStage: m.tl ? m.tl.stage : "" });
+      res: `${m.res} · ${Math.round(m.bps / 1e6)} Mbps`, orient: m.vh ? `${m.vh >= m.vw ? "Verticale" : "Orizzontale"} ${m.vw}×${m.vh}${m.orientLost ? " · ruotata durante REC" : ""}` : "—", land: !!(m.vw && m.vh && m.vw > m.vh), orientLost: !!m.orientLost, clips: m.clips || [], clipsTot: m.clipsTot || (m.clips || []).length, fps: m.fps || 0, vw: m.vw || 0, vh: m.vh || 0, mime: m.mime || "", camReady: !!m.camReady, standby: !!m.standby, err: m.err || "", storage: m.storage || "", tl: m.tl || null, tlStage: m.tl ? m.tl.stage : "" });
     if (REAL && cam && m.cap) Mode.syncCap(cam, st.cap, before.cap);
     const ch = Object.keys(before).filter((k) => before[k] !== st[k]).map((k) => `${k}: ${before[k]} → ${st[k]}`);
     if (ch.length) dbg("info", "camera " + m.id, `cambiamenti: ${ch.join("; ")}`);
