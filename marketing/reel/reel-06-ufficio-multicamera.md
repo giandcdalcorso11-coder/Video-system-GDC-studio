@@ -84,3 +84,8 @@ Sostituisce le 4 camere ipotizzate al §1. Le **camere sono 5**, la **regia è i
 | **Cam 4** | stampante 3D | la stampa | focus "stampante" |
 
 Note di montaggio: 5 camere = oltre il piano gratuito (4), quindi nel reel/caption niente "gratis"; il limite reale è da verificare con Sistema (checklist). Le due viste alte (5 e 3) vanno usate come apertura e come "respiro" tra i salti; la regia (schermo PC) si inserisce quando l'app è finita. Serve la stessa durata di registrazione su tutte con ciak iniziale per la sincronia.
+
+### 8b. Aggiunte di Gianluca (2026-12-11, più tardi)
+- **Cam 6 dal punto della regia**: inquadra Gianluca che, dal PC, inquadra i QR delle camere. Camere totali = 6 (oltre le 4 del gratuito, entro le 8 del limite attuale).
+- **Transizioni "POV 3D"**: lo studio sembra uno spazio 3D e il punto di vista entra nelle varie camere, per far capire che le riprese sono quasi simultanee. Realizzazione prevista (senza ricostruzione 3D vera): sulla panoramica zoom/spinta verso la posizione della camera con motion blur, icona camera + cono di vista come nei suoi disegni, poi l'immagine della camera arriva con zoom-out che combacia. Prima si prova su due fermi immagine, poi sulle riprese vere.
+- **CNC 2D**: se i video del progetto non sono pronti prima dell'app, la macchina non compare oppure si oscura con effetto pixel/glitch. Da decidere più avanti.
