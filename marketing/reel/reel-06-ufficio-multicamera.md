@@ -68,3 +68,19 @@ Gianluca invia le clip; io le monto con ffmpeg e le animazioni HTML:
 - Niente dati sensibili sullo schermo del PC, nomi di clienti, password o file privati.
 - Se compaiono altre persone, serve il loro consenso.
 - Il sonoro delle camere è quello dei telefoni (rumore ambiente, stampante); la musica va aggiunta in montaggio (anche con l'audio sintetico del progetto).
+
+---
+
+## 8. Schema reale delle camere (da Gianluca, 2026-12-11)
+
+Sostituisce le 4 camere ipotizzate al §1. Le **camere sono 5**, la **regia è il PC** sulla scrivania.
+
+| Camera | Dove | Cosa mostra | Ruolo nel reel |
+|---|---|---|---|
+| **Cam 5** | angolo alto, vista d'insieme | tutto l'ufficio, lui alla scrivania | apertura e ritorno (panoramica) |
+| **Cam 3** | angolo alto opposto | scrivania, regia, stampante sullo sfondo | seconda panoramica, lui che entra/si muove |
+| **Cam 1** | zona montaggio (scrivania nera, microfono) | PC e lavoro al computer | focus "PC" |
+| **Cam 2** | zona CNC 2D | la macchina in lavorazione | aggancio alla serie CNC 2D |
+| **Cam 4** | stampante 3D | la stampa | focus "stampante" |
+
+Note di montaggio: 5 camere = oltre il piano gratuito (4), quindi nel reel/caption niente "gratis"; il limite reale è da verificare con Sistema (checklist). Le due viste alte (5 e 3) vanno usate come apertura e come "respiro" tra i salti; la regia (schermo PC) si inserisce quando l'app è finita. Serve la stessa durata di registrazione su tutte con ciak iniziale per la sincronia.
