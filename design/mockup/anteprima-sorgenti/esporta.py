@@ -19,6 +19,7 @@ PAGES=[ # nn, file, prefisso board, titolo, descrizione
  ('12','12-camera-in-ripresa','Camera','Camera in ripresa','Schermata del telefono che riprende'),
  ('13','13-invio-file','Invio','Invio file e fine sessione','Invio dei file dal telefono'),
  ('14','14-le-mie-sessioni','Sessioni','Le mie sessioni','Storico completo, ricerca, preset, eliminazione'),
+ ('15','15-impostazioni','Impostazioni','Impostazioni','Tema, account, notifiche, codice per l\'assistenza'),
  ('21','21-dashboard-titolare','Dashboard','Dashboard del titolare','Strumento riservato al titolare'),
 ]
 DEV=[('PC','PC',1440),('iPad','iPad',820),('Telefono','Telefono',390)]
