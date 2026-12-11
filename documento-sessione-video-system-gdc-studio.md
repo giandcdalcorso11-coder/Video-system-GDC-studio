@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 100
-**Ultimo aggiornamento:** 2026-12-12 02:00
+**Versione:** 101
+**Ultimo aggiornamento:** 2026-12-12 03:00
 
 ## Vision
 
@@ -213,6 +213,19 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 03:00] Sessione Sistema — contratto con Grafica adottato e ponte lato app (r79)
+
+**Riepilogo:** Grafica ha adottato il contratto (tokens.css, componenti.css, ciak-ui.js, un file per schermata con più layout scelti dalla larghezza, `data-ciak-action/bind/list`, postMessage, modi "prova" e "in app", messaggio "pronto" all'apertura). Dal Sistema confermato con aggiunte: segnaposto `data-ciak-slot` per anteprime video e QR (lo stream non passa per postMessage; l'app inserisce il suo `<video>`, stesso dominio), `v: 1` in ogni messaggio, "stato" parziale che non cancella ciò che manca, elenco azioni e dati della Regia (rec, stop, standby, modo, dettagli, rimuovi, rallentatore, rec-tutte, stop-tutte, segna, aggiungi-camera, termina-sessione, comandi-telefoni, vista, percorso-file). Azioni della Home elencate da Grafica: scegli-regia, scegli-camera, accedi, apri-sessione, usa-preset…, solo aspetto: cambia-tema, rivedi-apertura. Ordine di consegna: prima la Regia, poi la Home. Il file CONTRATTO-bozza.md non era ancora sul ramo Grafica.
+
+**Fatto lato app:** `docs/ui/ponte.js` (`CiakBridge`: mappa azione → funzione esistente, costruisce lo "stato" della regia da cameras/state, monta le schermate in iframe, riempie gli slot con i video, segnala nel log azioni sconosciute); test 40 senza browser (7 controlli); il test 00 ora conta solo i moduli della propria cartella.
+
+**Da fare quando arrivano le schermate:** montare la Regia nella Preview, verificare "pronto" contro il ponte, Home.
+
+**File:** docs/ui/ponte.js, dashboard.html, camera.html, tests/cases/40-ponte-schermate.mjs, 00-sintassi.mjs
+
+---
+
 
 ### [2026-12-12 02:00] Sessione Sistema — la Home ricostruita a mano non somiglia al mockup: nuovo contratto con Grafica
 

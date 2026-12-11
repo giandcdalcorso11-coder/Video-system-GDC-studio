@@ -1,0 +1,80 @@
+"use strict";
+/* ===== Ponte tra le schermate di Grafica (docs/ui/NN-nome.html) e le funzioni dell'app =====
+   Contratto: messaggi postMessage con { ciak, v: 1, ... }.
+   Dalla schermata: { ciak:"pronto", schermata, azioni, bind, liste }  e  { ciak:"azione", action, payload }
+   Verso la schermata: { ciak:"stato", v:1, bind:{...}, liste:{...}, tema, dispositivo }
+   Le anteprime video non passano di qui: nella schermata ci sono segnaposto <div data-ciak-slot="anteprima" data-id="..."> e l'app
+   ci mette dentro il suo <video> (stesso dominio). Il ponte non conosce l'aspetto: traduce solo azioni in funzioni e dati in "stato". */
+const CiakBridge = (() => {
+  const V = 1;
+  const T = (f, d) => { try { return f(); } catch { return d; } };
+  /* azione -> funzione dell'app. Ogni voce riceve il payload della schermata. Le funzioni non presenti (app non ancora pronta) vengono saltate e registrate. */
+  const AZ = {
+    // regia, per camera
+    "rec": (p) => Mode.start(p.id),
+    "stop": (p) => Mode.stop(p.id),
+    "standby": (p) => command(p.id, { cmd: "standby", on: !(state[p.id] && state[p.id].standby) }),
+    "modo": (p) => Mode.set ? Mode.set(p.id, p.modo) : command(p.id, { cmd: "set_mode", mode: p.modo }),
+    "dettagli": (p) => { location.hash = "#/cam/" + p.id; },
+    "rimuovi": (p) => { const b = document.getElementById("rmCam"); if (b) b.click(); },
+    "rallentatore": (p) => command(p.id, { cmd: "slow_cfg", on: !!p.on }),
+    // regia, globali
+    "rec-tutte": () => cameras.forEach((c) => Mode.start(c.id)),
+    "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
+    "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
+    "aggiungi-camera": () => Views.openAdd(),
+    "termina-sessione": () => { const b = document.getElementById("sessEnd"); if (b) b.click(); },
+    "comandi-telefoni": (p) => Perm.setAll(!!p.on),
+    "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
+    "percorso-file": (p) => { if (["auto", "direct", "relay"].includes(({ diretto: "direct" }[p.percorso] || p.percorso))) { Xfer.route = { diretto: "direct" }[p.percorso] || p.percorso; store.set("gdc.xroute", Xfer.route); Xfer.refresh(); } },
+    // home
+    "scegli-regia": () => { if (window.PubUI) { PubUI.step = "tipo"; PubUI.sync(); } },
+    "scegli-camera": () => { location.href = "camera.html"; },
+    "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
+  };
+  /* dati dell'app -> "stato" per la schermata regia */
+  function statoRegia() {
+    const cams = (typeof cameras !== "undefined" ? cameras : []), st = (typeof state !== "undefined" ? state : {});
+    const rec = cams.filter((c) => st[c.id] && st[c.id].rec);
+    return {
+      bind: {
+        "titolo-sessione": T(() => Session.label(), ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length),
+        "camere-max": String(T(() => Plan.max, 8)), "tempo-sessione": rec.length ? fmt(Math.max(...rec.map((c) => Date.now() - (st[c.id].recStart || Date.now())))) : "00:00:00",
+        "segni-n": String(T(() => (Marks.list ? Marks.list.length : 0), 0)),
+      },
+      liste: {
+        camere: cams.map((c, i) => {
+          const s = st[c.id] || {};
+          return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
+            tempo: s.rec ? fmt(Date.now() - (s.recStart || Date.now())) : "", batteria: s.battery == null ? null : Math.round(s.battery * (s.battery <= 1 ? 100 : 1)), carica: !!s.charging,
+            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true };
+        }),
+      },
+    };
+  }
+  const fmt = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
+  const xferPct = (id) => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && j.camId === id && (j.state === "in corso" || j.state === "attesa")); if (!js.length) return null; const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.min(100, Math.round(g / sz * 100)) : 0; };
+  const BUILD = { regia: statoRegia };
+
+  const mounted = [];
+  /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
+  function mount(host, nome, file, opt = {}) {
+    const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
+    host.appendChild(f);
+    const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
+  }
+  function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s }, "*"); }
+  function slots(m) { // mette i <video> dell'app nei segnaposto della schermata
+    const d = T(() => m.frame.contentDocument, null); if (!d) return;
+    d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => { const id = sl.dataset.id; if (sl.dataset.ciakFilled === id) return; const v = document.querySelector(`#homeGrid [data-cam="${id}"] video`); if (v) { sl.appendChild(v); sl.dataset.ciakFilled = id; } });
+  }
+  function onMessage(e) {
+    const d = e.data; if (!d || typeof d !== "object" || !d.ciak) return;
+    const m = mounted.find((x) => x.frame.contentWindow === e.source); if (!m && !CiakBridge.loose) return;
+    if (d.ciak === "pronto") { if (m) m.ready = true; dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}, bind ${(d.bind || []).length}, liste ${(d.liste || []).length}`); const miss = (d.azioni || []).filter((a) => !AZ[a]); if (miss.length) dbg("warn", "ui", `schermata ${d.schermata}: azioni senza funzione nell'app: ${miss.join(", ")}`); if (m) push(m); return; }
+    if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, d.payload || {}); if (!fn) { dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
+  }
+  window.addEventListener("message", onMessage);
+  setInterval(() => mounted.forEach((m) => { if (m.ready) { push(m); slots(m); } }), 1000);
+  return { V, AZ, mount, push, statoRegia, fmt, mounted, loose: false };
+})();
