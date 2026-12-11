@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 91
-**Ultimo aggiornamento:** 2026-12-11 19:00
+**Versione:** 92
+**Ultimo aggiornamento:** 2026-12-11 20:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 20:00] Sessione Sistema — r72: chip comandi e codice sessione
+
+**Riepilogo:** su ogni scheda camera c'è il chip "Comandi sui telefoni: sì/no" (un tocco lo cambia, usa `Perm.setCam`); nella riga della sessione compare il codice di 8 caratteri (es. A3F9-0C2B) ricavato dal canale, da leggere a voce. Non provato su browser.
+
+**Resta sulla pagina 6:** nascondere Base/Avanzata ai non titolari (serve l'accesso titolare) e lo stile Liquid Glass (con la sessione Grafica).
+
+**File:** docs/dashboard/08-binding-stato.js, 10-ingresso.js (`Session.code`), 14-viste.js, dashboard.html, camera.html
+
+---
+
 
 ### [2026-12-11 19:00] Sessione Sistema — r71: barra di trasferimento sulla scheda camera
 

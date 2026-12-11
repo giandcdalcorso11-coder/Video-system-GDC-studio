@@ -63,6 +63,7 @@ const BIND = {
     if (el.textContent !== t) el.textContent = t; el.style.cssText = "font-size:11px;color:var(--muted,#999);line-height:1.3";
   },
   slowBtn: (st, c, el) => { const on = !!st.slow; el.disabled = !st.online || !!st.rec; const t = on ? "Slow motion 2× attivo" : "Slow motion"; if (el.textContent !== t) el.textContent = t; el.classList.toggle("on", on); },
+  permChip: (st, c, el) => { const on = c.localRec === true || (c.localRec === undefined && st.localRec === true), t = on ? "Comandi sui telefoni: sì" : "Comandi sui telefoni: no"; if (el.textContent !== t) el.textContent = t; el.classList.toggle("on", on); el.disabled = !st.online; },
   stopBtn: (st, c, el) => { el.disabled = !Mode.busy(st); },
   serBtn: (st, c, el) => { const on = !!(st.ser && st.ser.on); el.disabled = !st.online || !!st.tl; el.hidden = Mode.of(c) !== "video"; const t = on ? "■ Ferma scatti" : "⏱ Scatto perpetuo"; if (el.textContent !== t) el.textContent = t; el.classList.toggle("on", on); },
   modeUi: (st, c, el) => { if (document.activeElement !== el) el.value = Mode.of(c); el.disabled = !st.online || Mode.busy(st); },

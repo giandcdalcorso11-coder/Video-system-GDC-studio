@@ -16,7 +16,7 @@ function showHome() {
     ${mergeBanner()}
     ${staleBanner()}
     ${Views.modal()}
-    ${REAL ? `<div class="row" id="sessRow" style="gap:10px;align-items:center;margin:0 0 10px"><span class="muted" id="sessTitleBox">Sessione: <b id="sessRowName">${esc(Session.label())}</b> <button class="ghost" id="titleEdit" aria-label="Cambia il titolo della sessione" title="Cambia il titolo (il codice della sessione resta lo stesso)">✎</button></span><button class="ghost" id="sessNewHome" title="Nuovo QR e nuovo elenco di camere">Nuova sessione</button><button class="ghost" id="sessEnd" title="Scollega le camere e chiude la sessione">Termina sessione</button></div>` : ""}
+    ${REAL ? `<div class="row" id="sessRow" style="gap:10px;align-items:center;margin:0 0 10px"><span class="muted" id="sessTitleBox">Sessione: <b id="sessRowName">${esc(Session.label())}</b> <button class="ghost" id="titleEdit" aria-label="Cambia il titolo della sessione" title="Cambia il titolo (il codice della sessione resta lo stesso)">✎</button></span><span class="muted" id="sessCode" title="Codice della sessione">Codice <b>${esc(Session.code())}</b></span><button class="ghost" id="sessNewHome" title="Nuovo QR e nuovo elenco di camere">Nuova sessione</button><button class="ghost" id="sessEnd" title="Scollega le camere e chiude la sessione">Termina sessione</button></div>` : ""}
     ${Perm.panel()}
     ${Marks.panel()}
     <section class="panel" id="preflight" hidden></section>
@@ -50,6 +50,7 @@ function showHome() {
           <button data-bind="stopBtn" data-cam="${c.id}" data-act="rec_stop">■ STOP</button>
           <button data-bind="serBtn" data-cam="${c.id}" data-act="ser_toggle" hidden>⏱ Scatto perpetuo</button>
           <button class="ghost" data-go="${c.id}">Dettagli</button>
+          ${REAL ? `<button class="chip" data-bind="permChip" data-cam="${c.id}" data-act="perm_toggle" title="Se attivo, chi tiene il telefono può avviare e fermare la registrazione dal telefono"></button>` : ""}
         </div>
       </article>`).join("")}
       ${REAL ? `<button class="add" id="addDev">+ Aggiungi dispositivo<small class="muted" style="display:block;font-weight:400">QR o codice · tu confermi</small></button><div class="muted" style="padding:14px">${cameras.length ? "" : "Nessuna camera collegata. Sul telefono apri il link di abbinamento (pagina camera) e tocca “Avvia camera”."}</div>` : `<button class="add" id="addCam">+ Aggiungi camera (simulata)</button>`}
@@ -67,7 +68,7 @@ function showHome() {
     if (e.target.closest("#unpair")) { if (confirm("Scollego questa dashboard dal canale?")) { GDC_RT.Pair.clear(); location.reload(); } return; }
     if (e.target.closest("#pairBtn")) { const p = GDC_RT.Pair.decode($("#pairTxt").value); if (!p) { alert("Codice non valido"); return; } GDC_RT.Pair.save(p); location.reload(); return; }
     const act = e.target.closest("[data-act]");
-    if (act) { const a = act.dataset.act; if (REAL && a === "rec_start") Mode.start(act.dataset.cam); else if (REAL && a === "ser_toggle") Mode.serToggle(act.dataset.cam); else if (REAL && a === "rec_stop") Mode.stop(act.dataset.cam); else if (REAL && a === "slow_toggle") { const s0 = state[act.dataset.cam]; command(act.dataset.cam, { cmd: "slow_cfg", on: !(s0 && s0.slow) }); } else command(act.dataset.cam, { cmd: a }); return; }
+    if (act) { const a = act.dataset.act; if (REAL && a === "rec_start") Mode.start(act.dataset.cam); else if (REAL && a === "ser_toggle") Mode.serToggle(act.dataset.cam); else if (REAL && a === "rec_stop") Mode.stop(act.dataset.cam); else if (REAL && a === "perm_toggle") { const cc = camById(act.dataset.cam); if (cc) Perm.setCam(cc.id, !cc.localRec); } else if (REAL && a === "slow_toggle") { const s0 = state[act.dataset.cam]; command(act.dataset.cam, { cmd: "slow_cfg", on: !(s0 && s0.slow) }); } else command(act.dataset.cam, { cmd: a }); return; }
     const go = e.target.closest("[data-go]");
     if (go) location.hash = "#/cam/" + go.dataset.go;
     if (e.target.closest("#addCam")) addCamera();

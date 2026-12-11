@@ -5,6 +5,8 @@ const Session = {
   cur: store.get("gdc.session", null) || { name: "", start: Date.now() },
   label() { return this.cur.name ? this.cur.name : "Sessione senza nome"; },
   save() { store.set("gdc.session", this.cur); },
+  /* codice della sessione: 8 caratteri ricavati dal canale (es. A3F9-0C2B), da leggere a voce */
+  code() { try { const c = (pairing && pairing.c) || GDC_RT.Pair.load().c || ""; const s = String(c).slice(0, 8).toUpperCase(); return s.length === 8 ? s.slice(0, 4) + "-" + s.slice(4) : "—"; } catch { return "—"; } },
   rename(n) { this.cur.name = String(n || "").replace(/[<>&"]/g, "").trim().slice(0, 60); this.save(); this.paint(); dbg("info", "sessione", `nome: “${this.cur.name}”`); },
   paint() { const el = $("#sessTxt"); if (el) el.textContent = REAL ? this.label() + " · " : ""; const r = $("#sessRowName"); if (r) r.textContent = this.label(); },
   /* avvisa le camere sul canale vecchio: così non restano accese senza nessuno che le comandi, e chiedono un QR valido */
