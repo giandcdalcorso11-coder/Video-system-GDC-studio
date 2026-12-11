@@ -39,6 +39,9 @@ const CiakBridge = (() => {
     "scegli-regia": () => { if (window.PubUI) { PubUI.step = "tipo"; PubUI.sync(); } },
     "scegli-camera": () => { location.href = "camera.html"; },
     "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
+    "inizia-sessione": () => { if (window.PubUI) { PubUI.step = "tipo"; PubUI.sync(); } },
+    // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
+    ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
   };
   /* dati dell'app -> "stato" per la schermata regia */
   function statoRegia() {
@@ -62,7 +65,7 @@ const CiakBridge = (() => {
   }
   const fmt = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
   const xferPct = (id) => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && j.camId === id && (j.state === "in corso" || j.state === "attesa")); if (!js.length) return null; const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.min(100, Math.round(g / sz * 100)) : 0; };
-  const BUILD = { regia: statoRegia };
+  const BUILD = { regia: statoRegia, home: () => ({ bind: { account: "no" }, liste: {} }) };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && window.PubUI && PubUI.live() && (location.hash === "" || location.hash === "#/");

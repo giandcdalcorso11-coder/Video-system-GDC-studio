@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 102
-**Ultimo aggiornamento:** 2026-12-12 04:00
+**Versione:** 103
+**Ultimo aggiornamento:** 2026-12-12 05:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 05:00] Sessione Sistema — r81: Home di Grafica (schermata 01) nella Preview
+
+**Riepilogo:** unito il ramo Grafica e rigenerato `docs/ui/` (ciak-ui.js ora supporta più layout nello stesso file e `?disp=pc|ipad|tel`; nuova `01-home.html`). In Preview la Home è ora la schermata 01 di Grafica (hub con portatile e telefoni, storico e preset, tema), montata dal ponte dentro `#pubHome`; "scegli-regia" e "inizia-sessione" portano al passo "Che cosa riprendi?" (ancora vecchio), "scegli-camera" apre la camera. Le azioni che dipendono da account e Supabase (accedi, apri-sessione, vedi-tutte-le-sessioni, usa/salva/duplica/elimina-preset, impostazioni, entra-con-codice, come-funziona, aiuto, privacy, termini) sono segnaposto: si registrano nel log senza errore. Stato mandato alla Home: `account: "no"` (resta l'esempio dei mockup per storico e preset). La Home provvisoria r78 resta con `?vecchia=1`. Non provato su browser; test 40 aggiornato (109 controlli con il 00).
+
+**Prossimo:** i passi dopo la Home (Che cosa riprendi → Nuova sessione, pagina 5) e la camera (11, 12, 13) quando Grafica li consegna nel nuovo formato.
+
+**File:** docs/ui/* (rigenerati), docs/ui/ponte.js, dashboard/18-pubblica.js, camera.html, dashboard.html, tests/cases/40-ponte-schermate.mjs
+
+---
+
 
 ### [2026-12-12 04:00] Sessione Sistema — r80: la Regia di Grafica (schermata 06) nella Preview
 

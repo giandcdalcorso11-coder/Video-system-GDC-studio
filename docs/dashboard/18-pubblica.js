@@ -28,6 +28,17 @@ const PubUI = {
   render(el) {
     const e = GDC_PUB.esc, s = this.sel, P = GDC_PUB;
     el.classList.toggle("nv", this.step === "home");
+    if (this.step === "home" && window.CiakBridge && !/[?&]vecchia=1/.test(location.search)) {
+      // Home di Grafica (docs/ui/01-home.html), collegata dal ponte; la versione provvisoria r78 resta con ?vecchia=1
+      el.classList.remove("nv"); if (el.dataset.ui === "home") return;
+      el.dataset.ui = "home"; el.innerHTML = ""; el.style.padding = "0";
+      CiakBridge.mounted.splice(0, CiakBridge.mounted.length, ...CiakBridge.mounted.filter((m) => m.nome !== "home"));
+      const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0"; el.appendChild(h);
+      const th = store.get("gdc.pvTheme", "auto"); CiakBridge.mount(h, "home", "ui/01-home.html", { tema: th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto" });
+      const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:41;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px"; x.onclick = () => GDC_DEV.setMode("base"); el.appendChild(x);
+      return;
+    }
+    delete el.dataset.ui; el.style.padding = "";
     if (this.step === "home") {
       const th = store.get("gdc.pvTheme", "auto"), light = th === "light" || (th === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
       el.classList.toggle("light", light);

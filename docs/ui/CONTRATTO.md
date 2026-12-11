@@ -31,21 +31,21 @@ Dall'app alla schermata:
 
 ## 01 · Home
 
-Azioni
-- `scegli-regia` tocco sul portatile al centro (hub).
-- `scegli-camera` tocco su un telefono. Payload `{n}`.
-- `accedi` (se non c'è un account).
-- `apri-il-mio-spazio` pulsante con il nome dell'account (solo aspetto).
-- `apri-sessione` riga dello storico. Payload `{id}`.
-- `usa-preset` Payload `{id}`.
-- `nuovo-preset`, `salva-preset` Payload `{preset}`, `duplica-preset` `{id}`, `elimina-preset` `{id}`.
-- `vedi-tutte-le-sessioni`, `impostazioni`, `esci`.
-- `come-funziona`, `aiuto`, `privacy`, `termini`.
-- Solo aspetto: `cambia-tema`, `rivedi-apertura`.
+Tre layout (PC, iPad, telefono) nello stesso file, scelti dalla larghezza, con la stessa logica. La pagina si adatta alla larghezza con un ingrandimento proporzionale.
 
-Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`).
-Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`), `preset` (`id`, `nome`, `attivita`, …).
-Stati: apertura animata, senza account, con account, spazio aperto, editor del preset.
+Azioni di servizio (l'app le gestisce)
+- `scegli-regia`: tocco sul portatile al centro. `scegli-camera` `{n}`: tocco su un telefono.
+- `inizia-sessione`, `entra-con-codice`, `accedi`.
+- `apri-sessione` `{id}`: riga dello storico. `vedi-tutte-le-sessioni`.
+- `usa-preset` `{id}`, `salva-preset` `{preset}`, `duplica-preset` `{id}`, `elimina-preset` `{id}`.
+- `impostazioni`, `esci`, `come-funziona`, `aiuto`, `privacy`, `termini`.
+
+Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema`, `rivedi-apertura`, `esempio-account`.
+
+Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`, decide se la schermata mostra l'account o «Accedi»).
+Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga mostra `quando` e `dettaglio`); `preset` (`id`, `nome`, `attivita`, `valori`: oggetto con gli altri campi dell'editor).
+Stati: apertura animata, senza account, con account, pannello «Il tuo spazio», editor del preset, nessun dispositivo scelto, regia scelta, camera scelta.
+Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tre preset, quattro sessioni nello storico.
 
 ## 06 · Regia in sessione
 

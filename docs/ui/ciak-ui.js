@@ -55,13 +55,15 @@
     while (o) { var nx = o.nextSibling; oldP.removeChild(o); o = nx; }
   }
   function boot() {
-    var dc = $('template[data-x]'); if (!dc) return;
-    var tmpl = dc.content; var helm = tmpl.querySelector('helmet'); if (helm) { while (helm.firstChild) document.head.appendChild(helm.firstChild); helm.remove(); } dc.remove();
+    var tpls = [].slice.call(document.querySelectorAll('template[data-x]')); if (!tpls.length) return;
+    var lay = tpls.map(function (d) { var c = d.content, h = c.querySelector('helmet'); if (h) { if (!document.__hm) { document.__hm = 1; while (h.firstChild) document.head.appendChild(h.firstChild); } h.remove(); } var n = d.getAttribute('data-layout') || ''; d.remove(); return { name: n, tmpl: c }; });
+    var pick = function () { var w = window.innerWidth, n = w >= 1100 ? 'pc' : w >= 700 ? 'ipad' : 'tel'; var d = lay.filter(function (x) { return x.name === (window.CIAK && window.CIAK.disp || n); })[0] || lay.filter(function (x) { return x.name === n; })[0] || lay[0]; if (window.CIAK) window.CIAK.layout = d.name || n; return d; };
     var sc = $('script[data-dc-script]'); var code = sc ? sc.textContent : '';
     var Comp = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
-    var inst = new Comp(); var root = document.createElement('div'); root.id = 'dc-root'; document.body.appendChild(root);
-    var render = function () { var vals = inst.renderVals ? inst.renderVals() : {}; var frag = document.createElement('div'); build(tmpl, vals, frag); patch(root, frag); };
-    inst.__r = function () { render(); if (window.CIAK) window.CIAK.applica(); }; window.CIAK && (window.CIAK.istanza = inst); inst.__r(); if (window.CIAK) setTimeout(window.CIAK.avvia, 0);
+    var inst = new Comp(); var root = document.createElement('div'); root.id = 'dc-root'; document.body.appendChild(root); var cur = null;
+    var render = function () { var d = pick(); if (cur && cur !== d) root.textContent = ''; cur = d; var vals = inst.renderVals ? inst.renderVals() : {}; var frag = document.createElement('div'); build(d.tmpl, vals, frag); patch(root, frag); };
+    inst.__r = function () { render(); if (window.CIAK) window.CIAK.applica(); }; window.CIAK && (window.CIAK.istanza = inst); pick(); inst.__r(); if (window.CIAK) setTimeout(window.CIAK.avvia, 0);
+    addEventListener('resize', function () { inst.__r(); });
     ['click', 'input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { for (var t = e.target; t && t !== document; t = t.parentNode) { if (t.__h && t.__h[ev]) { t.__h[ev].call(inst, e); break; } } }, true); });
     if (inst.componentDidMount) inst.componentDidMount();
     addEventListener('pagehide', function () { if (inst.componentWillUnmount) inst.componentWillUnmount(); });
@@ -74,7 +76,7 @@
   var C = window.CIAK = { modo: 'prova', host: null, schermata: document.documentElement.getAttribute('data-ciak-schermata') || '' };
   var q = new URLSearchParams(location.search);
   C.tema = q.get('tema') || 'auto';
-  C.disp = q.get('disp') || '';
+  C.disp = (q.get('disp') || '').toLowerCase().replace('telefono', 'tel');
   function post(m) { m.v = 1; try { if (window.parent && window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} document.dispatchEvent(new CustomEvent('ciak', { detail: m })); }
   C.post = post;
   C.payload = function (el) { var p = el.getAttribute('data-ciak-payload'); if (!p) return {}; try { return JSON.parse(p); } catch (e) { return {}; } };
