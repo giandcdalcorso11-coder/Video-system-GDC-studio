@@ -80,6 +80,7 @@
   <section class="panel" id="main" hidden>
     <h2>Questo telefono</h2>
     <div class="row"><div class="adv-only" style="flex:1;min-width:130px"><label>Dispositivo<input id="fDev" maxlength="40"></label></div><div style="flex:1;min-width:130px"><label>Nome camera<input id="fName" maxlength="30"></label></div></div>
+    <div class="row adv-only"><label style="display:flex;gap:6px;align-items:center" title="Registra a 60 fps solo video e il clip esce già rallentato 2×: dura il doppio, senza audio"><input type="checkbox" id="fSlow"> Slow motion 2× (60 fps, senza audio, il clip dura il doppio)</label></div>
     <div class="row adv-only"><div style="flex:1;min-width:130px"><label>Qualità<select id="fRes"><option value="720p">720p</option><option value="1080p">1080p</option><option value="4K">4K</option></select></label></div>
       <div style="flex:1;min-width:130px"><label>Bitrate video<select id="fBps"><option value="8000000">8 Mbps</option><option value="20000000">20 Mbps</option><option value="40000000">40 Mbps</option></select></label></div></div>
     <button class="primary" id="camBtn">Avvia camera</button><button id="camStop" disabled>Ferma camera</button><button id="blackBtn">Schermo nero</button><button class="adv-only" id="myLink">Copia il mio link</button><button class="adv-only" id="batInfo">Dati per Comandi (batteria)</button><button class="adv-only" id="batTest">Prova invio batteria</button><button class="adv-only" id="zoomTest">Test zoom digitale</button><button class="adv-only" id="fpsTest">Prova 60 fps</button><button class="adv-only" id="spaceTest">Misura spazio reale</button>
@@ -136,31 +137,32 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="rt.js?v=r68"></script>
-<script src="control.js?v=r68"></script>
-<script src="auth.js?v=r68"></script>
-<script src="pub.js?v=r68"></script>
-<script src="dev.js?v=r68"></script>
-<script src="xfer.js?v=r68"></script>
-<script>"use strict"; const PAGE_VERSION = "camera r68";</script>
-<script defer src="camera/01-base.js?v=r68"></script>
-<script defer src="camera/02-registro.js?v=r68"></script>
-<script defer src="camera/03-identita.js?v=r68"></script>
-<script defer src="camera/04-archivio.js?v=r68"></script>
-<script defer src="camera/05-postazione.js?v=r68"></script>
-<script defer src="camera/06-spazio.js?v=r68"></script>
-<script defer src="camera/07-fotocamera.js?v=r68"></script>
-<script defer src="camera/08-registrazione.js?v=r68"></script>
-<script defer src="camera/09-timelapse.js?v=r68"></script>
-<script defer src="camera/09a-foto.js?v=r68"></script>
-<script defer src="camera/10-zoom-test.js?v=r68"></script>
-<script defer src="camera/10a-prova-fps.js?v=r68"></script>
-<script defer src="camera/11-schermo-nero.js?v=r68"></script>
-<script defer src="camera/12-stato.js?v=r68"></script>
-<script defer src="camera/13-anteprima.js?v=r68"></script>
-<script defer src="camera/14-trasferimento.js?v=r68"></script>
-<script defer src="camera/15-comandi.js?v=r68"></script>
-<script defer src="camera/16-interfaccia.js?v=r68"></script>
-<script defer src="camera/17-pubblica.js?v=r68"></script>
+<script src="rt.js?v=r69"></script>
+<script src="control.js?v=r69"></script>
+<script src="auth.js?v=r69"></script>
+<script src="pub.js?v=r69"></script>
+<script src="dev.js?v=r69"></script>
+<script src="xfer.js?v=r69"></script>
+<script>"use strict"; const PAGE_VERSION = "camera r69";</script>
+<script defer src="camera/01-base.js?v=r69"></script>
+<script defer src="camera/02-registro.js?v=r69"></script>
+<script defer src="camera/03-identita.js?v=r69"></script>
+<script defer src="camera/04-archivio.js?v=r69"></script>
+<script defer src="camera/05-postazione.js?v=r69"></script>
+<script defer src="camera/06-spazio.js?v=r69"></script>
+<script defer src="camera/07-fotocamera.js?v=r69"></script>
+<script defer src="camera/08-registrazione.js?v=r69"></script>
+<script defer src="camera/08a-slowmo.js?v=r69"></script>
+<script defer src="camera/09-timelapse.js?v=r69"></script>
+<script defer src="camera/09a-foto.js?v=r69"></script>
+<script defer src="camera/10-zoom-test.js?v=r69"></script>
+<script defer src="camera/10a-prova-fps.js?v=r69"></script>
+<script defer src="camera/11-schermo-nero.js?v=r69"></script>
+<script defer src="camera/12-stato.js?v=r69"></script>
+<script defer src="camera/13-anteprima.js?v=r69"></script>
+<script defer src="camera/14-trasferimento.js?v=r69"></script>
+<script defer src="camera/15-comandi.js?v=r69"></script>
+<script defer src="camera/16-interfaccia.js?v=r69"></script>
+<script defer src="camera/17-pubblica.js?v=r69"></script>
 </body>
 </html>

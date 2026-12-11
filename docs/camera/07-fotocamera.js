@@ -15,7 +15,7 @@ async function openCam() {
   if (CAM_DUP) throw new Error("camera aperta in un'altra scheda");
   if (stream) stream.getTracks().forEach((t) => t.stop());
   { const want = store.get("gdc.audioSess", ""); if (want && navigator.audioSession) { try { navigator.audioSession.type = want; dbg("info", `sessione audio impostata: ${AudioDiag.as()}`); } catch (e) { dbg("warn", `sessione audio non impostabile: ${e.message}`); } } }
-  const [w, h] = RES[cfg.res] || RES["1080p"], base = { video: { facingMode: cfg.facing, width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: 30 } } }, t0 = performance.now();
+  const [w, h] = RES[cfg.res] || RES["1080p"], base = { video: { facingMode: cfg.facing, width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: cfg.slow === true ? 60 : 30 } } }, t0 = performance.now();
   dbg("info", `apro la camera: ${cfg.res} ${cfg.facing}`);
   try { stream = await navigator.mediaDevices.getUserMedia({ ...base, audio: true }); }
   catch (e) {

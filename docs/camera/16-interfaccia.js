@@ -1,6 +1,6 @@
 "use strict";
 /* ===== Interfaccia ===== */
-function syncForm() { $("fAuto").checked = !!cfg.autoCam; $("fDev").value = cfg.device; $("fName").value = cfg.name; $("fRes").value = cfg.res; $("fBps").value = String(cfg.bps); }
+function syncForm() { $("fAuto").checked = !!cfg.autoCam; $("fSlow").checked = cfg.slow === true; $("fDev").value = cfg.device; $("fName").value = cfg.name; $("fRes").value = cfg.res; $("fBps").value = String(cfg.bps); }
 $("fDev").onchange = $("fName").onchange = () => { cfg.device = $("fDev").value.trim() || cfg.device; cfg.name = $("fName").value.trim() || cfg.name; store.set("gdc.camCfg", cfg); rt?.setMeta({ name: cfg.name, device: cfg.device }); publish(); };
 $("fRes").onchange = $("fBps").onchange = async () => { if (recording) { syncForm(); return; } cfg.res = $("fRes").value; cfg.bps = Number($("fBps").value); store.set("gdc.camCfg", cfg); if (stream) { try { await openCam(); } catch { /* ok */ } } publish(); };
 $("camBtn").onclick = async () => { cfg.autoCam = true; store.set("gdc.camCfg", cfg); syncForm(); try { await openCam(); } catch { /* errore già mostrato */ } };
@@ -22,6 +22,7 @@ $("batTest").onclick = async () => {
   setTimeout(() => ($("batTest").textContent = "Prova invio batteria"), 4000);
 };
 $("spaceTest").onclick = () => { spaceMeasure(); };
+$("fSlow").onchange = async () => { if (recording) { syncForm(); return; } cfg.slow = $("fSlow").checked; store.set("gdc.camCfg", cfg); dbg("info", `slow motion 2×: ${cfg.slow ? "attivo" : "spento"}`); if (stream) { try { await openCam(); } catch { /* ok */ } } publish(); };
 $("fpsTest").onclick = () => { fpsProbe().catch((e) => dbg("error", `FPS prova: ${e.name}: ${e.message}`)); };
 $("zoomTest").onclick = () => { zoomTest().catch((e) => dbg("error", `ZOOM test: ${e.name}: ${e.message}`)); };
 $("myLink").onclick = () => { if (!pairing) return; copyText(GDC_RT.Pair.link("camera.html", pairing, ID), $("myLink")); };

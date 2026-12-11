@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 88
-**Ultimo aggiornamento:** 2026-12-11 16:00
+**Versione:** 89
+**Ultimo aggiornamento:** 2026-12-11 17:00
 
 ## Vision
 
@@ -213,6 +213,19 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 17:00] Sessione Sistema — r69: slow motion 2× già rallentato
+
+**Riepilogo:** costruito lo slow motion 2×: registra solo video a 60 fps e a fine REC riscrive i tempi MP4 (mvhd/mdhd dimezzati) così il clip esce già a 0,5×, dura il doppio, senza audio, nome file `_slow2x`.
+
+**Cosa è stato fatto:** `camera/08a-slowmo.js` (`SLOW.patch`, `SLOW.finish` sul primo pezzo); `cfg.slow` (casella in Avanzata + comando `slow_cfg` dalla regia, pulsante "Slow motion" in Avanzata); camera aperta a 60 fps ideali; MediaRecorder solo sulle tracce video; avviso se la camera dà meno di 50 fps; se il timescale è dispari o l'intestazione non si trova il clip resta a velocità normale con errore visibile. Test 38 (unitario, senza browser) superato; il test 00 passa 105/105.
+
+**Da verificare sui dispositivi:** che Safari/Chrome producano MP4 frammentato con timescale pari, che il clip si riproduca a 0,5× in QuickTime/VLC e in DaVinci Resolve, la durata raddoppiata, la fluidità a 60 fps (dopo "Prova 60 fps").
+
+**File consegnati/modificati:** docs/camera/08a-slowmo.js, 03-identita, 07, 08, 12, 15, 16, camera.html, dashboard 05/08/14, dashboard.html, tests/cases/38-slowmo-mp4.mjs
+
+---
+
 
 ### [2026-12-11 16:00] Sessione Sistema — r68: vista "Singola" nella regia
 
