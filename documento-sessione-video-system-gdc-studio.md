@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 92
-**Ultimo aggiornamento:** 2026-12-11 20:00
+**Versione:** 93
+**Ultimo aggiornamento:** 2026-12-11 21:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 21:00] Sessione Sistema — r73: pagina 7 (Aggiungi camera) e anteprima pubblica
+
+**Riepilogo:** la finestra Aggiungi camera mostra "Camere collegate: N di max" (si aggiorna da sola); il resto della pagina 7 (QR, copia link, conferma nuovi telefoni, Accetta/Rifiuta/Accetta tutte, avviso quando si supera il limite) c'era già. Il codice a 8 caratteri per entrare NON è stato aggiunto: serve la ricerca del codice su Supabase dedicato (pagina 4), altrimenti mostrerebbe un codice che non funziona.
+
+**Anteprima pubblica:** verificato che i mockup sono artifact privati su claude.ai e che `main` contiene solo "Initial commit": nulla dell'app è oggi sul ramo principale. Chiesto alla sessione Grafica di esportare ogni pagina in `docs/anteprima/NN-nome.html` con un indice; l'indice e il collegamento li faccio io quando arrivano. Da verificare quale ramo serve GitHub Pages (non leggibile da qui). Nota: repo pubblico, quindi anteprima visibile a tutti.
+
+**File:** docs/dashboard/10-ingresso.js, camera.html, dashboard.html
+
+---
+
 
 ### [2026-12-11 20:00] Sessione Sistema — r72: chip comandi e codice sessione
 

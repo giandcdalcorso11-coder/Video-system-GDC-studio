@@ -44,6 +44,7 @@ const Join = {
   deny(id, why) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false, ...(why ? { why, max: Plan.max } : {}) }); } },
   sweep() { const now = Date.now(); let ch = false; for (const id in this.pending) if (now - this.pending[id].seen > 8000) { delete this.pending[id]; ch = true; } if (ch) this.render(); },
   render() {
+    { const cc = $("#camCount"); if (cc) cc.innerHTML = `Camere collegate: <b>${cameras.length}</b> di ${Plan.max}${cameras.length >= Plan.max ? " · limite raggiunto" : ""}`; }
     let el = $("#joinBar"); if (!el) { el = document.createElement("div"); el.id = "joinBar"; const v = $("#view"); v.parentNode.insertBefore(el, v); }
     const ids = Object.keys(this.pending); el.hidden = !ids.length;
     const html = ids.map((id) => { const m = this.pending[id].m, sp = m.space && m.space.known ? ` · spazio per circa ${m.space.minLeft} min` : "";
@@ -56,6 +57,7 @@ const Join = {
     if (typeof PubUI !== "undefined" && PubUI.sessionOn()) return PubUI.qrPanel();
     return `<section class="panel" id="addPhone"><div class="row"><h2 style="margin:0">Aggiungi un telefono</h2><button id="qrBtn">${this.qrOpen ? "Nascondi QR" : "Mostra QR"}</button></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px"><div style="flex:1;min-width:200px"><label for="sessName" class="muted" style="font-size:13px">Nome della sessione</label><input id="sessName" type="text" maxlength="60" placeholder="Per esempio: Set di domenica" value="${esc(Session.cur.name)}" style="width:100%"></div></div>
+      <div id="camCount" class="muted" style="margin:6px 0 0;font-size:13px">Camere collegate: <b>${cameras.length}</b> di ${Plan.max}${cameras.length >= Plan.max ? " · limite raggiunto" : ""}</div>
       <div class="muted" style="margin:4px 0 0;font-size:13px">Con “Nuova sessione” il QR cambia: i telefoni collegati ora dovranno rientrare con il nuovo QR. Le clip restano sui telefoni.</div>
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="apprChk" style="width:auto;min-height:0" ${this.approve ? "checked" : ""}> Chiedi conferma prima di far entrare un telefono nuovo</label>
       <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${this.approve ? "Un telefono nuovo compare qui con Accetta e Rifiuta. Quelli già collegati rientrano da soli." : "Chi apre il link entra subito, senza chiedere."}</div>
