@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 85
-**Ultimo aggiornamento:** 2026-12-10 22:00
+**Versione:** 86
+**Ultimo aggiornamento:** 2026-12-11 00:41
 
 ## Vision
 
@@ -494,6 +494,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
   - **Pagina 8 "Dettagli camera"** (canvas 9): nome con matita, anteprima, stato, Video/Time-lapse con intervallo, qualità, zoom, permessi (REC dal telefono, postazione fissa), file della camera, scollega con conferma.
   - **Pagina 9 "File e trasferimenti"** (canvas 10): avanzamento totale e per clip, avviso se la cartella non risponde, destinazione (cartella o memoria del dispositivo), modo Automatico/Manuale/Tieni sui telefoni, eliminazione dal telefono, anteprima durante i trasferimenti, segnali per il montaggio.
   - Canvas dell'artifact: 10 pagine (1 Loghi, 2 Dashboard, 3 Home, 4 Accesso, 5 Entra con codice, 6 Nuova sessione, 7 Regia in sessione, 8 Aggiungi camera, 9 Dettagli camera, 10 File e trasferimenti).
+- **Aggiornamenti del 2026-12-10/11 (stessa sessione Grafica):**
+  - **Pagina 10 "Fine sessione"** (canvas 11): riepilogo (durata, camere, clip, punti segnati) e tre casi (trasferimenti in sospeso, camera ancora in registrazione, tutto già trasferito); **terminare a download non finiti è segnalato come non consigliato**: "Termina comunque (non consigliato)" apre una schermata di avviso (clip a rischio se il telefono si spegne o libera la memoria) e la schermata finale mostra un riquadro rosso; con account "Salvata nel tuo storico" e "Salva come preset". Pulsante "Termina sessione" nella regia.
+  - **Pagina 11 "Collegamento e permessi"** (canvas 12, camera): richiesta di fotocamera e microfono, "Sei pronto a riprendere", permesso negato (come cambiarlo) e solo microfono negato ("Continua senza audio", proposta da confermare).
+  - **Pagina 12 "Camera in ripresa"** (canvas 13): immagine a tutto schermo, REC con tempo, zoom, stato. **I comandi REC, STOP e foto si vedono solo se la regia li ha dati a quella camera.** Il permesso "Comandi sul telefono" si decide nella regia (riga "Spenti / Accesi per tutte" e chip su ogni camera), in Dettagli camera, in Nuova sessione e nei preset; spento di default; lo STOP della regia vale sempre. Senza permesso il telefono mostra solo stato e "In attesa della regia".
+  - **Pagina 13 "Invio file e fine sessione"** (canvas 14, camera): avanzamento per clip, collegamento interrotto con ripresa (fino a 6 tentativi), file tenuti sul telefono, file consegnati, la regia termina la sessione (con avviso sulle clip rimaste solo sul telefono).
+  - **Regia:** quattro viste funzionanti (Automatico, Singola, Scorrimento a striscia, Personalizzato con spostamento e misura); matita sul titolo; tolti Base/Avanzata; barre di trasferimento su ogni scheda camera, che portano alla pagina File e trasferimenti.
+  - **Testi:** DaVinci Resolve non è più nominato nell'app né nella Home ("pronti per il montaggio"); resta solo l'esportazione CSV dei segnali.
+  - Canvas dell'artifact: 14 pagine (1 Loghi, 2 Dashboard, 3 Home, 4 Accesso, 5 Entra con codice, 6 Nuova sessione, 7 Regia in sessione, 8 Aggiungi camera, 9 Dettagli camera, 10 File e trasferimenti, 11 Fine sessione, 12 Collegamento e permessi, 13 Camera in ripresa, 14 Invio file e fine sessione). Mancano i gruppi D (14–17), E (18–20) delle pagine dell'app.
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
@@ -506,10 +514,12 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Decisione (Gianluca, 2026-12-09): l'app deve restare semplice: per entrare in una sessione come camera basta un tocco ("Entra subito"); nome e personalizzazione sono facoltativi.
 - Decisione (Gianluca, 2026-12-10): Base/Avanzata non serve a chi usa l'app (strumento di debug del titolare): resta solo nella Dashboard riservata; nella regia un solo pulsante "Aggiungi camera", in alto; i trasferimenti sono visibili dalla regia con una barra su ogni camera, che porta alla pagina File e trasferimenti.
 - Decisione (Gianluca, 2026-12-10): il titolo della sessione si modifica con una matita; il codice della sessione non cambia.
+- Decisione (Gianluca, 2026-12-10): nell'app non si cita DaVinci Resolve; terminare la sessione con download non finiti è possibile ma va segnalato come scelta non consigliata.
+- Decisione (Gianluca, 2026-12-11): la regia decide per camera (o per tutte) se il telefono può usare REC, STOP e foto; senza permesso il telefono non mostra i pulsanti. Scelta mia, da confermare: un solo permesso per REC, STOP e foto (non tre separati); zoom locale sempre disponibile, modo di ripresa solo dalla regia.
 - (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
 
-**Limiti noti e da verificare (aggiunti il 2026-12-10):** il limite di 4 camere gratuite nei mockup va confermato; il QR è disegnato a caso; i collegamenti tra pagine (apri la regia, vedi i file, vedi i pass) non sono ancora attivi; il trascinamento libero delle schede (Personalizzato) non è disegnato; sul telefono la pagina File e trasferimenti è molto lunga. **Limiti precedenti:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
+**Limiti noti e da verificare (aggiunti il 2026-12-11):** come si scaricano le clip rimaste sul telefono dopo la fine della sessione non è deciso (oggi "chiedi alla regia"); il QR è disegnato a caso; i collegamenti tra pagine non sono attivi; "Continua senza audio" e i percorsi delle impostazioni di iPhone/Android sono indicativi. **Limiti precedenti (2026-12-10):** il limite di 4 camere gratuite nei mockup va confermato; il QR è disegnato a caso; i collegamenti tra pagine (apri la regia, vedi i file, vedi i pass) non sono ancora attivi; il trascinamento libero delle schede (Personalizzato) non è disegnato; sul telefono la pagina File e trasferimenti è molto lunga. **Limiti precedenti:** i mockup sono controllati con screenshot di un emulatore, non su dispositivi reali; le animazioni sono viste solo a fotogrammi; i pulsanti Google e Apple sono segnaposto; i dati della Dashboard sono di esempio; il marchio Ciak Stuff non è ancora verificato ufficialmente (EUIPO, UIBM, domini).
 
 **File consegnati/modificati:** `design/BRAND.md`, `design/PAGINE.md`, `design/mockup/00-logo/` (README, gen_logo.py, gen_varianti.py, originali), `design/mockup/01-home/` (gen9.py, css9.css, project/), `design/mockup/02-accesso/`, `design/mockup/03-dashboard/`, `design/mockup/02-accesso/sorgenti/backbtn.py`, questo documento.
 
