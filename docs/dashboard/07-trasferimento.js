@@ -170,7 +170,18 @@ const Xfer = {
       <div class="row" style="margin-top:10px"><button class="primary" data-xf="allcams" ${ready && !this.queueRun ? "" : "disabled"}>Trasferisci tutte le clip pronte di tutte le camere${ready ? " (" + ready + ")" : ""}</button></div>`;
   },
   /* barre dei trasferimenti nella home: tutte le camere, chi sta scaricando cosa e a che punto è */
+  /* barra sottile in fondo a ogni scheda camera: avanzamento del trasferimento in corso (un tocco apre i dettagli) */
+  cardBars() {
+    document.querySelectorAll('#homeGrid [data-bind="cardXfer"]').forEach((el) => {
+      const js = [...this.jobs.values()].filter((j) => !j.test && j.camId === el.dataset.cam && (j.state === "in corso" || j.state === "attesa"));
+      if (!js.length) { if (!el.hidden) el.hidden = true; return; }
+      const size = js.reduce((a, j) => a + (j.size || 0), 0), got = js.reduce((a, j) => a + (j.got || 0), 0), pct = size ? Math.min(100, Math.round(got / size * 100)) : 0;
+      el.hidden = false; el.querySelector("i").style.width = pct + "%"; const t = `Trasferimento ${pct}%${js.length > 1 ? " · " + js.length + " clip" : ""}`; if (el.title !== t) el.title = t;
+      const s = el.querySelector("small"); if (s && s.textContent !== t) s.textContent = t;
+    });
+  },
   renderLive() {
+    this.cardBars();
     const el = document.getElementById("xferLive"); if (!el) return;
     const seen = new Set(), jobs = [...this.jobs.values()].filter((j) => !j.test).sort((a, b) => b.at - a.at).filter((j) => { const k = j.camId + "|" + (j.sid || j.id); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8); // una barra per clip: i tentativi ripetuti non fanno sembrare più camere
     const term = (j) => j.state === "ok" || j.state === "errore";

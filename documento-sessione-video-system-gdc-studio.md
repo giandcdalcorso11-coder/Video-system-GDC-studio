@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 90
-**Ultimo aggiornamento:** 2026-12-11 18:00
+**Versione:** 91
+**Ultimo aggiornamento:** 2026-12-11 19:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 19:00] Sessione Sistema — r71: barra di trasferimento sulla scheda camera
+
+**Riepilogo:** ogni scheda camera ha in fondo una barra sottile con l'avanzamento del trasferimento in corso ("Trasferimento 42% · 2 clip"), visibile solo mentre scarica. Il riquadro tratteggiato "Aggiungi dispositivo" esisteva già. Non provato su browser.
+
+**Ancora da fare sulla pagina 6:** chip "Comandi sui telefoni sì/no" per scheda, codice sessione di 8 caratteri, nascondere Base/Avanzata ai non titolari, stile Liquid Glass.
+
+**File:** docs/dashboard/07-trasferimento.js (`Xfer.cardBars`), 14-viste.js, dashboard.html, camera.html
+
+---
+
 
 ### [2026-12-11 18:00] Sessione Sistema — r70: "Termina sessione" nella regia
 

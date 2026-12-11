@@ -44,6 +44,7 @@ function showHome() {
             ${REAL ? `<div class="kv"><small>Modo</small><span data-bind="modeTxt" data-cam="${c.id}"></span></div>` : ""}
           </div>
         </div>
+        ${REAL ? `<div class="cxf" data-bind="cardXfer" data-cam="${c.id}" hidden><small></small><div><i></i></div></div>` : ""}
         <div class="card-f">
           <button class="primary" data-bind="recBtn" data-cam="${c.id}" data-act="rec_start">● REC</button>
           <button data-bind="stopBtn" data-cam="${c.id}" data-act="rec_stop">■ STOP</button>
