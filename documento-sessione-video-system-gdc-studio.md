@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 99
-**Ultimo aggiornamento:** 2026-12-12 01:00
+**Versione:** 100
+**Ultimo aggiornamento:** 2026-12-12 02:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 02:00] Sessione Sistema — la Home ricostruita a mano non somiglia al mockup: nuovo contratto con Grafica
+
+**Riepilogo:** Gianluca ha confrontato la Home della Preview (r78) con il mockup e sono "completamente diverse": avevo ricostruito da descrizioni testuali invece che dal disegno vero (il mockup ha l'hub con il laptop della regia e i telefoni collegati). Problema di metodo, non di dettaglio: lo stesso accadrebbe con l'app vera.
+
+**Decisione:** cambiare lo scambio con la sessione Grafica: Grafica consegna le schermate come **codice vivo e riusabile** (stile unico in `docs/ui/tokens.css` e `componenti.css`, un file responsivo per schermata, punti di aggancio `data-ciak-action` / `data-ciak-bind` / `data-ciak-list`, comunicazione con l'app via `postMessage`, contratto scritto in `docs/ui/CONTRATTO.md` con azioni, dati e stati di ogni schermata). Il Sistema collega le azioni alle funzioni esistenti senza ridisegnare; la Grafica non tocca la logica. Proposta inviata alla sessione Grafica (da confermare o correggere); si parte da Home (01) e Regia (06).
+Alternative scartate: ricostruire le schermate a mano dal testo (fallito); usare le pagine `docs/anteprima/` così come sono (hanno un motore proprio, una versione per dispositivo e tema, nessuna azione esposta).
+**Stato:** la Home r78 resta provvisoria finché non arriva la schermata nel nuovo formato.
+
+---
+
 
 ### [2026-12-12 01:00] Sessione Sistema — r78: Preview, nuova Home (tappa 1)
 
