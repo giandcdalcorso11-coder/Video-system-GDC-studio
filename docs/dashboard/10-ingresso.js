@@ -5,6 +5,8 @@ const Session = {
   cur: store.get("gdc.session", null) || { name: "", start: Date.now() },
   label() { return this.cur.name ? this.cur.name : "Sessione senza nome"; },
   save() { store.set("gdc.session", this.cur); },
+  /* codice della sessione: 8 caratteri ricavati dal canale (es. A3F9-0C2B), da leggere a voce */
+  code() { try { const c = (pairing && pairing.c) || GDC_RT.Pair.load().c || ""; const s = String(c).slice(0, 8).toUpperCase(); return s.length === 8 ? s.slice(0, 4) + "-" + s.slice(4) : "—"; } catch { return "—"; } },
   rename(n) { this.cur.name = String(n || "").replace(/[<>&"]/g, "").trim().slice(0, 60); this.save(); this.paint(); dbg("info", "sessione", `nome: “${this.cur.name}”`); },
   paint() { const el = $("#sessTxt"); if (el) el.textContent = REAL ? this.label() + " · " : ""; const r = $("#sessRowName"); if (r) r.textContent = this.label(); },
   /* avvisa le camere sul canale vecchio: così non restano accese senza nessuno che le comandi, e chiedono un QR valido */
@@ -15,7 +17,7 @@ const Session = {
       await new Promise((r) => setTimeout(r, 1200)); dbg("info", "sessione", `avviso di chiusura inviato a ${cameras.length} camere sul canale vecchio`);
     }
   },
-  async begin(name) {
+  async begin(name, quiet) {
     if (window.GDC_CTRL && GDC_CTRL.blocks("sessione")) { alert("Non si possono creare nuove sessioni in questo momento. " + GDC_CTRL.why()); return; }
     const old = { nome: this.cur.name, camere: cameras.length };
     await this.notifyEnd();
@@ -23,7 +25,7 @@ const Session = {
     GDC_RT.Pair.save({ u: pairing.u, k: pairing.k, c: GDC_RT.Pair.newChannel() }); // senza chiavi: la regia ne crea di nuove al riavvio
     store.set(CAM_KEY, []); store.set("gdc.rejected", []);
     dbg("info", "sessione", `nuova sessione “${this.cur.name}”: nuovo canale, chiavi rifatte, elenco camere azzerato`, old);
-    store.set("gdc.addOpenNext", true); // dopo il ricaricamento si apre da sola la finestra con il QR nuovo: serve subito per rimettere le camere in sessione
+    store.set("gdc.addOpenNext", !quiet); // dopo il ricaricamento si apre da sola la finestra con il QR nuovo: serve subito per rimettere le camere in sessione
     location.reload();
   },
 };
@@ -42,6 +44,7 @@ const Join = {
   deny(id, why) { const now = Date.now(); if (now - (this.denied[id] || 0) > 20000) { this.denied[id] = now; transport.send(id, { cmd: "join_result", ok: false, ...(why ? { why, max: Plan.max } : {}) }); } },
   sweep() { const now = Date.now(); let ch = false; for (const id in this.pending) if (now - this.pending[id].seen > 8000) { delete this.pending[id]; ch = true; } if (ch) this.render(); },
   render() {
+    { const cc = $("#camCount"); if (cc) cc.innerHTML = `Camere collegate: <b>${cameras.length}</b> di ${Plan.max}${cameras.length >= Plan.max ? " · limite raggiunto" : ""}`; }
     let el = $("#joinBar"); if (!el) { el = document.createElement("div"); el.id = "joinBar"; const v = $("#view"); v.parentNode.insertBefore(el, v); }
     const ids = Object.keys(this.pending); el.hidden = !ids.length;
     const html = ids.map((id) => { const m = this.pending[id].m, sp = m.space && m.space.known ? ` · spazio per circa ${m.space.minLeft} min` : "";
@@ -54,6 +57,7 @@ const Join = {
     if (typeof PubUI !== "undefined" && PubUI.sessionOn()) return PubUI.qrPanel();
     return `<section class="panel" id="addPhone"><div class="row"><h2 style="margin:0">Aggiungi un telefono</h2><button id="qrBtn">${this.qrOpen ? "Nascondi QR" : "Mostra QR"}</button></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px"><div style="flex:1;min-width:200px"><label for="sessName" class="muted" style="font-size:13px">Nome della sessione</label><input id="sessName" type="text" maxlength="60" placeholder="Per esempio: Set di domenica" value="${esc(Session.cur.name)}" style="width:100%"></div></div>
+      <div id="camCount" class="muted" style="margin:6px 0 0;font-size:13px">Camere collegate: <b>${cameras.length}</b> di ${Plan.max}${cameras.length >= Plan.max ? " · limite raggiunto" : ""}</div>
       <div class="muted" style="margin:4px 0 0;font-size:13px">Con “Nuova sessione” il QR cambia: i telefoni collegati ora dovranno rientrare con il nuovo QR. Le clip restano sui telefoni.</div>
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="apprChk" style="width:auto;min-height:0" ${this.approve ? "checked" : ""}> Chiedi conferma prima di far entrare un telefono nuovo</label>
       <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${this.approve ? "Un telefono nuovo compare qui con Accetta e Rifiuta. Quelli già collegati rientrano da soli." : "Chi apre il link entra subito, senza chiedere."}</div>
@@ -64,6 +68,14 @@ const Join = {
 document.addEventListener("click", async (e) => {
   const j = e.target.closest("[data-jn]"); if (j) { if (j.dataset.jn === "all") { Object.keys(Join.pending).forEach((id) => Join.accept(id)); return; } j.dataset.jn === "acc" ? Join.accept(j.dataset.id) : Join.reject(j.dataset.id); return; }
   if (e.target.closest("#qrBtn")) { Join.qrOpen = !Join.qrOpen; store.set("gdc.qrOpen", Join.qrOpen); const bx = $("#qrBox"); if (bx) bx.hidden = !Join.qrOpen; e.target.closest("#qrBtn").textContent = Join.qrOpen ? "Nascondi QR" : "Mostra QR"; Join.draw(); return; }
+  if (e.target.closest("#titleEdit")) { const box = $("#sessTitleBox"); if (!box) return; box.innerHTML = `<input id="titleIn" type="text" maxlength="60" value="${esc(Session.cur.name || "")}" aria-label="Titolo della sessione" style="min-width:200px"> <button class="ghost" id="titleOk" aria-label="Salva il titolo">✓</button>`; const i = $("#titleIn"); if (i) { i.focus(); i.select(); } return; }
+  if (e.target.closest("#titleOk")) { const i = $("#titleIn"); Session.rename(i ? i.value : ""); const box = $("#sessTitleBox"); if (box) box.innerHTML = `Sessione: <b id="sessRowName">${esc(Session.label())}</b> <button class="ghost" id="titleEdit" aria-label="Cambia il titolo della sessione" title="Cambia il titolo (il codice della sessione resta lo stesso)">✎</button>`; return; }
+  if (e.target.closest("#sessEnd")) {
+    const rec = cameras.filter((c) => state[c.id] && (state[c.id].rec || state[c.id].tl));
+    if (rec.length) { alert(`Ci sono ancora camere in registrazione (${rec.map((c) => c.num || c.name).join(", ")}). Ferma tutto prima di terminare la sessione.`); return; }
+    if (!confirm(`Terminare la sessione “${Session.label()}”?\n\nLe camere vengono scollegate (i video restano sui telefoni e si possono ancora scaricare da lì).`)) return;
+    dbg("info", "ui", "sessione terminata dalla regia"); Session.begin("", true); return;
+  }
   if (e.target.closest("#sessNewHome")) { store.set("gdc.nuovaReady", false); location.hash = "#/nuova"; return; }
   if (e.target.closest("#qrCopy")) { try { await navigator.clipboard.writeText(Join.link()); e.target.textContent = "Copiato ✓"; } catch { e.target.textContent = "Copia non riuscita"; } return; }
   if (e.target.closest("#rejClr")) { Join.rejected.clear(); store.set("gdc.rejected", []); dbg("info", "camere", "rifiuti dimenticati"); route(); }

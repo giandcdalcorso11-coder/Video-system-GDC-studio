@@ -34,7 +34,7 @@
      handle (facoltativo): oggetto in cui viene messo abort() per interrompere l'invio dall'esterno. */
   async function sendFile(o) {
     const { rt, from, to, xid, name, mime, size, source, log = () => {}, onProgress = () => {}, handle = {} } = o;
-    const pc = new RTCPeerConnection(GDC_RT.iceConfig()), pend = [], outq = []; let dc = null, offerSent = false, lastAct = Date.now(), fin = null, watch = 0, goRes = null, dead = null, wake = null;
+    const pc = new RTCPeerConnection(GDC_RT.iceConfig(o.route)), pend = [], outq = []; let dc = null, offerSent = false, lastAct = Date.now(), fin = null, watch = 0, goRes = null, dead = null, wake = null;
     const done = new Promise((res, rej) => { fin = { res, rej }; });
     { const r = fin.rej; fin.rej = (e) => { if (!dead) dead = e; r(e); if (wake) wake(); }; } // ogni interruzione sveglia e ferma il ciclo di invio
     const goP = new Promise((res) => (goRes = res));
@@ -130,7 +130,7 @@
      La destinazione parziale viene annullata solo se o.cancelled, se il controllo finale fallisce (errore fatale) o a richiesta del chiamante. */
   function receiveFile(o) {
     const { rt, from, to, xid, makeSink: mk0, log = () => {}, onProgress = () => {}, onInfo = () => {} } = o, st = (o.state = o.state || { sink: null, got: 0, crc: 0 });
-    const pc = new RTCPeerConnection(GDC_RT.iceConfig()), pend = []; let hdr = null, t1 = 0, from0 = st.got, lastP = 0, lastLog = 0, chain = Promise.resolve(), lastAct = Date.now(), watch = 0, settled = false, dcRef = null;
+    const pc = new RTCPeerConnection(GDC_RT.iceConfig(o.route)), pend = []; let hdr = null, t1 = 0, from0 = st.got, lastP = 0, lastLog = 0, chain = Promise.resolve(), lastAct = Date.now(), watch = 0, settled = false, dcRef = null;
     const L = (l, m) => log(l, `xfer ${xid}: ${m}`); GDC_RT.iceDiag(pc, L);
     const sk = (p) => Promise.resolve(p).catch((e) => { if (e && typeof e === "object") e.sink = true; throw e; }); // errori della destinazione (cartella/disco), distinti da quelli di rete
     const makeSink = (a) => sk(mk0(a));

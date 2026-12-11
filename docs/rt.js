@@ -112,7 +112,13 @@
     } catch (e) { turnAt = 0; L("warn", `server di appoggio (TURN) non raggiungibile: ${e.message}`); }
   }
   /* Configurazione WebRTC condivisa: STUN pubblico + (se presente) server TURN di rilievo in window.GDC_TURN (lista di {urls, username, credential}). */
-  const iceConfig = () => ({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }].concat(Array.isArray(window.GDC_TURN) ? window.GDC_TURN : []) });
+  /* route: "auto" (diretto, e se non passa si usa il relay), "direct" (mai relay), "relay" (sempre tramite relay: per le Wi-Fi che bloccano il collegamento diretto) */
+  const iceConfig = (route) => {
+    const turn = Array.isArray(window.GDC_TURN) ? window.GDC_TURN : [], stun = [{ urls: "stun:stun.l.google.com:19302" }];
+    if (route === "direct") return { iceServers: stun };
+    if (route === "relay" && turn.length) return { iceServers: stun.concat(turn), iceTransportPolicy: "relay" };
+    return { iceServers: stun.concat(turn) };
+  };
   /* Tipo di un candidato ICE senza indirizzi: host/srflx/relay, protocollo, e se l'indirizzo è nascosto (mDNS). */
   const candKind = (x) => `${x.candidateType || "?"}${x.address && /\.local$/.test(x.address) ? "(mdns)" : ""}/${x.protocol || "?"}`;
   /** Registra nel log che tipo di candidati hanno i due lati quando la connessione fallisce (senza scrivere indirizzi). log(livello, testo). */

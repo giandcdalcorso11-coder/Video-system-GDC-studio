@@ -12,11 +12,13 @@ async function startRec() {
   }
   const mime = ["video/mp4;codecs=avc1", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
   const sid = "s" + Date.now().toString(36), start = Date.now();
-  let mr; try { mr = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: Number(cfg.bps) }); } catch (e) { lastErr = "Registrazione non avviabile: " + e.message; dbg("error", `MediaRecorder non creato: ${e.name}: ${e.message}`); publish(); return; }
-  const rec = { mr, sid, start, seq: 0, bytes: 0, pending: 0, errs: 0, wr: [], mime: mr.mimeType || mime || "video/mp4", stopping: false, orient: orientOf($("vid")), orientLost: false };
+  const slow = SLOW.on(), vfps = (() => { try { return Math.round(stream.getVideoTracks()[0].getSettings().frameRate || 0); } catch { return 0; } })();
+  if (slow) { dbg("info", `slow motion 2×: registro solo video a ${vfps || "?"} fps (senza audio)`); if (vfps && vfps < 50) { lastErr = `Slow motion: questa camera dà solo ${vfps} fps a questa qualità, il rallentato sarà a scatti (prova una qualità più bassa: 720p)`; dbg("warn", lastErr); } }
+  let mr; try { mr = new MediaRecorder(slow ? new MediaStream(stream.getVideoTracks()) : stream, { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: Number(cfg.bps) }); } catch (e) { lastErr = "Registrazione non avviabile: " + e.message; dbg("error", `MediaRecorder non creato: ${e.name}: ${e.message}`); publish(); return; }
+  const rec = { mr, sid, start, seq: 0, bytes: 0, pending: 0, errs: 0, wr: [], mime: mr.mimeType || mime || "video/mp4", stopping: false, orient: orientOf($("vid")), orientLost: false, slow };
   recording = rec; lastErr = ""; setWant(true); tagClip(sid);
-  db.putSession({ id: sid, start, end: start, dur: 0, bytes: 0, chunks: 0, mime: rec.mime, res: cfg.res, bps: Number(cfg.bps), status: "in corso" }).catch(() => {});
-  rec.hb = setInterval(() => db.putSession({ id: sid, start, end: Date.now(), dur: Date.now() - start, bytes: rec.bytes, chunks: rec.seq, mime: rec.mime, res: cfg.res, bps: Number(cfg.bps), status: "in corso" }).catch(() => {}), 10000);
+  db.putSession({ id: sid, start, end: start, dur: 0, bytes: 0, chunks: 0, mime: rec.mime, res: cfg.res, bps: Number(cfg.bps), status: "in corso", ...(slow ? { slow: 2 } : {}) }).catch(() => {});
+  rec.hb = setInterval(() => db.putSession({ id: sid, start, end: Date.now(), dur: Date.now() - start, bytes: rec.bytes, chunks: rec.seq, mime: rec.mime, res: cfg.res, bps: Number(cfg.bps), status: "in corso", ...(slow ? { slow: 2 } : {}) }).catch(() => {}), 10000);
   dbg("info", `REC avviato sessione ${sid}`, { orientamento: rec.orient === "o" ? "orizzontale" : "verticale", dim: `${$("vid").videoWidth}x${$("vid").videoHeight}`, mime: rec.mime, bps: Number(cfg.bps), res: cfg.res, archivio: storageMode });
   mr.onerror = (e) => dbg("error", `MediaRecorder errore: ${e.error?.name || ""} ${e.error?.message || e.message || ""}`);
   mr.onpause = () => dbg("warn", "MediaRecorder in pausa"); mr.onresume = () => dbg("info", "MediaRecorder ripreso");
@@ -34,6 +36,7 @@ async function startRec() {
       if (recording === rec) recording = null; await loadSessions(); publish(); if (rec.stalled) resumeAfterStall(); return;
     }
     const s = { id: sid, start, end: Date.now(), dur: Date.now() - start, bytes: rec.bytes, chunks: rec.seq, mime: rec.mime, res: cfg.res, bps: Number(cfg.bps), status: rec.errs ? "errore" : "pronta" };
+    if (rec.slow) { try { const r = await SLOW.finish(sid); if (r.ok) { s.slow = 2; dbg("info", `slow motion: tempi del file dimezzati (${r.patched} intestazioni): il clip dura il doppio ed esce a 0,5×`); } else { lastErr = `Slow motion non applicato al file (${r.motivo}): il clip è a velocità normale`; dbg("error", lastErr); } } catch (e) { lastErr = "Slow motion non applicato: " + e.message; dbg("error", lastErr); } }
     try { await db.putSession(s); } catch (e) { lastErr = "Registro non salvato: " + e.name; dbg("error", `registro sessione non salvato: ${e.name}: ${e.message}`); }
     dbg("info", `REC fermato sessione ${sid}`, { durata_s: Math.round(s.dur / 1000), pezzi: s.chunks, MB: +(s.bytes / 1048576).toFixed(1), errori: rec.errs, scrittura_media_ms: rec.wr.length ? Math.round(rec.wr.reduce((a, b) => a + b, 0) / rec.wr.length) : null });
     if (recording === rec) recording = null; await loadSessions(); publish(); if (rec.stalled) resumeAfterStall();

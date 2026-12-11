@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 86
-**Ultimo aggiornamento:** 2026-12-11 00:41
+**Versione:** 95
+**Ultimo aggiornamento:** 2026-12-11 22:30
 
 ## Vision
 
@@ -213,6 +213,129 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 22:30] Sessione Sistema — prove con iPad + un telefono
+
+**Riepilogo:** Gianluca ha solo iPad (regia) e un telefono (camera): prove possibili con una camera (Prova 60 fps, slow motion, percorso dei file, scatto perpetuo + REC, regia, nuova sessione); non possibili sincronia, REC lungo multi-camera, carico a 8. I log si leggono direttamente dalla tabella `gdc_dev_logs` del Supabase condiviso (spunta "Invia automaticamente i log" in Avanzata): non serve copiarli. **Pendente:** aprire un clip `_slow2x` in DaVinci Resolve (serve un PC) per verificare 0,5× e durata doppia.
+
+---
+
+
+### [2026-12-11 22:00] Sessione Sistema — r74: percorso dei file (relay) e anteprima nella webapp
+
+**Riepilogo:** in Avanzata, nelle impostazioni dei file, c'è "Percorso dei file" con tre scelte: **Automatico** (prima diretto, relay solo se serve; predefinito), **Solo diretto** (mai relay: se la rete blocca il diretto il trasferimento non parte, i file restano sul telefono), **Sempre tramite relay** (per le Wi-Fi che bloccano il diretto; più lento, consuma traffico del servizio). La scelta sta sulla regia e viaggia nel comando di trasferimento (`route`); `GDC_RT.iceConfig(route)` costruisce la configurazione (solo STUN, o `iceTransportPolicy: relay`). Non provato sui dispositivi.
+
+**Anteprima (richiesta di Gianluca via Grafica):** non una pagina per tutti ma una sezione della webapp di prove, accanto a Base/Avanzata/Pubblica, con le schermate vere per farsi un'idea d'insieme. Risposta a Grafica: cartella `docs/anteprima/`, una pagina HTML per schermata con selettore tema e dispositivo, aperta intera dentro la webapp; il collegamento lo faccio io quando arrivano i file.
+
+**File:** docs/rt.js, xfer.js, camera/14-trasferimento.js, dashboard/07-trasferimento.js
+
+---
+
+
+### [2026-12-11 21:00] Sessione Sistema — r73: pagina 7 (Aggiungi camera) e anteprima pubblica
+
+**Riepilogo:** la finestra Aggiungi camera mostra "Camere collegate: N di max" (si aggiorna da sola); il resto della pagina 7 (QR, copia link, conferma nuovi telefoni, Accetta/Rifiuta/Accetta tutte, avviso quando si supera il limite) c'era già. Il codice a 8 caratteri per entrare NON è stato aggiunto: serve la ricerca del codice su Supabase dedicato (pagina 4), altrimenti mostrerebbe un codice che non funziona.
+
+**Anteprima pubblica:** verificato che i mockup sono artifact privati su claude.ai e che `main` contiene solo "Initial commit": nulla dell'app è oggi sul ramo principale. Chiesto alla sessione Grafica di esportare ogni pagina in `docs/anteprima/NN-nome.html` con un indice; l'indice e il collegamento li faccio io quando arrivano. Da verificare quale ramo serve GitHub Pages (non leggibile da qui). Nota: repo pubblico, quindi anteprima visibile a tutti.
+
+**File:** docs/dashboard/10-ingresso.js, camera.html, dashboard.html
+
+---
+
+
+### [2026-12-11 20:00] Sessione Sistema — r72: chip comandi e codice sessione
+
+**Riepilogo:** su ogni scheda camera c'è il chip "Comandi sui telefoni: sì/no" (un tocco lo cambia, usa `Perm.setCam`); nella riga della sessione compare il codice di 8 caratteri (es. A3F9-0C2B) ricavato dal canale, da leggere a voce. Non provato su browser.
+
+**Resta sulla pagina 6:** nascondere Base/Avanzata ai non titolari (serve l'accesso titolare) e lo stile Liquid Glass (con la sessione Grafica).
+
+**File:** docs/dashboard/08-binding-stato.js, 10-ingresso.js (`Session.code`), 14-viste.js, dashboard.html, camera.html
+
+---
+
+
+### [2026-12-11 19:00] Sessione Sistema — r71: barra di trasferimento sulla scheda camera
+
+**Riepilogo:** ogni scheda camera ha in fondo una barra sottile con l'avanzamento del trasferimento in corso ("Trasferimento 42% · 2 clip"), visibile solo mentre scarica. Il riquadro tratteggiato "Aggiungi dispositivo" esisteva già. Non provato su browser.
+
+**Ancora da fare sulla pagina 6:** chip "Comandi sui telefoni sì/no" per scheda, codice sessione di 8 caratteri, nascondere Base/Avanzata ai non titolari, stile Liquid Glass.
+
+**File:** docs/dashboard/07-trasferimento.js (`Xfer.cardBars`), 14-viste.js, dashboard.html, camera.html
+
+---
+
+
+### [2026-12-11 18:00] Sessione Sistema — r70: "Termina sessione" nella regia
+
+**Riepilogo:** aggiunto il pulsante "Termina sessione" accanto a "Nuova sessione": rifiuta se ci sono camere in REC o time-lapse, chiede conferma, avvisa le camere e riparte pulito senza aprire il QR. Test 39 scritto (non eseguito, niente browser).
+
+**Ancora da fare sulla pagina 6:** barra di avanzamento trasferimento in fondo alla scheda, chip "Comandi sui telefoni sì/no", tile tratteggiato "Aggiungi camera", codice sessione di 8 caratteri, nascondere Base/Avanzata ai non titolari, stile Liquid Glass.
+
+**File:** docs/dashboard/10-ingresso.js, 14-viste.js, camera.html, dashboard.html, tests/cases/39-termina-sessione.mjs
+
+---
+
+
+### [2026-12-11 17:00] Sessione Sistema — r69: slow motion 2× già rallentato
+
+**Riepilogo:** costruito lo slow motion 2×: registra solo video a 60 fps e a fine REC riscrive i tempi MP4 (mvhd/mdhd dimezzati) così il clip esce già a 0,5×, dura il doppio, senza audio, nome file `_slow2x`.
+
+**Cosa è stato fatto:** `camera/08a-slowmo.js` (`SLOW.patch`, `SLOW.finish` sul primo pezzo); `cfg.slow` (casella in Avanzata + comando `slow_cfg` dalla regia, pulsante "Slow motion" in Avanzata); camera aperta a 60 fps ideali; MediaRecorder solo sulle tracce video; avviso se la camera dà meno di 50 fps; se il timescale è dispari o l'intestazione non si trova il clip resta a velocità normale con errore visibile. Test 38 (unitario, senza browser) superato; il test 00 passa 105/105.
+
+**Da verificare sui dispositivi:** che Safari/Chrome producano MP4 frammentato con timescale pari, che il clip si riproduca a 0,5× in QuickTime/VLC e in DaVinci Resolve, la durata raddoppiata, la fluidità a 60 fps (dopo "Prova 60 fps").
+
+**File consegnati/modificati:** docs/camera/08a-slowmo.js, 03-identita, 07, 08, 12, 15, 16, camera.html, dashboard 05/08/14, dashboard.html, tests/cases/38-slowmo-mp4.mjs
+
+---
+
+
+### [2026-12-11 16:00] Sessione Sistema — r68: vista "Singola" nella regia
+
+**Riepilogo:** aggiunta la sola vista "Singola" (una camera grande, scelta con numeri o frecce ‹ ›) accanto ad Automatico/Scorrimento/Personalizzato, che restano invariati.
+
+**Cosa è stato fatto:** `Views` con modo `single` (`sel`, `showSel`, `step`, `pick`), CSS `#homeGrid.v-single`, test `37-vista-singola.mjs` (non eseguito: niente browser qui), versione r68. Slow-mo: chiarito che un file a 60 fps NON esce rallentato da solo; proposta di registrare solo video a 60 fps e riscrivere i tempi MP4 così il file esce già a 0,5× (senza audio, durata doppia, da verificare sui dispositivi dopo "Prova 60 fps"). In attesa del via libera.
+
+**File consegnati/modificati:** docs/dashboard/14a-viste-camere.js, docs/dashboard.html, docs/camera.html, tests/cases/37-vista-singola.mjs
+
+---
+
+
+### [2026-12-11 15:00] r67: pagina 6 (regia in sessione), prima parte
+
+**Riepilogo:** Confrontato il mockup della regia in sessione (pagina 6) con la dashboard esistente: la maggior parte c'è già; portate nel codice la barra fissa in basso e il titolo modificabile; il resto è elencato come da fare.
+
+**Cosa è stato fatto:**
+- Unito il ramo Grafica (pagine 6-12).
+- Barra fissa in basso con pallino di stato, tempo, Segna, scelta del modo, REC tutte e STOP tutte (`dashboard.html`, solo stile): sempre a portata di dito su iPad e telefono.
+- Titolo della sessione modificabile con la matita ✎ e conferma ✓; il codice (canale) non cambia (`14-viste.js`, `10-ingresso.js`). Prova automatica `36-regia-barra-titolo` (non eseguibile qui). Versione r67; verificata la sintassi.
+
+**Già presente nell'app (corrisponde al mockup):** viste Automatico, Scorrimento, Personalizzato (Pro in prova), schede camera con REC/STOP singolo, Video/Time-lapse/Foto, batteria, stato, REC tutte/STOP tutte, Segna, pannello "Comandi sui telefoni", pulsante Aggiungi dispositivo, trasferimenti con avanzamento.
+
+**Differenze ancora da fare per la pagina 6:**
+1. **Base/Avanzata nascosto agli utenti**: il mockup lo tiene solo nella Dashboard del titolare. Nell'app il selettore (e la modalità "Pubblica (test)") serve ancora a noi per i test, quindi resta finché non esiste l'accesso del titolare (account e Dashboard).
+2. **Vista "Singola"** (una camera grande, scelta con numeri o frecce) distinta dallo Scorrimento a striscia: oggi lo "Scorrimento" mostra una camera alla volta.
+3. **Barra di avanzamento dei trasferimenti in fondo a ogni scheda** (oggi c'è un pannello in alto) che apre la pagina 9.
+4. **Pulsante "Termina sessione"** (pagina 10, non ancora costruita), chip "Comandi sui telefoni sì/no" su ogni scheda, riquadro tratteggiato "Aggiungi camera", stile (tema, Liquid Glass) e codice sessione di 8 caratteri.
+
+**File consegnati/modificati:** `docs/dashboard.html`, `docs/dashboard/14-viste.js`, `docs/dashboard/10-ingresso.js`, `docs/camera.html`, `tests/cases/36-regia-barra-titolo.mjs`, documento di sessione.
+
+---
+
+### [2026-12-11 12:00] Slow motion: stato reale e prova 60 fps (r66)
+
+**Riepilogo:** Lo slow motion non esiste nell'app (era solo una funzione Pro nei mockup e nei permessi della Dashboard); aggiunta la prova che misura a quali risoluzioni ogni dispositivo arriva davvero a 60 fps, per decidere dove offrire il rallentatore 2×.
+
+**Cosa è stato fatto:**
+- Verifica: la camera chiede sempre 30 fps (`07-fotocamera.js`); nessuna scelta di frame rate; voce del 2026-11-22: ralenti rimandato, dal browser non esistono 120/240 fps, solo 60 dove il telefono li dà (iPhone XR solo a 720p, Pixel 8 Pro fino a 60, iPhone 15 da misurare). Nessun dato sui dispositivi usati nelle prove di dicembre.
+- Nuovo `camera/10a-prova-fps.js`: apre la camera a 720p, 1080p e 4K chiedendo 60 fps, legge fps dichiarati e massimi, misura i fotogrammi consegnati per 2 s, scrive il riassunto nel registro ("FPS …") e lo ricorda (`gdc.fpsProbe`); si rifiuta durante REC, time-lapse e scatto perpetuo; riapre la camera dopo. Pulsante "Prova 60 fps" sul telefono (Avanzata) e nei dettagli camera della regia (comando `fps_probe`). Prova automatica `35-prova-fps` (non eseguibile qui). Versione r66.
+
+**Cosa manca per il rallentatore 2× (non fatto):** scelta 30/60 per camera solo dove la prova lo conferma; bitrate e calcolo dello spazio a 60 fps (file circa doppi); nome del file con fps e istruzioni per DaVinci (timeline a 30 fps); controllo fotogrammi persi e surriscaldamento; sincronizzazione di camere miste 30/60; collocazione nei piani (Pro/pass) e testi onesti nei mockup e nei reel; prova sul campo.
+
+**Decisione (Sistema):** il "rallentatore" dell'app sarà 2× da ripresa a 60 fps dove il dispositivo lo permette; il vero 120/240 fps richiede app nativa e non si promette. Da rivedere se: la prova mostra 60 fps a 1080p su quasi tutti i dispositivi (allora si può offrire come funzione standard).
+
+**File consegnati/modificati:** `docs/camera/10a-prova-fps.js` (nuovo), `docs/camera/15-comandi.js`, `docs/camera/16-interfaccia.js`, `docs/camera.html`, `docs/dashboard/05-trasporto.js`, `docs/dashboard/14-viste.js`, `docs/dashboard.html`, `tests/cases/35-prova-fps.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 22:00] Repository pubblico: rischi, decisione sui costi e difese a costo zero (r65)
 

@@ -3,7 +3,7 @@
    Le tre viste usano le stesse schede delle camere (#homeGrid): cambia solo come sono disposte,
    così anteprime, pulsanti e stato continuano a funzionare. */
 const Views = {
-  cur: store.get("gdc.view", null), dir: store.get("gdc.scrollDir", "h") === "v" ? "v" : "h", layout: store.get("gdc.layout", {}) || {}, drag: null, quiet: 0, magnet: store.get("gdc.magnet", false) === true, addOpen: (() => { const o = store.get("gdc.addOpenNext", false); if (o) store.set("gdc.addOpenNext", false); return !!o; })(), z: 10,
+  cur: store.get("gdc.view", null), sel: store.get("gdc.viewSel", null), dir: store.get("gdc.scrollDir", "h") === "v" ? "v" : "h", layout: store.get("gdc.layout", {}) || {}, drag: null, quiet: 0, magnet: store.get("gdc.magnet", false) === true, addOpen: (() => { const o = store.get("gdc.addOpenNext", false); if (o) store.set("gdc.addOpenNext", false); return !!o; })(), z: 10,
   // Pro in prova: in Avanzata c'è tutto; in Base serve l'interruttore. Nessun pagamento, nessun profilo.
   pro() { return (window.GDC_DEV && GDC_DEV.mode === "adv") || store.get("gdc.pro", false) === true; },
   def() { return window.matchMedia && matchMedia("(max-width:600px) and (orientation:portrait)").matches ? "scroll" : "auto"; },
@@ -11,7 +11,7 @@ const Views = {
   set(m) { if (m === "free" && !this.pro()) return; this.cur = m; store.set("gdc.view", m); dbg("info", "ui", `vista delle camere: ${m}`); this.apply(); },
   bar() {
     return `<div class="viewbar" id="viewBar">
-      <span class="seg3" role="group" aria-label="Vista delle camere"><button data-vw="auto">Automatico</button><button data-vw="scroll">Scorrimento</button><button data-vw="free" id="vwFree">Personalizzato <small>Pro</small></button></span>
+      <span class="seg3" role="group" aria-label="Vista delle camere"><button data-vw="auto">Automatico</button><button data-vw="scroll">Scorrimento</button><button data-vw="single">Singola</button><button data-vw="free" id="vwFree">Personalizzato <small>Pro</small></button></span>
       <span class="seg3" id="vwDir" role="group" aria-label="Direzione dello scorrimento" hidden><button data-vd="h" title="Scorri a destra e a sinistra">↔</button><button data-vd="v" title="Scorri su e giù">↕</button></span>
       <button id="vwMagnet" hidden aria-pressed="false" title="Calamita: spostando o ridimensionando una camera, le altre si scostano da sole">🧲 Calamita</button>
       <button id="vwReset" hidden title="Rimette le camere nella disposizione iniziale">Ripristina disposizione</button>
@@ -25,13 +25,14 @@ const Views = {
   closeAdd() { this.addOpen = false; const m = $("#addModal"); if (m) m.hidden = true; },
   apply() {
     const g = $("#homeGrid"); if (!g) return; const m = this.mode(), n = cameras.length;
-    g.classList.remove("v-auto", "v-scroll", "v-free", "dir-v", "dense"); g.classList.add("v-" + m); if (m === "scroll" && this.dir === "v") g.classList.add("dir-v"); if (m === "auto" && n > 4) g.classList.add("dense");
+    g.classList.remove("v-auto", "v-scroll", "v-single", "v-free", "dir-v", "dense"); g.classList.add("v-" + m); if (m === "scroll" && this.dir === "v") g.classList.add("dir-v"); if (m === "auto" && n > 4) g.classList.add("dense");
     document.querySelectorAll("#viewBar [data-vw]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vw === m)));
     document.querySelectorAll("#viewBar [data-vd]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vd === this.dir)));
     const fr = $("#vwFree"); if (fr) { fr.disabled = !this.pro(); fr.title = this.pro() ? "" : "Attiva “Funzioni Pro (prova)” per usarla"; }
     const pc = $("#proChk"); if (pc) pc.checked = store.get("gdc.pro", false) === true;
     const dr = $("#vwDir"); if (dr) dr.hidden = m !== "scroll"; const rs = $("#vwReset"); if (rs) rs.hidden = m !== "free"; const mg = $("#vwMagnet"); if (mg) { mg.hidden = m !== "free"; mg.setAttribute("aria-pressed", String(this.magnet)); } g.classList.toggle("magnet", this.magnet);
     if (m === "free") this.place(); else { g.style.minHeight = ""; g.querySelectorAll(".card").forEach((c) => { c.style.left = c.style.top = c.style.width = c.style.height = ""; }); }
+    if (m === "single") this.showSel();
     this.chips();
   },
   // Personalizzato: ogni scheda ha posizione e misura salvate sul dispositivo (non su un profilo)
@@ -44,13 +45,20 @@ const Views = {
     });
     g.style.minHeight = Math.max(bottom + 24, 480) + "px";
   },
+  // Singola: una sola camera grande; si sceglie con i numeri o con le frecce
+  selId() { const ids = cameras.map((c) => c.id); if (!ids.includes(this.sel)) this.sel = ids[0] || null; return this.sel; },
+  showSel() { const g = $("#homeGrid"); if (!g) return; const id = this.selId(); g.querySelectorAll(".card").forEach((c) => c.classList.toggle("sel", c.dataset.cam === id)); },
+  step(d) { const ids = cameras.map((c) => c.id); if (ids.length < 2) return; const i = ids.indexOf(this.selId()); this.pick(ids[(i + d + ids.length) % ids.length]); },
+  pick(id) { this.sel = id; store.set("gdc.viewSel", id); this.showSel(); this.pos(); },
   chips() {
     const el = $("#vwChips"), g = $("#homeGrid"); if (!el || !g) return;
-    if (this.mode() !== "scroll" || cameras.length < 2) { el.hidden = true; return; }
-    el.hidden = false; el.innerHTML = cameras.map((c, i) => `<button data-vc="${c.id}" title="${esc(camTitle(c))}">${c.num || i + 1}<i data-vcs="${c.id}"></i></button>`).join("") + `<span id="vwPos" class="muted"></span>`; this.pos();
+    const sg = this.mode() === "single"; if ((this.mode() !== "scroll" && !sg) || cameras.length < 2) { el.hidden = true; return; }
+    el.hidden = false; el.innerHTML = (sg ? `<button data-vstep="-1" title="Camera precedente">‹</button>` : "") + cameras.map((c, i) => `<button data-vc="${c.id}" title="${esc(camTitle(c))}">${c.num || i + 1}<i data-vcs="${c.id}"></i></button>`).join("") + (sg ? `<button data-vstep="1" title="Camera successiva">›</button>` : "") + `<span id="vwPos" class="muted"></span>`; this.pos();
   },
   pos() {
-    const g = $("#homeGrid"); if (!g || this.mode() !== "scroll") return; const cs = [...g.querySelectorAll(".card")]; if (!cs.length) return;
+    const g = $("#homeGrid"); if (!g) return;
+    if (this.mode() === "single") { const ids = cameras.map((c) => c.id), i = ids.indexOf(this.selId()); document.querySelectorAll("#vwChips [data-vc]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vc === this.sel))); const p = $("#vwPos"); if (p) p.textContent = `${i + 1} di ${ids.length}`; return; }
+    if (this.mode() !== "scroll") return; const cs = [...g.querySelectorAll(".card")]; if (!cs.length) return;
     const v = this.dir === "v", r = g.getBoundingClientRect(); let best = cs.length - 1;
     for (let i = 0; i < cs.length; i++) { const q = cs[i].getBoundingClientRect(), c = v ? q.top + q.height / 2 : q.left + q.width / 2; if (c >= (v ? r.top : r.left)) { best = i; break; } }
     document.querySelectorAll("#vwChips [data-vc]").forEach((b, i) => b.setAttribute("aria-pressed", String(i === best)));
@@ -83,7 +91,9 @@ document.addEventListener("click", (e) => {
   const vd = e.target.closest("#viewBar [data-vd]"); if (vd) { Views.dir = vd.dataset.vd; store.set("gdc.scrollDir", Views.dir); Views.apply(); return; }
   if (e.target.closest("#vwMagnet")) { Views.magnet = !Views.magnet; store.set("gdc.magnet", Views.magnet); dbg("info", "ui", `calamita: ${Views.magnet ? "attiva" : "spenta"}`); Views.apply(); return; }
   if (e.target.closest("#vwReset")) { Views.reset(); return; }
-  const vc = e.target.closest("#vwChips [data-vc]"); if (vc) { const c = document.querySelector(`#homeGrid .card[data-cam="${vc.dataset.vc}"]`); if (c) c.scrollIntoView({ behavior: "smooth", inline: "start", block: "start" }); return; }
+  const vs = e.target.closest("#vwChips [data-vstep]"); if (vs) { Views.step(+vs.dataset.vstep); return; }
+  const vc = e.target.closest("#vwChips [data-vc]"); if (vc && Views.mode() === "single") { Views.pick(vc.dataset.vc); return; }
+  if (vc) { const c = document.querySelector(`#homeGrid .card[data-cam="${vc.dataset.vc}"]`); if (c) c.scrollIntoView({ behavior: "smooth", inline: "start", block: "start" }); return; }
   if (e.target.closest("#addCam2") || e.target.closest("#addDev")) { Views.openAdd(); return; }
   if (e.target.closest("#addClose") || e.target.id === "addModal") { Views.closeAdd(); return; }
   if (e.target.closest("#gdcMode [data-mode]")) setTimeout(() => Views.apply(), 0);

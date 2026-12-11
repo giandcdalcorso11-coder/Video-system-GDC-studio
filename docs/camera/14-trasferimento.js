@@ -4,7 +4,7 @@ let xferBusy = null;
 const xferFail = (m, err) => { try { rt?.send("xdone", { id: ID, xid: m.xid, sid: m.sid || null, ok: false, error: err }); } catch { /* ok */ } throw new Error(err); };
 function xferRun(m, { name, mime, size, source, sid, test }) {
   const handle = {}; xferBusy = { sid: sid || "prova", xid: m.xid, pct: 0, abort: () => handle.abort && handle.abort() }; publish();
-  GDC_XFER.sendFile({ rt, from: ID, to: m.from, xid: m.xid, name, mime, size, source, handle, log: (l, t) => dbg(l, t),
+  GDC_XFER.sendFile({ rt, from: ID, to: m.from, xid: m.xid, route: ["direct", "relay"].includes(m.route) ? m.route : "auto", name, mime, size, source, handle, log: (l, t) => dbg(l, t),
     onProgress: (p) => { xferBusy.pct = size ? Math.min(100, Math.round(p.sent / size * 100)) : 0; } })
     .then(async (r) => {
       dbg("info", `trasferimento riuscito: ${name}`, { MB: +(r.bytes / 1048576).toFixed(1), Mbps: +r.mbps.toFixed(2), secondi: Math.round(r.ms / 1000) });

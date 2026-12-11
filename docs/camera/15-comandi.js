@@ -52,6 +52,8 @@ async function onCmd(m) {
       case "space_cfg": cfg.autoFree = !!m.autoFree; store.set("gdc.camCfg", cfg); dbg("info", `spazio: liberazione automatica delle clip verificate ${cfg.autoFree ? "attivata" : "spenta"}`); spaceTick(); publish(); detail = { autoFree: cfg.autoFree }; break;
       case "xfer_start": detail = await xferStart(m); break;
       case "xfer_test": detail = await xferTest(m); break;
+      case "slow_cfg": if (recording) { ok = false; detail = "non cambio lo slow motion durante un REC"; } else { cfg.slow = !!m.on; store.set("gdc.camCfg", cfg); syncForm(); if (stream) { try { await openCam(); } catch { ok = false; } } publish(); detail = cfg.slow ? "slow motion 2× attivo (60 fps, senza audio)" : "slow motion spento"; } break;
+      case "fps_probe": detail = await fpsProbe(); ok = !/^(non eseguita|errore|prova già)/.test(detail); break;
       case "battery": ok = setBat(m.level, m.charging, "dashboard"); detail = ok ? bat : "valore non valido"; break;
       default: ok = false; detail = "comando sconosciuto"; break;
     }
