@@ -20,6 +20,7 @@ async function fpsProbe() {
         const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = st; await v.play().catch(() => {});
         for (let i = 0; i < 40 && !v.videoWidth; i++) await sleep(50);
         let n = 0, first = 0, last = 0;
+        await sleep(1000); // la camera appena aperta consegna all'inizio meno fotogrammi: si misura dopo un secondo di assestamento
         if (v.requestVideoFrameCallback) { await new Promise((done) => { const t0 = performance.now(); const cb = (now) => { n++; if (!first) first = now; last = now; if (performance.now() - t0 < 2000) v.requestVideoFrameCallback(cb); else done(); }; v.requestVideoFrameCallback(cb); setTimeout(done, 3500); }); }
         const measured = n > 2 && last > first ? Math.round(((n - 1) * 1000) / (last - first)) : null;
         o = { ottenuto: `${s.width}x${s.height}`, dichiarati: s.frameRate ?? null, massimo: cap && cap.max ? Math.round(cap.max) : null, misurati: measured, ok60: measured != null && measured >= 55 };

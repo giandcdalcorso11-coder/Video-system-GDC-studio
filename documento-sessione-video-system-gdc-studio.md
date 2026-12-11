@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 95
-**Ultimo aggiornamento:** 2026-12-11 22:30
+**Versione:** 96
+**Ultimo aggiornamento:** 2026-12-11 23:00
 
 ## Vision
 
@@ -213,6 +213,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 23:00] Sessione Sistema — prova con iPad (regia) + iPhone 15 Plus (camera r74): lettura dei log
+
+**Riepilogo:** letti dal database i log della prova (18:35–18:48 UTC, camera r74, regia r74): Prova 60 fps, slow motion, trasferimenti, scatto perpetuo, chip comandi, Termina sessione funzionano; il file slow motion è stato registrato, rattoppato e consegnato. Playback a 0,5× non verificabile dai log (serve l'occhio / DaVinci).
+
+**Risultati:**
+- **Prova 60 fps (iPhone 15 Plus, iOS 18.7):** 4K arriva a 30 fps; 720p e 1080p arrivano a 60 fps ma le due prove danno una misura sbagliata (20 fps) alla prima risoluzione dopo l'apertura della camera → corretto in r75 aspettando 1 s prima di misurare.
+- **Slow motion:** REC 22 s, 49,5 MB, "tempi del file dimezzati (2 intestazioni)", nome `…_slow2x.mp4`, consegnato e verificato (51,9 MB). In REC la camera era a 60 fps (nessun avviso sotto 50). Da verificare a occhio: durata ~44 s e velocità 0,5×.
+- **Trasferimenti:** tutti passati dal relay anche in Automatico (coppia srflx/relay): 4,2–5,7 Mbps (50 MB in 99 s, 58 MB in 86 s). Nessun candidato diretto trovato ("coppie provate 0") → probabile isolamento dei client sulla Wi-Fi o rete diversa tra iPad e telefono. Non provate "Solo diretto" né "Sempre tramite relay" (nessuna riga di log). Il relay conta nel traffico Cloudflare: 1000 GB/mese gratis.
+- **Scatto perpetuo + REC:** serie avviata durante e dopo REC, fermata dalla regia (3 foto e 2 foto, 0 saltate); foto trasferita (0,3 MB).
+- **Chip comandi:** perm_cfg true/false arriva e viene applicato dalla camera.
+- **Termina sessione:** la camera riceve "La regia ha chiuso la sessione", la regia riparte vuota.
+- **Anomalie:** microfono terminato dal sistema alle 18:47:58 fuori da un REC; wake lock negato (normale su iOS in Safari); la pagina della regia risulta "nascosta" per periodi (iPad in secondo piano) senza segnare offline le camere.
+- **Cornice nera (segnalata da Gianluca, a volte sul telefono, a volte sulla regia):** i log mostrano misure giuste (video 1080×1920, riquadro 293×522, proporzione 0,563) anche quando succede: coerente con il problema di disegno di iOS già noto (r41–r54). All'apertura della camera il video passa brevemente da 1920×1080 a 1080×1920 (riquadro 376×212 per un istante). Servono: schermata e momento esatto (dopo cosa compare: ritorno da Safari, cambio impostazione, sblocco?).
+
+**File:** docs/camera/10a-prova-fps.js, camera.html, dashboard.html
+
+---
+
 
 ### [2026-12-11 22:30] Sessione Sistema — prove con iPad + un telefono
 
