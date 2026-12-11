@@ -57,6 +57,7 @@ body.adv #gdcMode label{display:inline-flex}
     css();
     const box = document.createElement("div"); box.id = "gdcMode";
     box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="base" aria-pressed="false">Base</button><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Pubblica (test)</button></span>
+<a href="anteprima/index.html" target="_blank" rel="noopener" id="gdcPrev" style="margin-left:8px;font-size:13px">Anteprima delle schermate</a>
 <label><input type="checkbox" id="gdcSend"> Invia i log a Claude</label><span class="st" id="gdcSendSt"></span><span class="st adv-only" id="gdcVer"></span>`;
     host.appendChild(box);
     { const n = document.createElement("div"); n.className = "st pub-only"; n.style.margin = "4px 0 8px"; n.textContent = "Prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio."; host.appendChild(n); }

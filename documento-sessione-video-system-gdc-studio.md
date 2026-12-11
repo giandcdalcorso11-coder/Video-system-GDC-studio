@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 96
-**Ultimo aggiornamento:** 2026-12-11 23:00
+**Versione:** 97
+**Ultimo aggiornamento:** 2026-12-11 23:30
 
 ## Vision
 
@@ -213,6 +213,15 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 23:30] Sessione Sistema — r76: sezione Anteprima nella webapp
+
+**Riepilogo:** unito il ramo Grafica (anteprime in `docs/anteprima/`: indice, font locale, 13 schermate più la dashboard del titolare, ognuna con selettore PC/iPad/telefono e scuro/chiaro, parametri `?disp=&tema=`). Aggiunto il collegamento "Anteprima delle schermate" accanto a Base/Avanzata/Pubblica (`docs/dev.js`, visibile in tutte le modalità, si apre in una nuova scheda). I mockup includono già Rallentatore 2× e il riquadro "Percorso dei file". Per rigenerare: `cd design/mockup/anteprima-sorgenti && USCITA=../../../docs/anteprima python3 esporta.py`.
+
+**File:** docs/dev.js, camera.html, dashboard.html; unione di docs/anteprima/* e design/mockup/*
+
+---
+
 
 ### [2026-12-11 23:00] Sessione Sistema — prova con iPad (regia) + iPhone 15 Plus (camera r74): lettura dei log
 
@@ -644,6 +653,12 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
   - **Regia:** quattro viste funzionanti (Automatico, Singola, Scorrimento a striscia, Personalizzato con spostamento e misura); matita sul titolo; tolti Base/Avanzata; barre di trasferimento su ogni scheda camera, che portano alla pagina File e trasferimenti.
   - **Testi:** DaVinci Resolve non è più nominato nell'app né nella Home ("pronti per il montaggio"); resta solo l'esportazione CSV dei segnali.
   - Canvas dell'artifact: 14 pagine (1 Loghi, 2 Dashboard, 3 Home, 4 Accesso, 5 Entra con codice, 6 Nuova sessione, 7 Regia in sessione, 8 Aggiungi camera, 9 Dettagli camera, 10 File e trasferimenti, 11 Fine sessione, 12 Collegamento e permessi, 13 Camera in ripresa, 14 Invio file e fine sessione). Mancano i gruppi D (14–17), E (18–20) delle pagine dell'app.
+- **Aggiornamenti del 2026-12-11 (pomeriggio/sera, stessa sessione Grafica):**
+  - **Regia, comandi mancanti:** per ogni camera ora ci sono modo (Video / Rallentatore 2× / Time-lapse), Foto, Scatto perpetuo e REC/STOP; per tutte le camere gli stessi comandi stanno in una **pillola in basso al centro**, fissa e separata dallo scorrimento (la pagina ha altezza fissa e scorre solo l'area delle camere; anche la barra in alto resta ferma). Nella pillola: tempo, modo, Foto, Scatto perpetuo, Segna, REC tutte/STOP tutte. Lo scatto perpetuo si può accendere anche durante il REC (nota della sessione Sistema r62).
+  - **Rallentatore:** dove c'era "Slow-mo" ora c'è "Rallentatore 2×" con etichetta Pro (Regia) e "(in sviluppo)" (Dashboard, tendina Pro dell'Accesso). Da browser non esiste il vero 120/240 fps: il rallentatore 2× è una ripresa a 60 fps da montare a 30, solo dove il dispositivo lo permette (indicazione della sessione Sistema).
+  - **Percorso dei file (relay):** nella pagina File e trasferimenti nuovo riquadro "Percorso dei file" con tre scelte, valide per tutte le camere e scelte dalla regia: Automatico (diretto, relay solo se la rete lo blocca; consigliato), Solo diretto (se la rete blocca il diretto i file restano sul telefono), Sempre tramite relay (più lento, consuma traffico del servizio). La camera non sceglie: la pagina Invio file mostra "Percorso: diretto".
+  - **Anteprime nella webapp (richiesta di Gianluca, via sessione Sistema):** esportate in `docs/anteprima/` 13 pagine come HTML autonomi (01 Home, 02 Accesso, 04 Entra con codice, 05 Nuova sessione, 06 Regia, 07 Aggiungi camera, 08 Dettagli camera, 09 File e trasferimenti, 10 Fine sessione, 11 Collegamento e permessi, 12 Camera in ripresa, 13 Invio file, 21 Dashboard del titolare) più `index.html` e font Jost locali; ognuna con selettore PC/iPad/telefono e chiaro/scuro e la scritta "Anteprima, non ancora funzionante". Servono per la sezione "pubblica" della webapp di prove di Gianluca (strumento suo, non una vetrina). Il collegamento nella webapp lo fa la sessione Sistema. Strumenti in `design/mockup/anteprima-sorgenti/` (`rt.js` motore minimo dei mockup, `esporta.py`); rigenerazione: `cd design/mockup/anteprima-sorgenti && USCITA=../../../docs/anteprima python3 esporta.py`. Le pagine nuove vanno esportate con lo stesso comando. Collaudo: 78 combinazioni (13 pagine × 3 dispositivi × 2 temi) caricate senza errori.
+  - Canvas dell'artifact: ancora 14 pagine (versione pubblicata 111).
 
 **Decisioni prese:**
 - Contesto: la tendina Pro nella pagina Accesso ha fatto notare che profili e preset erano nel piano Pro (Vision del 19/11). Decisione (Gianluca, 2026-12-08): profili e preset sono dell'account gratuito; le funzioni Pro restano a parte. Supera la decisione del: 2026-11-19 — profilo nel piano Pro.
@@ -657,6 +672,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - Decisione (Gianluca, 2026-12-10): Base/Avanzata non serve a chi usa l'app (strumento di debug del titolare): resta solo nella Dashboard riservata; nella regia un solo pulsante "Aggiungi camera", in alto; i trasferimenti sono visibili dalla regia con una barra su ogni camera, che porta alla pagina File e trasferimenti.
 - Decisione (Gianluca, 2026-12-10): il titolo della sessione si modifica con una matita; il codice della sessione non cambia.
 - Decisione (Gianluca, 2026-12-10): nell'app non si cita DaVinci Resolve; terminare la sessione con download non finiti è possibile ma va segnalato come scelta non consigliata.
+- Decisione (Gianluca, 2026-12-11): i comandi generali (modo, foto, scatto perpetuo, REC) stanno in una pillola fissa in basso al centro della Regia, non nello scorrimento. Il repo è pubblico ma Gianluca non se ne preoccupa: le anteprime in `docs/anteprima/` sono uno strumento suo; la scrittura in `docs/` per questo scopo è stata autorizzata da lui (2026-12-11).
 - Decisione (Gianluca, 2026-12-11): la regia decide per camera (o per tutte) se il telefono può usare REC, STOP e foto; senza permesso il telefono non mostra i pulsanti. Scelta mia, da confermare: un solo permesso per REC, STOP e foto (non tre separati); zoom locale sempre disponibile, modo di ripresa solo dalla regia.
 - (Risolto il 2026-12-09: permesso tolto dalla Dashboard; la ricerca per codice sessione è nella Dashboard Avanzata.) Era aperto: il permesso "Salvare profili e preset" nei pass della Dashboard ha meno senso ora che i preset sono dell'account gratuito (da togliere, lasciare o rinominare); ricerca per codice sessione nella Dashboard (v72) da applicare dopo conferma.
 - Da rivedere se: la sessione di prova mostra che senza i pulsanti sotto l'animazione non si capisce cosa toccare.
