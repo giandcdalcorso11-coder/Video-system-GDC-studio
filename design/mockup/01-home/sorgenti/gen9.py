@@ -181,7 +181,7 @@ def editor():
     '<h3 class="j">Ripresa</h3><div class="fld"><span class="lb">Modo di partenza</span>'+pills('mode',['Video','Time-lapse'],'Modo di partenza',pro=(1,))+'</div>'
     '<div class="fld"><span class="lb">Qualità</span>'+pills('q',['Standard','Alta'],'Qualità',pro=(1,))+'</div>'
     '<div class="swr"><span>Camere previste</span><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{dCams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>'
-    '<h3 class="j">File e permessi</h3><div class="fld"><span class="lb">Dove restano i file</span>'+pills('files',['Sui telefoni','Al PC, in automatico'],'Dove restano i file')+'</div>'+sw('rec','Il telefono può avviare e fermare il REC')+
+    '<h3 class="j">File e permessi</h3><div class="fld"><span class="lb">Dove restano i file</span>'+pills('files',['Sui telefoni','Al PC, in automatico'],'Dove restano i file')+'</div>'+sw('rec','Il telefono può usare REC, STOP e foto')+
     '<h3 class="j">Regia</h3><div class="fld"><span class="lb">Vista di partenza</span>'+pills('view',['Automatico','Scorrimento'],'Vista di partenza')+'</div>'
     '<sc-if value="{{hasPro}}" hint-placeholder-val="{{ false }}"><p class="pnote" role="status">{{proWhy}} Il preset si salva lo stesso: quelle voci restano bloccate finché non hai un pass a ore o il Pro mensile.</p></sc-if>'
     '<div class="pfoot"><button class="btn p" onClick="{{savePreset}}">Salva preset</button><button class="btn s" onClick="{{backList}}">Annulla</button></div>'
@@ -289,7 +289,7 @@ stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
-cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
+cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -341,5 +341,9 @@ if os.path.exists(_bj10):
 _bj11=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../12-collegamento-permessi/sorgenti/boards.json')
 if os.path.exists(_bj11):
     for _n,_b in json.load(open(_bj11)).items():
+        cj['boards'][_n]=_b; cj['order'].append(_n)
+_bj12=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../13-camera-in-ripresa/sorgenti/boards.json')
+if os.path.exists(_bj12):
+    for _n,_b in json.load(open(_bj12)).items():
         cj['boards'][_n]=_b; cj['order'].append(_n)
 json.dump(cj,open('project/canvas.json','w'),ensure_ascii=False,indent=1)

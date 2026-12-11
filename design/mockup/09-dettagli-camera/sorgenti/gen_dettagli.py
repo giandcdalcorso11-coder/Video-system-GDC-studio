@@ -51,7 +51,7 @@ def build(name,W,H,theme,al,sp,sw,sr,spd):
 <sc-if value="{{proNote}}" hint-placeholder-val="{{ false }}"><p class="pnote" role="status">Hai scelto funzioni Pro. Si salvano, ma restano bloccate finché non hai un pass a ore o il Pro mensile. <a href="#" style="color:var(--acl)">Vedi i pass</a></p></sc-if>
 <div class="rngr"><span style="flex:1">Zoom</span><input class="rng" type="range" min="10" max="50" value="{{zoom}}" aria-label="Zoom" onInput="{{inZoom}}" style="flex:3"><output>{{zoomT}}</output></div>
 <p class="h3">Permessi e sicurezza</p>
-<div class="fl2"><span>Il telefono può avviare e fermare il REC<small>Spento: sul telefono non c’è il pulsante REC. Il tuo STOP ferma sempre.</small></span><button class="sw {{sRec}}" role="switch" aria-checked="{{aRec}}" aria-label="Il telefono può avviare e fermare il REC" onClick="{{tRec}}"></button></div>
+<div class="fl2"><span>Il telefono può usare REC, STOP e foto<small>Spento: sul telefono non ci sono i pulsanti REC e foto. Il tuo STOP ferma sempre.</small></span><button class="sw {{sRec}}" role="switch" aria-checked="{{aRec}}" aria-label="Il telefono può usare REC, STOP e foto" onClick="{{tRec}}"></button></div>
 <div class="fl2"><span>Postazione fissa<small>Se si blocca, riprende da sola a registrare in un nuovo file.</small></span><button class="sw {{sFix}}" role="switch" aria-checked="{{aFix}}" aria-label="Postazione fissa" onClick="{{tFix}}"></button></div>
 <p class="h3">File di questa camera</p>
 <div class="fl2"><span>3 clip · 1,2 GB<small>2 trasferite e verificate · 1 sul telefono</small></span><button class="btn s" onClick="{{noop}}">Vedi i file</button></div>
