@@ -25,23 +25,31 @@ def rep(s,a,b,n=1,opt=False):
     c=s.count(a)
     if opt and c==0: return s
     assert c>=1 and (n is None or c==n),(a[:70],c); return s.replace(a,b)
+def scale_root(x):
+    x=re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*)"',lambda m:m.group(1)+';position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0"',x,1)
+    return '<div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px">'+x+'</div>'
+SCALE_LOGIC="const dw = { pc: 1440, ipad: 820, tel: 390 }[window.CIAK.layout] || 1440, zm = Math.max(0.6, Math.min(window.innerWidth / dw, window.CIAK.layout === 'pc' ? 1 : window.CIAK.layout === 'ipad' ? 1.25 : 1.6)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm;"
 def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC'):
     """prefix: es. 'Nuova' -> Nuova-PC-Scuro / iPad / Telefono. rules: [(needle, attrs, opt)]. repl: sostituzioni nel modello. lrepl: sostituzioni nella logica."""
-    xs={};S=None;STY=None
+    xs={};S=None;STY=None;DH={}
     for name,dev in (('pc','PC'),('ipad','iPad'),('tel','Telefono')):
         x,s,sty=parts('%s-%s-Scuro.dc.html'%(prefix,dev))
-        x=re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*)"',lambda m:m.group(1)+';zoom:{{zm}};margin:0 auto"',x,1)
+        x=scale_root(x)
         for needle,attrs,*o in rules: x=tag_with(x,needle,attrs,bool(o and o[0]))
         for a,b,*o in repl:
             if a.startswith('RE:'):
                 x,n=re.subn(a[3:],lambda m:b,x,flags=re.S); assert n>=1 or (o and o[0]),a[:60]
             else: x=rep(x,a,b,None,bool(o and o[0]))
         xs[name]=x
+        DH[name]=int(re.search(r'min-height:(\d+)px',x).group(1))
         if name=='pc': S=s;STY=sty
     s=S
     s=re.sub(r"theme: '(?:dark|light)', sys: 'dark'","theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark'",s,1)
     s=rep(s,"componentDidMount() {","componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' });",1)
-    s=rep(s,"const o = { cls: 'th-' + res,","document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const dw = { pc: 1440, ipad: 820, tel: 390 }[window.CIAK.layout] || 1440, zm = Math.max(0.6, Math.min(window.innerWidth / dw, window.CIAK.layout === 'pc' ? 1 : 1.6)); const o = { zm, noop: () => {}, cls: 'th-' + res,",1)
+    s=rep(s,"const o = { cls: 'th-' + res,","document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; @SCALE@ const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res,",1)
+    s=s.replace('@SCALE@',SCALE_LOGIC)
+    s=rep(s,'componentDidMount() {',"dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }\ncomponentDidMount() {",1)
+    s="const DH = %s;\n"%json.dumps(DH)+s
     for a,b,*o in lrepl: s=rep(s,a,b,1,bool(o and o[0]))
     css=extra_css+'\n'+'\n'.join(STY[1:]) if len(STY)>1 else extra_css
     # css specifico della pagina (tutto ciò che non è nel css9 base): gli stili della pagina stanno nello <style> dell'helmet, dopo css9
