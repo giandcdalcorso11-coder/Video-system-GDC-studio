@@ -91,6 +91,7 @@ function showDetail(id) {
               <button class="primary" data-bind="recBtn" data-cam="${id}" data-act="rec_start">● REC</button>
               <button data-bind="stopBtn" data-cam="${id}" data-act="rec_stop">■ STOP</button>
           <button data-bind="serBtn" data-cam="${id}" data-act="ser_toggle" hidden>⏱ Scatto perpetuo</button>
+              <button class="adv-only" data-cam="${id}" data-act="fps_probe" title="Misura a quali risoluzioni questa camera arriva a 60 fps (serve per il rallentatore)">Prova 60 fps</button>
               ${REAL ? `<label class="f" data-cam="${id}" style="margin:0;display:flex;gap:6px;align-items:center">Modo <select id="modeSel" data-bind="modeUi" data-cam="${id}"><option value="video">Video</option><option value="foto">Foto</option><option value="timelapse">Time-lapse</option></select></label>` : ""}
               ${REAL ? `<button class="ghost" data-bind="standbyBtn" data-cam="${id}" data-act="standby">Schermo nero</button>` : `<button class="ghost" data-cam="${id}" data-act="webcam">Usa webcam di questo PC (test)</button>`}
             </div>

@@ -52,6 +52,7 @@ async function onCmd(m) {
       case "space_cfg": cfg.autoFree = !!m.autoFree; store.set("gdc.camCfg", cfg); dbg("info", `spazio: liberazione automatica delle clip verificate ${cfg.autoFree ? "attivata" : "spenta"}`); spaceTick(); publish(); detail = { autoFree: cfg.autoFree }; break;
       case "xfer_start": detail = await xferStart(m); break;
       case "xfer_test": detail = await xferTest(m); break;
+      case "fps_probe": detail = await fpsProbe(); ok = !/^(non eseguita|errore|prova già)/.test(detail); break;
       case "battery": ok = setBat(m.level, m.charging, "dashboard"); detail = ok ? bat : "valore non valido"; break;
       default: ok = false; detail = "comando sconosciuto"; break;
     }

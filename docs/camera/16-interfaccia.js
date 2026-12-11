@@ -22,6 +22,7 @@ $("batTest").onclick = async () => {
   setTimeout(() => ($("batTest").textContent = "Prova invio batteria"), 4000);
 };
 $("spaceTest").onclick = () => { spaceMeasure(); };
+$("fpsTest").onclick = () => { fpsProbe().catch((e) => dbg("error", `FPS prova: ${e.name}: ${e.message}`)); };
 $("zoomTest").onclick = () => { zoomTest().catch((e) => dbg("error", `ZOOM test: ${e.name}: ${e.message}`)); };
 $("myLink").onclick = () => { if (!pairing) return; copyText(GDC_RT.Pair.link("camera.html", pairing, ID), $("myLink")); };
 $("pairBtn").onclick = () => { const p = GDC_RT.Pair.decode($("pairTxt").value); if (!p) { alert("Codice non valido"); return; } GDC_RT.Pair.save(p); location.reload(); };

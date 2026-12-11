@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 85
-**Ultimo aggiornamento:** 2026-12-10 22:00
+**Versione:** 86
+**Ultimo aggiornamento:** 2026-12-11 12:00
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 12:00] Slow motion: stato reale e prova 60 fps (r66)
+
+**Riepilogo:** Lo slow motion non esiste nell'app (era solo una funzione Pro nei mockup e nei permessi della Dashboard); aggiunta la prova che misura a quali risoluzioni ogni dispositivo arriva davvero a 60 fps, per decidere dove offrire il rallentatore 2×.
+
+**Cosa è stato fatto:**
+- Verifica: la camera chiede sempre 30 fps (`07-fotocamera.js`); nessuna scelta di frame rate; voce del 2026-11-22: ralenti rimandato, dal browser non esistono 120/240 fps, solo 60 dove il telefono li dà (iPhone XR solo a 720p, Pixel 8 Pro fino a 60, iPhone 15 da misurare). Nessun dato sui dispositivi usati nelle prove di dicembre.
+- Nuovo `camera/10a-prova-fps.js`: apre la camera a 720p, 1080p e 4K chiedendo 60 fps, legge fps dichiarati e massimi, misura i fotogrammi consegnati per 2 s, scrive il riassunto nel registro ("FPS …") e lo ricorda (`gdc.fpsProbe`); si rifiuta durante REC, time-lapse e scatto perpetuo; riapre la camera dopo. Pulsante "Prova 60 fps" sul telefono (Avanzata) e nei dettagli camera della regia (comando `fps_probe`). Prova automatica `35-prova-fps` (non eseguibile qui). Versione r66.
+
+**Cosa manca per il rallentatore 2× (non fatto):** scelta 30/60 per camera solo dove la prova lo conferma; bitrate e calcolo dello spazio a 60 fps (file circa doppi); nome del file con fps e istruzioni per DaVinci (timeline a 30 fps); controllo fotogrammi persi e surriscaldamento; sincronizzazione di camere miste 30/60; collocazione nei piani (Pro/pass) e testi onesti nei mockup e nei reel; prova sul campo.
+
+**Decisione (Sistema):** il "rallentatore" dell'app sarà 2× da ripresa a 60 fps dove il dispositivo lo permette; il vero 120/240 fps richiede app nativa e non si promette. Da rivedere se: la prova mostra 60 fps a 1080p su quasi tutti i dispositivi (allora si può offrire come funzione standard).
+
+**File consegnati/modificati:** `docs/camera/10a-prova-fps.js` (nuovo), `docs/camera/15-comandi.js`, `docs/camera/16-interfaccia.js`, `docs/camera.html`, `docs/dashboard/05-trasporto.js`, `docs/dashboard/14-viste.js`, `docs/dashboard.html`, `tests/cases/35-prova-fps.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-10 22:00] Repository pubblico: rischi, decisione sui costi e difese a costo zero (r65)
 
