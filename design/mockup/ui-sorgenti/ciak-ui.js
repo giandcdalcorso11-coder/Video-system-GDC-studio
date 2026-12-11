@@ -75,7 +75,7 @@
   var q = new URLSearchParams(location.search);
   C.tema = q.get('tema') || 'auto';
   C.disp = q.get('disp') || '';
-  function post(m) { try { if (window.parent && window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} document.dispatchEvent(new CustomEvent('ciak', { detail: m })); }
+  function post(m) { m.v = 1; try { if (window.parent && window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} document.dispatchEvent(new CustomEvent('ciak', { detail: m })); }
   C.post = post;
   C.payload = function (el) { var p = el.getAttribute('data-ciak-payload'); if (!p) return {}; try { return JSON.parse(p); } catch (e) { return {}; } };
   // tocchi: mandano l'azione; in modo app le azioni di servizio non fanno nulla in locale
@@ -100,8 +100,8 @@
     return { azioni: az, bind: bd, liste: ls };
   };
   addEventListener('message', function (e) {
-    var m = e.data; if (!m || m.ciak !== 'stato') return;
-    C.modo = 'app'; C.host = m; if (m.tema) C.setTema && C.setTema(m.tema);
+    var m = e.data; if (!m || typeof m !== 'object' || !m.ciak || m.ciak !== 'stato') return;
+    var o = C.host || { bind: {}, liste: {} }; C.modo = 'app'; C.host = { bind: Object.assign({}, o.bind, m.bind || {}), liste: Object.assign({}, o.liste, m.liste || {}) }; if (m.tema) C.setTema && C.setTema(m.tema);
     if (C.istanza) C.istanza.setState({ __h: Date.now() }); else C.applica();
   });
   C.avvia = function () { var d = C.elenco(); post({ ciak: 'pronto', schermata: C.schermata, azioni: d.azioni, bind: d.bind, liste: d.liste }); };

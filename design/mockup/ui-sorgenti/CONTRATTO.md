@@ -17,12 +17,15 @@ Versione di lavoro del contratto proposto dalla sessione Sistema. Da confermare.
 
 ## Messaggi (postMessage, stesso dominio)
 
+Il messaggio dell'app ha `ciak:"stato"`. L'app scarta i messaggi senza `ciak`.
+
 Dalla schermata all'app:
 - `{ciak:"pronto", schermata:"06-regia", azioni:[...], bind:[...], liste:[...]}` appena caricata, con l'elenco di ciò che sa fare.
 - `{ciak:"azione", action:"rec-tutte", payload:{...}}` a ogni tocco.
+- Ogni messaggio ha `v: 1` (versione del contratto).
 
 Dall'app alla schermata:
-- `{ciak:"stato", bind:{...}, liste:{camere:[...]}, tema, dispositivo}`. Si può rimandare in qualsiasi momento: la schermata aggiorna solo ciò che c'è.
+- `{ciak:"stato", bind:{...}, liste:{camere:[...]}, tema, dispositivo}`. Si può rimandare in qualsiasi momento: la schermata aggiorna solo ciò che c'è. Un bind mancante non cancella il testo; una lista mancante non cambia la lista.
 
 **Due modi.** Finché non arriva il primo `stato`, la schermata è in *prova*: tutto funziona da solo con dati d'esempio (come i mockup). Dal primo `stato` è in *app*: le azioni «di servizio» (REC, termina, aggiungi…) non fanno più nulla in locale, mandano solo il messaggio e l'aspetto cambia solo con `stato`. Le azioni «solo aspetto» (cambio tema, aprire un pannello, scegliere la vista) restano locali e vengono comunque segnalate.
 
@@ -46,17 +49,34 @@ Stati: apertura animata, senza account, con account, spazio aperto, editor del p
 
 ## 06 · Regia in sessione
 
-Azioni
-- Tutte le camere: `rec-tutte`, `stop-tutte`, `segna`, `foto-tutte`, `scatto-perpetuo-tutte` `{attivo}`, `modo-tutte` `{modo: video|rallentatore|timelapse}`, `comandi-telefoni-tutti` `{attivo}`.
-- Sessione: `aggiungi-camera`, `termina-sessione`, `modifica-titolo` `{titolo}`.
-- Camera: `rec-camera`, `stop-camera`, `foto-camera`, `scatto-perpetuo-camera` `{id, attivo}`, `modo-camera` `{id, modo}`, `comandi-telefono-camera` `{id, attivo}`, `apri-trasferimenti` `{id}`.
-- Solo aspetto: `vista` `{vista: auto|singola|scorrimento|personalizzato}`, `cambia-tema`, `modifica-titolo-apri`, `vista-camera` `{id}`, `vista-precedente`, `vista-successiva`, `sposta-camera`, `ridimensiona-camera`, `ripristina-disposizione`, `indietro`.
-- Il pulsante grande manda `rec-tutte` quando è fermo e `stop-tutte` quando registra; il pulsante di ogni camera manda `rec-camera` o `stop-camera`.
+Azioni per camera (payload `{id}` più quanto indicato)
+- `rec`, `stop`, `foto`.
+- `modo` `{id, modo: video|timelapse}`.
+- `rallentatore` `{id, on}` (Rallentatore 2×, funzione Pro in sviluppo).
+- `scatto-perpetuo` `{id, on}`.
+- `comandi-telefono` `{id, on}`: la camera può usare REC, STOP e foto dal telefono.
+- `dettagli` (tocco sul nome della camera) e `apri-trasferimenti` (tocco sulla barra del trasferimento).
+- `standby` e `rimuovi` non hanno un pulsante nella Regia (stanno nella pagina Dettagli camera, 08).
 
-Bind (testi che si sostituiscono): `titolo-sessione`, `codice-sessione`, `camere-n`, `tempo`, `messaggio`.
-Bind (solo letto dalla logica, non mostrato): `stato-registrazione` (`pronto` o `registrazione`): decide se il pulsante grande è REC tutte o STOP tutte.
-Lista `camere`: `id`, `nome`, `stato`, `batteria`, `registra` (si/no), `modo`, `comandi` (si/no), `foto` (numero), `scatto-perpetuo` (si/no), `trasferimento-percentuale`, `trasferimento-testo`, `perso` (si/no).
-Stati: pronto, in registrazione, camera senza collegamento, nessuna camera.
+Azioni globali
+- `rec-tutte` (quando è ferma), `stop-tutte` (quando registra), `segna`, `foto-tutte`, `aggiungi-camera`, `termina-sessione`.
+- `scatto-perpetuo-tutte` `{on}`, `modo-tutte` `{modo: video|timelapse|rallentatore}`.
+- `comandi-telefoni` `{on}`: per tutte le camere.
+- `modifica-titolo` `{titolo}`.
+- `vista` `{vista: auto|singola|scorrimento|libera}` (solo aspetto, ma segnalata).
+- Solo aspetto: `cambia-tema`, `modifica-titolo-apri`, `vista-camera` `{id}`, `vista-precedente`, `vista-successiva`, `sposta-camera`, `ridimensiona-camera`, `ripristina-disposizione`, `indietro`.
+
+Bind (testi): `titolo-sessione`, `codice-sessione`, `camere-n`, `camere-max`, `tempo-sessione`, `segni-n`, `messaggio`.
+Bind letto dalla logica e non mostrato: `stato-registrazione` (`pronto` o `registrazione`). Se manca, si deduce da `rec` delle camere.
+
+Lista `camere` (ogni elemento): `id`, `num`, `nome`, `online`, `rec`, `tempo`, `batteria`, `carica`, `spazio-min`, `qualita`, `trasferimento-pct`, `comandi-telefono`. Facoltativi: `modo` (`video`|`timelapse`), `rallentatore` (si/no), `foto` (numero di foto), `scatto-perpetuo` (si/no), `trasferimento-testo`, `stato`.
+Stati: pronto, in registrazione, camera senza collegamento (`online:false`), nessuna camera, vista a scheda singola o a striscia.
+
+Anteprime video: in ogni scheda camera c'è `<div data-ciak-slot="anteprima" data-id="{id}">`. L'app ci mette il suo `<video>`; se non lo fa resta l'immagine d'esempio.
+
+## Slot per il video e il QR
+
+Il video non passa per i messaggi. Dove serve c'è un segnaposto `<div data-ciak-slot="anteprima" data-id="…">` (anteprime) o `data-ciak-slot="qr"` (QR). L'app, sullo stesso dominio, ci inserisce il suo elemento.
 
 ## Segnaposto
 
