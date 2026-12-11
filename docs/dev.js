@@ -1,4 +1,4 @@
-/* Modalità Base / Avanzata / Pubblica (test) + invio dei log a Supabase (tabella gdc_dev_logs, sola scrittura).
+/* Modalità Base / Avanzata / Preview (già "Pubblica") + invio dei log a Supabase (tabella gdc_dev_logs, sola scrittura).
    Base: solo i comandi utili a tutti. Avanzata: impostazioni complete, test e registri (la usiamo noi per lo sviluppo).
    Pubblica (test): il percorso che vedrebbe un cliente (home, creazione della sessione, ingresso delle camere), senza strumenti da sviluppatore.
    In questa fase di prove i log tecnici sono accesi di default in tutte le modalità; chi vuole li spegne con l'interruttore (visibile in Avanzata). */
@@ -56,8 +56,8 @@ body.adv #gdcMode label{display:inline-flex}
   function mount(host) {
     css();
     const box = document.createElement("div"); box.id = "gdcMode";
-    box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="base" aria-pressed="false">Base</button><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Pubblica (test)</button></span>
-<a href="anteprima/index.html" target="_blank" rel="noopener" id="gdcPrev" style="margin-left:8px;font-size:13px">Anteprima delle schermate</a>
+    box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="base" aria-pressed="false">Base</button><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Preview</button></span>
+<a href="anteprima/index.html" target="_blank" rel="noopener" id="gdcPrev" style="margin-left:8px;font-size:13px">Schermate di riferimento</a>
 <label><input type="checkbox" id="gdcSend"> Invia i log a Claude</label><span class="st" id="gdcSendSt"></span><span class="st adv-only" id="gdcVer"></span>`;
     host.appendChild(box);
     { const n = document.createElement("div"); n.className = "st pub-only"; n.style.margin = "4px 0 8px"; n.textContent = "Prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio."; host.appendChild(n); }
