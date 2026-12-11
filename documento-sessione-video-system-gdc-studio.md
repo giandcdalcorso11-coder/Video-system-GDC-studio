@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 87
-**Ultimo aggiornamento:** 2026-12-11 15:00
+**Versione:** 88
+**Ultimo aggiornamento:** 2026-12-11 16:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 16:00] Sessione Sistema — r68: vista "Singola" nella regia
+
+**Riepilogo:** aggiunta la sola vista "Singola" (una camera grande, scelta con numeri o frecce ‹ ›) accanto ad Automatico/Scorrimento/Personalizzato, che restano invariati.
+
+**Cosa è stato fatto:** `Views` con modo `single` (`sel`, `showSel`, `step`, `pick`), CSS `#homeGrid.v-single`, test `37-vista-singola.mjs` (non eseguito: niente browser qui), versione r68. Slow-mo: chiarito che un file a 60 fps NON esce rallentato da solo; proposta di registrare solo video a 60 fps e riscrivere i tempi MP4 così il file esce già a 0,5× (senza audio, durata doppia, da verificare sui dispositivi dopo "Prova 60 fps"). In attesa del via libera.
+
+**File consegnati/modificati:** docs/dashboard/14a-viste-camere.js, docs/dashboard.html, docs/camera.html, tests/cases/37-vista-singola.mjs
+
+---
+
 
 ### [2026-12-11 15:00] r67: pagina 6 (regia in sessione), prima parte
 
