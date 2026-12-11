@@ -27,12 +27,21 @@ const PubUI = {
   },
   render(el) {
     const e = GDC_PUB.esc, s = this.sel, P = GDC_PUB;
+    el.classList.toggle("nv", this.step === "home");
     if (this.step === "home") {
-      el.innerHTML = `${this.top("")}<div class="pb-main"><div class="pb-hero"><div><h1>Più telefoni,<br>una sola ripresa.</h1><p class="lead">Usa i telefoni che hai già come camere e comanda tutto da un iPad o dal computer. Senza installare niente.</p></div>
-        <div class="pb-cards">${this.note ? `<div class="pb-pro">${e(this.note)}</div>` : ""}
-        <button class="pb-card" id="pubRegia"><div class="tx"><span class="tg" style="color:#3DDC97">REGIA</span><span class="tt">Comando le camere</span><span class="ds">Da iPad, computer o telefono: crei la sessione e comandi REC, zoom e file.</span></div>${this.arrow}</button>
-        <button class="pb-card" id="pubCamera"><div class="tx"><span class="tg" style="color:#FFB84D">CAMERA</span><span class="tt">Questo telefono riprende</span><span class="ds">Scansioni il QR della regia e il telefono è pronto a registrare.</span></div>${this.arrow}</button>
-        <span class="pb-note">Senza account. I video restano sui tuoi dispositivi.<br>Modalità di prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio.</span></div></div></div>`;
+      const th = store.get("gdc.pvTheme", "auto"), light = th === "light" || (th === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+      el.classList.toggle("light", light);
+      el.innerHTML = `<div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div><div class="nv-in">
+        <div class="nv-top"><span class="nv-brand">CIAK STUFF <small>Preview</small></span><button class="nv-l" id="pvHow">Come funziona</button><button class="nv-l" id="pvHelp" disabled title="In arrivo">Aiuto</button><button class="nv-l" id="pvLogin" disabled title="Con gli account (in arrivo)">Accedi</button><button class="nv-dot ${th === "light" ? "l" : th === "dark" ? "d" : ""}" id="pvTheme" aria-label="Tema: ${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "automatico"}" title="Tema: ${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "automatico"}"><i></i></button><button class="nv-l" id="pubExit">Esci dalla Preview</button></div>
+        <div class="nv-main"><span class="nv-kick">Gira · Dirigi · Consegna</span><h1>Cosa sei in questa sessione?</h1><p class="nv-sub">Tocca un dispositivo.</p>
+          ${this.note ? `<div class="nv-pro">${e(this.note)}</div>` : ""}
+          <div class="nv-cards"><button class="nv-card" id="pubRegia"><span class="tg">REGIA · DIRIGI</span><span class="tt">Controlli tutto da qui</span><span class="ds">Da iPad, computer o telefono: crei la sessione e comandi REC, zoom e file.</span></button>
+          <button class="nv-card" id="pubCamera"><span class="tg">CAMERA · GIRA</span><span class="tt">Questo telefono riprende</span><span class="ds">Scansioni il QR della regia e il telefono è pronto a registrare.</span></button></div>
+          <div class="nv-join"><input class="nv-inp" id="pvCode" placeholder="Hai un codice sessione?" disabled aria-label="Codice sessione"><button class="nv-btn" id="pvEnter" disabled title="Con gli account (in arrivo)">Entra</button></div>
+          <div class="nv-how" id="pvHowBox" hidden><b style="font:600 18px Jost,sans-serif">Come funziona</b><ol><li>Sulla regia (iPad o computer) crei una sessione e compare un QR.</li><li>Ogni telefono inquadra il QR e diventa una camera.</li><li>Dalla regia premi REC: tutte le camere registrano insieme.</li><li>A fine sessione i video arrivano alla regia, pronti per DaVinci Resolve.</li></ol></div>
+          <span class="nv-note">Senza account. I video restano sui tuoi dispositivi.<br>Modalità di prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio.</span></div></div>`;
+      el.querySelector("#pvHow").onclick = () => { const b = el.querySelector("#pvHowBox"); b.hidden = !b.hidden; };
+      el.querySelector("#pvTheme").onclick = () => { const n = th === "auto" ? "light" : th === "light" ? "dark" : "auto"; store.set("gdc.pvTheme", n); this.render(el); };
       el.querySelector("#pubExit").onclick = () => GDC_DEV.setMode("base");
       el.querySelector("#pubRegia").onclick = () => { this.step = "tipo"; this.render(el); el.scrollTop = 0; };
       el.querySelector("#pubCamera").onclick = () => { dbg("info", "pubblica", "scelta: camera"); location.href = "camera.html"; };

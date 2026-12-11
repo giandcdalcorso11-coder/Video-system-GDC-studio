@@ -185,6 +185,7 @@ body.pub .pb-pro{padding:14px 16px;border-radius:16px;background:#2A2113;border:
   function ensureCss() {
     if (document.getElementById("pubCss")) return;
     const s = document.createElement("style"); s.id = "pubCss"; s.textContent = css; document.head.appendChild(s);
+    const pv = document.createElement("link"); pv.rel = "stylesheet"; pv.href = "preview.css?v=r78"; document.head.appendChild(pv);
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"; document.head.appendChild(l);
   }
   function applyTheme(c) { const hex = (COLORS.find((x) => x.id === c) || {}).hex; if (hex && document.body.classList.contains("pub")) document.documentElement.style.setProperty("--session", hex); else document.documentElement.style.removeProperty("--session"); }

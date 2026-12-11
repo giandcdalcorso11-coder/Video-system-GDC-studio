@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 98
-**Ultimo aggiornamento:** 2026-12-12 00:00
+**Versione:** 99
+**Ultimo aggiornamento:** 2026-12-12 01:00
 
 ## Vision
 
@@ -213,6 +213,15 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 01:00] Sessione Sistema — r78: Preview, nuova Home (tappa 1)
+
+**Riepilogo:** la Home della Preview è rifatta con lo stile nuovo (font Jost, palette calda, vetro e sfere di colore, tema Auto/Chiaro/Scuro con il pallino): "Gira · Dirigi · Consegna", "Cosa sei in questa sessione? Tocca un dispositivo.", due schede (Regia · Dirigi, Camera · Gira), "Come funziona" che si apre, "Accedi", "Aiuto" e "Hai un codice sessione? Entra" visibili ma disattivati (segnaposto: arrivano con gli account). Stile in `docs/preview.css`, schermata in `dashboard/18-pubblica.js`. I passi successivi della Preview (Che cosa riprendi, Nuova sessione, regia, camera) hanno ancora lo stile vecchio: si rifanno nelle tappe 2–5. Test 32 aggiornato al nome "Preview". Non provato su browser.
+
+**File:** docs/preview.css (nuovo), pub.js, dashboard/18-pubblica.js, camera.html, dashboard.html, tests/cases/32-modalita-pubblica.mjs
+
+---
+
 
 ### [2026-12-12 00:00] Sessione Sistema — r77: la sezione "Pubblica" diventa "Preview"
 

@@ -7,7 +7,7 @@ export async function run() {
     const ev = (f, a) => p.evaluate(f, a);
     t.check("i log tecnici sono accesi di default", await ev(() => GDC_DEV.sending === true));
     t.check("in Base la home pubblica non c'è", await ev(() => !document.getElementById("pubHome")));
-    t.check("c'è il pulsante 'Pubblica (test)' accanto a Base e Avanzata", await ev(() => [...document.querySelectorAll("#gdcMode [data-mode]")].map((b) => b.textContent).join("|") === "Base|Avanzata|Pubblica (test)"));
+    t.check("c'è il pulsante 'Preview' accanto a Base e Avanzata", await ev(() => [...document.querySelectorAll("#gdcMode [data-mode]")].map((b) => b.textContent).join("|") === "Base|Avanzata|Preview"));
     await p.click('#gdcMode [data-mode="pub"]');
     t.check("scegliendo Pubblica compare la home con 'Sono la regia' e 'Sono una camera'", await ev(() => !!document.getElementById("pubHome") && !!document.getElementById("pubRegia") && !!document.getElementById("pubCamera")));
     t.check("il corpo della pagina ha la modalità pub e non mostra strumenti da sviluppatore", await ev(() => document.body.classList.contains("pub") && !document.body.classList.contains("adv")));
