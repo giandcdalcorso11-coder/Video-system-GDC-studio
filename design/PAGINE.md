@@ -26,7 +26,7 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 |---|---|---|
 | 11 | Collegamento e permessi | ✅ prima versione 2026-12-11 (6 schede interattive: permessi fotocamera e microfono, pronta a riprendere, permesso negato, solo microfono negato) |
 | 12 | Camera in ripresa | ✅ prima versione 2026-12-11 (6 schede interattive). **I comandi REC, STOP e foto si vedono solo se la regia li ha dati a quella camera** (permesso "Comandi sul telefono", per tutte o per camera: regia 6, dettagli 8, nuova sessione 5, preset); senza permesso il telefono mostra solo lo stato |
-| 13 | Invio file e fine sessione | ⬜ |
+| 13 | Invio file e fine sessione | ✅ prima versione 2026-12-11 (6 schede interattive: invio con avanzamento, collegamento interrotto e ripresa, file tenuti sul telefono, file consegnati, la regia termina la sessione con o senza clip rimaste) |
 
 ## D · Account
 | # | Pagina | Stato |
