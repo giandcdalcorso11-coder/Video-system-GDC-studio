@@ -25,7 +25,7 @@
 <script src="ciak-ui.js"></script>
 </head>
 <body>
-<template data-x data-layout="pc"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;zoom:{{zm}};margin:0 auto">
+<template data-x data-layout="pc"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:row">
@@ -69,8 +69,8 @@
 <li><div><b>Giri e consegni</b><span>REC e STOP per tutte le camere insieme. I file si portano nella cartella del PC.</span></div></li></ol>
 <small>Il nome, il preset e le camere previste si cambiano anche dopo, dalla regia.</small></div>
 </div></main>
-</div></template>
-<template data-x data-layout="ipad"><div class="r {{cls}}" style="width:820px;min-height:1100px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;zoom:{{zm}};margin:0 auto">
+</div></div></template>
+<template data-x data-layout="ipad"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:820px;min-height:1100px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:row">
@@ -114,8 +114,8 @@
 <li><div><b>Giri e consegni</b><span>REC e STOP per tutte le camere insieme. I file si portano nella cartella del PC.</span></div></li></ol>
 <small>Il nome, il preset e le camere previste si cambiano anche dopo, dalla regia.</small></div>
 </div></main>
-</div></template>
-<template data-x data-layout="tel"><div class="r {{cls}}" style="width:390px;min-height:1500px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;zoom:{{zm}};margin:0 auto">
+</div></div></template>
+<template data-x data-layout="tel"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:1500px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:column">
@@ -159,17 +159,19 @@
 <li><div><b>Giri e consegni</b><span>REC e STOP per tutte le camere insieme. I file si portano nella cartella del PC.</span></div></li></ol>
 <small>Il nome, il preset e le camere previste si cambiano anche dopo, dalla regia.</small></div>
 </div></main>
-</div></template>
+</div></div></template>
 
 <script type="text/x-dc" data-dc-script>
+const DH = {"pc": 1000, "ipad": 1100, "tel": 1500};
 
 class Component extends DCLogic {
 state = { nome: 'Sessione del 9 dicembre', live: false, pers: false, acc: true, preset: 0, cams: 3, conf: true, cmd: false, cp: false, c1: 0, c2: 0, theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
+dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }
 componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const NT = ['', 'Intervista: 3 camere, file sui telefoni, REC solo dalla regia.', 'Concerto: 4 camere, file al PC in automatico, vista a scorrimento.', 'Escape room: 4 camere, file sui telefoni, REC anche dal telefono.'];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);
-document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const dw = { pc: 1440, ipad: 820, tel: 390 }[window.CIAK.layout] || 1440, zm = Math.max(0.6, Math.min(window.innerWidth / dw, window.CIAK.layout === 'pc' ? 1 : 1.6)); const o = { zm, noop: () => {}, cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
+document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const dw = { pc: 1440, ipad: 820, tel: 390 }[window.CIAK.layout] || 1440, zm = Math.max(0.6, Math.min(window.innerWidth / dw, window.CIAK.layout === 'pc' ? 1 : window.CIAK.layout === 'ipad' ? 1.25 : 1.6)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm; const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }) };
 o.isForm = hb.fase ? hb.fase === 'form' : !s.live; o.isLive = hb.fase ? hb.fase === 'pronta' : s.live; o.pexp = String(s.pers); o.persCls = s.pers ? 'op' : '';
 o.togglePers = () => st({ pers: !s.pers }); o.create = () => st({ live: true, c1: 0, c2: 0, cp: false });
