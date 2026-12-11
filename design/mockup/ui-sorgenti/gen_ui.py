@@ -1,0 +1,47 @@
+# Costruisce le schermate "codice vivo" (contratto con la sessione Sistema): tokens.css, componenti.css, ciak-ui.js, NN-nome.html.
+# Uso: USCITA=<cartella> python3 gen_ui.py      (predefinita: ../ui-prova)
+import os,re,sys,json,shutil
+HERE=os.path.dirname(os.path.abspath(__file__))
+OUT=os.path.normpath(os.path.join(HERE,os.environ.get('USCITA','../ui-prova')))
+sys.path.insert(0,os.path.join(HERE,'../02-accesso/sorgenti'))
+from backbtn import BACK_HTML,BACK_CSS
+C9=open(os.path.join(HERE,'../01-home/sorgenti/css9.css')).read().split('\n')
+_acc=open(os.path.join(HERE,'../02-accesso/sorgenti/gen_accesso.py')).read()
+ACC_CSS=re.search(r"EXTRA=BACK_CSS\+'''(.*?)'''",_acc,re.S).group(1)
+FONT=''.join('@font-face{font-family:Jost;font-weight:%d;font-display:swap;src:url(font/Jost-%d.ttf) format("truetype")}'%(w,w) for w in (400,500,600,700))
+def cut(a,b): return '\n'.join(C9[a:b+1])
+TOKENS='/* Ciak Stuff · tokens: colori, font, raggi, vetro, sfere, temi (classi th-dark / th-light sul contenitore .r). Fonte unica. */\n'+FONT+'\n'+cut(2,14).replace('body{margin:0}','html,body{margin:0}')+'\n'
+COMPON='/* Ciak Stuff · componenti comuni: tema, pulsanti, campi, scheda, indietro. Fonte unica. */\n'+cut(15,23)+'\n'+BACK_CSS+ACC_CSS+'\n'
+RESP='''
+.r{--px:16px;--hm:14px;--h1:28px;--gc:minmax(0,1fr);--gg:12px;--ar:3/4;--bm:14px}
+@media (min-width:700px){.r{--px:24px;--hm:20px;--h1:34px;--gc:repeat(2,minmax(0,1fr));--gg:16px;--ar:16/10;--bm:24px}}
+@media (min-width:1100px){.r{--px:48px;--hm:24px;--h1:40px;--gc:repeat(3,minmax(0,1fr));--gg:20px;--ar:16/9;--bm:48px}}
+'''
+def page(sid,title,css,body,logic):
+    return '''<!doctype html>
+<html lang="it" data-ciak-schermata="%s">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s · Ciak Stuff</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="componenti.css">
+<style>%s</style>
+<script src="ciak-ui.js"></script>
+</head>
+<body>
+<template data-x>%s</template>
+<script type="text/x-dc" data-dc-script>
+%s
+</script>
+</body>
+</html>
+'''%(sid,title,css,body,logic)
+def build_all():
+    os.makedirs(os.path.join(OUT,'font'),exist_ok=True)
+    for f in os.listdir(os.path.join(HERE,'../anteprima-sorgenti/font')): shutil.copy(os.path.join(HERE,'../anteprima-sorgenti/font',f),os.path.join(OUT,'font',f))
+    open(os.path.join(OUT,'tokens.css'),'w').write(TOKENS); open(os.path.join(OUT,'componenti.css'),'w').write(COMPON)
+    shutil.copy(os.path.join(HERE,'ciak-ui.js'),os.path.join(OUT,'ciak-ui.js'))
+    shutil.copy(os.path.join(HERE,'CONTRATTO.md'),os.path.join(OUT,'CONTRATTO.md'))
+    import gen_regia_ui
+    open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
+    print('ok ->',OUT)
+if __name__=='__main__': build_all()

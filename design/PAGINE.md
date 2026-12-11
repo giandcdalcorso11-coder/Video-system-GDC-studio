@@ -31,8 +31,8 @@ Ogni pagina: tre layout (PC, iPad, telefono) × due temi (scuro, chiaro).
 ## D · Account
 | # | Pagina | Stato |
 |---|---|---|
-| 14 | Le mie sessioni | ⬜ |
-| 15 | **Impostazioni** (tema Auto/Chiaro/Scuro, notifiche, account, altro da decidere) — **Richiesto (sessione Sistema, v72):** mostrare il **codice sessione** da comunicare all'assistenza | ⬜ |
+| 14 | Le mie sessioni | ✅ prima versione 2026-12-11 (6 schede interattive: storico completo per mese con ricerca per nome o codice, filtro "Da scaricare", riga che si apre con codice, durata, clip, punti segnati; "Scarica i file mancanti", "Salva come preset", "Elimina dallo storico" con conferma; sessione in corso; stato vuoto. Nella Home restano solo le ultime 4) |
+| 15 | ✅ prima versione 2026-12-11 (6 schede interattive) — **Impostazioni**: tema Automatico/Chiaro/Scuro, account (piano, esci, elimina con conferma) o "senza account", notifiche (3 interruttori), **codice sessione per l'assistenza con "Copia il codice"** (richiesto v72; vale anche senza account; sessione in corso o ultima sessione), link a Privacy e Aiuto |
 | 16 | Piani e pagamenti (prima va deciso cosa è gratis e cosa a pagamento) | ⬜ |
 | 17 | Cloud (in arrivo, per ultimo) — **a fine lavoro togliere le scritte "in arrivo" (vedi Promemoria in fondo)** | ⬜ |
 
