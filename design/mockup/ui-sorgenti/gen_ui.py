@@ -10,14 +10,16 @@ _acc=open(os.path.join(HERE,'../02-accesso/sorgenti/gen_accesso.py')).read()
 ACC_CSS=re.search(r"EXTRA=BACK_CSS\+'''(.*?)'''",_acc,re.S).group(1)
 FONT=''.join('@font-face{font-family:Jost;font-weight:%d;font-display:swap;src:url(font/Jost-%d.ttf) format("truetype")}'%(w,w) for w in (400,500,600,700))
 def cut(a,b): return '\n'.join(C9[a:b+1])
-TOKENS='/* Ciak Stuff · tokens: colori, font, raggi, vetro, sfere, temi (classi th-dark / th-light sul contenitore .r). Fonte unica. */\n'+FONT+'\n'+cut(2,14).replace('body{margin:0}','html,body{margin:0}')+'\n'
+BODYBG='body.th-dark,body.th-light{background:var(--bg)}\n'
+TOKENS='/* Ciak Stuff · tokens: colori, font, raggi, vetro, sfere, temi (classi th-dark / th-light sul contenitore .r). Fonte unica. */\n'+FONT+'\n'+cut(2,14).replace('body{margin:0}','html,body{margin:0}')+'\n'+BODYBG
 COMPON='/* Ciak Stuff · componenti comuni: tema, pulsanti, campi, scheda, indietro. Fonte unica. */\n'+cut(15,23)+'\n'+BACK_CSS+ACC_CSS+'\n'
 RESP='''
 .r{--px:16px;--hm:14px;--h1:28px;--gc:minmax(0,1fr);--gg:12px;--ar:3/4;--bm:14px}
 @media (min-width:700px){.r{--px:24px;--hm:20px;--h1:34px;--gc:repeat(2,minmax(0,1fr));--gg:16px;--ar:16/10;--bm:24px}}
 @media (min-width:1100px){.r{--px:48px;--hm:24px;--h1:40px;--gc:repeat(3,minmax(0,1fr));--gg:20px;--ar:16/9;--bm:48px}}
 '''
-def page(sid,title,css,body,logic):
+def page(sid,title,css,body,logic,inline_tpl=False):
+    tpl=body if inline_tpl else '<template data-x>%s</template>'%body
     return '''<!doctype html>
 <html lang="it" data-ciak-schermata="%s">
 <head>
@@ -28,13 +30,13 @@ def page(sid,title,css,body,logic):
 <script src="ciak-ui.js"></script>
 </head>
 <body>
-<template data-x>%s</template>
+%s
 <script type="text/x-dc" data-dc-script>
 %s
 </script>
 </body>
 </html>
-'''%(sid,title,css,body,logic)
+'''%(sid,title,css,tpl,logic)
 def build_all():
     os.makedirs(os.path.join(OUT,'font'),exist_ok=True)
     for f in os.listdir(os.path.join(HERE,'../anteprima-sorgenti/font')): shutil.copy(os.path.join(HERE,'../anteprima-sorgenti/font',f),os.path.join(OUT,'font',f))
@@ -42,6 +44,8 @@ def build_all():
     shutil.copy(os.path.join(HERE,'ciak-ui.js'),os.path.join(OUT,'ciak-ui.js'))
     shutil.copy(os.path.join(HERE,'CONTRATTO.md'),os.path.join(OUT,'CONTRATTO.md'))
     import gen_regia_ui
+    import gen_home_ui
+    open(os.path.join(OUT,'01-home.html'),'w',encoding='utf-8').write(gen_home_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
     print('ok ->',OUT)
 if __name__=='__main__': build_all()
