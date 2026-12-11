@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 93
-**Ultimo aggiornamento:** 2026-12-11 21:00
+**Versione:** 94
+**Ultimo aggiornamento:** 2026-12-11 22:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 22:00] Sessione Sistema — r74: percorso dei file (relay) e anteprima nella webapp
+
+**Riepilogo:** in Avanzata, nelle impostazioni dei file, c'è "Percorso dei file" con tre scelte: **Automatico** (prima diretto, relay solo se serve; predefinito), **Solo diretto** (mai relay: se la rete blocca il diretto il trasferimento non parte, i file restano sul telefono), **Sempre tramite relay** (per le Wi-Fi che bloccano il diretto; più lento, consuma traffico del servizio). La scelta sta sulla regia e viaggia nel comando di trasferimento (`route`); `GDC_RT.iceConfig(route)` costruisce la configurazione (solo STUN, o `iceTransportPolicy: relay`). Non provato sui dispositivi.
+
+**Anteprima (richiesta di Gianluca via Grafica):** non una pagina per tutti ma una sezione della webapp di prove, accanto a Base/Avanzata/Pubblica, con le schermate vere per farsi un'idea d'insieme. Risposta a Grafica: cartella `docs/anteprima/`, una pagina HTML per schermata con selettore tema e dispositivo, aperta intera dentro la webapp; il collegamento lo faccio io quando arrivano i file.
+
+**File:** docs/rt.js, xfer.js, camera/14-trasferimento.js, dashboard/07-trasferimento.js
+
+---
+
 
 ### [2026-12-11 21:00] Sessione Sistema — r73: pagina 7 (Aggiungi camera) e anteprima pubblica
 

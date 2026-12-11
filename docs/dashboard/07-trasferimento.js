@@ -4,7 +4,7 @@ const Xfer = {
   isOld(k) { return !!(k && k.at && Session.cur && Session.cur.start && k.at < Session.cur.start - 5000); },
   sessTxt(k) { return this.isOld(k) ? (k.sn ? ` · da “${esc(k.sn)}”` : " · da una sessione precedente") : ""; },
   jobs: new Map(), delAfter: store.get("gdc.xdel", false), queueRun: false,
-  serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
+  serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), route: ["direct", "relay"].includes(store.get("gdc.xroute", "auto")) ? store.get("gdc.xroute", "auto") : "auto", hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
   // trasferimento automatico: ogni clip pronta parte da sola (la più vecchia per prima) quando la camera non sta registrando.
   // Con "elimina dal telefono" attivo il telefono tiene solo ciò che non è ancora arrivato (buffer a rotazione).
   async autoTick(camId) {
@@ -90,12 +90,12 @@ const Xfer = {
   attempt(job) {
     const c = camById(job.camId), xid = "x" + rid() + rid(); job.xid = xid; job.camError = ""; this.byX.set(xid, job); job.state = "attesa";
     const makeSink = job.test ? GDC_XFER.nullSink() : job.dest === "folder" ? GDC_XFER.folderSink(job.handle) : GDC_XFER.memorySink();
-    const o = { rt: transport.rt, from: transport.id, to: job.camId, xid, makeSink, state: job.st, log: (l, m) => dbg(l, "trasferimento", m),
+    const o = { rt: transport.rt, from: transport.id, to: job.camId, xid, route: this.route, makeSink, state: job.st, log: (l, m) => dbg(l, "trasferimento", m),
       onProgress: (x) => { job.state = "in corso"; job.got = x.got; if (x.size) job.size = Math.max(job.size, x.got); job.speed = x.speed; this.refresh(); },
       onInfo: (i) => { if (i.path) job.path = i.path; if (i.name && !job.test) job.fname = i.name; this.refresh(); } };
     job.opts = o;
     const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
-    command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb } : { cmd: "xfer_start", xid, sid: job.sid, del: !!(this.delAfter && !this.hold) });
+    command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb, route: this.route } : { cmd: "xfer_start", xid, route: this.route, sid: job.sid, del: !!(this.delAfter && !this.hold) });
     return p;
   },
   async runJob(job) {
@@ -155,6 +155,8 @@ const Xfer = {
         <label class="adv-only" style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="serie" style="width:auto;min-height:0" ${this.serieLive ? "checked" : ""}> Scatto perpetuo: trasferisci le foto mentre la camera scatta (se spento, partono alla fine)</label>
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="auto" style="width:auto;min-height:0" ${this.auto && !this.hold ? "checked" : ""} ${Dest.mode === "folder" && Dest.handle && !this.hold ? "" : "disabled"}> Trasferisci da solo ogni clip appena fermo la registrazione</label>
         <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${Dest.mode !== "folder" || !Dest.handle ? "Serve una cartella di questo computer: sull'iPad i file vanno salvati a mano." : this.auto && this.delAfter ? "Buffer a rotazione attivo: il telefono tiene solo le clip non ancora arrivate." : this.auto ? "Attiva anche “Elimina dal telefono” per liberare spazio man mano." : "Parte quando nessuna ripresa è in corso."}${this.auto ? (this.autoBusy[id] ? " · trasferimento automatico in corso" : "") : ""}</div>
+        <div class="adv-only" style="margin:8px 0 0"><label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Percorso dei file <select data-xf="route" style="width:auto"><option value="auto" ${this.route === "auto" ? "selected" : ""}>Automatico (diretto, relay se serve)</option><option value="direct" ${this.route === "direct" ? "selected" : ""}>Solo diretto (mai relay)</option><option value="relay" ${this.route === "relay" ? "selected" : ""}>Sempre tramite relay</option></select></label>
+        <div class="muted" style="margin:2px 0 0;font-size:13px">${this.route === "relay" ? "Tutto passa dal server relay: serve con le Wi-Fi che bloccano il collegamento diretto; è più lento e consuma traffico del servizio." : this.route === "direct" ? "Nessun relay: se la rete blocca il collegamento diretto il trasferimento non parte (i file restano sul telefono)." : "Prima prova il collegamento diretto; se la rete lo blocca passa dal relay da solo."}</div></div>
         <label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" data-xf="prev" style="width:auto;min-height:0" ${this.keepPrev ? "checked" : ""}> Tieni l'anteprima accesa durante i trasferimenti</label>
         <div class="muted" style="margin:2px 0 0 26px;font-size:13px">${this.keepPrev ? "⚠ Con una rete debole il trasferimento può rallentare o interrompersi, ma nessun file va perso: resta sul telefono finché non è arrivato e verificato, e il trasferimento riprende da dove si era fermato (se si ferma del tutto, tocca Riprendi). Se rallenta troppo, spegni questa spunta." : "Durante un trasferimento l'anteprima si ferma per lasciare tutta la rete al file e riparte alla fine."}</div>`;
   },
@@ -257,6 +259,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("change", (e) => {
   const m = e.target.closest("[data-xm]"); if (m) { Dest.mode = m.dataset.xm; store.set("gdc.dest", Dest.mode); dbg("info", "file", `destinazione: ${Dest.mode}`); Xfer.refresh(); return; }
+  if (e.target.matches('[data-xf="route"]')) { Xfer.route = ["direct", "relay"].includes(e.target.value) ? e.target.value : "auto"; store.set("gdc.xroute", Xfer.route); dbg("info", "file", `percorso dei file: ${Xfer.route}`); document.querySelectorAll('[data-xf="route"]').forEach((x) => { x.value = Xfer.route; }); Xfer.refresh(); return; }
   if (e.target.matches('[data-xf="prev"]')) { Xfer.keepPrev = e.target.checked; store.set("gdc.xprev", Xfer.keepPrev); dbg("info", "file", `anteprima durante i trasferimenti: ${Xfer.keepPrev ? "accesa" : "sospesa"}`); Xfer.refresh(); Preview.ensureAll(); return; }
   if (e.target.matches('[data-xf="hold"]')) { Xfer.hold = e.target.checked; store.set("gdc.xhold", Xfer.hold); dbg("info", "file", `i file restano sui telefoni: ${Xfer.hold}`); Xfer.refresh(); if (!Xfer.hold) Xfer.autoAll(); return; }
   if (e.target.matches('[data-xf="serie"]')) { Xfer.serieLive = e.target.checked; store.set("gdc.xserie", Xfer.serieLive); dbg("info", "file", `scatto perpetuo: trasferimento durante lo scatto ${Xfer.serieLive}`); Xfer.refresh(); Xfer.autoAll(); return; }
