@@ -47,6 +47,22 @@ Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga 
 Stati: apertura animata, senza account, con account, pannello «Il tuo spazio», editor del preset, nessun dispositivo scelto, regia scelta, camera scelta.
 Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tre preset, quattro sessioni nello storico.
 
+## 05 · Nuova sessione
+
+Tre layout nello stesso file. Due fasi: `form` (crea) e `pronta` (QR e codice, camere che entrano).
+
+Azioni di servizio
+- `crea-sessione` `{nome, preset, camere, comandi, conferma}` (`preset` è l'`id` del preset o `null`).
+- `accetta-camera` `{id}`, `rifiuta-camera` `{id}`, `apri-regia`, `copia-link`.
+- `accedi`, `aiuto`, `indietro`.
+
+Solo aspetto (locali, segnalate): `personalizza`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
+
+Bind: `fase` (`form` o `pronta`, decide quale parte si vede), `nome-sessione` (campo di testo), `codice-sessione`, `camere-n`, `camere-max`.
+Liste: `preset` (`id`, `nome`, `nota`, `camere`: l'elenco «Parti da un preset», si aggiunge «Nessuno» in testa), `camere` (`id`, `nome`, `stato`: `collegata` o `in-attesa`).
+Slot: `data-ciak-slot="qr"` (l'app svuota lo slot e ci mette il suo QR; finché non lo fa si vede un QR d'esempio).
+Stati: modulo semplice, modulo personalizzato, sessione pronta senza camere, con camere in attesa, con camere collegate; senza account (i preset sono proposti solo a chi ha un account).
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)
