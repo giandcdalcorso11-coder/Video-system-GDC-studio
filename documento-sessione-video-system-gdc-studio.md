@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 101
-**Ultimo aggiornamento:** 2026-12-12 03:00
+**Versione:** 102
+**Ultimo aggiornamento:** 2026-12-12 04:00
 
 ## Vision
 
@@ -213,6 +213,19 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 04:00] Sessione Sistema — r80: la Regia di Grafica (schermata 06) nella Preview
+
+**Riepilogo:** Grafica ha consegnato la Regia nel nuovo formato (generatore `design/mockup/ui-sorgenti/gen_ui.py`, contratto `CONTRATTO.md`). Generati i file in `docs/ui/` (tokens.css, componenti.css, ciak-ui.js, font, 06-regia.html, CONTRATTO.md) lanciando il generatore con `USCITA=docs/ui` (la scrittura diretta di Grafica in docs/ui è bloccata). Il ponte `docs/ui/ponte.js` ora gestisce tutte le azioni della Regia (rec, stop, foto, modo, rallentatore, scatto-perpetuo, comandi-telefono, dettagli, apri-trasferimenti; rec-tutte, stop-tutte, segna, foto-tutte, aggiungi-camera, termina-sessione, scatto-perpetuo-tutte, modo-tutte, comandi-telefoni, modifica-titolo, vista, percorso-file) e manda nella lista camere anche modo, rallentatore, scatto-perpetuo e stato. In Preview, con una sessione aperta e nella pagina principale, la regia è la schermata 06 a tutto schermo (iframe) sopra la regia di sempre, che resta sotto nascosta e fa da motore; un pulsante "‹ Modalità" in basso a sinistra permette di tornare al selettore.
+
+**Non provato su browser** (qui non c'è); test 40 senza browser: 108/108 controlli (con il test 00). Da verificare sull'iPad: che la schermata si carichi, "pronto" nel registro, anteprime video negli slot, REC, STOP, Segna, Termina sessione, tema, Aggiungi camera.
+
+**Note:** Standby e Rimuovi non hanno pulsante nella Regia (stanno in Dettagli camera 08). I test 32/33 (Pubblica) controllano elementi della vecchia regia e andranno aggiornati. La Home resta la r78 provvisoria finché Grafica non consegna la 01.
+
+**File:** docs/ui/* (nuovi), docs/ui/ponte.js, dashboard.html, camera.html, tests/cases/40-ponte-schermate.mjs; unito il ramo Grafica
+
+---
+
 
 ### [2026-12-12 03:00] Sessione Sistema — contratto con Grafica adottato e ponte lato app (r79)
 

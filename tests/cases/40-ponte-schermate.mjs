@@ -7,14 +7,14 @@ export async function run() {
   const src = fs.readFileSync(path.join(DOCS, "ui/ponte.js"), "utf8").replace('"use strict";', "");
   const calls = [], log = [];
   const g = {
-    Mode: { start: (id) => calls.push(["start", id]), stop: (id) => calls.push(["stop", id]) },
+    Mode: { setMode: (id, m) => calls.push(["modo", id, m]), serToggle: (id) => calls.push(["serie", id]), setAll: (m) => calls.push(["modoTutte", m]), of: () => "video", start: (id) => calls.push(["start", id]), stop: (id) => calls.push(["stop", id]) },
     command: (id, m) => calls.push(["cmd", id, m.cmd, m.on]),
     cameras: [{ id: "a", num: 1, name: "Cam A", localRec: true }, { id: "b", num: 2, name: "Cam B" }],
     state: { a: { online: true, rec: true, recStart: Date.now() - 65000, battery: 0.5, charging: false, space: { known: true, minLeft: 40 }, res: "1080p" }, b: { online: false } },
-    Session: { label: () => "Padel", code: () => "A3F9-0C2B" }, Plan: { max: 8 }, Marks: { list: [1, 2] }, camTitle: (c) => c.name,
-    Views: { openAdd: () => calls.push(["add"]), set: (m) => calls.push(["vista", m]) }, Perm: { setAll: (v) => calls.push(["perm", v]) },
+    Session: { rename: (t) => calls.push(["titolo", t]), label: () => "Padel", code: () => "A3F9-0C2B" }, Plan: { max: 8 }, Marks: { list: [1, 2] }, camTitle: (c) => c.name,
+    Views: { openAdd: () => calls.push(["add"]), set: (m) => calls.push(["vista", m]) }, Perm: { setAll: (v) => calls.push(["perm", v]), setCam: (id, v) => calls.push(["permCam", id, v]) },
     Xfer: { jobs: new Map(), route: "auto", refresh() {} }, store: { set() {} }, dbg: (l, c, m) => log.push([l, m]),
-    document: { getElementById: () => null, querySelector: () => null, createElement: () => ({ style: {} }) }, window: { addEventListener() {}, GDC_DEV: null }, setInterval() {}, setTimeout() {}, location: {},
+    document: { getElementById: () => null, querySelector: () => null, createElement: () => ({ style: {} }) }, window: { addEventListener() {}, GDC_DEV: null }, addEventListener() {}, setInterval() {}, setTimeout() {}, location: {},
   };
   const B = new Function(...Object.keys(g), src + ";return CiakBridge;")(...Object.values(g));
   B.AZ["rec"]({ id: "a" }); B.AZ["stop"]({ id: "a" }); B.AZ["rec-tutte"](); B.AZ["comandi-telefoni"]({ on: true }); B.AZ["vista"]({ vista: "singola" }); B.AZ["rallentatore"]({ id: "a", on: true }); B.AZ["percorso-file"]({ percorso: "relay" });
@@ -22,6 +22,8 @@ export async function run() {
   ok("rec-tutte avvia tutte le camere", calls.filter((c) => c[0] === "start").length === 3);
   ok("comandi-telefoni, vista singola, rallentatore", calls.some((c) => c[0] === "perm" && c[1] === true) && calls.some((c) => c[0] === "vista" && c[1] === "single") && calls.some((c) => c[2] === "slow_cfg" && c[3] === true));
   ok("percorso-file relay imposta la rotta", g.Xfer.route === "relay");
+  B.AZ["modo"]({ id: "a", modo: "timelapse" }); B.AZ["comandi-telefono"]({ id: "b", on: true }); B.AZ["scatto-perpetuo"]({ id: "a", on: true }); B.AZ["modifica-titolo"]({ titolo: "Finale" }); B.AZ["modo-tutte"]({ modo: "foto" });
+  ok("modo, comandi-telefono per camera, scatto perpetuo, titolo, modo-tutte", calls.some((c) => c[0] === "modo" && c[2] === "timelapse") && calls.some((c) => c[0] === "permCam" && c[1] === "b" && c[2] === true) && calls.some((c) => c[0] === "serie" && c[1] === "a") && calls.some((c) => c[0] === "titolo" && c[1] === "Finale") && calls.some((c) => c[0] === "modoTutte" && c[1] === "foto"));
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");
   ok("stato: tempo di sessione in REC", /^00:01:0\d$/.test(s.bind["tempo-sessione"]), s.bind["tempo-sessione"]);

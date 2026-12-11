@@ -14,13 +14,21 @@ const CiakBridge = (() => {
     "rec": (p) => Mode.start(p.id),
     "stop": (p) => Mode.stop(p.id),
     "standby": (p) => command(p.id, { cmd: "standby", on: !(state[p.id] && state[p.id].standby) }),
-    "modo": (p) => Mode.set ? Mode.set(p.id, p.modo) : command(p.id, { cmd: "set_mode", mode: p.modo }),
+    "modo": (p) => Mode.setMode(p.id, p.modo),
+    "foto": (p) => command(p.id, { cmd: "photo" }),
+    "scatto-perpetuo": (p) => { const s0 = state[p.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(p.id); },
+    "comandi-telefono": (p) => Perm.setCam(p.id, !!p.on),
+    "apri-trasferimenti": (p) => { location.hash = "#/cam/" + (p.id || (cameras[0] && cameras[0].id)); },
     "dettagli": (p) => { location.hash = "#/cam/" + p.id; },
     "rimuovi": (p) => { const b = document.getElementById("rmCam"); if (b) b.click(); },
     "rallentatore": (p) => command(p.id, { cmd: "slow_cfg", on: !!p.on }),
     // regia, globali
     "rec-tutte": () => cameras.forEach((c) => Mode.start(c.id)),
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
+    "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
+    "scatto-perpetuo-tutte": (p) => cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }),
+    "modo-tutte": (p) => Mode.setAll(p.modo),
+    "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => Views.openAdd(),
     "termina-sessione": () => { const b = document.getElementById("sessEnd"); if (b) b.click(); },
@@ -47,7 +55,7 @@ const CiakBridge = (() => {
           const s = st[c.id] || {};
           return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
             tempo: s.rec ? fmt(Date.now() - (s.recStart || Date.now())) : "", batteria: s.battery == null ? null : Math.round(s.battery * (s.battery <= 1 ? 100 : 1)), carica: !!s.charging,
-            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true };
+            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec ? "rec" : "pronta") : "offline" };
         }),
       },
     };
@@ -55,6 +63,20 @@ const CiakBridge = (() => {
   const fmt = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
   const xferPct = (id) => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && j.camId === id && (j.state === "in corso" || j.state === "attesa")); if (!js.length) return null; const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.min(100, Math.round(g / sz * 100)) : 0; };
   const BUILD = { regia: statoRegia };
+  /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
+  function syncRegia() {
+    const on = window.GDC_PUB && GDC_PUB.active() && window.PubUI && PubUI.live() && (location.hash === "" || location.hash === "#/");
+    let box = document.getElementById("pvRegia");
+    if (!on) { if (box) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
+    if (box) return;
+    box = document.createElement("div"); box.id = "pvRegia"; box.style.cssText = "position:fixed;inset:0;z-index:35;background:#1C1713";
+    const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:36;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px";
+    x.onclick = () => { const h = document.getElementById("modeHost"); if (h) { box.style.display = box.style.display === "none" ? "" : "none"; h.scrollIntoView(); } };
+    document.body.appendChild(box);
+    const m = mount(box, "regia", "ui/06-regia.html", { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
+    dbg("info", "ui", "Preview: regia dalla schermata 06 di Grafica");
+  }
+  setInterval(syncRegia, 700); addEventListener("hashchange", syncRegia);
 
   const mounted = [];
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
