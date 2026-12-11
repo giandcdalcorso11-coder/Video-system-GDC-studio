@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 86
-**Ultimo aggiornamento:** 2026-12-11 12:00
+**Versione:** 87
+**Ultimo aggiornamento:** 2026-12-11 15:00
 
 ## Vision
 
@@ -213,6 +213,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 15:00] r67: pagina 6 (regia in sessione), prima parte
+
+**Riepilogo:** Confrontato il mockup della regia in sessione (pagina 6) con la dashboard esistente: la maggior parte c'è già; portate nel codice la barra fissa in basso e il titolo modificabile; il resto è elencato come da fare.
+
+**Cosa è stato fatto:**
+- Unito il ramo Grafica (pagine 6-12).
+- Barra fissa in basso con pallino di stato, tempo, Segna, scelta del modo, REC tutte e STOP tutte (`dashboard.html`, solo stile): sempre a portata di dito su iPad e telefono.
+- Titolo della sessione modificabile con la matita ✎ e conferma ✓; il codice (canale) non cambia (`14-viste.js`, `10-ingresso.js`). Prova automatica `36-regia-barra-titolo` (non eseguibile qui). Versione r67; verificata la sintassi.
+
+**Già presente nell'app (corrisponde al mockup):** viste Automatico, Scorrimento, Personalizzato (Pro in prova), schede camera con REC/STOP singolo, Video/Time-lapse/Foto, batteria, stato, REC tutte/STOP tutte, Segna, pannello "Comandi sui telefoni", pulsante Aggiungi dispositivo, trasferimenti con avanzamento.
+
+**Differenze ancora da fare per la pagina 6:**
+1. **Base/Avanzata nascosto agli utenti**: il mockup lo tiene solo nella Dashboard del titolare. Nell'app il selettore (e la modalità "Pubblica (test)") serve ancora a noi per i test, quindi resta finché non esiste l'accesso del titolare (account e Dashboard).
+2. **Vista "Singola"** (una camera grande, scelta con numeri o frecce) distinta dallo Scorrimento a striscia: oggi lo "Scorrimento" mostra una camera alla volta.
+3. **Barra di avanzamento dei trasferimenti in fondo a ogni scheda** (oggi c'è un pannello in alto) che apre la pagina 9.
+4. **Pulsante "Termina sessione"** (pagina 10, non ancora costruita), chip "Comandi sui telefoni sì/no" su ogni scheda, riquadro tratteggiato "Aggiungi camera", stile (tema, Liquid Glass) e codice sessione di 8 caratteri.
+
+**File consegnati/modificati:** `docs/dashboard.html`, `docs/dashboard/14-viste.js`, `docs/dashboard/10-ingresso.js`, `docs/camera.html`, `tests/cases/36-regia-barra-titolo.mjs`, documento di sessione.
+
+---
 
 ### [2026-12-11 12:00] Slow motion: stato reale e prova 60 fps (r66)
 
