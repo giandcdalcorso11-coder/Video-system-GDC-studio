@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 94
-**Ultimo aggiornamento:** 2026-12-11 22:00
+**Versione:** 95
+**Ultimo aggiornamento:** 2026-12-11 22:30
 
 ## Vision
 
@@ -213,6 +213,13 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-11 22:30] Sessione Sistema — prove con iPad + un telefono
+
+**Riepilogo:** Gianluca ha solo iPad (regia) e un telefono (camera): prove possibili con una camera (Prova 60 fps, slow motion, percorso dei file, scatto perpetuo + REC, regia, nuova sessione); non possibili sincronia, REC lungo multi-camera, carico a 8. I log si leggono direttamente dalla tabella `gdc_dev_logs` del Supabase condiviso (spunta "Invia automaticamente i log" in Avanzata): non serve copiarli. **Pendente:** aprire un clip `_slow2x` in DaVinci Resolve (serve un PC) per verificare 0,5× e durata doppia.
+
+---
+
 
 ### [2026-12-11 22:00] Sessione Sistema — r74: percorso dei file (relay) e anteprima nella webapp
 
