@@ -36,10 +36,10 @@ const CiakBridge = (() => {
     "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
     "percorso-file": (p) => { if (["auto", "direct", "relay"].includes(({ diretto: "direct" }[p.percorso] || p.percorso))) { Xfer.route = { diretto: "direct" }[p.percorso] || p.percorso; store.set("gdc.xroute", Xfer.route); Xfer.refresh(); } },
     // home
-    "scegli-regia": () => { if (window.PubUI) { PubUI.step = "tipo"; PubUI.sync(); } },
+    "scegli-regia": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
     "scegli-camera": () => { location.href = "camera.html"; },
     "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
-    "inizia-sessione": () => { if (window.PubUI) { PubUI.step = "tipo"; PubUI.sync(); } },
+    "inizia-sessione": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
   };
@@ -68,7 +68,7 @@ const CiakBridge = (() => {
   const BUILD = { regia: statoRegia, home: () => ({ bind: { account: "no" }, liste: {} }) };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
-    const on = window.GDC_PUB && GDC_PUB.active() && window.PubUI && PubUI.live() && (location.hash === "" || location.hash === "#/");
+    const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
     let box = document.getElementById("pvRegia");
     if (!on) { if (box) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
     if (box) return;

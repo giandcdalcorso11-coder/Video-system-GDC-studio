@@ -27,9 +27,8 @@ const PubUI = {
   },
   render(el) {
     const e = GDC_PUB.esc, s = this.sel, P = GDC_PUB;
-    el.classList.toggle("nv", this.step === "home");
-    if (this.step === "home" && window.CiakBridge && !/[?&]vecchia=1/.test(location.search)) {
-      // Home di Grafica (docs/ui/01-home.html), collegata dal ponte; la versione provvisoria r78 resta con ?vecchia=1
+    if (this.step === "home" && typeof CiakBridge !== "undefined") {
+      // Home di Grafica (docs/ui/01-home.html), collegata dal ponte
       el.classList.remove("nv"); if (el.dataset.ui === "home") return;
       el.dataset.ui = "home"; el.innerHTML = ""; el.style.padding = "0";
       CiakBridge.mounted.splice(0, CiakBridge.mounted.length, ...CiakBridge.mounted.filter((m) => m.nome !== "home"));
@@ -39,24 +38,7 @@ const PubUI = {
       return;
     }
     delete el.dataset.ui; el.style.padding = "";
-    if (this.step === "home") {
-      const th = store.get("gdc.pvTheme", "auto"), light = th === "light" || (th === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
-      el.classList.toggle("light", light);
-      el.innerHTML = `<div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div><div class="nv-in">
-        <div class="nv-top"><span class="nv-brand">CIAK STUFF <small>Preview</small></span><button class="nv-l" id="pvHow">Come funziona</button><button class="nv-l" id="pvHelp" disabled title="In arrivo">Aiuto</button><button class="nv-l" id="pvLogin" disabled title="Con gli account (in arrivo)">Accedi</button><button class="nv-dot ${th === "light" ? "l" : th === "dark" ? "d" : ""}" id="pvTheme" aria-label="Tema: ${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "automatico"}" title="Tema: ${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "automatico"}"><i></i></button><button class="nv-l" id="pubExit">Esci dalla Preview</button></div>
-        <div class="nv-main"><span class="nv-kick">Gira · Dirigi · Consegna</span><h1>Cosa sei in questa sessione?</h1><p class="nv-sub">Tocca un dispositivo.</p>
-          ${this.note ? `<div class="nv-pro">${e(this.note)}</div>` : ""}
-          <div class="nv-cards"><button class="nv-card" id="pubRegia"><span class="tg">REGIA · DIRIGI</span><span class="tt">Controlli tutto da qui</span><span class="ds">Da iPad, computer o telefono: crei la sessione e comandi REC, zoom e file.</span></button>
-          <button class="nv-card" id="pubCamera"><span class="tg">CAMERA · GIRA</span><span class="tt">Questo telefono riprende</span><span class="ds">Scansioni il QR della regia e il telefono è pronto a registrare.</span></button></div>
-          <div class="nv-join"><input class="nv-inp" id="pvCode" placeholder="Hai un codice sessione?" disabled aria-label="Codice sessione"><button class="nv-btn" id="pvEnter" disabled title="Con gli account (in arrivo)">Entra</button></div>
-          <div class="nv-how" id="pvHowBox" hidden><b style="font:600 18px Jost,sans-serif">Come funziona</b><ol><li>Sulla regia (iPad o computer) crei una sessione e compare un QR.</li><li>Ogni telefono inquadra il QR e diventa una camera.</li><li>Dalla regia premi REC: tutte le camere registrano insieme.</li><li>A fine sessione i video arrivano alla regia, pronti per DaVinci Resolve.</li></ol></div>
-          <span class="nv-note">Senza account. I video restano sui tuoi dispositivi.<br>Modalità di prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio.</span></div></div>`;
-      el.querySelector("#pvHow").onclick = () => { const b = el.querySelector("#pvHowBox"); b.hidden = !b.hidden; };
-      el.querySelector("#pvTheme").onclick = () => { const n = th === "auto" ? "light" : th === "light" ? "dark" : "auto"; store.set("gdc.pvTheme", n); this.render(el); };
-      el.querySelector("#pubExit").onclick = () => GDC_DEV.setMode("base");
-      el.querySelector("#pubRegia").onclick = () => { this.step = "tipo"; this.render(el); el.scrollTop = 0; };
-      el.querySelector("#pubCamera").onclick = () => { dbg("info", "pubblica", "scelta: camera"); location.href = "camera.html"; };
-    } else if (this.step === "tipo") {
+    if (this.step === "tipo") {
       const nm = s.venue || "Il tuo locale", hex = (P.COLORS.find((c) => c.id === s.color) || {}).hex;
       el.innerHTML = `${this.top("Regia", "Indietro")}<div class="pb-main"><div class="pb-cols"><div><span class="pb-step">PASSO 1 DI 2 · FACOLTATIVO</span><h2>Che cosa riprendi?</h2><p class="sub">Scegli un tipo di attività: imposta da solo diciture e impostazioni di partenza. Puoi cambiare tutto dopo.</p>
         <div class="pb-types">${P.PRESETS.map((p) => `<button class="pb-type" data-pre="${p.id}" aria-pressed="${s.preset === p.id}"><b>${e(p.name)}</b><span>${e(p.note)}</span></button>`).join("")}</div>

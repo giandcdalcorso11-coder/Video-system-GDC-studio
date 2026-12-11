@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 103
-**Ultimo aggiornamento:** 2026-12-12 05:00
+**Versione:** 104
+**Ultimo aggiornamento:** 2026-12-12 06:00
 
 ## Vision
 
@@ -213,6 +213,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 06:00] Sessione Sistema — r82: la Home nuova compare davvero in Preview; tolte le anteprime
+
+**Bug: la Preview mostrava ancora la Home vecchia**
+**Sintomo:** dopo r81 Gianluca vedeva la Home di prima.
+**Causa:** in `ponte.js` e `18-pubblica.js` controllavo `window.CiakBridge` e `window.PubUI`, ma sono dichiarati con `const` e quindi non sono proprietà di `window`: il controllo falliva sempre e si ripiegava sulla vecchia Home (e la Regia di Grafica non veniva mai montata). Lo stesso errore valeva per "scegli-regia" e "inizia-sessione".
+**Fix applicato:** controlli con `typeof … !== "undefined"`. Da confermare sull'iPad.
+
+**Decisione (Gianluca):** le pagine statiche `docs/anteprima/` e il collegamento "Schermate di riferimento" sono **rimossi del tutto**; le schermate nuove vivono solo nella Preview (`docs/ui/` collegato dal ponte). Eliminati anche la Home provvisoria r78 (con `?vecchia=1`) e `docs/preview.css`. Supera la decisione del 2026-12-11 23:30 (anteprime statiche collegate dalla webapp) e la voce 2026-12-11 sulle anteprime nella webapp.
+
+**File:** docs/ui/ponte.js, dashboard/18-pubblica.js, pub.js, dev.js, camera.html, dashboard.html; cancellati docs/anteprima/*, docs/preview.css
+
+---
+
 
 ### [2026-12-12 05:00] Sessione Sistema — r81: Home di Grafica (schermata 01) nella Preview
 
