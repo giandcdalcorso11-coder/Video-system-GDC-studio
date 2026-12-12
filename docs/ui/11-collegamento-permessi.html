@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collegamento e permessi · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r99"><link rel="stylesheet" href="componenti.css?v=r99">
+<link rel="stylesheet" href="tokens.css?v=r100"><link rel="stylesheet" href="componenti.css?v=r100">
 <style>
 .cr3{display:flex;gap:10px;align-items:stretch}.cr3 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:26px!important;text-align:center}
 .scan{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -31,7 +31,7 @@
 .hows{display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45}.hows b{font:600 17px Jost,sans-serif}
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 </style>
-<script src="ciak-ui.js?v=r99"></script>
+<script src="ciak-ui.js?v=r100"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -48,7 +48,7 @@
 <sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del telefono"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}" data-ciak-action="esempio-non-consentire" data-ciak-locale>Non consentire</button><button class="y" onClick="{{allow}}" data-ciak-action="esempio-consenti" data-ciak-locale>Consenti</button></div></div><p class="tip">Mockup della richiesta del telefono: sul telefono vero l’aspetto cambia secondo il sistema.</p></sc-if>
 <sc-if value="{{isReady}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="ok">✓ Pronto</span></div><div><span>Collegamento</span><em>Diretto · 88 ms</em></div><div><span>Spazio per riprendere</span><em>2 h 10 min</em></div><div><span>Batteria</span><em>64%</em></div></div>
-<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono in verticale e lo schermo acceso.</p>
+<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono fermo e lo schermo acceso.</p>
 <button class="btn p w" onClick="{{noop}}" data-ciak-action="vai-alla-camera">Vai alla camera</button></sc-if>
 <sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del telefono.</p>
 <div class="hows"><div><b>iPhone e iPad</b><br>Impostazioni › Safari › Fotocamera e Microfono › Consenti.</div><div><b>Android</b><br>Tocca il lucchetto accanto all’indirizzo › Autorizzazioni › Fotocamera e Microfono › Consenti.</div></div>
@@ -63,7 +63,7 @@
 <ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta sola.</span></div></li>
 <li><div><b>I video restano sul telefono</b><span>Non vengono mandati a nessun server. Arrivano al PC della regia solo quando lo decidi tu.</span></div></li>
 <li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del telefono.</span></div></li></ol>
-<small>Tieni il telefono in verticale e lo schermo acceso mentre riprendi.</small></div>
+<small>Tieni il telefono fermo e lo schermo acceso mentre riprendi.</small></div>
 </div></main>
 </div></div></template>
 <template data-x data-layout="ipad" data-dw="820" data-dh="1200"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:820px;min-height:1200px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -80,7 +80,7 @@
 <sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del telefono"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}" data-ciak-action="esempio-non-consentire" data-ciak-locale>Non consentire</button><button class="y" onClick="{{allow}}" data-ciak-action="esempio-consenti" data-ciak-locale>Consenti</button></div></div><p class="tip">Mockup della richiesta del telefono: sul telefono vero l’aspetto cambia secondo il sistema.</p></sc-if>
 <sc-if value="{{isReady}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="ok">✓ Pronto</span></div><div><span>Collegamento</span><em>Diretto · 88 ms</em></div><div><span>Spazio per riprendere</span><em>2 h 10 min</em></div><div><span>Batteria</span><em>64%</em></div></div>
-<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono in verticale e lo schermo acceso.</p>
+<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono fermo e lo schermo acceso.</p>
 <button class="btn p w" onClick="{{noop}}" data-ciak-action="vai-alla-camera">Vai alla camera</button></sc-if>
 <sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del telefono.</p>
 <div class="hows"><div><b>iPhone e iPad</b><br>Impostazioni › Safari › Fotocamera e Microfono › Consenti.</div><div><b>Android</b><br>Tocca il lucchetto accanto all’indirizzo › Autorizzazioni › Fotocamera e Microfono › Consenti.</div></div>
@@ -95,7 +95,7 @@
 <ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta sola.</span></div></li>
 <li><div><b>I video restano sul telefono</b><span>Non vengono mandati a nessun server. Arrivano al PC della regia solo quando lo decidi tu.</span></div></li>
 <li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del telefono.</span></div></li></ol>
-<small>Tieni il telefono in verticale e lo schermo acceso mentre riprendi.</small></div>
+<small>Tieni il telefono fermo e lo schermo acceso mentre riprendi.</small></div>
 </div></main>
 </div></div></template>
 <template data-x data-layout="tel" data-dw="390" data-dh="1500"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:1500px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -112,7 +112,7 @@
 <sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del telefono"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}" data-ciak-action="esempio-non-consentire" data-ciak-locale>Non consentire</button><button class="y" onClick="{{allow}}" data-ciak-action="esempio-consenti" data-ciak-locale>Consenti</button></div></div><p class="tip">Mockup della richiesta del telefono: sul telefono vero l’aspetto cambia secondo il sistema.</p></sc-if>
 <sc-if value="{{isReady}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="ok">✓ Pronto</span></div><div><span>Collegamento</span><em>Diretto · 88 ms</em></div><div><span>Spazio per riprendere</span><em>2 h 10 min</em></div><div><span>Batteria</span><em>64%</em></div></div>
-<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono in verticale e lo schermo acceso.</p>
+<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono fermo e lo schermo acceso.</p>
 <button class="btn p w" onClick="{{noop}}" data-ciak-action="vai-alla-camera">Vai alla camera</button></sc-if>
 <sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del telefono.</p>
 <div class="hows"><div><b>iPhone e iPad</b><br>Impostazioni › Safari › Fotocamera e Microfono › Consenti.</div><div><b>Android</b><br>Tocca il lucchetto accanto all’indirizzo › Autorizzazioni › Fotocamera e Microfono › Consenti.</div></div>
@@ -127,7 +127,7 @@
 <ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta sola.</span></div></li>
 <li><div><b>I video restano sul telefono</b><span>Non vengono mandati a nessun server. Arrivano al PC della regia solo quando lo decidi tu.</span></div></li>
 <li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del telefono.</span></div></li></ol>
-<small>Tieni il telefono in verticale e lo schermo acceso mentre riprendi.</small></div>
+<small>Tieni il telefono fermo e lo schermo acceso mentre riprendi.</small></div>
 </div></main>
 </div></div></template>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camera in ripresa · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r99"><link rel="stylesheet" href="componenti.css?v=r99">
+<link rel="stylesheet" href="tokens.css?v=r100"><link rel="stylesheet" href="componenti.css?v=r100">
 <style>
 .stg0{position:relative;display:flex;justify-content:center;align-items:center;min-height:844px}
 .cam{position:relative;width:390px;height:844px;border-radius:0;overflow:hidden;background:radial-gradient(circle at 72% 26%,#fff 0 5%,transparent 5.5%),radial-gradient(ellipse 100% 45% at 20% 108%,#355C41 0 60%,transparent 61%),linear-gradient(#4A7C59,#BFD9C6);box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid var(--ln2)}
@@ -32,7 +32,7 @@
 .mockb{display:flex;flex-direction:column;gap:2px;margin-top:6px}.mockb button{background:none;border:0;padding:0;min-height:44px;text-align:left;color:var(--acl);font:600 16px Jost,sans-serif;cursor:pointer}
 .th-dark{--ok:#8FD0A5}.th-light{--ok:#2F6B45}
 .mi{min-height:48px;border:0;background:none;color:var(--tx);font:600 17px Jost,sans-serif;text-align:left;padding:0 14px;border-radius:12px;cursor:pointer}.mi.dg{color:#E5484D}</style>
-<script src="ciak-ui.js?v=r99"></script>
+<script src="ciak-ui.js?v=r100"></script>
 </head>
 <body>
 <template data-x data-layout="tel" data-dw="390" data-dh="844"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:844px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -73,7 +73,7 @@ o.canCmd = s.perm; o.noCmd = !s.perm;
 o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : ''; o.recLabel = s.rec ? 'STOP' : 'REC';
 o.toggleRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('Registrazione fermata'); } else { st({ rec: true, t: 0 }); this.say('Registrazione avviata'); } };
 o.shot = () => { st({ photos: s.photos + 1, flash: s.flash + 1 }); this.say('Foto salvata sul telefono (' + (s.photos + 1) + ')'); setTimeout(() => this.setState({ flash: this.state.flash + 1 }), 400); };
-o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il telefono fermo e in verticale.';
+o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il telefono fermo.';
 o.modeText = 'Video · Standard · scelto dalla regia'; o.clips = s.clips;
 o.permText = s.perm ? 'Esempio: la regia toglie i comandi' : 'Esempio: la regia dà i comandi'; o.togglePerm = () => st({ perm: !s.perm });
 o.regiaText = s.rec ? 'Esempio: la regia ferma la ripresa' : 'Esempio: la regia avvia la ripresa'; o.regiaRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('La regia ha fermato la registrazione'); } else { st({ rec: true, t: 0 }); this.say('La regia ha avviato la registrazione'); } };
