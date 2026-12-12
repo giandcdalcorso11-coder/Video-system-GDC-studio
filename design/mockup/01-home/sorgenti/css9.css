@@ -72,6 +72,7 @@ body{margin:0}
 .chw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}.chw.on{grid-template-rows:1fr}.chw>div{overflow:hidden;min-height:0}
 .sca{opacity:max(0,calc(1 - var(--e,0)*1.15 - var(--x,0)*.65));transform:translateY(calc(var(--e,0)*48px - var(--x,0)*36px))}
 .dkc{--ee:min(1,calc(var(--e,0)*(1 + var(--lg,0))));opacity:max(0,calc(1 - var(--ee)*1.15 - var(--x,0)*.65));transform:translateX(calc((var(--n) - 1 - var(--j))*106%*var(--ee) + 40px*var(--ee) - var(--x,0)*var(--dk,1)*(60% + var(--j)*20%))) rotate(calc(var(--ee)*5deg - var(--x,0)*4deg));transform-origin:100% 70%}
+.rvl{transform:scale(calc(1 - var(--ee,var(--e,0))*.05 - var(--x,0)*.04))!important;clip-path:inset(-40px -40px calc(var(--ee,var(--e,0))*(100% + 40px) - 40px) -40px)}.sca.rvl{clip-path:inset(-12px calc(var(--e,0)*(100% + 12px) - 12px) -12px -12px)}
 @media (prefers-reduced-motion:reduce){.sca,.dkc,.chw{opacity:1!important;transform:none!important;transition:none!important}}
 .fng{position:absolute;pointer-events:none;z-index:5;opacity:0;animation:fng 8s infinite}
 @keyframes tapr{0%{opacity:0;transform:scale(.4)}4%{opacity:.9}22%,100%{opacity:0;transform:scale(1.5)}}
