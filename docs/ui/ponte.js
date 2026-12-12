@@ -37,7 +37,7 @@ const CiakBridge = (() => {
     "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
     "percorso-file": (p) => { if (["auto", "direct", "relay"].includes(({ diretto: "direct" }[p.percorso] || p.percorso))) { Xfer.route = { diretto: "direct" }[p.percorso] || p.percorso; store.set("gdc.xroute", Xfer.route); Xfer.refresh(); } },
     // home
-    "scegli-regia": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
+    "scegli-regia": () => { if (typeof PubUI !== "undefined") PubUI.openForm(); },
     "scegli-camera": () => { location.href = "camera.html"; },
     "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
     // nuova sessione (05)
@@ -45,8 +45,8 @@ const CiakBridge = (() => {
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
-    "indietro": () => { if (typeof PubUI !== "undefined") { PubUI.step = "home"; PubUI.sync(); } },
-    "inizia-sessione": () => { if (typeof PubUI !== "undefined") { PubUI.step = "tipo"; PubUI.sync(); } },
+    "indietro": () => { if (typeof PubUI !== "undefined") PubUI.closeForm(); },
+    "inizia-sessione": () => { if (typeof PubUI !== "undefined") PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
   };

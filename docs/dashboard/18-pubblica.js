@@ -24,7 +24,7 @@ const PubUI = {
     { const now = on && this.live(); if (this.lastSess !== undefined && this.lastSess !== now && typeof route === "function") { this.lastSess = now; setTimeout(() => route(), 0); } this.lastSess = now; }
     let el = document.getElementById("pubHome");
     if (!on || this.live()) { if (el) el.remove(); this.bar(on && this.live()); return; }
-    this.bar(false); if (!el) { el = document.createElement("div"); el.id = "pubHome"; document.body.appendChild(el); this.step = "home"; this.note = store.get("gdc.pubNote", "") || ""; store.set("gdc.pubNote", ""); }
+    this.bar(false); if (!el) { el = document.createElement("div"); el.id = "pubHome"; document.body.appendChild(el); this.step = store.get("gdc.pvForm", false) === true ? "nuova" : "home"; this.note = store.get("gdc.pubNote", "") || ""; store.set("gdc.pubNote", ""); }
     this.render(el);
   },
   filesOpen: false,
@@ -46,6 +46,13 @@ const PubUI = {
     if (this.step === "home") this.ui(el, "home", "ui/01-home.html"); else this.ui(el, "nuova", "ui/05-nuova-sessione.html");
   },
   /* dal modulo "Nuova sessione" di Grafica: p = { nome, preset, camere, comandi, conferma } */
+  /* apre il modulo Nuova sessione con un canale nuovo già attivo: il QR mostrato è quello vero e le camere possono collegarsi prima di creare la sessione */
+  openForm() {
+    if (this.live()) return;
+    if (store.get("gdc.pvForm", false) === true) { this.step = "nuova"; this.sync(); return; }
+    store.set("gdc.pvForm", true); GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); dbg("info", "pubblica", "nuova sessione: canale pronto, ricarico per attivarlo"); location.reload();
+  },
+  closeForm() { store.set("gdc.pvForm", false); this.step = "home"; this.sync(); },
   createFrom(p) {
     const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "generico";
     store.set("gdc.camsExpected", Math.max(1, Math.min(64, Number(p.camere) || 3))); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
@@ -54,7 +61,8 @@ const PubUI = {
   create() {
     const s = this.sel, clean = (v) => String(v || "").replace(/[<>&"]/g, "").trim().slice(0, 60), d = new Date(), now = Date.now();
     const name = clean(s.name) || (clean(s.venue) ? "" : `Sessione del ${d.getDate()}/${d.getMonth() + 1}`);
-    GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() });
+    if (store.get("gdc.pvForm", false) !== true) GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); // dal modulo il canale (e il QR) c'è già
+    store.set("gdc.pvForm", false);
     store.set("gdc.session", { name, start: now, until: now + s.hours * 3600000, activity: s.preset, venue: clean(s.venue), color: s.color, pub: true });
     store.set("gdc.approve", !!s.approve); store.set("gdc.qrOpen", true); store.set(CAM_KEY, []); store.set("gdc.rejected", []); store.set("gdc.addOpenNext", true);
     dbg("info", "pubblica", `sessione creata: “${name}”`, { tipo: s.preset, colore: s.color, locale: clean(s.venue), ore: s.hours, approvazione: !!s.approve });

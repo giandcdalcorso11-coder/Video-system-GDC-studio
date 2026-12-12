@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 108
-**Ultimo aggiornamento:** 2026-12-12 10:00
+**Versione:** 109
+**Ultimo aggiornamento:** 2026-12-12 11:00
 
 ## Vision
 
@@ -213,6 +213,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 11:00] QR vero già nel modulo Nuova sessione (r87)
+
+**Riepilogo:** Il video live nella Regia 06 funziona (conferma utente). Richiesta: nel modulo Nuova sessione il QR deve già essere quello giusto, per collegare le camere dalla pagina della Preview.
+
+**Cosa è stato fatto:** `PubUI.openForm()` crea un canale nuovo, lo attiva con un ricaricamento e riapre il modulo (flag `gdc.pvForm`): il QR mostrato è quello vero e le camere si collegano prima di creare la sessione. `create()` mantiene quel canale (non ne crea un altro); `closeForm()` per "Indietro". Dopo "Crea sessione" le camere rientrano da sole (richieste di ingresso da accettare, se la conferma è attiva). Da verificare su iPad+iPhone.
+
+**File:** docs/dashboard/18-pubblica.js, docs/ui/ponte.js, docs/dashboard.html
+
+---
 
 ### [2026-12-12 10:00] Video live nella Regia 06 (r86)
 
