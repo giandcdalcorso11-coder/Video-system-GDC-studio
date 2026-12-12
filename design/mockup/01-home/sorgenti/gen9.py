@@ -145,17 +145,39 @@ def scenes():
 STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
 ('Inquadra con i telefoni','Ogni telefono inquadra il QR, o inserisce il codice, e diventa una camera. Non c’è nulla da installare.'),
 ('Gira e scarica','Avvii e fermi tutte le camere da un solo punto. I file arrivano sul PC, pronti per il montaggio.')]
-FEATS=[('Verticale o orizzontale','Ogni camera registra in verticale (9:16) o in orizzontale (16:9): scegli in base a dove pubblichi.'),('Video, Foto e Time-lapse','Scegli la modalità dalla regia, per una camera o per tutte insieme.'),('File ordinati','Nomi chiari per camera e per sessione, facili da ritrovare.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
+FEATS=[('Gira','I telefoni diventano camere.',[('Niente app, un solo QR','La regia mostra un QR, o un codice di 8 caratteri. Ogni telefono lo apre nel browser e diventa una camera.',''),
+('Video, foto e time-lapse','Scegli il modo dalla regia, per una camera o per tutte. Zoom, torcia, fuoco ed esposizione ci sono dove il telefono li offre.','pro'),
+('Scatto perpetuo','Foto a intervalli regolari, anche mentre registri. Decidi ogni quanto scattare e per quanto tempo.','pro'),
+('Rallentatore 2×','Ripresa a 60 fps da montare a 30, dove il dispositivo lo permette.','pro|In sviluppo'),
+('Verticale o orizzontale','Ogni camera registra in verticale (9:16) o in orizzontale (16:9): scegli in base a dove pubblichi.',''),
+('Qualità a scelta','Standard o Alta. Il 4K c’è dove il telefono lo offre ed è una funzione Pro.','pro')]),
+('Dirigi','Una regia sola comanda tutto.',[('Fino a 8 camere','Gratis fino a 4 camere. Con il Pro o con un pass a ore arrivi a 8. La regia gira sul PC o sull’iPad.','pro'),
+('REC e STOP da un solo punto','Avvii e fermi una camera o tutte con un tocco. Il tasto Segna mette un segno nel punto che ti serve, per ritrovarlo al montaggio.',''),
+('Viste della regia','Automatico, Singola, Scorrimento o Personalizzato: sposta le schede e ridimensionale come preferisci.',''),
+('Nomi e preset','Dai un nome a ogni camera e salva i tuoi preset con un account gratuito: la sessione dopo parte già pronta.',''),
+('Tema chiaro, scuro o automatico','Segue il tema del dispositivo oppure scegli tu: chiaro per il giorno, scuro per il set.','')]),
+('Consegna','I file arrivano pronti.',[('File pronti da montare','Clip originali con nomi chiari per camera, pronte da montare. Restano sul telefono o arrivano sul PC.',''),
+('Percorso dei file','Dalla regia scegli come viaggiano: in automatico, solo in diretta o sempre tramite relay.',''),
+('Clip al sicuro','Le clip si salvano a pezzi sul telefono e si recuperano anche se la pagina si chiude. La postazione fissa riprende da sola dopo un’interruzione e ti avvisa prima che lo spazio finisca.',''),
+('Cloud','Archivia e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.','|In arrivo|cloud')])]
 def steps(mode):
     sc_=scenes()
-    items=[f'<div class="rvx {{{{rv_s{i}}}}}" data-rv="s{i}" style="--d:{i*0.14:.2f}s;display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
+    inn=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
     if mode=='car':
-        items=[re.sub(r'<div class="rvx[^>]*>','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',x,1) for x in items]
+        items=[x.replace('<div style="display:flex;flex-direction:column;gap:14px;min-width:0">','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',1) for x in inn]
         return f'<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px">{"".join(items)}</div>'
+    items=[f'<div data-sc data-lag="{i*0.3:.1f}" style="min-width:0">'+x.replace('<div style="display:flex','<div class="sca" style="display:flex',1)+'</div>' for i,x in enumerate(inn)]
     return f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:{mode}px">{"".join(items)}</div>'
 def feats(cols,gap):
-    s=''.join(f'<div data-rv="f{i}" style="display:flex;min-width:0"><div class="card gl dkc {{{{rv_f{i}}}}}" style="flex:1;--n:{cols};--j:{i%cols};--d:{(i%cols)*0.13:.2f}s"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div></div>' for i,(t,d) in enumerate(FEATS))
-    return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{s}</div>'
+    def card(i,t,d,fl):
+        a=fl.split('|'); pro=a[0]=='pro'; tag=a[1] if len(a)>1 else ''; soon=len(a)>2 and a[2]=='cloud'
+        pill=f'<span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap">{tag}</span>' if tag else ''
+        return f'<div data-sc data-lag="{(i%cols)*0.35:.2f}" style="display:flex;min-width:0"><div class="card gl dkc"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--dk:{1 if cols>1 else 0.2}"><h3 style="font-size:21px;line-height:1.25">{t}{COIN if pro else ""}{pill}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div></div>'
+    out=''
+    for g,(nome,sub,items) in enumerate(FEATS):
+        cards=''.join(card(i,*f) for i,f in enumerate(items))
+        out+=f'<div data-sc style="margin:{0 if g==0 else 36}px 0 14px"><div class="sca" style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 class="j" style="font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600">{nome}</h3><p class="mut" style="font-size:18px">{sub}</p></div></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{cards}</div>'
+    return out
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
 IC_AUTO=ICO%'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'
@@ -213,7 +235,6 @@ def header(px,full,h=76):
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
-CLOUD='<p data-soon="cloud" data-rv="cl" class="mut card gl rvx {{rv_cl}}" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
 SUB='Usa i telefoni come camere, in verticale o in orizzontale, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
 POOLMETH=r'''cg() { return this.POOLS[this.layKey()] || this.POOLS.pc; }
@@ -227,10 +248,12 @@ const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
 for (const c of order) { const a = g.pts[c], ca = C(a); let ok = me !== 0 || g.fixed || Math.hypot(ca[0] - g.cx, ca[1] - g.cy) >= g.lmin; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
 return -1; }'''
 REVMETH=r'''showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
-observe() { const els = document.querySelectorAll('[data-rv]:not([data-ob])'); if (!els.length) return;
-if (typeof IntersectionObserver === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { const a = {}; els.forEach((e) => { a[e.getAttribute('data-rv')] = true; e.setAttribute('data-ob', '1'); }); this.setState({ seen: Object.assign({}, this.state.seen, a) }); return; }
-if (!this.io) this.io = new IntersectionObserver((es) => { const a = {}; es.forEach((e) => { if (e.isIntersecting) { a[e.target.getAttribute('data-rv')] = true; this.io.unobserve(e.target); } }); if (Object.keys(a).length) this.setState({ seen: Object.assign({}, this.state.seen, a) }); }, { threshold: 0.12 });
-els.forEach((e) => { e.setAttribute('data-ob', '1'); this.io.observe(e); }); }'''
+sc() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); }); }
+paint() { const els = document.querySelectorAll('[data-sc]'); if (!els.length) return; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const de = document.documentElement, vh = window.innerHeight, sy = window.pageYOffset || de.scrollTop || 0, tot = de.scrollHeight - vh; if (tot < 8) return; const mx = Math.max(0, tot - sy), cl = (v) => Math.max(0, Math.min(1, v));
+els.forEach((w) => { const r = w.getBoundingClientRect(), c = r.top + r.height / 2, lag = parseFloat(w.getAttribute('data-lag')) || 0, P = Math.max(vh * 0.5, c - mx), dz = vh * 0.04;
+const e = Math.min(1, cl((c - P - dz) / (vh * 0.4)) * (1 + lag)), x = sy > 2 ? cl((vh * 0.5 - dz - c) / (vh * 0.4)) : 0, E = e.toFixed(3), X = x.toFixed(3);
+if (w.getAttribute('data-e') !== E + '/' + X) { w.setAttribute('data-e', E + '/' + X); w.style.setProperty('--e', E); w.style.setProperty('--x', X); } }); }'''
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
     POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH; REVM=REVMETH
     return f'''<!doctype html>
@@ -251,8 +274,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 {hdr}
 {hero}
 <section id="come" style="padding:{secpad}px {px}px"><div class="gl comep" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
-<section style="padding:0 {px}px {secpad}px"><h2 class="rvx {{{{rv_ht}}}}" data-rv="ht" style="font-size:{h2}px;line-height:1.15;margin-bottom:28px">Pensato per girare</h2>{feats(*fcols)}</section>
-<section style="padding:0 {px}px {secpad}px">{CLOUD}</section>
+<section style="padding:0 {px}px {secpad}px"><div data-sc style="margin-bottom:28px"><h2 class="sca" style="font-size:{h2}px;line-height:1.15">Pensato per girare</h2><p class="mut sca" style="font-size:18px;margin-top:8px">Tutto quello che serve per girare con più telefoni. Il simbolo della moneta indica le funzioni Pro.</p></div>{feats(*fcols)}</section>
 {ft}
 </div>
 </x-dc>
@@ -262,7 +284,7 @@ POOLS = {POOLJ};
 layKey() {{ return '{key}'; }}
 {POOLM}
 {REVM}
-state = this.mkState({{ seen: {{}}, go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
+state = this.mkState({{ go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
 timer = null;
 {ED_CONST}
 {PRESETS_JS}
@@ -271,9 +293,9 @@ slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }}
 if (t % 6 === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
 if (free.length && Math.random() < pAdd) {{ const sl = free[Math.floor(Math.random() * free.length)], pp = this.pickPos(slots, pos, sl); if (pp >= 0) {{ slots[sl] = {{ st: 1, age: 0 }}; pos[sl] = pp; }} }}
 else if (live > 2) {{ const c = idx.filter((i) => i !== 0 && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
-this.setState({{ t, slots, pos }}); this.observe(); }}
-componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); }}
-componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
+this.setState({{ t, slots, pos }}); this.paint(); }}
+componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); window.removeEventListener('scroll', this.onSc); window.removeEventListener('resize', this.onSc); }}
+componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); this.onSc = () => this.sc(); window.addEventListener('scroll', this.onSc, {{ passive: true }}); window.addEventListener('resize', this.onSc); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
 {ED_METHOD}
 renderVals() {{
 const PALN = [['#2B5F9E', '#C8A96E', '#4A7C59'], ['#4A7C59', '#E8C547', '#8B7355'], ['#8B7355', '#C8A96E', '#2B5F9E']];
@@ -285,7 +307,6 @@ flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const G = this.cg(), okp = this.state.posKey === this.layKey();
 slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q < G.pts.length ? q : 0, p = G.pts[pi]; flags['px' + i] = p[0]; flags['py' + i] = p[1]; flags['sx' + i] = p[0] + G.w / 2; flags['sy' + i] = p[1] + G.cy0; }});
 flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
-const sn = this.state.seen || {{}}; ['s0', 's1', 's2', 'f0', 'f1', 'f2', 'f3', 'ht', 'cl'].forEach((k) => {{ flags['rv_' + k] = sn[k] ? 'in' : ''; }});
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...this.edVals(), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
@@ -338,10 +359,10 @@ stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
 stPH=build('tel',350,1000,175,380,.58,14,14,[(30,990,290,'center',14,14)],6,50,88,13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)],perm=[0,3,1,4,2,5],two=True,lab=52)
-LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),2660,8),
-('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2300,6),
-('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),2800,6),
-('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
+('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
+('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),5240,6)]
 KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
