@@ -330,7 +330,7 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 eyebrow='<p class="j" style="font-size:24px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
 CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera si collega alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
 def hero_(px,top,h1s,subs,stg,eb,mt,cap=True,g=14):
-    return f'''<section style="padding:{top}px {px}px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
+    return f'''<section style="padding:{top}px {px}px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa fai in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
 POOLS={}
 def mkpool(W,H,hr,swe,fh,obst,gap,seed,stx,sty):
     rnd=random.Random(seed); pts=[]; y=0
