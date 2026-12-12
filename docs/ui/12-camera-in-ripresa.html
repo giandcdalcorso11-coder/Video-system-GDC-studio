@@ -35,7 +35,7 @@
 <script src="ciak-ui.js"></script>
 </head>
 <body>
-<template data-x data-layout="tel"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:844px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<template data-x data-layout="tel" data-dw="390" data-dh="844"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:844px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
 <div data-ciak-slot="video" style="position:absolute;inset:0;z-index:0"></div><div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <div class="stg0"><section class="cam" aria-label="Camera 3 in ripresa">
 <div class="fl3 {{flash}}" aria-hidden="true"></div>
@@ -52,7 +52,7 @@
 </div></div></template>
 
 <script type="text/x-dc" data-dc-script>
-const DH = {"tel": 844};
+const DH = {"tel": 844}, DHF = {"tel": 844};
 
 class Component extends DCLogic {
 state = { perm: true, rec: false, t: 0, z: 1, menu: false, photos: 0, flash: 0, toast: '', clips: 2, theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 113
-**Ultimo aggiornamento:** 2026-12-12 15:00
+**Versione:** 114
+**Ultimo aggiornamento:** 2026-12-12 16:00
 
 ## Vision
 
@@ -213,6 +213,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 16:00] Grafica: flash logo, interruttore vista, scala in altezza (r92)
+
+**Riepilogo:** Unito il ramo di Grafica e rigenerato docs/ui: flash del logo (stop-color via style, Safari non risolveva var() nell'attributo), interruttore a tre posizioni PC | Auto | Tablet, scala = min(larghezza, altezza) per 01, 05, 11, 13; a 1180×688 la Home sta intera. Nessuna nuova azione di servizio. Da verificare su iPad.
+
+**File:** docs/ui/* (rigenerati), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-12 15:00] Schermate camera 11 e 12 di Grafica collegate nella Preview (camera r91)
 
