@@ -52,9 +52,9 @@ def transform(x,tel=False):
     for pat in (r'onClick="\{\{h_[a-z]+\d\}\}"',r'onClick="\{\{colh\d\}\}"',r'onClick="\{\{camUp\}\}"',r'onClick="\{\{camDown\}\}"',r'onClick="\{\{t_rec\}\}"'):
         for m in set(re.findall(pat,x)): x=tag_with(x,m,'data-ciak-action="preset-campo" data-ciak-locale')
     # logo: ricarica la pagina (riparte dall'animazione)
-    pat=re.escape('<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">')
+    pat=re.escape('<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center">')
     assert re.search(pat,x)
-    x=re.sub(pat,lambda m:'<a href="#" aria-label="Ciak Stuff, ricomincia dall\'apertura" data-ciak-action="logo" data-ciak-locale onClick="{{reload}}" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">',x,1)
+    x=re.sub(pat,lambda m:'<a href="#" aria-label="Ciak Stuff, ricomincia dall\'apertura" data-ciak-action="logo" data-ciak-locale onClick="{{reload}}" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center">',x,1)
     x=tag_with(x,'href="#come"','onClick="{{goCome}}" data-ciak-locale',opt=True)
     # selettore della vista (computer o dispositivi piccoli) accanto al tema
     x=x.replace('<i data-vsw hidden></i>',VSW if not tel else '')
