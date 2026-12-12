@@ -145,18 +145,21 @@ def scenes():
 STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
 ('Inquadra con i telefoni','Ogni telefono inquadra il QR, o inserisce il codice, e diventa una camera. Non c’è nulla da installare.'),
 ('Gira e scarica','Avvii e fermi tutte le camere da un solo punto. I file arrivano sul PC, pronti per il montaggio.')]
-FEATS=[('Niente app, un solo QR','La regia mostra un QR, o un codice di 8 caratteri. Ogni telefono lo apre nel browser e diventa una camera.',''),
-('Fino a 8 camere','Gratis fino a 4 camere. Con il Pro o con un pass a ore arrivi a 8. La regia gira sul PC o sull’iPad.','pro'),
-('REC e STOP da un solo punto','Avvii e fermi una camera o tutte con un tocco. Il tasto Segna mette un segno nel punto che ti serve, per ritrovarlo al montaggio.',''),
+FEATS=[('Gira','I telefoni diventano camere.',[('Niente app, un solo QR','La regia mostra un QR, o un codice di 8 caratteri. Ogni telefono lo apre nel browser e diventa una camera.',''),
 ('Video, foto e time-lapse','Scegli il modo dalla regia, per una camera o per tutte. Zoom, torcia, fuoco ed esposizione ci sono dove il telefono li offre.','pro'),
 ('Scatto perpetuo','Foto a intervalli regolari, anche mentre registri. Decidi ogni quanto scattare e per quanto tempo.','pro'),
 ('Rallentatore 2×','Ripresa a 60 fps da montare a 30, dove il dispositivo lo permette.','pro|In sviluppo'),
 ('Verticale o orizzontale','Ogni camera registra in verticale (9:16) o in orizzontale (16:9): scegli in base a dove pubblichi.',''),
-('Qualità a scelta','Standard o Alta. Il 4K c’è dove il telefono lo offre ed è una funzione Pro.','pro'),
+('Qualità a scelta','Standard o Alta. Il 4K c’è dove il telefono lo offre ed è una funzione Pro.','pro')]),
+('Dirigi','Una regia sola comanda tutto.',[('Fino a 8 camere','Gratis fino a 4 camere. Con il Pro o con un pass a ore arrivi a 8. La regia gira sul PC o sull’iPad.','pro'),
+('REC e STOP da un solo punto','Avvii e fermi una camera o tutte con un tocco. Il tasto Segna mette un segno nel punto che ti serve, per ritrovarlo al montaggio.',''),
 ('Viste della regia','Automatico, Singola, Scorrimento o Personalizzato: sposta le schede e ridimensionale come preferisci.',''),
 ('Nomi e preset','Dai un nome a ogni camera e salva i tuoi preset con un account gratuito: la sessione dopo parte già pronta.',''),
-('File pronti da montare','Clip originali con nomi chiari per camera. Restano sul telefono o arrivano sul PC, direttamente o tramite relay.',''),
-('Cloud','Archivia e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.','|In arrivo|cloud')]
+('Tema chiaro, scuro o automatico','Segue il tema del dispositivo oppure scegli tu: chiaro per il giorno, scuro per il set.','')]),
+('Consegna','I file arrivano pronti.',[('File pronti da montare','Clip originali con nomi chiari per camera, pronte da montare. Restano sul telefono o arrivano sul PC.',''),
+('Percorso dei file','Dalla regia scegli come viaggiano: in automatico, solo in diretta o sempre tramite relay.',''),
+('Clip al sicuro','Le clip si salvano a pezzi sul telefono e si recuperano anche se la pagina si chiude. La postazione fissa riprende da sola dopo un’interruzione e ti avvisa prima che lo spazio finisca.',''),
+('Cloud','Archivia e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.','|In arrivo|cloud')])]
 def steps(mode):
     sc_=scenes()
     inn=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
@@ -170,8 +173,11 @@ def feats(cols,gap):
         a=fl.split('|'); pro=a[0]=='pro'; tag=a[1] if len(a)>1 else ''; soon=len(a)>2 and a[2]=='cloud'
         pill=f'<span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap">{tag}</span>' if tag else ''
         return f'<div data-sc data-lag="{(i%cols)*0.35:.2f}" style="display:flex;min-width:0"><div class="card gl dkc"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--dk:{1 if cols>1 else 0.2}"><h3 style="font-size:21px;line-height:1.25">{t}{COIN if pro else ""}{pill}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div></div>'
-    s=''.join(card(i,*f) for i,f in enumerate(FEATS))
-    return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{s}</div>'
+    out=''
+    for g,(nome,sub,items) in enumerate(FEATS):
+        cards=''.join(card(i,*f) for i,f in enumerate(items))
+        out+=f'<div data-sc style="margin:{0 if g==0 else 36}px 0 14px"><div class="sca" style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 class="j" style="font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600">{nome}</h3><p class="mut" style="font-size:18px">{sub}</p></div></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{cards}</div>'
+    return out
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
 IC_AUTO=ICO%'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'
@@ -353,10 +359,10 @@ stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
 stPH=build('tel',350,1000,175,380,.58,14,14,[(30,990,290,'center',14,14)],6,50,88,13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)],perm=[0,3,1,4,2,5],two=True,lab=52)
-LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),2830,8),
-('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2320,6),
-('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3390,6),
-('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),4440,6)]
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
+('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
+('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),5240,6)]
 KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
