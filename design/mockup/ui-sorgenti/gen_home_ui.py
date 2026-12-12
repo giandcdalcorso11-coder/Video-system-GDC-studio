@@ -25,7 +25,9 @@ def tag_with(x,needle,attrs,opt=False):
         out.append(x[i:s]); out.append(x[s:e]+' '+attrs+x[e:e+1]); i=e+1; n+=1
     out.append(x[i:]); assert opt or n>=1,needle
     return ''.join(out)
-def transform(x):
+VSW='<div class="vsw gl" role="radiogroup" aria-label="Vista della schermata"><i class="vth" style="transform:translateX({{vPos}}%)"></i><button role="radio" aria-checked="{{aPc}}" class="{{cPc}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"pc"}\' data-ciak-locale onClick="{{vPc}}">PC</button><button role="radio" aria-checked="{{aAuto}}" class="{{cAuto}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"auto"}\' data-ciak-locale onClick="{{vAuto}}">Auto</button><button role="radio" aria-checked="{{aDisp}}" class="{{cDisp}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"disp"}\' data-ciak-locale onClick="{{vDisp}}">Tablet</button></div>'
+VSW_CSS='.vsw{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:44px;border-radius:999px;padding:3px}.vsw button{position:relative;z-index:1;min-width:46px;height:38px;padding:0 12px;border:0;background:none;color:var(--mu);font:600 14px Jost,sans-serif;cursor:pointer;border-radius:999px;transition:color .25s}.vsw button.on{color:#fff}.vsw button:focus-visible{outline:2px solid var(--acl)}.vth{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--ac);transition:transform .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}@media (prefers-reduced-motion:reduce){.vsw button,.vth{transition:none}}'
+def transform(x,tel=False):
     # radice: zoom per adattarsi alla larghezza
     x=M.scale_root(x)
     x=tag_with(x,'onClick="{{pickRegia}}"','data-ciak-action="scegli-regia"')
@@ -51,7 +53,7 @@ def transform(x):
     x=re.sub(pat,lambda m:'<a href="#" aria-label="Ciak Stuff, ricomincia dall\'apertura" data-ciak-action="logo" data-ciak-locale onClick="{{reload}}" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">',x,1)
     x=tag_with(x,'href="#come"','onClick="{{goCome}}" data-ciak-locale',opt=True)
     # selettore della vista (computer o dispositivi piccoli) accanto al tema
-    x=x.replace('<i></i></button>','<i></i></button><button class="tdot gl vdot" data-ciak-action="cambia-vista" data-ciak-locale onClick="{{cycleVista}}" aria-label="Vista: {{vistaLabel}}. Tocca per cambiare tra automatica, computer e tablet o telefono" title="Vista: {{vistaLabel}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{vistaPath}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',1)
+    x=x.replace('<i></i></button>','<i></i></button>'+VSW,1) if not tel else x
     # link
     def lk(text,action,cls=None):
         nonlocal x
@@ -80,17 +82,20 @@ def logic(s):
     rep("P = s.presets || this.PRESETS0,","P = this.hostPresets() || s.presets || this.PRESETS0,")
     rep("o.edTitle = s.edIdx >= 0","o.presetPay = JSON.stringify({ preset: d }); o.presetId = JSON.stringify({ id: s.edIdx >= 0 && P[s.edIdx] && P[s.edIdx].id != null ? P[s.edIdx].id : s.edIdx }); o.edTitle = s.edIdx >= 0")
     rep("renderVals() {\nconst PALN","hostPresets() { const h = window.CIAK.host, l = h && h.liste && h.liste.preset; if (!l) return null; return l.map((x) => Object.assign({}, this.DEF, x.valori || {}, { id: x.id, name: x.nome || '', act: x.attivita || this.DEF.act })); }\nrenderVals() {\nconst hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}, acc = hb.account ? hb.account === 'si' : this.state.acc;\nconst DEMOH = [['Ieri · 18:20', '3 camere · 41 min'], ['Sab 5 dicembre · 15:05', '2 camere · 1 h 05'], ['Ven 4 dicembre · 10:40', '4 camere · 28 min'], ['Gio 3 dicembre · 21:10', '1 camera · 12 min']];\nconst storico = (hli.storico || DEMOH.map((d, i) => ({ id: i + 1, quando: d[0], dettaglio: d[1] }))).map((h) => ({ q: h.titolo || h.quando, d: h.titolo ? (h.quando + ' · ' + h.dettaglio) : h.dettaglio, p: JSON.stringify({ id: h.id }) }));\nconst PALN")
-    rep("noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu),","noAcc: !acc, hasAcc: acc, menuOpen: acc && this.state.menu, menuExp: String(acc && this.state.menu), storico, noop: () => {}, accNome: hb['account-nome'] || 'Chiara M.', zm, zl, zh, reload: (e) => { e.preventDefault(); location.reload(); }, goCome: (e) => { e.preventDefault(); const el = document.getElementById('come'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, cycleVista: () => { const C = window.CIAK; C.setVista({ auto: 'pc', pc: 'disp', disp: 'auto' }[C.vista] || 'auto'); }, vistaLabel: { auto: 'automatica', pc: 'computer', disp: 'tablet e telefono' }[window.CIAK.vista] || 'automatica', vistaPath: { auto: 'M4 5h12v9H4zM8 18h4M10 14v4M18 9h3v10h-3z', pc: 'M3 5h18v11H3zM8 20h8M12 16v4', disp: 'M6 3h12v18H6zM11 18h2' }[window.CIAK.vista] || 'M4 5h12v9H4zM8 18h4M10 14v4M18 9h3v10h-3z',")
+    rep("noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu),","noAcc: !acc, hasAcc: acc, menuOpen: acc && this.state.menu, menuExp: String(acc && this.state.menu), storico, noop: () => {}, accNome: hb['account-nome'] || 'Chiara M.', zm, zl, zh, reload: (e) => { e.preventDefault(); location.reload(); }, goCome: (e) => { e.preventDefault(); const el = document.getElementById('come'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, vPc: () => window.CIAK.setVista('pc'), vAuto: () => window.CIAK.setVista('auto'), vDisp: () => window.CIAK.setVista('disp'), vPos: { pc: 0, auto: 100, disp: 200 }[window.CIAK.vista || 'auto'], aPc: String(window.CIAK.vista === 'pc'), aAuto: String((window.CIAK.vista || 'auto') === 'auto'), aDisp: String(window.CIAK.vista === 'disp'), cPc: window.CIAK.vista === 'pc' ? 'on' : '', cAuto: (window.CIAK.vista || 'auto') === 'auto' ? 'on' : '', cDisp: window.CIAK.vista === 'disp' ? 'on' : '', ")
     rep("const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;","const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th; @SCALE@ document.body.className = 'th-' + res;")
     return s
 def build(page,BACKCSS=None):
     xs={}
     for name,f in (('pc','Main.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
-        x,s,sty=parts(f); xs[name]=transform(x)
+        x,s,sty=parts(f); xs[name]=transform(x,tel=(name=='tel'))
         if name=='pc': S=s; STY=sty
     css='\n'.join(C9[24:104])+'\n'+STY[1]
-    css=css.replace('</style>','')
+    css=css.replace('</style>','')+'\n'+VSW_CSS
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
-    L=logic(S).replace('@SCALE@',M.SCALE_LOGIC); L='const DH = %s;\n'%json.dumps(DH)+L
+    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243})
+    DW={'pc':1440,'ipad':820,'tel':390}
+    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','ipad','tel'))
+    L=logic(S).replace('@SCALE@',M.SCALE_LOGIC); L='const DH = %s, DHF = %s;\n'%(json.dumps(DH),json.dumps(DHF))+L
     return page('01-home','Home',css,tpl,L,inline_tpl=True)
