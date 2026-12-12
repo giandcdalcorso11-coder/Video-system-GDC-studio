@@ -14,7 +14,7 @@ export async function run() {
     Session: { rename: (t) => calls.push(["titolo", t]), label: () => "Padel", code: () => "A3F9-0C2B" }, Plan: { max: 8 }, Marks: { list: [1, 2] }, camTitle: (c) => c.name,
     Views: { openAdd: () => calls.push(["add"]), set: (m) => calls.push(["vista", m]) }, Perm: { setAll: (v) => calls.push(["perm", v]), setCam: (id, v) => calls.push(["permCam", id, v]) },
     Xfer: { jobs: new Map(), route: "auto", refresh() {} }, store: { set() {} }, dbg: (l, c, m) => log.push([l, m]),
-    document: { getElementById: () => null, querySelector: () => null, createElement: () => ({ style: {} }) }, window: { addEventListener() {}, GDC_DEV: null }, addEventListener() {}, setInterval() {}, setTimeout() {}, location: {},
+    document: { getElementById: () => null, querySelector: () => null, createElement: () => ({ style: {} }) }, window: { addEventListener() {}, GDC_DEV: null }, addEventListener() {}, setInterval() {}, requestAnimationFrame() {}, setTimeout() {}, location: {},
   };
   const B = new Function(...Object.keys(g), src + ";return CiakBridge;")(...Object.values(g));
   B.AZ["rec"]({ id: "a" }); B.AZ["stop"]({ id: "a" }); B.AZ["rec-tutte"](); B.AZ["comandi-telefoni"]({ on: true }); B.AZ["vista"]({ vista: "singola" }); B.AZ["rallentatore"]({ id: "a", on: true }); B.AZ["percorso-file"]({ percorso: "relay" });
