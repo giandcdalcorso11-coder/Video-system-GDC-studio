@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 132
-**Ultimo aggiornamento:** 2026-12-12 17:35
+**Versione:** 133
+**Ultimo aggiornamento:** 2026-12-13 11:00
 
 ## Vision
 
@@ -213,6 +213,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 11:00] Punto della situazione: Preview con schermate di Grafica (r83–r110) e cosa resta aperto
+
+**Riepilogo:** Dalla r83 alla r110 la Preview usa le schermate vere di Grafica (Home 01, Nuova sessione 05, Regia 06 e, sul telefono, Permessi 11 e Ripresa 12) collegate dal ponte; l'iPad+iPhone hanno provato il flusso completo (QR vero, REC/STOP, Termina sessione) con esito positivo; restano da verificare logo/flash su Safari, camera 11/12 su iPhone e da collegare la 13.
+
+**Cosa è stato fatto (sintesi, dettagli nelle voci sopra):** schermate collegate via `ui/ponte.js` (regia) e `ui/ponte-camera.js` (camera); Termina sessione diretta (`PubUI.leave`); video live sopra le schermate con `object-fit: contain`; modulo Nuova sessione con canale e QR veri già prima di creare; Home 01 sempre più rifinita da Grafica (layout PC/largo/iPad/telefono, interruttore vista, logo con CIAK tracciato); anti-cache: `?v=` agli iframe e alle sottorisorse (`docs/ui/versiona.py`), etichetta "app rNN · schermata rNN" in Preview, test 41. Procedura di rilascio fissa (vedi voce r97). Nota: il contatore "Versione" del documento era stato incrementato in parallelo anche dall'altra sessione, per questo qui salta da 119 a 133.
+
+**Problemi aperti:**
+- Logo/flash su Safari: tre tentativi di Grafica (r95, r96, r98), non ancora confermati dall'utente.
+- Camera 11/12 su iPhone: mai provate (nessun log di prova dopo la r91).
+- Schermata 13 (invio file): non collegata; servono elenco clip e stato invio dopo la fine sessione.
+- Placeholder senza funzione: aiuto, continua senza audio, tieni schermo acceso, indietro (camera); accedi, apri sessione, preset, impostazioni, ecc. (regia/Home: dipendono da account/Supabase dedicato).
+- Test 32/33 (vecchia modalità Pubblica) e `piano-test-interno.md` da aggiornare.
+- Da fare lato Grafica: schermate 07, 08, 09, 10; ritocchi Home raggruppati.
+- Invariati: Supabase dedicato + dominio dopo consulto sul marchio; DaVinci con clip `_slow2x` quando c'è il PC; test multi-camera.
+
+**File:** documento-sessione-video-system-gdc-studio.md
+
+---
 
 ### [2026-12-13 10:00] Home da telefono: header e testi "Come funziona" (r110)
 
