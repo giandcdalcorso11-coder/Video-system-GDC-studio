@@ -88,8 +88,8 @@ const CiakBridge = (() => {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
     const want = store.get("gdc.pvPronta", false) === true ? "nuova" : "regia";
     let box = document.getElementById("pvRegia");
-    if (box && on && box.dataset.s !== want) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== box.dataset.s)); box.remove(); box = null; }
-    if (!on) { if (box) { mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
+    if (box && on && box.dataset.s !== want) { giveBackVideos(); mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== box.dataset.s)); box.remove(); box = null; }
+    if (!on) { if (box) { giveBackVideos(); mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
     if (box) return;
     box = document.createElement("div"); box.id = "pvRegia"; box.dataset.s = want; box.style.cssText = "position:fixed;inset:0;z-index:35;background:#1C1713";
     const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:36;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px";
@@ -113,10 +113,25 @@ const CiakBridge = (() => {
     d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => { const k = T(() => Join.link(), ""); if (!k || sl.dataset.ciakQr === k) return; try { const q = qrcode(0, "L"); q.addData(k); q.make(); sl.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const sv = sl.querySelector("svg"); if (sv) { sv.style.width = "100%"; sv.style.height = "100%"; } sl.dataset.ciakQr = k; } catch { /* ok */ } });
   }
   function slots(m) {
-    qr(m); // mette i <video> dell'app nei segnaposto della schermata
+    if (Date.now() - (m.qrT || 0) > 700) { m.qrT = Date.now(); qr(m); } // mette i <video> dell'app nei segnaposto della schermata
+    /* i <video> restano nel documento principale (l'app li trova da lì): li metto sopra la schermata, nella posizione dei segnaposto */
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
-    d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => { const id = sl.dataset.id; if (sl.dataset.ciakFilled === id) return; const v = document.querySelector(`#homeGrid [data-cam="${id}"] video`); if (v) { sl.appendChild(v); sl.dataset.ciakFilled = id; } });
+    let lay = document.getElementById("pvVideo"); if (!lay) { lay = document.createElement("div"); lay.id = "pvVideo"; lay.style.cssText = "position:fixed;inset:0;z-index:36;pointer-events:none;overflow:hidden"; document.body.appendChild(lay); }
+    const fr = m.frame.getBoundingClientRect(), seen = new Set();
+    d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => {
+      const id = sl.dataset.id; if (!id) return;
+      const v = document.querySelector(`video[data-vid="${id}"]`); if (!v) return;
+      if (v.parentNode !== lay) lay.appendChild(v);
+      seen.add(v);
+      let r = sl.getBoundingClientRect(), L = r.left, Tp = r.top, R = r.right, B = r.bottom;
+      for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
+      L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
+      const full = sl.getBoundingClientRect();
+      v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:cover;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
+    });
+    [...lay.children].forEach((v) => { if (!seen.has(v)) v.style.display = "none"; });
   }
+  function giveBackVideos() { const lay = document.getElementById("pvVideo"); if (!lay) return; [...lay.children].forEach((v) => { const c = document.querySelector(`#homeGrid [data-cam="${v.dataset.vid}"]`); v.removeAttribute("style"); if (c) c.insertBefore(v, c.firstChild); }); lay.remove(); }
   function onMessage(e) {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak) return;
     const m = mounted.find((x) => x.frame.contentWindow === e.source); if (!m && !CiakBridge.loose) return;
@@ -124,6 +139,7 @@ const CiakBridge = (() => {
     if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, d.payload || {}); if (!fn) { dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
   }
   window.addEventListener("message", onMessage);
-  setInterval(() => mounted.forEach((m) => { if (m.ready) { push(m); slots(m); } }), 1000);
+  setInterval(() => mounted.forEach((m) => { if (m.ready) push(m); }), 1000);
+  const tick = () => { mounted.forEach((m) => { if (m.ready) T(() => slots(m), 0); }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { V, AZ, mount, push, statoRegia, fmt, mounted, loose: false };
 })();
