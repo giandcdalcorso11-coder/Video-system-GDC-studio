@@ -84,7 +84,7 @@ o.canCmd = s.perm; o.noCmd = !s.perm;
 o.stpCls = s.rec ? 'stp' : ''; o.recLabel = s.rec ? 'STOP' : 'REC';
 o.toggleRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('Registrazione fermata'); } else { st({ rec: true, t: 0 }); this.say('Registrazione avviata'); } };
 o.shot = () => { st({ photos: s.photos + 1, flash: s.flash + 1 }); this.say('Foto salvata sul telefono (' + (s.photos + 1) + ')'); setTimeout(() => this.setState({ flash: this.state.flash + 1 }), 400); };
-o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il telefono fermo e in verticale.';
+o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il telefono fermo.';
 o.modeText = 'Video · Standard · scelto dalla regia'; o.clips = s.clips;
 o.permText = s.perm ? 'Esempio: la regia toglie i comandi' : 'Esempio: la regia dà i comandi'; o.togglePerm = () => st({ perm: !s.perm });
 o.regiaText = s.rec ? 'Esempio: la regia ferma la ripresa' : 'Esempio: la regia avvia la ripresa'; o.regiaRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('La regia ha fermato la registrazione'); } else { st({ rec: true, t: 0 }); this.say('La regia ha avviato la registrazione'); } };
