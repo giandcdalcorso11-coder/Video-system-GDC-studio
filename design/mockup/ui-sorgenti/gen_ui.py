@@ -12,7 +12,7 @@ FONT=''.join('@font-face{font-family:Jost;font-weight:%d;font-display:swap;src:u
 def cut(a,b): return '\n'.join(C9[a:b+1])
 BODYBG='body.th-dark,body.th-light{background:var(--bg)}\n'
 TOKENS='/* Ciak Stuff · tokens: colori, font, raggi, vetro, sfere, temi (classi th-dark / th-light sul contenitore .r). Fonte unica. */\n'+FONT+'\n'+cut(2,14).replace('body{margin:0}','html,body{margin:0}')+'\n'+BODYBG
-COMPON='/* Ciak Stuff · componenti comuni: tema, pulsanti, campi, scheda, indietro. Fonte unica. */\n'+cut(15,23)+'\n'+BACK_CSS+ACC_CSS+'\n'
+COMPON='/* Ciak Stuff · componenti comuni: tema, pulsanti, campi, scheda, indietro. Fonte unica. */\n'+'html.ciak-app .mock,html.ciak-app .mockb{display:none!important}\n'+cut(15,23)+'\n'+BACK_CSS+ACC_CSS+'\n'
 RESP='''
 .r{--px:16px;--hm:14px;--h1:28px;--gc:minmax(0,1fr);--gg:12px;--ar:3/4;--bm:14px}
 @media (min-width:700px){.r{--px:24px;--hm:20px;--h1:34px;--gc:repeat(2,minmax(0,1fr));--gg:16px;--ar:16/10;--bm:24px}}
@@ -46,6 +46,8 @@ def build_all():
     import gen_regia_ui
     import gen_home_ui
     open(os.path.join(OUT,'01-home.html'),'w',encoding='utf-8').write(gen_home_ui.build(page))
+    import gen_camera_ui
+    for fn,b in (('11-collegamento-permessi.html',gen_camera_ui.build_permessi),('12-camera-in-ripresa.html',gen_camera_ui.build_camera),('13-invio-file.html',gen_camera_ui.build_invio)): open(os.path.join(OUT,fn),'w',encoding='utf-8').write(b(page))
     import gen_nuova_ui
     open(os.path.join(OUT,'05-nuova-sessione.html'),'w',encoding='utf-8').write(gen_nuova_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
