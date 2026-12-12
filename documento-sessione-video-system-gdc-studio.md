@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 116
-**Ultimo aggiornamento:** 2026-12-12 18:00
+**Versione:** 117
+**Ultimo aggiornamento:** 2026-12-12 19:00
 
 ## Vision
 
@@ -213,6 +213,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 19:00] Home: layout largo con 4 telefoni, flash del logo senza filtri (r95)
+
+**Riepilogo:** Grafica ha ridotto il layout largo a 4 telefoni (2 per lato), header più sottile, e rifatto il flash del logo con sole animazioni di fill/stroke/opacità (Safari non applica brightness+blur agli SVG). Unito, rigenerato docs/ui, rilanciato `versiona.py`. Nessun cambio ad azioni o dati.
+
+**File:** docs/ui/01-home.html (rigenerato), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-12 18:00] Le schermate non si aggiornavano: cache di Safari (r94)
 
