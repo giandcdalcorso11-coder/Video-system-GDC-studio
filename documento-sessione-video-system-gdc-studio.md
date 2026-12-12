@@ -214,6 +214,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ## Storico sessioni
 
+### [2026-12-12 23:00] Tema a 3 icone e Home aggiornata (r99)
+
+**Riepilogo:** Grafica: selettore del tema a 3 icone, azione locale `cambia-tema {tema: auto|light|dark}`; camere in posizioni casuali, testi Gira/Dirigi/Consegna, header con menu centrato. Unito, rigenerato, versionato. Il ponte (regia e camera) ora ricorda il tema scelto (`gdc.pvTheme`) per le schermate successive.
+
+**File:** docs/ui/* (rigenerati), docs/ui/ponte.js, docs/ui/ponte-camera.js, docs/dashboard.html, docs/camera.html
+
+---
+
 ### [2026-12-12 22:00] Logo: apertura delle lineette con transform; Home larga con telefoni sfalsati (r98)
 
 **Riepilogo:** Grafica: le barre del logo si animavano con width/height/rx CSS (Safari non li anima); ora attributi finali + `transform: scale` (transform-box fill-box). Home larga: telefoni sfalsati (2+2 a diverse altezze), linee verso la regia senza incroci. Unito, rigenerato, versionato (procedura di rilascio). Nessun cambio ad azioni o dati.

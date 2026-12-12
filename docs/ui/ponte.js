@@ -46,6 +46,7 @@ const CiakBridge = (() => {
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
+    "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); }, // la schermata lo applica da sola; qui lo ricordiamo per le prossime
     "indietro": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore

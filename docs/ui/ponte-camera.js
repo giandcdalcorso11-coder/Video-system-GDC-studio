@@ -45,6 +45,7 @@ const CiakCam = (() => {
     rec: () => { if (cfg.localRec && !recording) startRec(); }, stop: () => { if (cfg.localRec && recording) stopRec(true); },
     foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
+    "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
     aiuto: soon("aiuto"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: soon("indietro"),
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };
