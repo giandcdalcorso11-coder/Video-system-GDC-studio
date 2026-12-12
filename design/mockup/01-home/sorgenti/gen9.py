@@ -46,7 +46,7 @@ def intro_html(W,H,cy,lw,hdr,come):
 INTRO={1440:intro_html(1440,2660,450,640,(24,14,1392,64),(48,1588,1344,521)),
 820:intro_html(820,2800,480,520,(20,14,780,64),(40,1555,740,570)),
 390:intro_html(390,3200,410,300,(14,14,362,52),(20,1588,350,565)),
-1180:intro_html(1180,2300,330,520,(20,14,1140,64),(40,930,1100,560))}
+1180:intro_html(1180,2300,330,520,(20,6,1140,46),(40,930,1100,560))}
 PAL=[('#2B5F9E','#E0B48C','#C8A96E'),('#8B7355','#C58F6A','#4A7C59'),('#4A7C59','#E6C3A0','#E8C547')]
 def sc(i,delay=None,st=False):
     b,p,q=PAL[i%3]
@@ -200,7 +200,8 @@ def header(px,full,h=76):
     nav='<nav aria-label="Principale" style="display:flex;gap:32px"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
-    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:14px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
+    mt=6 if h==58 else 14
+    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
@@ -274,8 +275,8 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 '''
 eyebrow='<p class="j" style="font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
 CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera è collegata direttamente alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
-def hero_(px,top,h1s,subs,stg,eb,mt):
-    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:16px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP}{choice(18)}</section>'''
+def hero_(px,top,h1s,subs,stg,eb,mt,cap=True):
+    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:16px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
 from place import ring
 def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,slots=None):
     hr=hubgeom(cx,top,hs,vt,vs)
@@ -286,10 +287,10 @@ def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,s
     return stage(W,H,cx,top,hs,pts,[],vt,vs,svt,swe,arrow)
 stPC=build(1200,960,600,290,1.3,30,18,(770,0,430,'right',30,18),8,96,170,540,400,485,3,14,(.85,1.1),8,[0,4,2,6,1,5,3,7],18,True)
 stIP=build(740,960,370,300,1.1,26,17,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],16,True,slots=[(24,50),(270,10),(540,80),(0,430),(566,400),(300,710)])
-stWD=build(1100,445,550,30,0.95,24,16,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],15,True,slots=[(0,0),(200,110),(0,225),(935,0),(735,110),(935,225)])
+stWD=build(1100,470,550,40,0.95,24,16,None,4,84,150,0,0,0,0,0,0,0,[0,2,1,3],15,True,slots=[(0,10),(0,250),(935,10),(935,250)])
 stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,0,0,0,0,[0,3,1,4,2,5],13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)])
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
-('Wide','','Home-Wide',1180,40,True,64,hero_(40,18,46,21,stWD,eyebrow.replace('24px','18px'),6),steps(32),(3,24),28,56,footer(40,False),2300,6),
+('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,20,stWD,eyebrow.replace('24px','18px'),4,False),steps(32),(3,24),28,56,footer(40,False),2300,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}

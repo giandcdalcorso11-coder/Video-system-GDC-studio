@@ -9,6 +9,7 @@ DASH_L='<rect x="34.04" y="446.1" width="116.55" height="7.14"/>'
 DASH_R='<rect x="436.27" y="446.1" width="116.18" height="7.14"/>'
 def _f(i,sd): return f'<filter id="rnd{i}" filterUnits="userSpaceOnUse" x="-60" y="140" width="720" height="420" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="{sd}"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 7 -3"/></filter>'
 RND=_f(1,1.4)+_f(2,2.4)+_f(3,3.8)
+CIAK_D='M88.63 281.4Q88.63 268.66 94.5 259.64Q100.37 250.63 109.99 245.92Q119.61 241.22 131.15 241.22Q141.27 241.22 148.96 243.67Q156.65 246.12 162.73 250.33Q168.8 254.55 173.46 259.25V223.58Q164.95 217.11 154.83 213.39Q144.71 209.66 129.12 209.66Q112.12 209.66 97.74 214.76Q83.37 219.86 73.04 229.46Q62.72 239.06 57.05 252.2Q51.38 265.33 51.38 281.4Q51.38 297.47 57.05 310.6Q62.72 323.74 73.04 333.34Q83.37 342.94 97.74 348.04Q112.12 353.14 129.12 353.14Q144.71 353.14 154.83 349.41Q164.95 345.69 173.46 339.22V303.55Q168.8 308.25 162.73 312.37Q156.65 316.48 148.96 319.03Q141.27 321.58 131.15 321.58Q119.61 321.58 109.99 316.88Q100.37 312.17 94.5 303.06Q88.63 293.94 88.63 281.4ZM201.39 212.8V350H236.21V212.8ZM288.45 323.54H363.35L361.12 298.26H290.87ZM325.49 263.17 345.53 307.66 344.32 316.09 361.32 350H400.19L325.49 204.18L250.99 350H289.66L307.27 314.72L305.65 307.47ZM414.97 212.8V350H450.4V212.8ZM498.58 212.8 440.48 278.07 500.2 350H541.7L481.17 277.09L538.67 212.8Z'
 def logo(cls='', fg='var(--fg)', stick='var(--st)'):
     # Il logo GDC Stuff è quello vero (originali/gdc-master.svg, repo GDC-CNC-2D). CIAK è una prova in Jost.
     # Stato di base = logo finale CIAK Stuff; l'animazione parte dal logo GDC Stuff.
@@ -16,7 +17,7 @@ def logo(cls='', fg='var(--fg)', stick='var(--st)'):
 <defs><radialGradient id="gfl"><stop offset="0" style="stop-color:var(--fl);stop-opacity:1"/><stop offset="1" style="stop-color:var(--fl);stop-opacity:0"/></radialGradient></defs>
 <ellipse class="fl" cx="293" cy="285" rx="340" ry="140" fill="url(#gfl)"/>
 <g class="gdc" fill="{fg}">{GDC_PATHS}</g>
-<path class="ck" stroke="{fg}" stroke-width="3" stroke-linejoin="round" fill="{fg}" d="M88.63 281.4Q88.63 268.66 94.5 259.64Q100.37 250.63 109.99 245.92Q119.61 241.22 131.15 241.22Q141.27 241.22 148.96 243.67Q156.65 246.12 162.73 250.33Q168.8 254.55 173.46 259.25V223.58Q164.95 217.11 154.83 213.39Q144.71 209.66 129.12 209.66Q112.12 209.66 97.74 214.76Q83.37 219.86 73.04 229.46Q62.72 239.06 57.05 252.2Q51.38 265.33 51.38 281.4Q51.38 297.47 57.05 310.6Q62.72 323.74 73.04 333.34Q83.37 342.94 97.74 348.04Q112.12 353.14 129.12 353.14Q144.71 353.14 154.83 349.41Q164.95 345.69 173.46 339.22V303.55Q168.8 308.25 162.73 312.37Q156.65 316.48 148.96 319.03Q141.27 321.58 131.15 321.58Q119.61 321.58 109.99 316.88Q100.37 312.17 94.5 303.06Q88.63 293.94 88.63 281.4ZM201.39 212.8V350H236.21V212.8ZM288.45 323.54H363.35L361.12 298.26H290.87ZM325.49 263.17 345.53 307.66 344.32 316.09 361.32 350H400.19L325.49 204.18L250.99 350H289.66L307.27 314.72L305.65 307.47ZM414.97 212.8V350H450.4V212.8ZM498.58 212.8 440.48 278.07 500.2 350H541.7L481.17 277.09L538.67 212.8Z"/>
+<path class="ckg ckg1" d="{CIAK_D}" stroke-width="26"/><path class="ckg ckg2" d="{CIAK_D}" stroke-width="12"/><path class="ck" stroke="{fg}" stroke-width="3" stroke-linejoin="round" fill="{fg}" d="{CIAK_D}"/>
 <g class="stf" fill="{fg}" stroke="{fg}" stroke-linejoin="round">{STUFF_PATHS}</g>
 <g class="dl" fill="{fg}">{DASH_L}</g>
 <g class="dr" fill="{stick}">{DASH_R}</g>
@@ -70,7 +71,10 @@ body{margin:0}
 @keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg)}38%{transform:translate(0,-82.1px) rotate(0deg)}50%{transform:translate(-391.8px,-82.1px) rotate(0deg)}54%,58%{transform:translate(-391.8px,-82.1px) rotate(-18deg)}61%,100%{opacity:1;transform:translate(-391.8px,-82.1px) rotate(0deg)}}
 @keyframes bl{0%,38%{width:116.55px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
 @keyframes br{0%,38%{width:116.18px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
-@keyframes ck{0%,60%{opacity:0;filter:brightness(5) blur(6px)}61%{opacity:1;filter:brightness(5) blur(6px)}72%,100%{opacity:1;filter:none}}
+@keyframes ck{0%,60%{opacity:0;fill:var(--fl);stroke:var(--fl)}61%,70%{opacity:1;fill:var(--fl);stroke:var(--fl)}78%,100%{opacity:1;fill:var(--fg);stroke:var(--fg)}}
+@keyframes ckg{0%,60%{opacity:0}62%{opacity:var(--gp)}72%{opacity:calc(var(--gp)/2)}84%,100%{opacity:0}}
+.lg .ckg{opacity:0;fill:none;stroke:var(--fl);stroke-linejoin:round;stroke-linecap:round}.lg .ckg1{--gp:.35}.lg .ckg2{--gp:.6}
+.lg:not(.st) .ckg{animation:ckg 8s ease-out 1 forwards}
 @keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%,100%{opacity:0;transform:scale(1.15)}}
 .lg .fl{transform-box:fill-box;transform-origin:50% 50%}
 @media (prefers-reduced-motion:no-preference){.lg:not(.st) .gdc{opacity:1}.lg:not(.st) .ck{opacity:0}.lg:not(.st) .stf{transform:none;stroke-width:0}.lg:not(.st) .lt1,.lg:not(.st) .lt2,.lg:not(.st) .lt3,.lg:not(.st) .lt4,.lg:not(.st) .dl,.lg:not(.st) .dr{transform:none}.lg:not(.st) .dl rect{width:116.55px;height:7.14px;rx:0}.lg:not(.st) .dr rect{width:116.18px;height:7.14px;rx:0}.lg:not(.st) .dr{fill:var(--fg)}}
