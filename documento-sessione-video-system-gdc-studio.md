@@ -1,6 +1,6 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 131
+**Versione:** 132
 **Ultimo aggiornamento:** 2026-12-12 17:35
 
 ## Vision
@@ -213,6 +213,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 10:00] Home da telefono: header e testi "Come funziona" (r110)
+
+**Riepilogo:** Su richiesta dell'utente, unito il ramo di Grafica: header telefono con menu a sinistra e logo al centro, testi dei tre passi di "Come funziona" con il claim. Contratto invariato.
+
+**File:** docs/ui/01-home.html (rigenerato), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-13 09:00] Home da telefono: ritocchi (r109)
 
