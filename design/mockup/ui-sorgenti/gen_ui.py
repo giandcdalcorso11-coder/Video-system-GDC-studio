@@ -14,6 +14,7 @@ BODYBG='body.th-dark,body.th-light{background:var(--bg)}\n'
 TOKENS='/* Ciak Stuff · tokens: colori, font, raggi, vetro, sfere, temi (classi th-dark / th-light sul contenitore .r). Fonte unica. */\n'+FONT+'\n'+cut(2,14).replace('body{margin:0}','html,body{margin:0}')+'\n'+BODYBG
 COMPON='/* Ciak Stuff · componenti comuni: tema, pulsanti, campi, scheda, indietro. Fonte unica. */\n'+'html.ciak-app .mock,html.ciak-app .mockb{display:none!important}\n'+cut(15,23)+'\n'+BACK_CSS+ACC_CSS+'\n'
 RESP='''
+@media (max-height:760px){.pvw{aspect-ratio:21/9}.ct{padding:8px;gap:6px}.con{gap:10px;padding-top:10px}.cmdr{padding:6px 12px}}
 .r{--px:16px;--hm:14px;--h1:28px;--gc:minmax(0,1fr);--gg:12px;--ar:3/4;--bm:14px}
 @media (min-width:700px){.r{--px:24px;--hm:20px;--h1:34px;--gc:repeat(2,minmax(0,1fr));--gg:16px;--ar:16/10;--bm:24px}}
 @media (min-width:1100px){.r{--px:48px;--hm:24px;--h1:40px;--gc:repeat(3,minmax(0,1fr));--gg:20px;--ar:16/9;--bm:48px}}

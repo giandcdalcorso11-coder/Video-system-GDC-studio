@@ -56,10 +56,17 @@
   }
   function boot() {
     var tpls = [].slice.call(document.querySelectorAll('template[data-x]')); if (!tpls.length) return;
-    var lay = tpls.map(function (d) { var c = d.content, h = c.querySelector('helmet'); if (h) { if (!document.__hm) { document.__hm = 1; while (h.firstChild) document.head.appendChild(h.firstChild); } h.remove(); } var n = d.getAttribute('data-layout') || ''; d.remove(); return { name: n, tmpl: c }; });
-    var pick = function () { var C = window.CIAK || {}, w = window.innerWidth, touch = false; try { touch = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
-      var v = C.vista || 'auto', n = w < 700 ? 'tel' : (v === 'pc' ? 'pc' : v === 'disp' ? 'ipad' : (touch || w < 1100 ? 'ipad' : 'pc')); if (v === 'pc') n = 'pc';
-      var forced = C.disp; var d = lay.filter(function (x) { return x.name === (forced || n); })[0] || lay.filter(function (x) { return x.name === n; })[0] || lay[0]; if (window.CIAK) window.CIAK.layout = d.name || n; return d; };
+    var lay = tpls.map(function (d) { var c = d.content, h = c.querySelector('helmet'); if (h) { if (!document.__hm) { document.__hm = 1; while (h.firstChild) document.head.appendChild(h.firstChild); } h.remove(); } var n = d.getAttribute('data-layout') || ''; var o = { name: n, tmpl: c, dw: +d.getAttribute('data-dw') || 1440, dh: +d.getAttribute('data-dh') || 1000 }; d.remove(); return o; });
+    var pick = function () { var C = window.CIAK || {}, vw = window.innerWidth, vh = window.innerHeight, v = C.vista || 'auto';
+      var by = function (n) { return lay.filter(function (x) { return x.name === n; })[0]; };
+      var score = function (x) { return Math.min(vw / x.dw, vh / x.dh, x.name === 'pc' ? 1 : 1.25); };
+      var n;
+      if (vw < 700 || vh < 480) n = 'tel';
+      else if (v === 'pc') n = 'pc';
+      else if (v === 'disp') n = 'ipad';
+      else { var a = by('pc'), c = by('ipad'); n = a && c ? (score(a) >= score(c) * 0.9 ? 'pc' : 'ipad') : (a ? 'pc' : c ? 'ipad' : 'tel'); }
+      if (v === 'pc' && vw >= 700) n = 'pc';
+      var d = by(C.disp || n) || by(n) || lay[0]; if (window.CIAK) window.CIAK.layout = d.name || n; return d; };
     var sc = $('script[data-dc-script]'); var code = sc ? sc.textContent : '';
     var Comp = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
     var inst = new Comp(); var root = document.createElement('div'); root.id = 'dc-root'; document.body.appendChild(root); var cur = null;
