@@ -14,10 +14,10 @@ def logo(cls='', fg='var(--fg)', stick='var(--st)'):
     # Il logo GDC Stuff è quello vero (originali/gdc-master.svg, repo GDC-CNC-2D). CIAK è una prova in Jost.
     # Stato di base = logo finale CIAK Stuff; l'animazione parte dal logo GDC Stuff.
     return f'''<svg class="lg {cls}" viewBox="20 200 555 312" role="img" aria-label="Ciak Stuff">
-<defs><radialGradient id="gfl"><stop offset="0" style="stop-color:var(--fl);stop-opacity:1"/><stop offset="1" style="stop-color:var(--fl);stop-opacity:0"/></radialGradient></defs>
+<defs><filter id="gb6" filterUnits="userSpaceOnUse" x="0" y="150" width="620" height="260"><feGaussianBlur stdDeviation="6"/></filter><filter id="gb14" filterUnits="userSpaceOnUse" x="0" y="150" width="620" height="260"><feGaussianBlur stdDeviation="14"/></filter><radialGradient id="gfl"><stop offset="0" style="stop-color:var(--fl);stop-opacity:1"/><stop offset="1" style="stop-color:var(--fl);stop-opacity:0"/></radialGradient></defs>
 <ellipse class="fl" cx="293" cy="285" rx="340" ry="140" fill="url(#gfl)"/>
 <g class="gdc" fill="{fg}">{GDC_PATHS}</g>
-<path class="ckg ckg1" d="{CIAK_D}" stroke-width="26"/><path class="ckg ckg2" d="{CIAK_D}" stroke-width="12"/><path class="ck" stroke="{fg}" stroke-width="3" stroke-linejoin="round" fill="{fg}" d="{CIAK_D}"/>
+<path class="ckg ckg1" d="{CIAK_D}" filter="url(#gb14)" fill="var(--fl)" stroke="var(--fl)" stroke-width="10" stroke-linejoin="round"/><path class="ckg ckg2" d="{CIAK_D}" filter="url(#gb6)" fill="var(--fl)" stroke="var(--fl)" stroke-width="4" stroke-linejoin="round"/><path class="ck" stroke="{fg}" stroke-width="3" stroke-linejoin="round" fill="{fg}" d="{CIAK_D}"/>
 <g class="stf" fill="{fg}" stroke="{fg}" stroke-linejoin="round">{STUFF_PATHS}</g>
 <g class="dl" fill="{fg}">{DASH_L}</g>
 <g class="dr" fill="{stick}">{DASH_R}</g>
@@ -71,9 +71,9 @@ body{margin:0}
 @keyframes dr{0%{opacity:0;transform:translate(0,0) rotate(0deg)}7%,28%{opacity:1;transform:translate(0,0) rotate(0deg)}38%{transform:translate(0,-82.1px) rotate(0deg)}50%{transform:translate(-391.8px,-82.1px) rotate(0deg)}54%,58%{transform:translate(-391.8px,-82.1px) rotate(-18deg)}61%,100%{opacity:1;transform:translate(-391.8px,-82.1px) rotate(0deg)}}
 @keyframes bl{0%,38%{width:116.55px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
 @keyframes br{0%,38%{width:116.18px;height:7.14px;rx:0px}50%,100%{width:497px;height:11px;rx:2.6px}}
-@keyframes ck{0%,60%{opacity:0;fill:var(--fl);stroke:var(--fl)}61%,70%{opacity:1;fill:var(--fl);stroke:var(--fl)}78%,100%{opacity:1;fill:var(--fg);stroke:var(--fg)}}
-@keyframes ckg{0%,60%{opacity:0}62%{opacity:var(--gp)}72%{opacity:calc(var(--gp)/2)}84%,100%{opacity:0}}
-.lg .ckg{opacity:0;fill:none;stroke:var(--fl);stroke-linejoin:round;stroke-linecap:round}.lg .ckg1{--gp:.35}.lg .ckg2{--gp:.6}
+@keyframes ck{0%,60%{opacity:0;fill:var(--fl);stroke:var(--fl)}63%{opacity:.25;fill:var(--fl);stroke:var(--fl)}70%{opacity:1;fill:var(--fl);stroke:var(--fl)}80%,100%{opacity:1;fill:var(--fg);stroke:var(--fg)}}
+@keyframes ckg{0%,60%{opacity:0}62%,67%{opacity:var(--gp)}80%,100%{opacity:0}}
+.lg .ckg{opacity:0}.lg .ckg1{--gp:.8}.lg .ckg2{--gp:1}
 .lg:not(.st) .ckg{animation:ckg 8s ease-out 1 forwards}
 @keyframes fl{0%,60%{opacity:0;transform:scale(.6)}62%{opacity:.95}74%,100%{opacity:0;transform:scale(1.15)}}
 .lg .fl{transform-box:fill-box;transform-origin:50% 50%}
