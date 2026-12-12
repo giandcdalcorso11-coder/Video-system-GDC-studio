@@ -184,8 +184,8 @@ IC_AUTO=ICO%'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill
 IC_SUN=ICO%'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'
 IC_MOON=ICO%'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
 def tbtn(act,cls,lab,ic): return f'<button role="radio" aria-checked="{{{{a{act.capitalize()}}}}}" class="{{{{{cls}}}}}" aria-label="Tema {lab}" title="Tema {lab}" data-ciak-action="cambia-tema" data-ciak-payload=\'{{"tema":"{act}"}}\' data-ciak-locale onClick="{{{{set{act.capitalize()}}}}}">{ic}</button>'
-def themectl(full):
-    if not full:
+def themectl(full,sw=False):
+    if not full and not sw:
         return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
     return '<div class="vsw gl" role="radiogroup" aria-label="Tema"><i class="vth" style="transform:translateX({{tPos}}%)"></i>'+tbtn('auto','onAuto','automatico',IC_AUTO)+tbtn('light','onLight','chiaro',IC_SUN)+tbtn('dark','onDark','scuro',IC_MOON)+'</div><i data-vsw hidden></i>'
 def acctl(full,px):
@@ -226,13 +226,19 @@ def spazio(full,px):
     '<h3 class="j">I tuoi preset</h3><div class="prs">'+prs+'<sc-if value="{{canNew}}" hint-placeholder-val="{{ true }}"><button class="pp new" onClick="{{newPreset}}">+ Nuovo preset</button></sc-if></div>'
     '<div class="spf"><a href="#">Impostazioni</a><a href="#">Esci</a></div></sc-if>'
     '<sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}">'+editor()+'</sc-if></section></sc-if>')
+MENUBTN='<button class="hb mb" aria-expanded="{{tmExp}}" aria-controls="tmenu" aria-label="Menu" title="Menu" onClick="{{toggleTm}}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+def tmenu():
+    return ('<sc-if value="{{tmOpen}}" hint-placeholder-val="{{ false }}"><section id="tmenu" class="mtl gl" role="dialog" aria-label="Menu">'
+    '<div class="mtr"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></div>'
+    '<div class="mtr"><span class="lb">Tema</span>'+themectl(True,True).replace('<i data-vsw hidden></i>','')+'</div>'
+    '<div class="mtr"><span class="lb">Vista</span><i data-vsw hidden></i></div></section></sc-if>')
 def header(px,full,h=76,W=1440):
     nav='<nav aria-label="Principale" style="display:flex;gap:10px;justify-self:start;white-space:nowrap"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></nav>' if full else ''
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
     mt=6 if W==1180 else 14
     g=(h-12-44)//2
-    return f'<header class="gl{" hc" if W<=820 else ""}" style="display:{"grid;grid-template-columns:1fr auto 1fr" if full else "flex;justify-content:space-between"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {g}px;border-radius:999px">{nav}<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center{'' if full else f';margin-left:{16-g}px'}">{LOGO}{word}</a><div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
+    return f'<header class="gl{" hc" if W<=820 else ""}" style="display:{"grid;grid-template-columns:1fr auto 1fr" if full else "flex;justify-content:space-between"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {g}px;border-radius:999px">{nav}<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center{'' if full else f';margin-left:{16-g}px'}">{LOGO}{word}</a><div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full) if full else MENUBTN}'+acctl(full,px)+'</div></header>'+spazio(full,px)+('' if full else tmenu())
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
@@ -246,7 +252,7 @@ seg(x1, y1, x2, y2, r) { let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1, p
 pickPos(slots, pos, me) { const g = this.cg(); if (g.fixed) return me; const used = []; slots.forEach((o, i) => { if (i !== me && o.st > 0 && pos[i] >= 0 && pos[i] < g.pts.length) used.push(g.pts[pos[i]]); });
 const R = (p, m) => [p[0] - m, p[1] - m, g.w + 2 * m, g.h + 2 * m], C = (p) => [p[0] + g.w / 2, p[1] + g.cy0];
 const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
-for (const c of order) { const a = g.pts[c], ca = C(a); let ok = me !== 0 || g.fixed || Math.hypot(ca[0] - g.cx, ca[1] - g.cy) >= g.lmin; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
+for (const c of order) { const a = g.pts[c], ca = C(a); let ok = true; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
 return -1; }'''
 REVMETH=r'''showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
 sc() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); }); }
@@ -286,7 +292,7 @@ POOLS = {POOLJ};
 layKey() {{ return '{key}'; }}
 {POOLM}
 {REVM}
-state = this.mkState({{ go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
+state = this.mkState({{ tmenu: false, go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
 timer = null;
 {ED_CONST}
 {PRESETS_JS}
@@ -311,7 +317,7 @@ slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q 
 flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
-return {{ ...this.edVals(), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
+return {{ ...this.edVals(), tmOpen: this.state.tmenu, tmExp: String(this.state.tmenu), toggleTm: () => this.setState({{ tmenu: !this.state.tmenu }}), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
 isNone: w === 'none', choiceOn: w === 'none' ? '' : 'on', isRegia: w === 'regia', isCamera: w === 'camera',
 pickRegia: () => {{ this.setState({{ who: 'regia' }}); this.showChoice(); }},
 pickCamera: () => {{ this.setState({{ who: 'camera' }}); this.showChoice(); }},
@@ -360,11 +366,11 @@ def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=
 stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,18,True,stp=(48,44))
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
-stPH=build('tel',350,1000,175,380,.58,14,14,[(30,990,290,'center',14,14)],6,50,88,13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)],perm=[0,3,1,4,2,5],two=True,lab=52)
+stPH=build('tel',350,520,175,20,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=50,stp=(30,22),seed=5)
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
 ('Wide','','Home-Wide',1180,40,True,68,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
-('Telefono','','Home-Telefono',390,20,False,68,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),5240,6)]
+('Telefono','','Home-Telefono',390,20,False,68,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),4760,2)]
 KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
