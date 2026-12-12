@@ -1,4 +1,4 @@
-import json,random
+import json,random,re
 CSS=open('css9.css').read()
 import sys,os
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../00-logo/sorgenti'))
@@ -72,14 +72,14 @@ def scene(kind,cls,sty,k=0):
         sv=f'<rect width="100" height="178" fill="#000" fill-opacity=".28"/>{_TH}<g class="sdr"><path d="M20 89H80" stroke="#E8C547" stroke-width=".9"/><path d="M45 89h10" stroke="#E8C547" stroke-width="1.8"/></g><rect x="35" y="150" width="30" height="14" rx="7" fill="#fff" fill-opacity=".2"/><text x="50" y="159.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="#fff">1×</text><text x="92" y="14" text-anchor="end" font-family="Jost,sans-serif" font-size="6" fill="#fff">00:12:48</text><path d="M8 20V12H16M92 20V12H84M8 158V166H16M92 158V166H84" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>'
     return f'<span class="scn {cls}" style="{bg};{sty}"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{sv}</svg></span>'
 PAD=12
-def lw(vt,arrow): return (12.6 if arrow else 7.8)*vt
+def lw(vt,arrow): return (10.9 if arrow else 7.8)*vt
 def sat(x,y,w,h,k,swe,vt,arrow,two=False,lab=42):
     b_,q_,a_=cam_pal(k)
     scr=scene(KIND[k%3],'{{cs%d}}'%k,f'--b:{b_};--q:{q_};--a:{a_}',k)+'<i class="af {{a%d}}"></i>'%k+'<span class="qrl {{q%d}}"><i class="vfc a"></i><i class="vfc b"></i><i class="vfc c"></i><i class="vfc d"></i><span class="qrm">'%k+qrv()+'</span></span>'
     fh=h+2*PAD+lab
     ar=' <span aria-hidden="true">→</span>' if arrow else ''
     gira=('<br><span class="gb">Gira</span>'+ar) if two else (' · <span class="gb">Gira</span>'+ar)
-    return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{{{{px{k}}}}}px;top:{{{{py{k}}}}}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera {k+1}{gira}</b></span></button>'
+    return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{{{{px{k}}}}}px;top:{{{{py{k}}}}}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px;--pr:{round(w*.23)}px;--pi:{5 if w>=80 else 3}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera{gira}</b></span></button>'
 def ui(cols):
     lay=''.join(scene(kd,'{{t.k%s}}'%kd,'--b:{{t.b}};--q:{{t.q}};--a:{{t.a}}',0) for kd in KIND)
     return f'<span class="ui"><span class="trow" style="grid-template-columns:repeat({{{{{cols}}}}},minmax(0,1fr))"><sc-for list="{{{{tiles}}}}" as="t" hint-placeholder-count="3"><span class="t">{lay}<b class="td"></b><em class="tn">{{{{t.n}}}}</em></span></sc-for></span><span class="rb"><svg class="qrb {{{{hubQ}}}}" viewBox="0 0 9 9" aria-hidden="true">'+qrv().split('>',1)[1].rsplit('</svg>',1)[0]+'</svg><i></i><em>{{tc}}</em></span></span>'
@@ -100,7 +100,7 @@ def lines(W,H,cx,cy,sats):
         sx,sy='{{sx%d}}'%k,'{{sy%d}}'%k
         pk=''.join(f'<circle r="3.5" style="fill:var(--acl)"><animateMotion dur="1.6s" begin="{k*0.35+j*0.8:.2f}s" repeatCount="indefinite" path="M{sx} {sy} L{cx} {cy}"/></circle>' for j in range(2))
         o+=f'<line class="bl {{{{l{k}}}}}" pathLength="1" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/><g class="dt {{{{d{k}}}}}"><line class="fl" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/>{pk}</g>'
-    return f'<svg class="ln" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{o}</svg><span class="cns {{{{cn0}}}}" style="left:{{{{cnx}}}}px;top:{{{{cny}}}}px">Consegna</span>'
+    return f'<svg class="ln" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{o}</svg>'
 def callout(x,y,w,al,vt=26,vs=16):
     return f'<button class="co {"l" if al=="left" else "r" if al=="right" else "c"}" style="left:{x}px;top:{y}px;width:{w}px;text-align:{al};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera: usa questo telefono per riprendere"><b class="pill" style="font-size:{vt}px">CAMERA · <span class="gb">Gira</span> <span aria-hidden="true">→</span></b><span style="font-size:{vs}px">Usa questo telefono per riprendere</span></button>'
 def corect(c):
@@ -113,9 +113,9 @@ def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True,two=False
     cy=top+110*hs
     return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow,two,lab) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,0,0)+'</div>'
 def choice(mt,c=True):
-    return f'''<div style="min-height:150px;margin-top:{mt}px;text-align:center">
+    return f'''<div class="chw {{{{choiceOn}}}}"><div><div style="padding-top:{mt}px;text-align:center">
 <sc-if value="{{{{isRegia}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Regia</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Crea una sessione e dirigi tutte le camere da qui.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="#">Inizia una sessione</a><a class="btn s" href="#">Accedi</a></div></sc-if>
-<sc-if value="{{{{isCamera}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Camera</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Inserisci il codice che vedi sulla regia, oppure inquadra il suo QR.</p><div style="display:flex;gap:10px;max-width:460px;margin:0 auto"><label for="cod" style="position:absolute;left:-9999px">Codice di 8 caratteri</label><input id="cod" class="inp" type="text" placeholder="Codice di 8 caratteri" maxlength="8" autocomplete="off"><a class="btn p" href="#">Entra</a></div></sc-if></div>'''
+<sc-if value="{{{{isCamera}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Camera</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Inserisci il codice che vedi sulla regia, oppure inquadra il suo QR.</p><div style="display:flex;gap:10px;max-width:460px;margin:0 auto"><label for="cod" style="position:absolute;left:-9999px">Codice di 8 caratteri</label><input id="cod" class="inp" type="text" placeholder="Codice di 8 caratteri" maxlength="8" autocomplete="off"><a class="btn p" href="#">Entra</a></div></sc-if></div></div></div>'''
 def qrv():
     r=random.Random(5);n=9;o=''
     for y in range(n):
@@ -143,19 +143,19 @@ def scenes():
     s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
     return [s1,s2,s3]
 STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
-('Inquadra con i telefoni','Ogni telefono inquadra il QR e diventa una camera. Non c’è nulla da installare.'),
-('Gira e scarica','Avvii e fermi da un solo punto. I file si portano sul PC, pronti per il montaggio.')]
-FEATS=[('Verticale 9:16','Ogni camera registra in verticale, pronto per i social.'),('Video, Foto e Time-lapse','Scegli la modalità dal selettore su ogni camera.'),('File ordinati','Nomi chiari per camera, pronti per il montaggio.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
+('Inquadra con i telefoni','Ogni telefono inquadra il QR, o inserisce il codice, e diventa una camera. Non c’è nulla da installare.'),
+('Gira e scarica','Avvii e fermi tutte le camere da un solo punto. I file arrivano sul PC, pronti per il montaggio.')]
+FEATS=[('Verticale o orizzontale','Ogni camera registra in verticale (9:16) o in orizzontale (16:9): scegli in base a dove pubblichi.'),('Video, Foto e Time-lapse','Scegli la modalità dalla regia, per una camera o per tutte insieme.'),('File ordinati','Nomi chiari per camera e per sessione, facili da ritrovare.'),('Dal browser','Nessuna app da installare: basta aprire il link.')]
 def steps(mode):
     sc_=scenes()
-    items=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
+    items=[f'<div class="rvx {{{{rv_s{i}}}}}" data-rv="s{i}" style="--d:{i*0.14:.2f}s;display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
     if mode=='car':
-        items=[x.replace('<div style="display:flex;flex-direction:column;gap:14px;min-width:0">','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',1) for x in items]
+        items=[re.sub(r'<div class="rvx[^>]*>','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',x,1) for x in items]
         return f'<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px">{"".join(items)}</div>'
     return f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:{mode}px">{"".join(items)}</div>'
 def feats(cols,gap):
-    s=''.join(f'<div class="card gl"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div>' for t,d in FEATS)
-    return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px">{s}</div>'
+    s=''.join(f'<div data-rv="f{i}" style="display:flex;min-width:0"><div class="card gl dkc {{{{rv_f{i}}}}}" style="flex:1;--n:{cols};--j:{i%cols};--d:{(i%cols)*0.13:.2f}s"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div></div>' for i,(t,d) in enumerate(FEATS))
+    return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{s}</div>'
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
 IC_AUTO=ICO%'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'
@@ -213,9 +213,9 @@ def header(px,full,h=76):
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
-CLOUD='<p data-soon="cloud" class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
+CLOUD='<p data-soon="cloud" data-rv="cl" class="mut card gl rvx {{rv_cl}}" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
-SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
+SUB='Usa i telefoni come camere, in verticale o in orizzontale, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
 POOLMETH=r'''cg() { return this.POOLS[this.layKey()] || this.POOLS.pc; }
 mkState(o) { o.posKey = this.layKey(); o.pos = this.initPos(o.slots); return o; }
 initPos(slots) { const pos = slots.map(() => -1); slots.forEach((o, i) => { if (o.st > 0) pos[i] = this.pickPos(slots, pos, i); }); return pos; }
@@ -226,8 +226,13 @@ const R = (p, m) => [p[0] - m, p[1] - m, g.w + 2 * m, g.h + 2 * m], C = (p) => [
 const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
 for (const c of order) { const a = g.pts[c], ca = C(a); let ok = me !== 0 || g.fixed || Math.hypot(ca[0] - g.cx, ca[1] - g.cy) >= g.lmin; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
 return -1; }'''
+REVMETH=r'''showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
+observe() { const els = document.querySelectorAll('[data-rv]:not([data-ob])'); if (!els.length) return;
+if (typeof IntersectionObserver === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { const a = {}; els.forEach((e) => { a[e.getAttribute('data-rv')] = true; e.setAttribute('data-ob', '1'); }); this.setState({ seen: Object.assign({}, this.state.seen, a) }); return; }
+if (!this.io) this.io = new IntersectionObserver((es) => { const a = {}; es.forEach((e) => { if (e.isIntersecting) { a[e.target.getAttribute('data-rv')] = true; this.io.unobserve(e.target); } }); if (Object.keys(a).length) this.setState({ seen: Object.assign({}, this.state.seen, a) }); }, { threshold: 0.12 });
+els.forEach((e) => { e.setAttribute('data-ob', '1'); this.io.observe(e); }); }'''
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
-    POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH
+    POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH; REVM=REVMETH
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -246,7 +251,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 {hdr}
 {hero}
 <section id="come" style="padding:{secpad}px {px}px"><div class="gl comep" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
-<section style="padding:0 {px}px {secpad}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:28px">Pensato per girare</h2>{feats(*fcols)}</section>
+<section style="padding:0 {px}px {secpad}px"><h2 class="rvx {{{{rv_ht}}}}" data-rv="ht" style="font-size:{h2}px;line-height:1.15;margin-bottom:28px">Pensato per girare</h2>{feats(*fcols)}</section>
 <section style="padding:0 {px}px {secpad}px">{CLOUD}</section>
 {ft}
 </div>
@@ -256,7 +261,8 @@ class Component extends DCLogic {{
 POOLS = {POOLJ};
 layKey() {{ return '{key}'; }}
 {POOLM}
-state = this.mkState({{ go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
+{REVM}
+state = this.mkState({{ seen: {{}}, go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
 timer = null;
 {ED_CONST}
 {PRESETS_JS}
@@ -265,7 +271,7 @@ slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }}
 if (t % 6 === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
 if (free.length && Math.random() < pAdd) {{ const sl = free[Math.floor(Math.random() * free.length)], pp = this.pickPos(slots, pos, sl); if (pp >= 0) {{ slots[sl] = {{ st: 1, age: 0 }}; pos[sl] = pp; }} }}
 else if (live > 2) {{ const c = idx.filter((i) => i !== 0 && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
-this.setState({{ t, slots, pos }}); }}
+this.setState({{ t, slots, pos }}); this.observe(); }}
 componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); }}
 componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
 {ED_METHOD}
@@ -278,13 +284,14 @@ flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; f
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const G = this.cg(), okp = this.state.posKey === this.layKey();
 slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q < G.pts.length ? q : 0, p = G.pts[pi]; flags['px' + i] = p[0]; flags['py' + i] = p[1]; flags['sx' + i] = p[0] + G.w / 2; flags['sy' + i] = p[1] + G.cy0; }});
-flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; {{ const sx = flags.sx0, sy = flags.sy0, dx = G.cx - sx, dy = G.cy - sy, ex = (x0, w) => dx > 0 ? (x0 + w - sx) / dx : dx < 0 ? (x0 - sx) / dx : 9, ey = (y0, h) => dy > 0 ? (y0 + h - sy) / dy : dy < 0 ? (y0 - sy) / dy : 9, p0 = G.pts[okp && this.state.pos[0] >= 0 && this.state.pos[0] < G.pts.length ? this.state.pos[0] : 0], uc = Math.min(ex(p0[0], G.w), ey(p0[1], G.h)), uh = Math.max(dx > 0 ? (G.hr[0] - sx) / dx : dx < 0 ? (G.hr[0] + G.hr[2] - sx) / dx : -9, dy > 0 ? (G.hr[1] - sy) / dy : dy < 0 ? (G.hr[1] + G.hr[3] - sy) / dy : -9), tm = Math.max(uc, Math.min(uh, 1)) ; const tt = (uc + Math.max(uc, uh)) / 2; flags.cnx = Math.round(sx + dx * tt); flags.cny = Math.round(sy + dy * tt); flags.cn0 = flags.d0 === 'on' && !G.fixed ? 'on' : ''; }}
+flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
+const sn = this.state.seen || {{}}; ['s0', 's1', 's2', 'f0', 'f1', 'f2', 'f3', 'ht', 'cl'].forEach((k) => {{ flags['rv_' + k] = sn[k] ? 'in' : ''; }});
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...this.edVals(), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
-isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',
-pickRegia: () => this.setState({{ who: 'regia' }}),
-pickCamera: () => this.setState({{ who: 'camera' }}),
+isNone: w === 'none', choiceOn: w === 'none' ? '' : 'on', isRegia: w === 'regia', isCamera: w === 'camera',
+pickRegia: () => {{ this.setState({{ who: 'regia' }}); this.showChoice(); }},
+pickCamera: () => {{ this.setState({{ who: 'camera' }}); this.showChoice(); }},
 cls: 'th-' + res, onAuto: th === 'auto' ? 'on' : '', onLight: th === 'light' ? 'on' : '', onDark: th === 'dark' ? 'on' : '',
 tPos: {{ auto: 0, light: 100, dark: 200 }}[th], aAuto: String(th === 'auto'), aLight: String(th === 'light'), aDark: String(th === 'dark'), setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
 cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', themeDot: th,
@@ -299,9 +306,9 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 </html>
 '''
 eyebrow='<p class="j" style="font-size:24px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
-CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera è collegata direttamente alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
+CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera si collega alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
 def hero_(px,top,h1s,subs,stg,eb,mt,cap=True,g=14):
-    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
+    return f'''<section style="padding:{top}px {px}px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
 POOLS={}
 def mkpool(W,H,hr,swe,fh,obst,gap,seed,stx,sty):
     rnd=random.Random(seed); pts=[]; y=0

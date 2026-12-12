@@ -26,7 +26,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta sola.</span></div></li>
 <li><div><b>I video restano sul telefono</b><span>Non vengono mandati a nessun server. Arrivano al PC della regia solo quando lo decidi tu.</span></div></li>
 <li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del telefono.</span></div></li></ol>
-<small>Tieni il telefono in verticale e lo schermo acceso mentre riprendi.</small></div>'''
+<small>Tieni il telefono fermo e lo schermo acceso mentre riprendi.</small></div>'''
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -54,7 +54,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del telefono"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}">Non consentire</button><button class="y" onClick="{{allow}}">Consenti</button></div></div><p class="tip">Mockup della richiesta del telefono: sul telefono vero l’aspetto cambia secondo il sistema.</p></sc-if>
 <sc-if value="{{isReady}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="ok">✓ Pronto</span></div><div><span>Collegamento</span><em>Diretto · 88 ms</em></div><div><span>Spazio per riprendere</span><em>2 h 10 min</em></div><div><span>Batteria</span><em>64%</em></div></div>
-<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono in verticale e lo schermo acceso.</p>
+<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono fermo e lo schermo acceso.</p>
 <button class="btn p w" onClick="{{noop}}">Vai alla camera</button></sc-if>
 <sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del telefono.</p>
 <div class="hows"><div><b>iPhone e iPad</b><br>Impostazioni › Safari › Fotocamera e Microfono › Consenti.</div><div><b>Android</b><br>Tocca il lucchetto accanto all’indirizzo › Autorizzazioni › Fotocamera e Microfono › Consenti.</div></div>
