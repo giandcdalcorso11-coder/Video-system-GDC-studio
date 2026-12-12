@@ -142,21 +142,21 @@ def scenes():
     mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{scene(KIND[k],'on','--b:%s;--q:%s;--a:%s'%cam_pal(k),k)}</span></span>' for k in range(3))
     s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
     return [s1,s2,s3]
-STEPS=[('Apri la regia','Dal PC o dall’iPad crei la sessione: compare un QR con il codice.'),
-('Inquadra con i telefoni','Ogni telefono inquadra il QR, o inserisce il codice, e diventa una camera. Non c’è nulla da installare.'),
-('Gira e scarica','Avvii e fermi tutte le camere da un solo punto. I file arrivano sul PC, pronti per il montaggio.')]
+STEPS=[('<span class="gb">Dirigi</span> · Apri la regia','Crei la sessione: compare un QR con il codice.'),
+('<span class="gb">Gira</span> · Inquadra il QR','Inquadra il QR, o inserisci il codice: il dispositivo diventa una camera. Non c’è nulla da installare.'),
+('<span class="gb">Consegna</span> · Ricevi i file','Avvii e fermi tutte le camere da un solo punto. I file vengono consegnati alla regia, pronti per il montaggio.')]
 FEATS=[('Gira','I telefoni diventano camere.',[('Niente app, un solo QR','La regia mostra un QR, o un codice di 8 caratteri. Ogni telefono lo apre nel browser e diventa una camera.',''),
 ('Video, foto e time-lapse','Scegli il modo dalla regia, per una camera o per tutte. Zoom, torcia, fuoco ed esposizione ci sono dove il telefono li offre.','pro'),
 ('Scatto perpetuo','Foto a intervalli regolari, anche mentre registri. Decidi ogni quanto scattare e per quanto tempo.','pro'),
 ('Rallentatore 2×','Ripresa a 60 fps da montare a 30, dove il dispositivo lo permette.','pro|In sviluppo'),
 ('Verticale o orizzontale','Ogni camera registra in verticale (9:16) o in orizzontale (16:9): scegli in base a dove pubblichi.',''),
 ('Qualità a scelta','Standard o Alta. Il 4K c’è dove il telefono lo offre ed è una funzione Pro.','pro')]),
-('Dirigi','Una regia sola comanda tutto.',[('Fino a 8 camere','Gratis fino a 4 camere. Con il Pro o con un pass a ore arrivi a 8. La regia gira sul PC o sull’iPad.','pro'),
+('Dirigi','Una regia sola comanda tutto.',[('Fino a 8 camere','Gratis fino a 4 camere. Con il Pro o con un pass a ore arrivi a 8. La regia gira dove vuoi: PC, iPad o telefono.','pro'),
 ('REC e STOP da un solo punto','Avvii e fermi una camera o tutte con un tocco. Il tasto Segna mette un segno nel punto che ti serve, per ritrovarlo al montaggio.',''),
 ('Viste della regia','Automatico, Singola, Scorrimento o Personalizzato: sposta le schede e ridimensionale come preferisci.',''),
 ('Nomi e preset','Dai un nome a ogni camera e salva i tuoi preset con un account gratuito: la sessione dopo parte già pronta.',''),
 ('Tema chiaro, scuro o automatico','Segue il tema del dispositivo oppure scegli tu: chiaro per il giorno, scuro per il set.','')]),
-('Consegna','I file arrivano pronti.',[('File pronti da montare','Clip originali con nomi chiari per camera, pronte da montare. Restano sul telefono o arrivano sul PC.',''),
+('Consegna','I file arrivano pronti.',[('File pronti da montare','Clip originali con nomi chiari per camera, pronte da montare. Restano sul telefono o vengono consegnate alla regia.',''),
 ('Percorso dei file','Dalla regia scegli come viaggiano: in automatico, solo in diretta o sempre tramite relay.',''),
 ('Clip al sicuro','Le clip si salvano a pezzi sul telefono e si recuperano anche se la pagina si chiude. La postazione fissa riprende da sola dopo un’interruzione e ti avvisa prima che lo spazio finisca.',''),
 ('Cloud','Archivia e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.','|In arrivo|cloud')])]
@@ -234,17 +234,17 @@ def tmenu():
     '<div class="mtr"><span class="lb">Tema</span>'+themectl(True,True).replace('<i data-vsw hidden></i>','')+'</div>'
     '<div class="mtr"><span class="lb">Vista</span><i data-vsw hidden></i></div></section></sc-if>')
 def header(px,full,h=76,W=1440):
-    nav='<nav aria-label="Principale" style="display:flex;gap:10px;justify-self:start;white-space:nowrap"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></nav>' if full else ''
+    nav='<nav aria-label="Principale" style="display:flex;gap:10px;justify-self:start;white-space:nowrap"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></nav>' if full else '<div style="justify-self:start">'+MENUBTN+'</div>'
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
     mt=6 if W==1180 else 14
     g=(h-12-44)//2
-    return f'<header class="gl{" hc" if W<=820 else ""}" style="display:{"grid;grid-template-columns:1fr auto 1fr" if full else "flex;justify-content:space-between"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {g}px;border-radius:999px">{nav}<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center{'' if full else f';margin-left:{16-g}px'}">{LOGO}{word}</a><div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full) if full else MENUBTN}'+acctl(full,px)+'</div></header>'+spazio(full,px)+('' if full else tmenu())
+    return f'<header class="gl{" hc" if W<=820 else ""}" style="display:{"grid;grid-template-columns:1fr auto 1fr"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {g}px;border-radius:999px">{nav}<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center">{LOGO}{word}</a><div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full) if full else ''}'+acctl(full,px)+'</div></header>'+spazio(full,px)+('' if full else tmenu())
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
-SUB='Usa i telefoni come camere, in verticale o in orizzontale, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
+SUB='Usa i telefoni come camere, in verticale o in orizzontale, dirigile da una regia e fatti consegnare i file, pronti per il montaggio.'
 POOLMETH=r'''cg() { return this.POOLS[this.layKey()] || this.POOLS.pc; }
 mkState(o) { o.posKey = this.layKey(); o.pos = this.initPos(o.slots); return o; }
 initPos(slots) { const pos = slots.map(() => -1); slots.forEach((o, i) => { if (o.st > 0) pos[i] = this.pickPos(slots, pos, i); }); return pos; }
@@ -372,7 +372,7 @@ stPH=build('tel',350,470,175,12,.58,14,14,None,2,50,88,13,False,two=True,lab=52,
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
 ('Wide','','Home-Wide',1180,40,True,68,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
-('Telefono','','Home-Telefono',390,20,False,68,hero_(20,14,32,16,stPH,eyebrow.replace("24px","15px"),4,True,8),steps('car'),(2,12,True),26,44,footer(20,True),5660,2)]
+('Telefono','','Home-Telefono',390,20,False,68,hero_(20,14,32,16,stPH,eyebrow.replace("24px","15px"),4,False,8),steps('car'),(2,12,True),26,44,footer(20,True),5660,2)]
 KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
