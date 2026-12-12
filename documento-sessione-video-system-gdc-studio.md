@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 106
-**Ultimo aggiornamento:** 2026-12-12 08:00
+**Versione:** 107
+**Ultimo aggiornamento:** 2026-12-12 09:00
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 09:00] Termina sessione in Preview, vista-precedente/successiva, misure schermata (r85)
+
+**Riepilogo:** Prova su iPad Air: "Termina sessione" della Regia 06 non faceva nulla; logo e dimensioni PC/iPad ancora sbagliati (da Grafica).
+
+**Bug: Termina sessione non funzionava nella Preview**
+
+**Sintomo:** nei log arriva `azione termina-sessione` ma nessuna conferma né "sessione terminata".
+**Causa:** il ponte cliccava il pulsante `#sessEnd` della vecchia regia, che in Preview non è raggiungibile (causa esatta non accertata: nessun log successivo). Non era un problema delle pagine di Grafica.
+**Fix applicato:** `PubUI.leave()` (controllo REC, conferma, notifica fine, torno alla Home) chiamato direttamente dal ponte; da verificare su iPad.
+
+**Altro:** azioni `vista-precedente`/`vista-successiva` (erano "sconosciute") mappate su `Views.step`. Il ponte ora registra `misure <schermata>` (finestra, dpr, schermo, tocco, vista, layout, logo) per diagnosticare il layout senza chiedere screenshot.
+
+**File:** docs/ui/ponte.js, docs/dashboard/18-pubblica.js, docs/dashboard.html
+
+---
 
 ### [2026-12-12 08:00] Aggiornamento Home 01 e Nuova 05 da Grafica (r84)
 

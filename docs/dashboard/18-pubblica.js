@@ -7,6 +7,13 @@ const PubUI = {
   note: "",
   top(nome, back) { const P = GDC_PUB; return `<div class="pb-top${back ? " line" : ""}">${P.LOGO}<span class="nm">Video System GDC Studio${nome ? ` <span>· ${nome}</span>` : ""}</span>${back ? `<button class="pb-back" id="pubBack">${back}</button>` : `<button class="pb-back" id="pubExit">Esci dalla prova</button>`}</div>`; },
   arrow: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  leave() {
+    const rec = cameras.filter((c) => state[c.id] && (state[c.id].rec || state[c.id].tl));
+    if (rec.length) { alert(`Ci sono ancora camere in registrazione (${rec.map((c) => c.num || c.name).join(", ")}). Ferma tutto prima di terminare la sessione.`); return; }
+    if (!confirm("Terminare la sessione? Le camere collegate si scollegano. Le clip già registrate restano sui telefoni.")) return;
+    dbg("info", "pubblica", "sessione terminata dalla regia: torno alla home della Preview");
+    (async () => { await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); try { GDC_RT.Pair.clear(); } catch { /* ok */ } location.reload(); })();
+  },
   sync() {
     const on = !!window.GDC_PUB && GDC_PUB.active();
     if (window.GDC_PUB) { GDC_PUB.applyTheme(on && this.live() ? Session.cur.color : (on ? this.sel.color : "")); if (on) GDC_PUB.ensureCss(); }
@@ -123,11 +130,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#pubRec")) { $("#recAll").click(); return; }
   if (e.target.closest("#pubStop")) { $("#stopAll").click(); return; }
   if (e.target.closest("#pubFilesBtn")) { location.hash = "#/file"; return; }
-  if (e.target.closest("#pubLeave")) {
-    if (!confirm("Esci dalla sessione? Le camere collegate si scollegano. Le clip già registrate restano sui telefoni.")) return;
-    dbg("info", "pubblica", "uscita dalla sessione: torno alla home della modalità Pubblica");
-    (async () => { await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); try { GDC_RT.Pair.clear(); } catch { /* ok */ } location.reload(); })(); return;
-  }
+  if (e.target.closest("#pubLeave")) { PubUI.leave(); return; }
   if (e.target.closest("#pubNewSess")) { const x = document.getElementById("sessNewHome"); if (x) x.click(); else { const n = prompt("Nuova sessione. Il QR cambia: i telefoni collegati ora dovranno rientrare con il nuovo QR (le clip restano sui telefoni).\n\nScrivi il nome della nuova sessione, oppure lascia vuoto:", ""); if (n !== null) Session.begin(n); } }
 });
 document.addEventListener("input", (e) => { const z = e.target.closest && e.target.closest("[data-pz]"); if (!z || !PubUI.sessionOn()) return; zDrag = true; const id = z.dataset.pz; z.previousElementSibling && 0; const v = z.parentNode.querySelector("[data-bind=pubZv]"); if (v) v.textContent = Number(z.value).toFixed(1).replace(".", ",") + "×"; if (!z._t) z._t = setTimeout(() => { z._t = 0; command(id, { cmd: "zoom", z: Number(z.value) }); }, 100); });

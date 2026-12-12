@@ -31,7 +31,8 @@ const CiakBridge = (() => {
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => Views.openAdd(),
-    "termina-sessione": () => { const b = document.getElementById("sessEnd"); if (b) b.click(); },
+    "termina-sessione": () => { if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) PubUI.leave(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
+    "vista-successiva": () => Views.step(1), "vista-precedente": () => Views.step(-1),
     "comandi-telefoni": (p) => Perm.setAll(!!p.on),
     "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
     "percorso-file": (p) => { if (["auto", "direct", "relay"].includes(({ diretto: "direct" }[p.percorso] || p.percorso))) { Xfer.route = { diretto: "direct" }[p.percorso] || p.percorso; store.set("gdc.xroute", Xfer.route); Xfer.refresh(); } },
@@ -119,7 +120,7 @@ const CiakBridge = (() => {
   function onMessage(e) {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak) return;
     const m = mounted.find((x) => x.frame.contentWindow === e.source); if (!m && !CiakBridge.loose) return;
-    if (d.ciak === "pronto") { if (m) m.ready = true; dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}, bind ${(d.bind || []).length}, liste ${(d.liste || []).length}`); const miss = (d.azioni || []).filter((a) => !AZ[a]); if (miss.length) dbg("warn", "ui", `schermata ${d.schermata}: azioni senza funzione nell'app: ${miss.join(", ")}`); if (m) push(m); return; }
+    if (d.ciak === "pronto") { if (m) m.ready = true; T(() => { const w = m.frame.contentWindow, b = w.document.body, r = (sel) => { const e = w.document.querySelector(sel); if (!e) return null; const q = e.getBoundingClientRect(); return Math.round(q.width) + "x" + Math.round(q.height); }; dbg("info", "ui", `misure ${d.schermata}: finestra ${w.innerWidth}x${w.innerHeight} dpr ${w.devicePixelRatio} schermo ${screen.width}x${screen.height} tocco ${w.matchMedia("(pointer: coarse)").matches} vista ${w.Ciak && w.Ciak.vista} layout ${b.className || b.dataset.layout || ""} logo ${r("svg[class*=logo],.logo,[data-ciak-logo]")}`); }, null); dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}, bind ${(d.bind || []).length}, liste ${(d.liste || []).length}`); const miss = (d.azioni || []).filter((a) => !AZ[a]); if (miss.length) dbg("warn", "ui", `schermata ${d.schermata}: azioni senza funzione nell'app: ${miss.join(", ")}`); if (m) push(m); return; }
     if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, d.payload || {}); if (!fn) { dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
   }
   window.addEventListener("message", onMessage);
