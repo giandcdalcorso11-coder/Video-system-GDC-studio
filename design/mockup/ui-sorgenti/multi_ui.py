@@ -29,7 +29,7 @@ def scale_root(x):
     x=re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*)"',lambda m:m.group(1)+';position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0"',x,1)
     return '<div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px">'+x+'</div>'
 SCALE_FIT="const dw = 390, dh = 844, zm = Math.min(window.innerWidth / dw, window.innerHeight / dh), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = Math.max(window.innerHeight, dh * zm);"
-SCALE_LOGIC="const L = window.CIAK.layout, dw = { pc: 1440, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1 : 1.25)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm;"
+SCALE_LOGIC="const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1 : L === 'wide' ? 1.4 : 1.25)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm;"
 def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=None,fit=False,override=None,fith=None):
     """prefix: es. 'Nuova' -> Nuova-PC-Scuro / iPad / Telefono. rules: [(needle, attrs, opt)]. repl: sostituzioni nel modello. lrepl: sostituzioni nella logica."""
     xs={};S=None;STY=None;DH={}
