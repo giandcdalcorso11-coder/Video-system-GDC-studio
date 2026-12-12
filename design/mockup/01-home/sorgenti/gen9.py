@@ -165,18 +165,19 @@ def steps(mode):
     inn=[f'<div style="display:flex;flex-direction:column;gap:14px;min-width:0"><span class="sn">{i+1}</span>{sc_[i]}<h3 style="font-size:21px;line-height:1.2">{t}</h3><p class="mut" style="font-size:17px">{d}</p></div>' for i,(t,d) in enumerate(STEPS)]
     if mode=='car':
         items=[x.replace('<div style="display:flex;flex-direction:column;gap:14px;min-width:0">','<div style="flex:0 0 82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0">',1) for x in inn]
-        return f'<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px">{"".join(items)}</div>'
+        return f'<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 8px;margin:0 -24px;scroll-padding:0 24px">{"".join(items)}</div>'
     items=[f'<div data-sc data-lag="{i*0.3:.1f}" style="min-width:0">'+x.replace('<div style="display:flex','<div class="sca" style="display:flex',1)+'</div>' for i,x in enumerate(inn)]
     return f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:{mode}px">{"".join(items)}</div>'
-def feats(cols,gap):
+def feats(cols,gap,tel=False):
     def card(i,t,d,fl):
         a=fl.split('|'); pro=a[0]=='pro'; tag=a[1] if len(a)>1 else ''; soon=len(a)>2 and a[2]=='cloud'
+        w=t.rsplit(" ",1); tt=(w[0]+" " if len(w)>1 else "")+'<span style="white-space:nowrap;font:inherit;color:inherit">'+w[-1]+(COIN if pro else "")+'</span>'
         pill=f'<span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap">{tag}</span>' if tag else ''
-        return f'<div style="display:flex;min-width:0"><div class="card gl dkc"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--lg:{(i%cols)*0.35:.2f};--dk:{1 if cols>1 else 0.2}"><h3 style="font-size:21px;line-height:1.25">{t}{COIN if pro else ""}{pill}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div></div>'
+        return f'<div style="display:flex;min-width:0"><div class="card gl dkc{" rvl" if tel else ""}"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--lg:{(i%cols)*0.35:.2f};--dk:{1 if cols>1 else 0.2}{";padding:14px" if tel else ""}"><h3 style="font-size:{17 if tel else 21}px;line-height:1.25">{tt}{pill}</h3><p class="mut" style="font-size:{15 if tel else 18}px;margin-top:6px;line-height:{1.4 if tel else 1.5}">{d}</p></div></div>'
     out=''
     for g,(nome,sub,items) in enumerate(FEATS):
         cards=''.join(card(i,*f) for i,f in enumerate(items))
-        out+=f'<div data-sc style="margin-top:{0 if g==0 else 40}px"><div class="sca" style="margin-bottom:14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 class="j" style="font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600;line-height:1.1">{nome}</h3><p class="mut" style="font-size:21px">{sub}</p></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{cards}</div></div>'
+        out+=f'<div data-sc style="margin-top:{0 if g==0 else 40}px"><div class="sca{" rvl" if tel else ""}" style="margin-bottom:14px;display:flex;align-items:baseline;gap:{8 if tel else 14}px;flex-wrap:wrap"><h3 class="j" style="font-size:{30 if tel else 40}px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600;line-height:1.1">{nome}</h3><p class="mut" style="font-size:{17 if tel else 21}px">{sub}</p></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;margin:0 -30px;padding:0 30px 30px">{cards}</div></div>'
     return out
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
@@ -263,6 +264,7 @@ const B = Math.max(vh - m - h, (vh - h) / 2 + dz, top - mx), A = Math.min(m, (vh
 const e = Math.min(1, cl((top - B) / Math.max(1, vh - B)) * (1 + lag)), x = sy > 2 ? cl((A - top) / Math.max(1, A + h)) : 0, E = e.toFixed(3), X = x.toFixed(3);
 if (w.getAttribute('data-e') !== E + '/' + X) { w.setAttribute('data-e', E + '/' + X); w.style.setProperty('--e', E); w.style.setProperty('--x', X); } }); }'''
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
+    RV=' rvl' if key=='tel' else ''
     POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH; REVM=REVMETH
     return f'''<!doctype html>
 <html lang="it">
@@ -282,7 +284,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 {hdr}
 {hero}
 <section id="come" style="padding:{secpad}px {px}px"><div class="gl comep" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
-<section style="padding:0 {px}px {secpad}px"><div data-sc style="margin-bottom:28px"><h2 class="sca" style="font-size:{h2}px;line-height:1.15">Pensato per girare</h2><p class="mut sca" style="font-size:18px;margin-top:8px">Tutto quello che serve per girare con più telefoni. Il simbolo della moneta indica le funzioni Pro.</p></div>{feats(*fcols)}</section>
+<section style="padding:0 {px}px {secpad}px"><div data-sc style="margin-bottom:28px"><h2 class="sca{RV}" style="font-size:{h2}px;line-height:1.15">Pensato per girare</h2><p class="mut sca{RV}" style="font-size:18px;margin-top:8px">Tutto quello che serve per girare con più telefoni. Il simbolo della moneta indica le funzioni Pro.</p></div>{feats(*fcols)}</section>
 {ft}
 </div>
 </x-dc>
@@ -366,11 +368,11 @@ def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=
 stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,18,True,stp=(48,44))
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
-stPH=build('tel',350,520,175,20,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=50,stp=(30,22),seed=5)
+stPH=build('tel',350,470,175,12,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=44,stp=(30,18),seed=5)
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
 ('Wide','','Home-Wide',1180,40,True,68,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
-('Telefono','','Home-Telefono',390,20,False,68,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),4760,2)]
+('Telefono','','Home-Telefono',390,20,False,68,hero_(20,14,32,16,stPH,eyebrow.replace("24px","15px"),4,True,8),steps('car'),(2,12,True),26,44,footer(20,True),5660,2)]
 KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
