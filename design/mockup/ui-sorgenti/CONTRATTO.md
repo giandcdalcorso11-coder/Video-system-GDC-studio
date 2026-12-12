@@ -40,7 +40,7 @@ Azioni di servizio (l'app le gestisce)
 - `usa-preset` `{id}`, `salva-preset` `{preset}`, `duplica-preset` `{id}`, `elimina-preset` `{id}`.
 - `impostazioni`, `esci`, `come-funziona`, `aiuto`, `privacy`, `termini`.
 
-Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema`, `rivedi-apertura`, `esempio-account`.
+Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema` `{tema:auto|light|dark}` (selettore a tre posizioni con icone), `rivedi-apertura`, `esempio-account`.
 
 Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`, decide se la schermata mostra l'account o «Accedi»).
 Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga mostra `quando` e `dettaglio`); `preset` (`id`, `nome`, `attivita`, `valori`: oggetto con gli altri campi dell'editor).

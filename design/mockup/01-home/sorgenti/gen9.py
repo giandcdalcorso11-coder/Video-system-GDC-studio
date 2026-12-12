@@ -72,18 +72,19 @@ def scene(kind,cls,sty,k=0):
         sv=f'<rect width="100" height="178" fill="#000" fill-opacity=".28"/>{_TH}<g class="sdr"><path d="M20 89H80" stroke="#E8C547" stroke-width=".9"/><path d="M45 89h10" stroke="#E8C547" stroke-width="1.8"/></g><rect x="35" y="150" width="30" height="14" rx="7" fill="#fff" fill-opacity=".2"/><text x="50" y="159.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="7.5" fill="#fff">1×</text><text x="92" y="14" text-anchor="end" font-family="Jost,sans-serif" font-size="6" fill="#fff">00:12:48</text><path d="M8 20V12H16M92 20V12H84M8 158V166H16M92 158V166H84" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>'
     return f'<span class="scn {cls}" style="{bg};{sty}"><svg viewBox="0 0 100 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{sv}</svg></span>'
 PAD=12
-def lw(vt,arrow): return (9.4 if arrow else 7.8)*vt
-def sat(x,y,w,h,k,swe,vt,arrow):
+def lw(vt,arrow): return (12.6 if arrow else 7.8)*vt
+def sat(x,y,w,h,k,swe,vt,arrow,two=False,lab=42):
     b_,q_,a_=cam_pal(k)
     scr=scene(KIND[k%3],'{{cs%d}}'%k,f'--b:{b_};--q:{q_};--a:{a_}',k)+'<i class="af {{a%d}}"></i>'%k+'<span class="qrl {{q%d}}"><i class="vfc a"></i><i class="vfc b"></i><i class="vfc c"></i><i class="vfc d"></i><span class="qrm">'%k+qrv()+'</span></span>'
-    fx=round(x-(swe-w)/2); fy=y-PAD; fh=h+2*PAD+42
+    fh=h+2*PAD+lab
     ar=' <span aria-hidden="true">→</span>' if arrow else ''
-    return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{fx}px;top:{fy}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera {k+1}{ar}</b></span></button>'
+    gira=('<br><span class="gb">Gira</span>'+ar) if two else (' · <span class="gb">Gira</span>'+ar)
+    return f'<button class="sat {{{{s{k}}}}} {{{{v{k}}}}}" style="left:{{{{px{k}}}}}px;top:{{{{py{k}}}}}px;width:{swe}px;height:{fh}px;outline-color:{{{{satRing}}}};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera {k+1}: usa questo telefono per riprendere"><span class="ph" style="left:{(swe-w)/2}px;top:{PAD}px;width:{w}px;height:{h}px"><i class="rec"></i><span class="scr">{scr}</span></span><span class="sp" style="top:{PAD+h+8}px"><b class="pill sm" style="font-size:{vt}px">Camera {k+1}{gira}</b></span></button>'
 def ui(cols):
     lay=''.join(scene(kd,'{{t.k%s}}'%kd,'--b:{{t.b}};--q:{{t.q}};--a:{{t.a}}',0) for kd in KIND)
     return f'<span class="ui"><span class="trow" style="grid-template-columns:repeat({{{{{cols}}}}},minmax(0,1fr))"><sc-for list="{{{{tiles}}}}" as="t" hint-placeholder-count="3"><span class="t">{lay}<b class="td"></b><em class="tn">{{{{t.n}}}}</em></span></sc-for></span><span class="rb"><svg class="qrb {{{{hubQ}}}}" viewBox="0 0 9 9" aria-hidden="true">'+qrv().split('>',1)[1].rsplit('</svg>',1)[0]+'</svg><i></i><em>{{tc}}</em></span></span>'
 def hubgeom(cx,top,scale,vt,vs):
-    gw=max(300*scale,13.8*vt)+2*PAD; gh=220*scale+10+vt*1.84+6+vs*1.4+2*PAD
+    gw=max(300*scale,13.8*vt)+2*PAD; gh=220*scale+10+vt*1.84+2*PAD
     return (round(cx-gw/2),top-PAD,round(gw),round(gh))
 def hub(cx,top,scale,vt,vs):
     l,t,gw,gh=hubgeom(cx,top,scale,vt,vs); dl=(gw-300*scale)/2
@@ -92,25 +93,25 @@ def hub(cx,top,scale,vt,vs):
 <span class="dev" style="animation-delay:0s"><span class="lid" style="left:30px;top:10px;width:240px;height:150px;border-radius:14px">{ui("colsLap")}</span><span class="base"></span></span>
 <span class="dev" style="animation-delay:4s"><span class="body" style="left:20px;top:8px;width:260px;height:190px;border-radius:24px">{ui("colsLap")}</span></span>
 <span class="dev" style="animation-delay:8s"><span class="body" style="left:90px;top:0;width:120px;height:215px;border-radius:26px">{ui("colsPh")}</span></span></span>
-<span class="tag" style="top:{PAD+220*scale+10:.0f}px"><b class="pill" style="font-size:{vt}px">REGIA · Dirigi <span aria-hidden="true">→</span></b><small style="font-size:{vs}px;margin-top:6px">Controlli tutto da qui</small></span></button>'''
+<span class="tag" style="top:{PAD+220*scale+10:.0f}px"><b class="pill" style="font-size:{vt}px">REGIA · <span class="gb">Dirigi</span> <span aria-hidden="true">→</span></b></span></button>'''
 def lines(W,H,cx,cy,sats):
     o=''
     for k,(x,y,w,h) in enumerate(sats):
-        sx,sy=x+w/2,y+h/2
+        sx,sy='{{sx%d}}'%k,'{{sy%d}}'%k
         pk=''.join(f'<circle r="3.5" style="fill:var(--acl)"><animateMotion dur="1.6s" begin="{k*0.35+j*0.8:.2f}s" repeatCount="indefinite" path="M{sx} {sy} L{cx} {cy}"/></circle>' for j in range(2))
         o+=f'<line class="bl {{{{l{k}}}}}" pathLength="1" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/><g class="dt {{{{d{k}}}}}"><line class="fl" x1="{sx}" y1="{sy}" x2="{cx}" y2="{cy}"/>{pk}</g>'
-    return f'<svg class="ln" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{o}</svg>'
+    return f'<svg class="ln" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{o}</svg><span class="cns {{{{cn0}}}}" style="left:{{{{cnx}}}}px;top:{{{{cny}}}}px">Consegna</span>'
 def callout(x,y,w,al,vt=26,vs=16):
-    return f'<button class="co {"l" if al=="left" else "r" if al=="right" else "c"}" style="left:{x}px;top:{y}px;width:{w}px;text-align:{al};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera: usa questo telefono per riprendere"><b class="pill" style="font-size:{vt}px">CAMERA · Gira <span aria-hidden="true">→</span></b><span style="font-size:{vs}px">Usa questo telefono per riprendere</span></button>'
+    return f'<button class="co {"l" if al=="left" else "r" if al=="right" else "c"}" style="left:{x}px;top:{y}px;width:{w}px;text-align:{al};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera: usa questo telefono per riprendere"><b class="pill" style="font-size:{vt}px">CAMERA · <span class="gb">Gira</span> <span aria-hidden="true">→</span></b><span style="font-size:{vs}px">Usa questo telefono per riprendere</span></button>'
 def corect(c):
     x,y,w,al,vt,vs=c; return (x,y,w,round(vt*1.84+8+vs*1.4))
 def taps(cx,cy,sx,sy):
     ptr='<svg class="fng" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="left:{x}px;top:{y}px;animation-delay:{d}s"><path d="M5 3l14 7-6 2-2 6z" style="fill:var(--tx);stroke:var(--bg)" stroke-width="1.2" stroke-linejoin="round"/></svg>'
-    one=lambda x,y,d:f'<i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d}s"></i><i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d+0.35}s"></i>'+ptr.format(x=x+4,y=y+6,d=d)
-    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0)+one(sx,sy,4)+'</sc-if>'
-def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True):
-    cy=top+110*hs; x,y,w,h=sats[0]
-    return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,x+w/2,y+h/2)+'</div>'
+    one=lambda x,y,d,xp,yp:f'<i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d}s"></i><i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d+0.35}s"></i>'+ptr.format(x=xp,y=yp,d=d)
+    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0,cx+4,cy+6)+one('{{sx0}}','{{sy0}}',4,'{{tpx}}','{{tpy}}')+'</sc-if>'
+def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True,two=False,lab=42):
+    cy=top+110*hs
+    return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow,two,lab) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,0,0)+'</div>'
 def choice(mt,c=True):
     return f'''<div style="min-height:150px;margin-top:{mt}px;text-align:center">
 <sc-if value="{{{{isRegia}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Regia</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Crea una sessione e dirigi tutte le camere da qui.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="#">Inizia una sessione</a><a class="btn s" href="#">Accedi</a></div></sc-if>
@@ -156,8 +157,15 @@ def feats(cols,gap):
     s=''.join(f'<div class="card gl"><h3 style="font-size:21px;line-height:1.25">{t}</h3><p class="mut" style="font-size:18px;margin-top:6px">{d}</p></div>' for t,d in FEATS)
     return f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px">{s}</div>'
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
+ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+IC_AUTO=ICO%'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'
+IC_SUN=ICO%'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'
+IC_MOON=ICO%'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+def tbtn(act,cls,lab,ic): return f'<button role="radio" aria-checked="{{{{a{act.capitalize()}}}}}" class="{{{{{cls}}}}}" aria-label="Tema {lab}" title="Tema {lab}" data-ciak-action="cambia-tema" data-ciak-payload=\'{{"tema":"{act}"}}\' data-ciak-locale onClick="{{{{set{act.capitalize()}}}}}">{ic}</button>'
 def themectl(full):
-    return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
+    if not full:
+        return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
+    return '<div class="vsw gl" role="radiogroup" aria-label="Tema"><i class="vth" style="transform:translateX({{tPos}}%)"></i>'+tbtn('auto','onAuto','automatico',IC_AUTO)+tbtn('light','onLight','chiaro',IC_SUN)+tbtn('dark','onDark','scuro',IC_MOON)+'</div><i data-vsw hidden></i>'
 def acctl(full,px):
     return ('<sc-if value="{{noAcc}}" hint-placeholder-val="{{ true }}"><a class="btn s" href="#" style="min-height:44px;padding:0 '+('18' if full else '14')+'px;font-size:16px">Accedi</a></sc-if>'
     '<sc-if value="{{hasAcc}}" hint-placeholder-val="{{ false }}"><button class="btn s acb'+('' if full else ' ab')+'" aria-expanded="{{menuExp}}" aria-controls="spazio" aria-label="Il tuo spazio, Chiara M." onClick="{{toggleMenu}}"><span class="av" aria-hidden="true">C</span><span class="nm">Chiara M.</span></button></sc-if>')
@@ -197,18 +205,29 @@ def spazio(full,px):
     '<div class="spf"><a href="#">Impostazioni</a><a href="#">Esci</a></div></sc-if>'
     '<sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}">'+editor()+'</sc-if></section></sc-if>')
 def header(px,full,h=76):
-    nav='<nav aria-label="Principale" style="display:flex;gap:32px"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
-    word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
+    nav='<nav aria-label="Principale" style="display:flex;gap:26px;justify-self:center;white-space:nowrap"><a class="fl" href="#come">Come funziona</a><a class="fl" href="#">Aiuto</a></nav>' if full else ''
+    word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
     mt=6 if h==58 else 14
-    return f'<header class="gl" style="display:flex;align-items:center;justify-content:space-between;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
+    return f'<header class="gl" style="display:{"grid;grid-template-columns:1fr auto 1fr" if full else "flex;justify-content:space-between"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {22 if full else 14}px;border-radius:999px"><a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">{LOGO}{word}</a>{nav}<div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full)}'+acctl(full,px)+'</div></header>'+spazio(full,px)
 def footer(px,col):
     fd='column' if col else 'row'
     return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
 CLOUD='<p data-soon="cloud" class="mut card gl" style="font-size:18px"><b class="j" style="color:var(--tx);font-weight:600">Cloud</b> <span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin:0 8px">In arrivo</span>Salva e condividi le sessioni online. Per ora i file restano sui tuoi dispositivi.</p>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
 SUB='Usa i telefoni come camere in verticale 9:16, dirigile da una regia sul PC o sull’iPad e porta i file sul PC, pronti per il montaggio.'
-def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6):
+POOLMETH=r'''cg() { return this.POOLS[this.layKey()] || this.POOLS.pc; }
+mkState(o) { o.posKey = this.layKey(); o.pos = this.initPos(o.slots); return o; }
+initPos(slots) { const pos = slots.map(() => -1); slots.forEach((o, i) => { if (o.st > 0) pos[i] = this.pickPos(slots, pos, i); }); return pos; }
+hit(a, b, pad) { return a[0] < b[0] + b[2] + pad && b[0] < a[0] + a[2] + pad && a[1] < b[1] + b[3] + pad && b[1] < a[1] + a[3] + pad; }
+seg(x1, y1, x2, y2, r) { let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1, p = [-dx, dx, -dy, dy], q = [x1 - r[0], r[0] + r[2] - x1, y1 - r[1], r[1] + r[3] - y1]; for (let i = 0; i < 4; i++) { if (p[i] === 0) { if (q[i] < 0) return false; } else { const t = q[i] / p[i]; if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } } } return true; }
+pickPos(slots, pos, me) { const g = this.cg(); if (g.fixed) return me; const used = []; slots.forEach((o, i) => { if (i !== me && o.st > 0 && pos[i] >= 0 && pos[i] < g.pts.length) used.push(g.pts[pos[i]]); });
+const R = (p, m) => [p[0] - m, p[1] - m, g.w + 2 * m, g.h + 2 * m], C = (p) => [p[0] + g.w / 2, p[1] + g.cy0];
+const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
+for (const c of order) { const a = g.pts[c], ca = C(a); let ok = me !== 0 || g.fixed || Math.hypot(ca[0] - g.cx, ca[1] - g.cy) >= g.lmin; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
+return -1; }'''
+def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
+    POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -234,16 +253,19 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":2000}}}}'>
 class Component extends DCLogic {{
-state = {{ go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }};
+POOLS = {POOLJ};
+layKey() {{ return '{key}'; }}
+{POOLM}
+state = this.mkState({{ go: true, acc: false, menu: false, view: 'list', presets: null, edIdx: -1, draft: null, who: 'none', theme: '{theme}', sys: 'dark', t: 0, slots: Array.from({{ length: {N} }}, (_, i) => ({{ st: i === 0 ? 2 : i === 1 ? 1 : 0, age: i === 0 ? 1 : i === 1 ? 3 : 0 }})) }});
 timer = null;
 {ED_CONST}
 {PRESETS_JS}
-tick() {{ const t = this.state.t + 1, N = {N}; const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
+tick() {{ const t = this.state.t + 1, N = {N}; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
 slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
 if (t % 6 === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
-if (free.length && Math.random() < pAdd) {{ slots[free[Math.floor(Math.random() * free.length)]] = {{ st: 1, age: 0 }}; }}
+if (free.length && Math.random() < pAdd) {{ const sl = free[Math.floor(Math.random() * free.length)], pp = this.pickPos(slots, pos, sl); if (pp >= 0) {{ slots[sl] = {{ st: 1, age: 0 }}; pos[sl] = pp; }} }}
 else if (live > 2) {{ const c = idx.filter((i) => i !== 0 && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
-this.setState({{ t, slots }}); }}
+this.setState({{ t, slots, pos }}); }}
 componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); }}
 componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
 {ED_METHOD}
@@ -254,6 +276,9 @@ let n = 0, joining = false; const live = [];
 slots.forEach((o, i) => {{ const st = o.st; if (st === 3) {{ n++; live.push(i); }} if (st === 1 || st === 2) joining = true;
 flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; flags['q' + i] = st === 1 ? 'on' : st === 2 ? 'on lock' : ''; flags['l' + i] = st >= 2 ? 'on' : ''; flags['d' + i] = st === 3 ? 'on' : ''; flags['a' + i] = st === 3 ? 'on' : '';
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
+const G = this.cg(), okp = this.state.posKey === this.layKey();
+slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q < G.pts.length ? q : 0, p = G.pts[pi]; flags['px' + i] = p[0]; flags['py' + i] = p[1]; flags['sx' + i] = p[0] + G.w / 2; flags['sy' + i] = p[1] + G.cy0; }});
+flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; {{ const sx = flags.sx0, sy = flags.sy0, dx = G.cx - sx, dy = G.cy - sy, ex = (x0, w) => dx > 0 ? (x0 + w - sx) / dx : dx < 0 ? (x0 - sx) / dx : 9, ey = (y0, h) => dy > 0 ? (y0 + h - sy) / dy : dy < 0 ? (y0 - sy) / dy : 9, p0 = G.pts[okp && this.state.pos[0] >= 0 && this.state.pos[0] < G.pts.length ? this.state.pos[0] : 0], uc = Math.min(ex(p0[0], G.w), ey(p0[1], G.h)), uh = Math.max(dx > 0 ? (G.hr[0] - sx) / dx : dx < 0 ? (G.hr[0] + G.hr[2] - sx) / dx : -9, dy > 0 ? (G.hr[1] - sy) / dy : dy < 0 ? (G.hr[1] + G.hr[3] - sy) / dy : -9), tm = Math.max(uc, Math.min(uh, 1)) ; const tt = (uc + Math.max(uc, uh)) / 2; flags.cnx = Math.round(sx + dx * tt); flags.cny = Math.round(sy + dy * tt); flags.cn0 = flags.d0 === 'on' && !G.fixed ? 'on' : ''; }}
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...this.edVals(), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
@@ -261,7 +286,7 @@ isNone: w === 'none', isRegia: w === 'regia', isCamera: w === 'camera',
 pickRegia: () => this.setState({{ who: 'regia' }}),
 pickCamera: () => this.setState({{ who: 'camera' }}),
 cls: 'th-' + res, onAuto: th === 'auto' ? 'on' : '', onLight: th === 'light' ? 'on' : '', onDark: th === 'dark' ? 'on' : '',
-setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
+tPos: {{ auto: 0, light: 100, dark: 200 }}[th], aAuto: String(th === 'auto'), aLight: String(th === 'light'), aDark: String(th === 'dark'), setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
 cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', themeDot: th,
 hubF: w === 'camera' ? 'opacity(.4)' : 'none', satF: w === 'regia' ? 'opacity(.4)' : 'none',
 hubRing: w === 'regia' ? 'var(--acl)' : 'transparent',
@@ -273,33 +298,51 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 </body>
 </html>
 '''
-eyebrow='<p class="j" style="font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
+eyebrow='<p class="j" style="font-size:24px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
 CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera è collegata direttamente alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
-def hero_(px,top,h1s,subs,stg,eb,mt,cap=True):
-    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.08;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:16px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;margin-top:8px">Tocca un dispositivo.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
-from place import ring
-def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,slots=None):
+def hero_(px,top,h1s,subs,stg,eb,mt,cap=True,g=14):
+    return f'''<section style="padding:{top}px {px}px 48px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa sei in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
+POOLS={}
+def mkpool(W,H,hr,swe,fh,obst,gap,seed,stx,sty):
+    rnd=random.Random(seed); pts=[]; y=0
+    while y<=H-fh:
+        x=0
+        while x<=W-swe:
+            px=min(W-swe,max(0,x+rnd.randint(-10,10))); py=min(H-fh,max(0,y+rnd.randint(-10,10)))
+            ok=True
+            for k,o in enumerate([hr]+obst):
+                g=gap if k==0 else 24
+                dx=max(o[0]-(px+swe),px-(o[0]+o[2]),0); dy=max(o[1]-(py+fh),py-(o[1]+o[3]),0)
+                if (dx*dx+dy*dy)**.5<g: ok=False;break
+            if ok: pts.append((px,py))
+            x+=stx
+        y+=sty
+    return pts
+def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=False,gap=80,lab=42,stp=(44,40),seed=3):
     hr=hubgeom(cx,top,hs,vt,vs)
-    swe=round(max(sw,lw(svt,arrow)))+2*PAD
-    pts=slots if slots else ring(W,H,cx,cy,rx,ry,n,swe,sh+2*PAD,[hr],seed,jit=jit,fj=fj,m=m,lab=42)
-    pts=[(p[0]+(swe-sw)//2,p[1]+PAD,sw,sh) for p in pts]
-    pts=[pts[i] for i in perm]
-    return stage(W,H,cx,top,hs,pts,[],vt,vs,svt,swe,arrow)
-stPC=build(1200,960,600,290,1.3,30,18,(770,0,430,'right',30,18),8,96,170,540,400,485,3,14,(.85,1.1),8,[0,4,2,6,1,5,3,7],18,True)
-stIP=build(740,960,370,300,1.1,26,17,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],16,True,slots=[(24,50),(270,10),(540,80),(0,430),(566,400),(300,710)])
-stWD=build(1100,470,550,40,0.95,24,16,None,4,84,150,0,0,0,0,0,0,0,[0,2,1,3],15,True,slots=[(0,5),(115,250),(935,20),(810,250)])
-stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,0,0,0,0,[0,3,1,4,2,5],13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)])
-LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
-('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,20,stWD,eyebrow.replace('24px','18px'),4,False),steps(32),(3,24),28,56,footer(40,False),2300,6),
-('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
-('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
+    swe=round(max(sw,lw(svt,arrow)))+2*PAD; fh=sh+2*PAD+lab; cyh=top+110*hs
+    if slots:
+        pts=[slots[i] for i in perm]; fixed=True
+    else:
+        pts=mkpool(W,H,hr,swe,fh,[],gap,seed,*stp); fixed=False
+    POOLS[key]={'fixed':fixed,'pts':[[int(a),int(b)] for a,b in pts],'w':swe,'h':fh,'cy0':PAD+sh/2,'cx':cx,'cy':cyh,'sep':16,'lmin':round(swe/2+hr[2]/2+135),'hr':list(hr)}
+    return stage(W,H,cx,top,hs,[(0,0,sw,sh)]*n,[],vt,vs,svt,swe,arrow,two,lab)
+stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,18,True,stp=(48,44))
+stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
+stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
+stPH=build('tel',350,1000,175,380,.58,14,14,[(30,990,290,'center',14,14)],6,50,88,13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)],perm=[0,3,1,4,2,5],two=True,lab=52)
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),2660,8),
+('Wide','','Home-Wide',1180,40,True,58,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2300,6),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),2800,6),
+('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,18,stPH,eyebrow.replace("24px","17px"),10,True,10),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
+KEYS={'PC':'pc','Wide':'wide','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
 x=0
 for th,row in (('dark',0),('light',1)):
     x=0
     for lay,mainname,fn,W,px,full,hh,hero,stp,fc,h2,sp,ft,H,NN in LAY:
         name=(mainname+'.dc.html') if (mainname and th=='dark') else f'{fn}-{"Scuro" if th=="dark" else "Chiaro"}.dc.html'
-        open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN))
+        open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN,KEYS[lay]))
         if lay!='Wide': cj['boards'][name]={"page":"home","x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
         if lay!='Wide': cj['order'].append(name); x+=W+80
 cj['boards']['Logo-Prove.dc.html']={"page":"loghi","x":0,"y":0,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}

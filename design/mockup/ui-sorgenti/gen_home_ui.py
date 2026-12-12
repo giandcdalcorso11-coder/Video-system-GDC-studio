@@ -25,8 +25,12 @@ def tag_with(x,needle,attrs,opt=False):
         out.append(x[i:s]); out.append(x[s:e]+' '+attrs+x[e:e+1]); i=e+1; n+=1
     out.append(x[i:]); assert opt or n>=1,needle
     return ''.join(out)
-VSW='<div class="vsw gl" role="radiogroup" aria-label="Vista della schermata"><i class="vth" style="transform:translateX({{vPos}}%)"></i><button role="radio" aria-checked="{{aPc}}" class="{{cPc}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"pc"}\' data-ciak-locale onClick="{{vPc}}">PC</button><button role="radio" aria-checked="{{aAuto}}" class="{{cAuto}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"auto"}\' data-ciak-locale onClick="{{vAuto}}">Auto</button><button role="radio" aria-checked="{{aDisp}}" class="{{cDisp}}" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"disp"}\' data-ciak-locale onClick="{{vDisp}}">Tablet</button></div>'
-VSW_CSS='.vsw{position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;height:44px;border-radius:999px;padding:3px}.vsw button{position:relative;z-index:1;min-width:46px;height:38px;padding:0 12px;border:0;background:none;color:var(--mu);font:600 14px Jost,sans-serif;cursor:pointer;border-radius:999px;transition:color .25s}.vsw button.on{color:#fff}.vsw button:focus-visible{outline:2px solid var(--acl)}.vth{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--ac);transition:transform .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}@media (prefers-reduced-motion:reduce){.vsw button,.vth{transition:none}}'
+ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+IC_PC=ICO%'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+IC_TAB=ICO%'<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M11 18h2"/>'
+def vb(v,lab,ic): return '<button role="radio" aria-checked="{{a%s}}" class="{{c%s}}" aria-label="Vista %s" title="Vista %s" data-ciak-action="cambia-vista" data-ciak-payload=\'{"vista":"%s"}\' data-ciak-locale onClick="{{v%s}}">%s</button>'%(v[0],v[0],lab,lab,v[1],v[0],ic)
+VSW='<div class="vsw gl" role="radiogroup" aria-label="Vista della schermata"><i class="vth" style="transform:translateX({{vPos}}%)"></i>'+vb(('Pc','pc'),'PC',IC_PC)+vb(('Auto','auto'),'automatica','<b class="j" style="font:700 16px Jost,sans-serif">A</b>')+vb(('Disp','disp'),'tablet',IC_TAB)+'</div>'
+VSW_CSS=''
 def transform(x,tel=False):
     # radice: zoom per adattarsi alla larghezza
     x=M.scale_root(x)
@@ -34,7 +38,7 @@ def transform(x,tel=False):
     for k in range(1,9): x=tag_with(x,'aria-label="Camera %d: usa'%k,'data-ciak-action="scegli-camera" data-ciak-payload=\'{"n":%d}\''%k,opt=True)
     x=tag_with(x,'aria-label="Il tuo spazio, Chiara M."','data-ciak-action="apri-il-mio-spazio" data-ciak-locale')
     x=tag_with(x,'aria-label="Chiudi"','data-ciak-action="chiudi-il-mio-spazio" data-ciak-locale')
-    x=tag_with(x,'onClick="{{cycleTheme}}"','data-ciak-action="cambia-tema" data-ciak-locale')
+    x=tag_with(x,'onClick="{{cycleTheme}}"','data-ciak-action="cambia-tema" data-ciak-locale',opt=True)
     x=tag_with(x,'onClick="{{replayIntro}}"','data-ciak-action="rivedi-apertura" data-ciak-locale')
     x=tag_with(x,'onClick="{{toggleAcc}}"','data-ciak-action="esempio-account" data-ciak-locale')
     for i in range(6): x=tag_with(x,'onClick="{{po%d}}"'%i,'data-ciak-action="apri-preset" data-ciak-payload=\'{"id":%d}\' data-ciak-locale'%i,opt=True)
@@ -53,7 +57,7 @@ def transform(x,tel=False):
     x=re.sub(pat,lambda m:'<a href="#" aria-label="Ciak Stuff, ricomincia dall\'apertura" data-ciak-action="logo" data-ciak-locale onClick="{{reload}}" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none">',x,1)
     x=tag_with(x,'href="#come"','onClick="{{goCome}}" data-ciak-locale',opt=True)
     # selettore della vista (computer o dispositivi piccoli) accanto al tema
-    x=x.replace('<i></i></button>','<i></i></button>'+VSW,1) if not tel else x
+    x=x.replace('<i data-vsw hidden></i>',VSW if not tel else '')
     # link
     def lk(text,action,cls=None):
         nonlocal x
@@ -77,8 +81,9 @@ def logic(s):
         nonlocal s
         assert s.count(a)==n,(a[:60],s.count(a)); s=s.replace(a,b)
     rep("theme: 'dark', sys: 'dark', t: 0,","theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto', dark: 'dark', light: 'light' })[window.CIAK.tema] || 'auto', sys: 'dark', t: 0,")
-    rep("tick() { const t = this.state.t + 1, N = 8; const slots = this.state.slots.map((o) => ({ st: o.st, age: o.age + 1 }));","tick() { const t = this.state.t + 1, N = ({ pc: 8, wide: 4 })[window.CIAK.layout] || 6; const slots = this.state.slots.map((o, i) => (i >= N ? { st: 0, age: 0 } : { st: o.st, age: o.age + 1 }));")
-    rep("componentDidMount() { this.timer = setInterval(() => this.tick(), 500);","dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }\ncomponentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 500);")
+    rep("tick() { const t = this.state.t + 1, N = 8; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({ st: o.st, age: o.age + 1 }));","tick() { const t = this.state.t + 1, N = ({ pc: 8 })[window.CIAK.layout] || 6; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o, i) => (i >= N ? { st: 0, age: 0 } : { st: o.st, age: o.age + 1 }));")
+    rep("layKey() { return 'pc'; }","layKey() { return window.CIAK.layout || 'pc'; }")
+    rep("componentDidMount() { this.timer = setInterval(() => this.tick(), 500);","dopo() { const lk = this.layKey(); if (this.state.posKey !== lk) this.setState({ posKey: lk, pos: this.initPos(this.state.slots) }); const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }\ncomponentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 500);")
     rep("P = s.presets || this.PRESETS0,","P = this.hostPresets() || s.presets || this.PRESETS0,")
     rep("o.edTitle = s.edIdx >= 0","o.presetPay = JSON.stringify({ preset: d }); o.presetId = JSON.stringify({ id: s.edIdx >= 0 && P[s.edIdx] && P[s.edIdx].id != null ? P[s.edIdx].id : s.edIdx }); o.edTitle = s.edIdx >= 0")
     rep("renderVals() {\nconst PALN","hostPresets() { const h = window.CIAK.host, l = h && h.liste && h.liste.preset; if (!l) return null; return l.map((x) => Object.assign({}, this.DEF, x.valori || {}, { id: x.id, name: x.nome || '', act: x.attivita || this.DEF.act })); }\nrenderVals() {\nconst hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}, acc = hb.account ? hb.account === 'si' : this.state.acc;\nconst DEMOH = [['Ieri · 18:20', '3 camere · 41 min'], ['Sab 5 dicembre · 15:05', '2 camere · 1 h 05'], ['Ven 4 dicembre · 10:40', '4 camere · 28 min'], ['Gio 3 dicembre · 21:10', '1 camera · 12 min']];\nconst storico = (hli.storico || DEMOH.map((d, i) => ({ id: i + 1, quando: d[0], dettaglio: d[1] }))).map((h) => ({ q: h.titolo || h.quando, d: h.titolo ? (h.quando + ' · ' + h.dettaglio) : h.dettaglio, p: JSON.stringify({ id: h.id }) }));\nconst PALN")
@@ -90,7 +95,7 @@ def build(page,BACKCSS=None):
     for name,f in (('pc','Main.dc.html'),('wide','Home-Wide-Scuro.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
         x,s,sty=parts(f); xs[name]=transform(x,tel=(name=='tel'))
         if name=='pc': S=s; STY=sty
-    css='\n'.join(C9[24:104])+'\n'+STY[1]
+    css='\n'.join(C9[24:])+'\n'+STY[1]
     css=css.replace('</style>','')+'\n'+VSW_CSS
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
