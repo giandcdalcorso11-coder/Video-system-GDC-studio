@@ -176,7 +176,7 @@ def feats(cols,gap):
     out=''
     for g,(nome,sub,items) in enumerate(FEATS):
         cards=''.join(card(i,*f) for i,f in enumerate(items))
-        out+=f'<div data-sc style="margin-top:{0 if g==0 else 40}px"><div class="sca" style="margin-bottom:14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 class="j" style="font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600;line-height:1.1">{nome}</h3><p class="mut" style="font-size:20px">{sub}</p></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{cards}</div></div>'
+        out+=f'<div data-sc style="margin-top:{0 if g==0 else 40}px"><div class="sca" style="margin-bottom:14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 class="j" style="font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600;line-height:1.1">{nome}</h3><p class="mut" style="font-size:21px">{sub}</p></div><div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));gap:{gap}px;overflow-x:clip;padding-bottom:6px">{cards}</div></div>'
     return out
 LOGO='<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg>'
 ICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
@@ -355,7 +355,7 @@ def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=
     else:
         pts=mkpool(W,H,hr,swe,fh,[],gap,seed,*stp); fixed=False
     POOLS[key]={'fixed':fixed,'pts':[[int(a),int(b)] for a,b in pts],'w':swe,'h':fh,'cy0':PAD+sh/2,'cx':cx,'cy':cyh,'sep':16,'lmin':round(swe/2+hr[2]/2+135),'hr':list(hr)}
-    return stage(W,H,cx,top,hs,[(0,0,sw,sh)]*n,[],vt,vs,svt,swe,arrow,two,lab)
+    return stage(W,H,cx,top,hs,[(0,0,sw,sh)]*n,[],vt,vs,round(svt*1.15,1),swe,arrow,two,lab)
 stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,18,True,stp=(48,44))
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
