@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 114
-**Ultimo aggiornamento:** 2026-12-12 16:00
+**Versione:** 115
+**Ultimo aggiornamento:** 2026-12-12 17:00
 
 ## Vision
 
@@ -213,6 +213,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 17:00] Home con layout "largo" per tablet orizzontale (r93)
+
+**Riepilogo:** Grafica ha aggiunto alla Home un quarto layout (wide, 1180) per iPad in orizzontale e finestre larghe e basse; scelta col punteggio scala × larghezza usata. Unito, rigenerato docs/ui. Nessuna nuova azione o dato.
+
+**File:** docs/ui/01-home.html, ciak-ui.js (rigenerati), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-12 16:00] Grafica: flash logo, interruttore vista, scala in altezza (r92)
 
