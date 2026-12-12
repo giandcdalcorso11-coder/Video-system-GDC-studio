@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 110
-**Ultimo aggiornamento:** 2026-12-12 12:00
+**Versione:** 111
+**Ultimo aggiornamento:** 2026-12-12 13:00
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 13:00] Logo CIAK schiacciato su Safari: causa e correzione (r89)
+
+**Bug: scritta CIAK schiacciata nell'animazione del logo (Home, iPad Safari)**
+
+**Sintomo:** screenshot dell'utente: CIAK ridotta a una striscia piatta, STUFF visibile.
+**Causa:** nel logo animato la parola CIAK era un `<text>` SVG con `textLength` + `lengthAdjust="spacingAndGlyphs"` e font Jost: Safari non lo gestisce bene (e il font in SVG può non essere ancora caricato). STUFF e GDC erano già tracciati.
+**Fix applicato:** `docs/ui/post_logo.py` converte CIAK in tracciati vettoriali dalle lettere Jost 700, con la stessa larghezza (497). Va rilanciato dopo ogni `gen_ui.py` finché Grafica non lo fa nei sorgenti. Verificato in Chromium (lettere corrette); su Safari da confermare dall'utente.
+
+**File:** docs/ui/post_logo.py, docs/ui/01-home.html, docs/dashboard.html
+
+---
 
 ### [2026-12-12 12:00] Prova iPad+iPhone con QR vero: flusso ok, correzioni (r88)
 
