@@ -1,6 +1,6 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 123
+**Versione:** 124
 **Ultimo aggiornamento:** 2026-12-12 17:35
 
 ## Vision
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 02:00] Home: schede che sfarfallavano a fine scorrimento (r102)
+
+**Bug: le schede della Home sfarfallavano tra posizione di riposo e di scorrimento**
+
+**Sintomo:** a fine scorrimento (o al resize della barra di Safari) le schede saltavano.
+**Causa (diagnosi di Grafica):** il motore `ciak-ui.js` a ogni render riscrive lo style e toglie gli attributi non nel template, azzerando le variabili impostate dallo scroll fino al ridisegno successivo.
+**Fix applicato:** in `gen_home_ui.py` `dopo()` ridipinge subito dopo ogni render. Unito, rigenerato, versionato; da verificare su iPad. Regola per il futuro: stili scritti da JS su nodi del template vanno ridipinti in `dopo()`.
+
+**File:** docs/ui/01-home.html (rigenerato), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-13 01:00] Home: sezione "Pensato per girare" con 15 schede (r101)
 
