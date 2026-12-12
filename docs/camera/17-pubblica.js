@@ -5,11 +5,15 @@
 const PubCam = {
   skip: false, screen: "", stageHome: null,
   el() { let el = document.getElementById("pubHome"); if (!el) { el = document.createElement("div"); el.id = "pubHome"; document.body.appendChild(el); } return el; },
-  stageBack() { const st = document.getElementById("stage"); if (st && this.stageHome && st.parentNode !== this.stageHome.p) this.stageHome.p.insertBefore(st, this.stageHome.n); },
+  stageBack() {
+    const st = document.getElementById("stage"); if (!st) return;
+    if (this.stageHome && st.parentNode !== this.stageHome.p) this.stageHome.p.insertBefore(st, this.stageHome.n);
+    if (st.dataset.ciakCam) { st.style.cssText = st.dataset.ciakOrig || ""; delete st.dataset.ciakCam; }
+  },
   sync() {
     const on = !!window.GDC_PUB && GDC_PUB.active(); if (on) GDC_PUB.ensureCss(); const el = document.getElementById("pubHome");
     const paired = on && pairing && !CAM_DUP;
-    if (!on || CAM_DUP) { this.stageBack(); this.screen = ""; if (el) el.remove(); return; }
+    if (!on || CAM_DUP) { this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") CiakCam.release(); if (el) el.remove(); return; }
     if (!pairing) { if (this.skip) { if (el) el.remove(); return; } this.stageBack(); this.screen = ""; this.entra(this.el()); return; }
     if (paired) this.tick(true);
   },
@@ -26,9 +30,9 @@ const PubCam = {
   },
   tick(force) {
     const on = !!window.GDC_PUB && GDC_PUB.active(); if (!on || !pairing || CAM_DUP) return;
-    const run = !!stream && !welcomePending, scr = run ? "run" : "setup";
-    if (force || scr !== this.screen) { this.screen = scr; const el = this.el(); scr === "run" ? this.run(el) : this.setup(el); }
-    if (scr === "run") this.live();
+    const ui = typeof CiakCam !== "undefined", run = !!stream && !welcomePending && (!ui || CiakCam.go()), scr = run ? "run" : "setup";
+    if (force || scr !== this.screen || (ui && !(CiakCam.m && CiakCam.m.frame.isConnected))) { this.screen = scr; const el = this.el(); if (ui) CiakCam.show(el, run ? "camera" : "permessi"); else scr === "run" ? this.run(el) : this.setup(el); }
+    if (scr === "run" && !ui) this.live();
   },
   title() { return label || cfg.name || "Camera"; },
   setup(el) {

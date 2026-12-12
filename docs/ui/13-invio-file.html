@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it" data-ciak-schermata="13-invio-file">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invio file e fine sessione · Ciak Stuff</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="componenti.css">
+<style>
+.cr3{display:flex;gap:10px;align-items:stretch}.cr3 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:26px!important;text-align:center}
+.scan{display:flex;flex-direction:column;align-items:center;gap:14px}
+.vf{position:relative;width:100%;aspect-ratio:1/1;max-width:340px;border-radius:28px;background:linear-gradient(160deg,rgba(43,95,158,.45),rgba(20,20,20,.55));overflow:hidden}
+.vf i{position:absolute;width:44px;height:44px;border:4px solid var(--tx);opacity:.9}.vf i:nth-child(1){left:18px;top:18px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.vf i:nth-child(2){right:18px;top:18px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}.vf i:nth-child(3){left:18px;bottom:18px;border-right:0;border-top:0;border-radius:0 0 0 14px}.vf i:nth-child(4){right:18px;bottom:18px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.vf b{position:absolute;left:18px;right:18px;top:20%;height:3px;border-radius:2px;background:var(--acl)}
+@media (prefers-reduced-motion:no-preference){.vf b{animation:sw 2.4s ease-in-out infinite alternate}}@keyframes sw{to{top:78%}}
+.step{font:700 13px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.perm{display:flex;flex-direction:column;border-radius:22px;overflow:hidden}.perm>div{padding:14px 18px;display:flex;flex-direction:column;gap:2px}.perm>div+div{border-top:1px solid var(--ln)}.perm b{font:600 18px Jost,sans-serif}.perm span{font-size:16px;line-height:1.4;color:var(--mu)}
+.wait{display:flex;flex-direction:column;gap:16px}.wait .big{font:600 22px Jost,sans-serif}
+.ld{height:6px;border-radius:3px;background:var(--ln2);overflow:hidden;position:relative}.ld::after{content:"";position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:3px;background:var(--acl)}
+@media (prefers-reduced-motion:no-preference){.ld::after{animation:ldm 1.6s ease-in-out infinite alternate}}@keyframes ldm{to{left:70%}}
+.tk{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--ok);color:var(--ok)}.tk.er{border-color:var(--rec);color:var(--rec)}
+.sm{display:inline-block;font-size:15px;color:var(--mu)}
+.nr{counter-reset:n}.nr li{counter-increment:n;list-style:none;display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px 22px}.nr li::before{content:counter(n);width:32px;height:32px;border-radius:50%;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;font:700 16px Jost,sans-serif;color:var(--acl)}.nr li+li{border-top:1px solid var(--ln)}.nr b{font:600 19px Jost,sans-serif;display:block}.nr span{font-size:17px;line-height:1.4;color:var(--mu)}
+.nr{margin:0;padding:0}
+
+.bar4{height:10px;border-radius:5px;background:var(--ln2);overflow:hidden}.bar4 i{display:block;height:100%;border-radius:5px;background:var(--acl);transition:width .5s}.bar4.ok i{background:var(--ok)}
+@media (prefers-reduced-motion:reduce){.bar4 i{transition:none}}
+.cl2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden}.cl2>div{padding:12px 16px;display:flex;flex-direction:column;gap:6px}.cl2>div+div{border-top:1px solid var(--ln)}.cl2 .n{font:600 16px Jost,sans-serif;word-break:break-all}.cl2 .s{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:var(--mu)}.cl2 .s.ok{color:var(--ok)}
+.sum2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 18px Jost,sans-serif}.sum2 span:last-child{color:var(--mu);font-weight:500}
+.ban2{border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.chs2{display:flex;gap:8px;flex-wrap:wrap}.chs2 span{padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);font:600 14px Jost,sans-serif;color:var(--mu)}
+.th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
+</style>
+<script src="ciak-ui.js"></script>
+</head>
+<body>
+<template data-x data-layout="pc"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<main class="acc"><div class="cols" style="flex-direction:row">
+<section class="fc gl" aria-label="Invio file">
+<p class="step">{{stepText}}</p>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isSend}}" hint-placeholder-val="{{ true }}">
+<div class="sum2"><span data-ciak-bind="clip-testo">{{doneT}}</span><span data-ciak-bind="gb-testo">{{gbT}}</span></div>
+<div class="bar4" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%"></i></div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><div class="ban2" role="alert"><span><strong>Collegamento interrotto.</strong> Riprendo da solo da dove ero arrivato (tentativo <span data-ciak-bind="tentativo">{{tries}}</span> di 6).</span><button class="btn p" onClick="{{resume}}" data-ciak-action="riprendi-invio">Riprendi adesso</button></div></sc-if>
+<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sui telefoni: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
+<div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div>
+<div class="chs2"><span data-ciak-bind="collegamento">{{net}}</span><span>Batteria 64%</span><span>Schermo acceso</span></div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="big">Tutti i file sono arrivati e controllati.</p><div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div><p class="mut" style="font-size:18px;margin:0"><span data-ciak-bind="nota-file">{{delNote}}</span></p><button class="btn p w" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><p class="ban2" role="alert" style="margin:0"><strong>Attenzione: <span data-ciak-bind="clip-rimaste">2 clip (1,1 GB)</span> sono ancora solo su questo telefono.</strong> Non cancellare i dati del sito e non svuotare la memoria. Chiedi alla regia come scaricarle.</p></sc-if>
+<sc-if value="{{noLeft}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Tutte le tue clip sono arrivate e controllate. Puoi chiudere la pagina.</p></sc-if>
+<button class="btn p w" onClick="{{noop}}" data-ciak-action="torna-alla-home">Torna alla Home</button><button class="lk" onClick="{{restart}}" data-ciak-action="esempio-ricomincia" data-ciak-locale>Ricomincia (mockup)</button></div></sc-if>
+<p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cut}}" data-ciak-action="esempio-interruzione" data-ciak-locale>Esempio: il collegamento si interrompe</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{keep}}" data-ciak-action="esempio-tieni-file" data-ciak-locale>{{keepText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{endIt}}" data-ciak-action="esempio-fine-sessione" data-ciak-locale>Esempio: la regia termina la sessione</button></p>
+</section>
+<div class="bn"><h2>Cosa succede</h2>
+<ol class="nr pl gl"><li><div><b>I file partono da soli</b><span>Quando la camera non registra, ogni clip pronta viene mandata alla regia, una alla volta.</span></div></li>
+<li><div><b>Se il collegamento salta</b><span>Riprende da dove era arrivato, fino a 6 tentativi. Poi compare “Riprendi”.</span></div></li>
+<li><div><b>Non cancellare niente</b><span>Finché la regia non li ha ricevuti e controllati, i file esistono solo su questo telefono.</span></div></li></ol>
+<small>Tieni la pagina aperta e il telefono acceso e in carica, se puoi.</small></div>
+</div></main>
+</div></div></template>
+<template data-x data-layout="ipad"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:820px;min-height:1300px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<main class="acc"><div class="cols" style="flex-direction:row">
+<section class="fc gl" aria-label="Invio file">
+<p class="step">{{stepText}}</p>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isSend}}" hint-placeholder-val="{{ true }}">
+<div class="sum2"><span data-ciak-bind="clip-testo">{{doneT}}</span><span data-ciak-bind="gb-testo">{{gbT}}</span></div>
+<div class="bar4" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%"></i></div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><div class="ban2" role="alert"><span><strong>Collegamento interrotto.</strong> Riprendo da solo da dove ero arrivato (tentativo <span data-ciak-bind="tentativo">{{tries}}</span> di 6).</span><button class="btn p" onClick="{{resume}}" data-ciak-action="riprendi-invio">Riprendi adesso</button></div></sc-if>
+<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sui telefoni: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
+<div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div>
+<div class="chs2"><span data-ciak-bind="collegamento">{{net}}</span><span>Batteria 64%</span><span>Schermo acceso</span></div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="big">Tutti i file sono arrivati e controllati.</p><div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div><p class="mut" style="font-size:18px;margin:0"><span data-ciak-bind="nota-file">{{delNote}}</span></p><button class="btn p w" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><p class="ban2" role="alert" style="margin:0"><strong>Attenzione: <span data-ciak-bind="clip-rimaste">2 clip (1,1 GB)</span> sono ancora solo su questo telefono.</strong> Non cancellare i dati del sito e non svuotare la memoria. Chiedi alla regia come scaricarle.</p></sc-if>
+<sc-if value="{{noLeft}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Tutte le tue clip sono arrivate e controllate. Puoi chiudere la pagina.</p></sc-if>
+<button class="btn p w" onClick="{{noop}}" data-ciak-action="torna-alla-home">Torna alla Home</button><button class="lk" onClick="{{restart}}" data-ciak-action="esempio-ricomincia" data-ciak-locale>Ricomincia (mockup)</button></div></sc-if>
+<p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cut}}" data-ciak-action="esempio-interruzione" data-ciak-locale>Esempio: il collegamento si interrompe</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{keep}}" data-ciak-action="esempio-tieni-file" data-ciak-locale>{{keepText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{endIt}}" data-ciak-action="esempio-fine-sessione" data-ciak-locale>Esempio: la regia termina la sessione</button></p>
+</section>
+<div class="bn"><h2>Cosa succede</h2>
+<ol class="nr pl gl"><li><div><b>I file partono da soli</b><span>Quando la camera non registra, ogni clip pronta viene mandata alla regia, una alla volta.</span></div></li>
+<li><div><b>Se il collegamento salta</b><span>Riprende da dove era arrivato, fino a 6 tentativi. Poi compare “Riprendi”.</span></div></li>
+<li><div><b>Non cancellare niente</b><span>Finché la regia non li ha ricevuti e controllati, i file esistono solo su questo telefono.</span></div></li></ol>
+<small>Tieni la pagina aperta e il telefono acceso e in carica, se puoi.</small></div>
+</div></main>
+</div></div></template>
+<template data-x data-layout="tel"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:1300px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<main class="acc"><div class="cols" style="flex-direction:column">
+<section class="fc gl" aria-label="Invio file">
+<p class="step">{{stepText}}</p>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isSend}}" hint-placeholder-val="{{ true }}">
+<div class="sum2"><span data-ciak-bind="clip-testo">{{doneT}}</span><span data-ciak-bind="gb-testo">{{gbT}}</span></div>
+<div class="bar4" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%"></i></div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><div class="ban2" role="alert"><span><strong>Collegamento interrotto.</strong> Riprendo da solo da dove ero arrivato (tentativo <span data-ciak-bind="tentativo">{{tries}}</span> di 6).</span><button class="btn p" onClick="{{resume}}" data-ciak-action="riprendi-invio">Riprendi adesso</button></div></sc-if>
+<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sui telefoni: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
+<div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div>
+<div class="chs2"><span data-ciak-bind="collegamento">{{net}}</span><span>Batteria 64%</span><span>Schermo acceso</span></div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="big">Tutti i file sono arrivati e controllati.</p><div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div><p class="mut" style="font-size:18px;margin:0"><span data-ciak-bind="nota-file">{{delNote}}</span></p><button class="btn p w" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><p class="ban2" role="alert" style="margin:0"><strong>Attenzione: <span data-ciak-bind="clip-rimaste">2 clip (1,1 GB)</span> sono ancora solo su questo telefono.</strong> Non cancellare i dati del sito e non svuotare la memoria. Chiedi alla regia come scaricarle.</p></sc-if>
+<sc-if value="{{noLeft}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Tutte le tue clip sono arrivate e controllate. Puoi chiudere la pagina.</p></sc-if>
+<button class="btn p w" onClick="{{noop}}" data-ciak-action="torna-alla-home">Torna alla Home</button><button class="lk" onClick="{{restart}}" data-ciak-action="esempio-ricomincia" data-ciak-locale>Ricomincia (mockup)</button></div></sc-if>
+<p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cut}}" data-ciak-action="esempio-interruzione" data-ciak-locale>Esempio: il collegamento si interrompe</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{keep}}" data-ciak-action="esempio-tieni-file" data-ciak-locale>{{keepText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{endIt}}" data-ciak-action="esempio-fine-sessione" data-ciak-locale>Esempio: la regia termina la sessione</button></p>
+</section>
+<div class="bn"><h2>Cosa succede</h2>
+<ol class="nr pl gl"><li><div><b>I file partono da soli</b><span>Quando la camera non registra, ogni clip pronta viene mandata alla regia, una alla volta.</span></div></li>
+<li><div><b>Se il collegamento salta</b><span>Riprende da dove era arrivato, fino a 6 tentativi. Poi compare “Riprendi”.</span></div></li>
+<li><div><b>Non cancellare niente</b><span>Finché la regia non li ha ricevuti e controllati, i file esistono solo su questo telefono.</span></div></li></ol>
+<small>Tieni la pagina aperta e il telefono acceso e in carica, se puoi.</small></div>
+</div></main>
+</div></div></template>
+
+<script type="text/x-dc" data-dc-script>
+const DH = {"pc": 1000, "ipad": 1300, "tel": 1300};
+
+class Component extends DCLogic {
+CL = [{ n: 'Camera3_Intervista_2026-12-09_18-02-12.mp4', g: 0.6 }, { n: 'Camera3_Intervista_2026-12-09_18-21-40.mp4', g: 0.5 }, { n: 'Camera3_Intervista_2026-12-09_18-40-05.mp4', g: 0.6 }];
+state = { step: 'send', p: [100, 62, 0], paused: false, tries: 1, keep: false, theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
+timer = null;
+componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }
+componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 800); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
+tick() { const s = this.state; if (s.step !== 'send' || s.paused || s.keep) return; const p = s.p.slice(); const i = p.findIndex((v) => v < 100); if (i < 0) return; p[i] = Math.min(100, p[i] + 5); this.setState(p.every((v) => v >= 100) ? { p, step: 'done' } : { p }); }
+renderVals() {
+const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, (B.fase && ({ invio: 'send', interrotto: 'send', consegnati: 'done', terminata: 'end' })[B.fase] ? { step: ({ invio: 'send', interrotto: 'send', consegnati: 'done', terminata: 'end' })[B.fase] } : {})), th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CL = this.CL, f = (x) => x.toFixed(1).replace('.', ',');
+const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100);
+const T = { send: ['Invio dei file', 'Sto mandando i file alla regia', 'Tieni aperta questa pagina e il telefono acceso. Percorso: diretto.'], done: ['Fatto', 'File consegnati', 'La regia ha ricevuto tutto.'], end: ['Sessione terminata', 'La regia ha terminato la sessione', 'Il codice non è più valido.'] }[s.step];
+document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const dw = { pc: 1440, ipad: 820, tel: 390 }[window.CIAK.layout] || 1440, zm = Math.max(0.6, Math.min(window.innerWidth / dw, window.CIAK.layout === 'pc' ? 1 : window.CIAK.layout === 'ipad' ? 1.25 : 1.6)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm; const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
+o.stepText = T[0]; o.title = T[1]; o.sub = T[2];
+o.isSend = s.step === 'send'; o.isDone = s.step === 'done'; o.isEnd = s.step === 'end';
+o.doneT = done + ' di ' + CL.length + ' clip consegnate'; o.gbT = f(gb) + ' GB di ' + f(tot) + ' GB'; o.pct = pct;
+o.paused = s.paused; o.tries = s.tries; o.resume = () => st({ paused: false }); o.cut = () => st({ paused: true, tries: Math.min(6, s.tries + 1), step: 'send' });
+o.keepMode = s.keep; o.keepText = s.keep ? 'Esempio: la regia riattiva l’invio' : 'Esempio: la regia tiene i file sui telefoni'; o.keep = () => st({ keep: !s.keep });
+o.net = s.paused ? 'Collegamento perso' : 'Diretto · 88 ms';
+for (let i = 0; i < 3; i++) { const v = s.p[i], act = s.p.findIndex((x) => x < 100) === i; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB'; o['ss' + i] = v >= 100 ? 'Consegnata e controllata ✓' : s.keep ? 'Resta sul telefono' : s.paused && act ? 'In pausa · ' + v + '%' : act ? 'Invio · ' + v + '%' : 'In coda'; o['sc' + i] = v >= 100 ? 'ok' : ''; o['r' + i] = v > 0 && v < 100; o['w' + i] = v; }
+o.delNote = 'La regia ha scelto di tenere i file anche sul telefono: puoi cancellarli quando vuoi.';
+const hlc = hli.clip, CLS = { consegnata: 'ok' };
+o.clips = hlc ? hlc.map((c) => ({ n: c.nome, z: c.dimensione || '', s: c.testo || ({ consegnata: 'Consegnata e controllata ✓', 'in-invio': 'Invio · ' + (c.percentuale || 0) + '%', 'in-coda': 'In coda', 'in-pausa': 'In pausa · ' + (c.percentuale || 0) + '%', 'sul-telefono': 'Resta sul telefono' })[c.stato] || '', sc: c.stato === 'consegnata' ? 'ok' : '', r: c.stato === 'in-invio' || c.stato === 'in-pausa', w: c.percentuale || 0 })) : [0, 1, 2].map((i) => ({ n: o['fn' + i], z: o['sz' + i], s: o['ss' + i], sc: o['sc' + i], r: o['r' + i], w: o['w' + i] }));
+if (hb['avanzamento-pct'] != null) o.pct = +hb['avanzamento-pct']; if (hb['clip-rimaste-n'] != null) { o.left = +hb['clip-rimaste-n'] > 0; o.noLeft = !o.left; }
+o.paused = hb.fase === 'interrotto' ? true : o.paused;
+o.endIt = () => st({ step: 'end' }); o.left = s.p.some((v) => v < 100); o.noLeft = !o.left; o.restart = () => st({ step: 'send', p: [100, 62, 0], paused: false, tries: 1, keep: false });
+return o;
+}
+}
+
+</script>
+</body>
+</html>

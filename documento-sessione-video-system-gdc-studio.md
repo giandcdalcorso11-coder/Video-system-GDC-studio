@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 112
-**Ultimo aggiornamento:** 2026-12-12 14:00
+**Versione:** 113
+**Ultimo aggiornamento:** 2026-12-12 15:00
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 15:00] Schermate camera 11 e 12 di Grafica collegate nella Preview (camera r91)
+
+**Riepilogo:** Unito il ramo di Grafica (camera 11 permessi, 12 in ripresa, 13 invio file) e rigenerato docs/ui. Collegate 11 e 12 nella Preview della camera; la 13 non ancora.
+
+**Cosa è stato fatto:** nuovo `docs/ui/ponte-camera.js` (`CiakCam`, stesso contratto della regia): 11 con fase ask/richiesta/pronta/negato/microfono ricavata dallo stato reale della camera, azioni richiedi/riprova permessi, vai-alla-camera, lascia-sessione; 12 con nome, tempo REC, batteria, collegamento, modo, spazio, clip, comandi sul telefono, REC/STOP/foto locali (solo se la regia lo permette), zoom, esci; il video della camera (`#stage`) è posizionato sopra lo slot "video". `17-pubblica.js` usa le schermate di Grafica al posto della vecchia grafica. Placeholder loggati: aiuto, continua-senza-audio, tieni-schermo-acceso, indietro. Da verificare su iPhone.
+
+**Da fare:** schermata 13 (invio file: serve elenco clip e stato invio dopo la fine sessione); richieste dell'utente a Grafica: effetto flash dopo il battito delle lineette nel logo, interruttore a scorrimento per PC/dispositivo, dimensioni che non entrano sull'iPad.
+
+**File:** docs/ui/ponte-camera.js, docs/camera/17-pubblica.js, docs/camera.html, docs/ui/11-13 (generati)
+
+---
 
 ### [2026-12-12 14:00] Logo CIAK come tracciato nei sorgenti di Grafica (r90)
 
