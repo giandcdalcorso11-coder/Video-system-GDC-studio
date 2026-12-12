@@ -2,7 +2,7 @@
 
 - **Artifact (Design canvas):** https://claude.ai/artifact/8LP4up24sXP1sU2HxtNoq5 — slug `3b64b3a8-0464-4762-a45d-122425f099b4`
 - **Stato:** pubblicato; 6 schede (PC, iPad, telefono × scuro, chiaro). Ultima versione 1796597130-8f91 (2026-12-06).
-- **Contenuto:** titolo "Cosa sei in questa sessione?", sottotitolo "Tocca un dispositivo."; al centro la regia (laptop / iPad / telefono che si alternano con dissolvenza), intorno le camere che arrivano e si staccano (QR che viene inquadrato → linea → flusso dei dati); sotto "Come funziona", "Pensato per girare", Cloud "In arrivo", piè di pagina.
+- **Contenuto:** titolo "Cosa fai in questa sessione?", sottotitolo "Tocca un dispositivo: regia o camera."; al centro la regia (laptop / iPad / telefono che si alternano con dissolvenza), intorno le camere che arrivano e si staccano (QR che viene inquadrato → linea → flusso dei dati); sotto "Come funziona", "Pensato per girare", Cloud "In arrivo", piè di pagina.
 
 - **Schermi (2026-12-07):** i telefoni e i riquadri della regia usano i disegni A Orizzonte / C Ciak / E Mirino, uno per camera, specchiati nella regia (`scene()` in `gen9.py`). Esplorazione delle varianti in `varianti-schermi/`.
 
