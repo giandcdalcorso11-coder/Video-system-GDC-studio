@@ -12,7 +12,7 @@ const PubUI = {
     if (rec.length) { alert(`Ci sono ancora camere in registrazione (${rec.map((c) => c.num || c.name).join(", ")}). Ferma tutto prima di terminare la sessione.`); return; }
     if (!confirm("Terminare la sessione? Le camere collegate si scollegano. Le clip già registrate restano sui telefoni.")) return;
     dbg("info", "pubblica", "sessione terminata dalla regia: torno alla home della Preview");
-    (async () => { await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); try { GDC_RT.Pair.clear(); } catch { /* ok */ } location.reload(); })();
+    (async () => { await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); try { GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); } catch { /* ok */ } location.reload(); })();
   },
   sync() {
     const on = !!window.GDC_PUB && GDC_PUB.active();

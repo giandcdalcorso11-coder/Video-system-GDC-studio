@@ -7,6 +7,7 @@
    ci mette dentro il suo <video> (stesso dominio). Il ponte non conosce l'aspetto: traduce solo azioni in funzioni e dati in "stato". */
 const CiakBridge = (() => {
   const V = 1;
+  let overHome = false; // con la sessione aperta, "Indietro" mostra la Home sopra la regia; "Regia" ci torna
   const T = (f, d) => { try { return f(); } catch { return d; } };
   /* azione -> funzione dell'app. Ogni voce riceve il payload della schermata. Le funzioni non presenti (app non ancora pronta) vengono saltate e registrate. */
   const AZ = {
@@ -37,7 +38,7 @@ const CiakBridge = (() => {
     "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
     "percorso-file": (p) => { if (["auto", "direct", "relay"].includes(({ diretto: "direct" }[p.percorso] || p.percorso))) { Xfer.route = { diretto: "direct" }[p.percorso] || p.percorso; store.set("gdc.xroute", Xfer.route); Xfer.refresh(); } },
     // home
-    "scegli-regia": () => { if (typeof PubUI !== "undefined") PubUI.openForm(); },
+    "scegli-regia": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     "scegli-camera": () => { location.href = "camera.html"; },
     "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
     // nuova sessione (05)
@@ -45,8 +46,8 @@ const CiakBridge = (() => {
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
-    "indietro": () => { if (typeof PubUI !== "undefined") PubUI.closeForm(); },
-    "inizia-sessione": () => { if (typeof PubUI !== "undefined") PubUI.openForm(); },
+    "indietro": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
   };
@@ -86,7 +87,7 @@ const CiakBridge = (() => {
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
-    const want = store.get("gdc.pvPronta", false) === true ? "nuova" : "regia";
+    const want = overHome ? "home" : store.get("gdc.pvPronta", false) === true ? "nuova" : "regia";
     let box = document.getElementById("pvRegia");
     if (box && on && box.dataset.s !== want) { giveBackVideos(); mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== box.dataset.s)); box.remove(); box = null; }
     if (!on) { if (box) { giveBackVideos(); mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
@@ -95,8 +96,8 @@ const CiakBridge = (() => {
     const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:36;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px";
     x.onclick = () => { const h = document.getElementById("modeHost"); if (h) { box.style.display = box.style.display === "none" ? "" : "none"; h.scrollIntoView(); } };
     document.body.appendChild(box);
-    const m = mount(box, want, want === "nuova" ? "ui/05-nuova-sessione.html" : "ui/06-regia.html", { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
-    dbg("info", "ui", `Preview: ${want === "nuova" ? "nuova sessione (05)" : "regia (06)"} dalla schermata di Grafica`);
+    const m = mount(box, want, { nuova: "ui/05-nuova-sessione.html", home: "ui/01-home.html", regia: "ui/06-regia.html" }[want], { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
+    dbg("info", "ui", `Preview: schermata ${want} dalla schermata di Grafica`);
   }
   setInterval(syncRegia, 700); addEventListener("hashchange", syncRegia);
 
@@ -127,7 +128,7 @@ const CiakBridge = (() => {
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
       const full = sl.getBoundingClientRect();
-      v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:cover;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
+      v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
     });
     [...lay.children].forEach((v) => { if (!seen.has(v)) v.style.display = "none"; });
   }
