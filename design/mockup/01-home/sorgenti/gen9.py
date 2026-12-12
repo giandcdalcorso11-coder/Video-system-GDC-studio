@@ -45,7 +45,8 @@ def intro_html(W,H,cy,lw,hdr,come):
     return f'<div class="intro" style="{sty}" aria-hidden="true"><i class="ic-a" style="height:{ymid:.1f}px"></i><i class="ic-b" style="top:{ymid:.1f}px;height:{H-ymid:.1f}px"></i><div class="il" style="left:{lx:.1f}px;top:{ly:.1f}px;width:{lw}px">{_logo("in")}</div><i class="ib1"></i><i class="ib2"></i></div>'
 INTRO={1440:intro_html(1440,2660,450,640,(24,14,1392,64),(48,1588,1344,521)),
 820:intro_html(820,2800,480,520,(20,14,780,64),(40,1555,740,570)),
-390:intro_html(390,3200,410,300,(14,14,362,52),(20,1588,350,565))}
+390:intro_html(390,3200,410,300,(14,14,362,52),(20,1588,350,565)),
+1180:intro_html(1180,2300,330,520,(20,14,1140,64),(40,930,1100,560))}
 PAL=[('#2B5F9E','#E0B48C','#C8A96E'),('#8B7355','#C58F6A','#4A7C59'),('#4A7C59','#E6C3A0','#E8C547')]
 def sc(i,delay=None,st=False):
     b,p,q=PAL[i%3]
@@ -285,8 +286,10 @@ def build(W,H,cx,top,hs,vt,vs,co,n,sw,sh,rx,ry,cy,seed,jit,fj,m,perm,svt,arrow,s
     return stage(W,H,cx,top,hs,pts,[],vt,vs,svt,swe,arrow)
 stPC=build(1200,960,600,290,1.3,30,18,(770,0,430,'right',30,18),8,96,170,540,400,485,3,14,(.85,1.1),8,[0,4,2,6,1,5,3,7],18,True)
 stIP=build(740,960,370,300,1.1,26,17,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],16,True,slots=[(24,50),(270,10),(540,80),(0,430),(566,400),(300,710)])
+stWD=build(1100,445,550,30,0.95,24,16,None,6,84,150,0,0,0,0,0,0,0,[0,3,1,4,2,5],15,True,slots=[(0,0),(200,110),(0,225),(935,0),(735,110),(935,225)])
 stPH=build(350,1000,175,380,.58,14,14,(30,990,290,'center',14,14),6,54,96,0,0,0,0,0,0,0,[0,3,1,4,2,5],13,False,slots=[(8,30),(217,110),(90,205),(8,620),(217,700),(95,800)])
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12),steps(40),(4,28),30,64,footer(48,False),2660,8),
+('Wide','','Home-Wide',1180,40,True,64,hero_(40,18,46,21,stWD,eyebrow.replace('24px','18px'),6),steps(32),(3,24),28,56,footer(40,False),2300,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),12),steps(24),(2,28),28,56,footer(40,False),2800,6),
 ('Telefono','','Home-Telefono',390,20,False,64,hero_(20,24,38,22,stPH,eyebrow.replace("24px","17px"),8),steps('car'),(1,24),26,44,footer(20,True),3200,6)]
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}
@@ -296,8 +299,8 @@ for th,row in (('dark',0),('light',1)):
     for lay,mainname,fn,W,px,full,hh,hero,stp,fc,h2,sp,ft,H,NN in LAY:
         name=(mainname+'.dc.html') if (mainname and th=='dark') else f'{fn}-{"Scuro" if th=="dark" else "Chiaro"}.dc.html'
         open('project/'+name,'w').write(page(f'Home pubblica · {lay} · {"scuro" if th=="dark" else "chiaro"}',W,px,header(px,full,hh),hero,stp,fc,h2,sp,ft,th,H,NN))
-        cj['boards'][name]={"page":"home","x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
-        cj['order'].append(name); x+=W+80
+        if lay!='Wide': cj['boards'][name]={"page":"home","x":x,"y":row*2800,"w":W,"h":H,"title":f'Home · {lay} · {"scuro" if th=="dark" else "chiaro"}',"is_interactive":True}
+        if lay!='Wide': cj['order'].append(name); x+=W+80
 cj['boards']['Logo-Prove.dc.html']={"page":"loghi","x":0,"y":0,"w":1440,"h":1120,"title":"Logo · prove di movimento","is_interactive":True}
 cj['order'].append('Logo-Prove.dc.html')
 cj['boards']['Logo-Varianti.dc.html']={"page":"loghi","x":1520,"y":0,"w":1440,"h":2700,"title":"Logo · tinte unite e caricamenti","is_interactive":True}

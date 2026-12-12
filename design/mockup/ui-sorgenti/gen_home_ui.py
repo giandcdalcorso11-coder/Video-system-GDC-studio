@@ -87,15 +87,15 @@ def logic(s):
     return s
 def build(page,BACKCSS=None):
     xs={}
-    for name,f in (('pc','Main.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
+    for name,f in (('pc','Main.dc.html'),('wide','Home-Wide-Scuro.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
         x,s,sty=parts(f); xs[name]=transform(x,tel=(name=='tel'))
         if name=='pc': S=s; STY=sty
     css='\n'.join(C9[24:104])+'\n'+STY[1]
     css=css.replace('</style>','')+'\n'+VSW_CSS
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
-    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243})
-    DW={'pc':1440,'ipad':820,'tel':390}
-    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','ipad','tel'))
+    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':705})
+    DW={'pc':1440,'wide':1180,'ipad':820,'tel':390}
+    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','ipad','tel'))
     L=logic(S).replace('@SCALE@',M.SCALE_LOGIC); L='const DH = %s, DHF = %s;\n'%(json.dumps(DH),json.dumps(DHF))+L
     return page('01-home','Home',css,tpl,L,inline_tpl=True)
