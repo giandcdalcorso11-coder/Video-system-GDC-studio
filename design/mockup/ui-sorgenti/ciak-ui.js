@@ -108,7 +108,7 @@
   };
   addEventListener('message', function (e) {
     var m = e.data; if (!m || typeof m !== 'object' || !m.ciak || m.ciak !== 'stato') return;
-    var o = C.host || { bind: {}, liste: {} }; C.modo = 'app'; C.host = { bind: Object.assign({}, o.bind, m.bind || {}), liste: Object.assign({}, o.liste, m.liste || {}) }; if (m.tema) C.setTema && C.setTema(m.tema);
+    var o = C.host || { bind: {}, liste: {} }; C.modo = 'app'; document.documentElement.classList.add('ciak-app'); C.host = { bind: Object.assign({}, o.bind, m.bind || {}), liste: Object.assign({}, o.liste, m.liste || {}) }; if (m.tema) C.setTema && C.setTema(m.tema);
     if (C.istanza) C.istanza.setState({ __h: Date.now() }); else C.applica();
   });
   C.avvia = function () { var d = C.elenco(); post({ ciak: 'pronto', schermata: C.schermata, azioni: d.azioni, bind: d.bind, liste: d.liste }); };

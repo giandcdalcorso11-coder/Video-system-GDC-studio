@@ -90,6 +90,31 @@ Stati: pronto, in registrazione, camera senza collegamento (`online:false`), nes
 
 Anteprime video: in ogni scheda camera c'è `<div data-ciak-slot="anteprima" data-id="{id}">`. L'app ci mette il suo `<video>`; se non lo fa resta l'immagine d'esempio.
 
+## 11 · Collegamento e permessi (telefono)
+
+Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
+Solo aspetto: `cambia-tema`, e gli «esempio-*» del mockup (la finta richiesta del sistema, che in modo app non compare).
+Bind: `fase` (`ask`, `richiesta`, `pronta`, `negato`, `microfono`), `camera-nome` (la riga sopra il titolo).
+Stati: richiesta iniziale, richiesta del sistema in corso, pronta, permesso negato, solo microfono mancante.
+
+## 12 · Camera in ripresa (telefono)
+
+Una sola schermata (lo schermo del telefono), adattata alla finestra: su tablet o PC resta una colonna centrata.
+Azioni di servizio: `rec` e `stop` (un solo pulsante: `rec` da ferma, `stop` se registra, visibile solo se la regia ha dato i comandi), `foto` (idem), `zoom` `{valore: 1|2|3}`, `cambia-nome`, `tieni-schermo-acceso`, `esci-sessione`.
+Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
+Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
+Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
+Stati: pronta, in ripresa, senza comandi (in attesa della regia), con comandi.
+
+## 13 · Invio file e fine sessione (telefono)
+
+Azioni di servizio: `riprendi-invio`, `torna-alla-home`, `aiuto`, `indietro`. Solo aspetto: `cambia-tema` e gli «esempio-*».
+Bind: `fase` (`invio`, `interrotto`, `consegnati`, `terminata`), `clip-testo` («2 di 3 clip consegnate»), `gb-testo`, `collegamento`, `tentativo`, `nota-file`, `clip-rimaste` («2 clip (1,1 GB)»); letti ma non mostrati: `avanzamento-pct` (0-100), `clip-rimaste-n`.
+Lista `clip`: `nome`, `dimensione`, `stato` (`consegnata`, `in-invio`, `in-coda`, `in-pausa`, `sul-telefono`), `percentuale`, `testo` (facoltativo: sostituisce la frase di stato).
+Stati: invio in corso, collegamento interrotto con ripresa (fino a 6 tentativi), file tenuti sul telefono, consegnati, sessione terminata (con o senza clip rimaste).
+
+Nota generale: gli elementi «Mockup / Esempio» spariscono in modo app.
+
 ## Slot per il video e il QR
 
 Il video non passa per i messaggi. Dove serve c'è un segnaposto `<div data-ciak-slot="anteprima" data-id="…">` (anteprime) o `data-ciak-slot="qr"` (QR). L'app, sullo stesso dominio, ci inserisce il suo elemento.
