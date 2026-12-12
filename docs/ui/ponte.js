@@ -104,7 +104,7 @@ const CiakBridge = (() => {
   const mounted = [];
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
   function mount(host, nome, file, opt = {}) {
-    const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
+    const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "v=" + String(PAGE_VERSION).split(" ").pop() + "&tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
     host.appendChild(f);
     const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
   }

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 115
-**Ultimo aggiornamento:** 2026-12-12 17:00
+**Versione:** 116
+**Ultimo aggiornamento:** 2026-12-12 18:00
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 18:00] Le schermate non si aggiornavano: cache di Safari (r94)
+
+**Bug: le modifiche di Grafica non comparivano nonostante la nuova versione**
+
+**Sintomo:** l'utente vede r93 ma Home e interruttore come prima.
+**Causa (probabile, non verificata su iPad):** l'iframe caricava `ui/01-home.html` e le sottorisorse (`tokens.css`, `componenti.css`, `ciak-ui.js`) senza numero di versione, quindi Safari riusava copie vecchie. Solo i moduli dell'app avevano `?v=`.
+**Fix applicato:** gli iframe si aprono con `?v=rNN`; `docs/ui/versiona.py` aggiunge `?v=rNN` alle tre sottorisorse in ogni schermata. Va lanciato dopo ogni `gen_ui.py` e a ogni cambio di versione (la versione si legge da dashboard.html).
+
+**File:** docs/ui/versiona.py, docs/ui/ponte.js, docs/ui/ponte-camera.js, docs/ui/*.html, dashboard.html, camera.html
+
+---
 
 ### [2026-12-12 17:00] Home con layout "largo" per tablet orizzontale (r93)
 
