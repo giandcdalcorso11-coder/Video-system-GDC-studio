@@ -19,6 +19,16 @@ const CiakCam = (() => {
       spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
       "clip-n": String(s.clipsTot || 0), comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
   };
+  const T2 = T;
+
+  /* etichetta della versione in basso a destra: dice quale versione dell'app e delle schermate è davvero in uso (contro la cache di Safari) */
+  function verBadge(mm) {
+    const on = window.GDC_PUB && GDC_PUB.active(); let b = document.getElementById("pvVer");
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "pvVer"; b.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:60;font:11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none"; document.body.appendChild(b); }
+    const app = String(PAGE_VERSION).split(" ").pop(), sc = T(() => { const s = mm && mm.frame.contentDocument.querySelector('script[src*="ciak-ui"]'); return s ? (/v=(r\d+)/.exec(s.src) || [])[1] || "?" : ""; }, "");
+    const bad = sc && sc !== app; b.textContent = sc ? `app ${app} · schermata ${sc}${bad ? " ⚠ vecchia: ricarica" : ""}` : `app ${app}`; b.style.background = bad ? "rgba(180,30,30,.85)" : "rgba(0,0,0,.55)";
+  }
   const BUILD = { permessi: stato11, camera: stato12 };
   const exitSession = async () => {
     if (recording && !confirm("C'è una registrazione in corso: se esci, si ferma e la clip resta sul telefono. Esco?")) return;
@@ -60,6 +70,6 @@ const CiakCam = (() => {
     if (d.ciak === "pronto") { m.ready = true; dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}`); push(); return; }
     if (d.ciak === "azione") { dbg("info", "ui", `azione ${d.action} ${JSON.stringify(d.payload || {})}`); const fn = AZ[d.action]; if (fn) { try { fn(d.payload || {}); } catch (er) { dbg("error", "ui", `azione ${d.action}: ${er.message}`); } } else if (!/^(esempio|cambia-tema|menu)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); }
   });
-  setInterval(push, 700); const tick = () => { T(video, 0); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  setInterval(push, 700); setInterval(() => verBadge(m), 1000); const tick = () => { T(video, 0); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { show, go, push, AZ, BUILD, hms, stato11, stato12, get m() { return m; }, release() { m = null; } };
 })();

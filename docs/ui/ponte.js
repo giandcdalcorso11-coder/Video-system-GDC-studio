@@ -102,6 +102,15 @@ const CiakBridge = (() => {
   setInterval(syncRegia, 700); addEventListener("hashchange", syncRegia);
 
   const mounted = [];
+  /* etichetta della versione in basso a destra: dice quale versione dell'app e delle schermate è davvero in uso (contro la cache di Safari) */
+  function verBadge(m) {
+    const on = window.GDC_PUB && GDC_PUB.active(); let b = document.getElementById("pvVer");
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "pvVer"; b.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:60;font:11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none"; document.body.appendChild(b); }
+    const app = String(PAGE_VERSION).split(" ").pop(), sc = T(() => { const s = m && m.frame.contentDocument.querySelector('script[src*="ciak-ui"]'); return s ? (/v=(r\d+)/.exec(s.src) || [])[1] || "?" : ""; }, "");
+    const bad = sc && sc !== app; b.textContent = sc ? `app ${app} · schermata ${sc}${bad ? " ⚠ vecchia: ricarica" : ""}` : `app ${app}`; b.style.background = bad ? "rgba(180,30,30,.85)" : "rgba(0,0,0,.55)";
+  }
+
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
   function mount(host, nome, file, opt = {}) {
     const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "v=" + String(PAGE_VERSION).split(" ").pop() + "&tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
@@ -140,7 +149,7 @@ const CiakBridge = (() => {
     if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, d.payload || {}); if (!fn) { dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
   }
   window.addEventListener("message", onMessage);
-  setInterval(() => mounted.forEach((m) => { if (m.ready) push(m); }), 1000);
+  setInterval(() => { mounted.forEach((m) => { if (m.ready) push(m); }); verBadge(mounted.find((m) => m.ready)); }, 1000);
   const tick = () => { mounted.forEach((m) => { if (m.ready) T(() => slots(m), 0); }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { V, AZ, mount, push, statoRegia, fmt, mounted, loose: false };
 })();
