@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 117
-**Ultimo aggiornamento:** 2026-12-12 19:00
+**Versione:** 118
+**Ultimo aggiornamento:** 2026-12-12 20:00
 
 ## Vision
 
@@ -213,6 +213,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-12 20:00] Flash del logo con filtri SVG veri (r96)
+
+**Riepilogo:** Terzo tentativo di Grafica sul lampo del logo: filtri SVG `<filter>` con feGaussianBlur (Safari li applica agli elementi SVG, a differenza dei filtri CSS) per bagliore ampio e stretto. Unito, rigenerato docs/ui. Nessun cambio ad azioni o dati. Da verificare su iPad.
+
+**File:** docs/ui/01-home.html (rigenerato), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-12 19:00] Home: layout largo con 4 telefoni, flash del logo senza filtri (r95)
 
