@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accesso e registrazione · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r122"><link rel="stylesheet" href="componenti.css?v=r122">
+<link rel="stylesheet" href="tokens.css?v=r123"><link rel="stylesheet" href="componenti.css?v=r123">
 <style></style>
-<script src="ciak-ui.js?v=r122"></script>
+<script src="ciak-ui.js?v=r123"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="980"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:980px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -162,7 +162,7 @@ dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeigh
 componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const MS = [['', 'Il codice te lo dà chi ti ha invitato. Non serve per girare.', ''], ['Pass attivo per 6 ore.', 'Parte adesso e finisce alle 18:40. Poi continui gratis o crei un account.', 'ok'], ['Codice non valido.', 'Controlla di averlo scritto giusto: tre gruppi, come GDC-XXXX-XXXX.', 'er'], ['Codice scaduto.', 'Chiedi un nuovo codice a chi ti ha invitato.', 'er'], ['Codice già usato.', 'Questo codice è arrivato al numero massimo di usi. Se l’hai usato tu, entra con il tuo account.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
-const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, { cs: B['codice-esito'] ? ['', 'valido', 'non-valido', 'scaduto', 'gia-usato', 'troppi-tentativi'].indexOf(B['codice-esito']) : this.state.cs, cop: B['codice-esito'] ? true : this.state.cop, sent: B.fase ? B.fase === 'link-inviato' : this.state.sent, tab: B.scheda ? (B.scheda === 'crea' ? 'reg' : 'in') : this.state.tab, err: B.errore || this.state.err }), th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
+const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, { cs: B['codice-esito'] ? ['', 'valido', 'non-valido', 'scaduto', 'gia-usato', 'troppi-tentativi'].indexOf(B['codice-esito']) : this.state.cs, cop: B['codice-esito'] ? true : this.state.cop, sent: B.fase ? B.fase === 'link-inviato' : this.state.sent, tab: (B.scheda && this.hs !== B.scheda ? (this.hs = B.scheda, this.state.tab = B.scheda === 'crea' ? 'reg' : 'in') : this.state.tab), err: B.errore || this.state.err }), th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
 document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1 : L === 'wide' ? 1.4 : 1.25)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm; const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res,
 themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }),
