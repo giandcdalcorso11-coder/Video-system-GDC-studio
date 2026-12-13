@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 140
-**Ultimo aggiornamento:** 2026-12-13 14:05
+**Versione:** 141
+**Ultimo aggiornamento:** 2026-12-13 14:30
 
 ## Vision
 
@@ -213,6 +213,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 14:30] r118: preset visibili con l'esempio e «Personalizza prima» nella 05
+
+**Riepilogo:** Unito il commit di Grafica: la scelta dell'esempio «con/senza account» ora vince sul bind dell'app (così si vedono i preset), e la 05 ha dentro «Personalizza prima» le impostazioni dell'editor preset; rilasciata r118.
+
+**Cosa è stato fatto:**
+**Bug: preset e «+ Nuovo preset» non visibili (r117)**
+**Sintomo:** Gianluca non vedeva né i preset né il pulsante.
+**Causa:** l'app passa `account`="no" (nessun account ancora) e la schermata nascondeva i preset; il bind dell'app vinceva sull'esempio.
+**Fix applicato:** lato Grafica (`accSet`: la scelta locale vince). Nessuna modifica nostra: l'app resta `account`="no" finché non ci sono account veri. Da confermare a vista.
+Contratto 05: `crea-sessione` porta anche `impostazioni {main,hq,land,cmd,conf,stat,pc,del,view,rec}` (l'app per ora le ignora); nuove azioni locali `spunta`, `scegli-modo`, `scegli-vista`; `salva-preset` = `{preset:{nome,info,valori}}`.
+
+**Da fare:** applicare `impostazioni` alla sessione (modo di avvio, HQ, orizzontale, comandi, conferma, ecc.) quando si decide il modello preset.
+
+**File consegnati/modificati:** `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 14:05] r117: editor dei preset nella Home (modello nuovo)
 
