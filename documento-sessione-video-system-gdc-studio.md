@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 139
-**Ultimo aggiornamento:** 2026-12-13 13:50
+**Versione:** 140
+**Ultimo aggiornamento:** 2026-12-13 14:05
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 14:05] r117: editor dei preset nella Home (modello nuovo)
+
+**Riepilogo:** Unito il commit di Grafica con l'editor «I tuoi preset» nel menu account della Home; rilasciata r117. Nuovo modello dei preset (`nome`, `info`, `valori` con `loc/cam/col/main/hq/land/rec/conf/stat/pc/del/view`), bind `colori-modificabili`.
+
+**Cosa è stato fatto:** merge, rigenerazione `docs/ui`, versioni r117, test 00/40/41. L'app non ha ancora funzioni per i preset (serve account/Supabase): la lista `preset` resta vuota e `colori-modificabili` non è passato. Il modello dati resta da definire con Gianluca (vedi `design/PRESET.md`). Idea futura: tre colori dell'app personalizzabili (Pro+account) tramite ruoli principale/secondario/terziario.
+
+**File consegnati/modificati:** `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`, `design/`.
+
+---
+
 
 ### [2026-12-13 13:50] r116: 05 senza selettore camere (limite dal piano)
 
