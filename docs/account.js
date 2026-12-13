@@ -26,7 +26,7 @@
   }
   const back = () => "?redirect_to=" + encodeURIComponent(location.origin + location.pathname);
   const ok = (r) => ({ ok: true, ...r });
-  const ko = (e) => ({ ok: false, errore: msg(e) });
+  const ko = (e) => ({ ok: false, errore: msg(e), dettaglio: String((e && e.message) || e || "") });
 
   async function call(path, { method = "POST", body, token } = {}) {
     const r = await fetch(CFG.u + path, { method, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + (token || CFG.k) }, body: body ? JSON.stringify(body) : undefined });
@@ -91,12 +91,55 @@
     } catch { /* offline o tabelle non pronte: resta senza profilo */ }
     return prof;
   }
+
+  /* ---- Dati dell'utente: preset e storico delle sessioni (tabelle ciak_preset, ciak_sessioni) ---- */
+  const KEYS = ["loc", "cam", "col", "main", "res", "rec", "conf", "stat", "pc", "del", "view", "cmd"];
+  let presets = [], sessioni = [];
+  const rest = async (path, o = {}) => { const t = await token(); if (!t) throw new Error("non autenticato"); return call("/rest/v1/" + path, { ...o, token: t }); };
+  /* il payload può arrivare come {nome, info, valori} (contratto) oppure piatto {name, info, loc, cam, ...} (editor della Home) */
+  function normPreset(p) {
+    p = p || {}; const v = {}, src = p.valori && typeof p.valori === "object" ? p.valori : p;
+    KEYS.forEach((k) => { if (src[k] !== undefined) v[k] = src[k]; });
+    return { id: p.id || null, nome: String(p.nome || p.name || "").trim().slice(0, 60), info: String(p.info || "").trim().slice(0, 300), valori: v };
+  }
+  async function loadPresets() {
+    if (!ses) { presets = []; return presets; }
+    try { const rows = await rest("ciak_preset?select=id,nome,info,valori&order=creato_il.asc", { method: "GET" }); presets = rows || []; } catch { /* resta la lista di prima */ }
+    return presets;
+  }
+  async function savePreset(p) {
+    const n = normPreset(p); if (!n.nome) return ko("Dai un nome al preset.");
+    try {
+      if (n.id) await rest("ciak_preset?id=eq." + encodeURIComponent(n.id), { method: "PATCH", body: { nome: n.nome, info: n.info, valori: n.valori, aggiornato_il: new Date().toISOString() } });
+      else await rest("ciak_preset", { body: { user_id: ses.id, nome: n.nome, info: n.info, valori: n.valori } });
+      await loadPresets(); emit(); return ok({});
+    } catch (e) { return ko(e); }
+  }
+  async function deletePreset(id) { try { await rest("ciak_preset?id=eq." + encodeURIComponent(id), { method: "DELETE" }); await loadPresets(); emit(); return ok({}); } catch (e) { return ko(e); } }
+  async function duplicatePreset(id) {
+    const x = presets.find((q) => q.id === id); if (!x) return ko("Preset non trovato.");
+    return savePreset({ nome: (x.nome + " (copia)").slice(0, 60), info: x.info, valori: x.valori });
+  }
+  async function loadSessioni() {
+    if (!ses) { sessioni = []; return sessioni; }
+    try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
+    return sessioni;
+  }
+  /* registra una sessione nello storico (keepalive: la pagina può ricaricarsi subito dopo) */
+  async function addSessione({ nome, codice }) {
+    if (!ses) return; const t = await token(); if (!t) return;
+    try { await fetch(CFG.u + "/rest/v1/ciak_sessioni", { method: "POST", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ user_id: ses.id, nome: String(nome || "").slice(0, 60), codice: String(codice || "") }) }); } catch { /* ok */ }
+  }
+  const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, profile, token, msg,
+    signUp, signIn, magic, recover, signOut, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),
   };
+  const dati = () => Promise.all([loadPresets(), loadSessioni()]).then(emit);
+  listeners.push(() => { if (ses && !dati.fatto) { dati.fatto = true; dati(); } if (!ses) { dati.fatto = false; presets = []; sessioni = []; } });
   if (fromHash()) profile(true).then(emit);
   else if (ses) profile().then(emit);
 })();

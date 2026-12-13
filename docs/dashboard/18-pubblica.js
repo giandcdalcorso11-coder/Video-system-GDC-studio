@@ -64,6 +64,7 @@ const PubUI = {
     if (store.get("gdc.pvForm", false) !== true) GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); // dal modulo il canale (e il QR) c'è già
     store.set("gdc.pvForm", false);
     store.set("gdc.session", { name, start: now, until: now + s.hours * 3600000, activity: s.preset, venue: clean(s.venue), color: s.color, pub: true });
+    try { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.addSessione({ nome: name, codice: String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase() }); } catch { /* ok */ } // nello storico dell'account
     store.set("gdc.approve", !!s.approve); store.set("gdc.qrOpen", true); store.set(CAM_KEY, []); store.set("gdc.rejected", []); store.set("gdc.addOpenNext", true);
     dbg("info", "pubblica", `sessione creata: “${name}”`, { tipo: s.preset, colore: s.color, locale: clean(s.venue), ore: s.hours, approvazione: !!s.approve });
     location.reload();

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 150
-**Ultimo aggiornamento:** 2026-12-13 17:45
+**Versione:** 151
+**Ultimo aggiornamento:** 2026-12-13 18:20
 
 ## Vision
 
@@ -213,6 +213,26 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 18:20] r127: preset e storico veri, niente dati d'esempio; profilo 3 attivo
+
+**Riepilogo:** Dopo il primo accesso con un profilo vero: i preset si salvano (prima non facevano niente), la Home mostra solo i dati dell'account (vuoto per un profilo nuovo), i pulsanti «Esempio: …» sono nascosti; il profilo di prova 3 è stato attivato (piano gratis) per i test con i codici.
+
+**Cosa è stato fatto:**
+**Bug: il preset non si salvava**
+**Sintomo:** «Salva» nell'editor dei preset non faceva niente.
+**Causa:** l'azione `salva-preset` era solo un segnaposto che scriveva nel registro.
+**Fix applicato:** `GDC_ACCT.savePreset/deletePreset/duplicatePreset` su `ciak_preset` (accetta sia il formato del contratto {nome, info, valori} sia quello piatto che manda l'editor della Home {name, info, loc, res, …}); la lista `preset` della Home e della 05 viene dal database. Provato con rete finta (test 42, 135/135); non ancora provato dall'app con il Supabase vero.
+**Bug: dati inventati nella Home** (storico di esempio, preset di esempio, nome «Chiara M.»)
+**Causa:** la schermata usa i dati d'esempio quando l'app non manda le liste.
+**Fix applicato:** l'app manda sempre `preset` e `storico` (vuoti per un profilo nuovo); lo storico si riempie dalle sessioni create da un account (`ciak_sessioni`, scritta alla creazione della sessione). I pulsanti «Esempio: …» (Home, 05, 06) sono nascosti dal ponte con una regola CSS iniettata; richiesto a Grafica di toglierli dall'app.
+- Database: `ciak_preset` e `ciak_sessioni` verificate vuote (nessun dato inventato); profilo di prova 3 attivato (`banned_until` azzerato), piano gratis, per i test con i codici invito.
+- `usa-preset` resta senza funzione (applicare il preset alla sessione).
+
+**File consegnati/modificati:** `docs/account.js`, `docs/ui/ponte.js`, `docs/dashboard/18-pubblica.js`, `tests/cases/40-ponte-schermate.mjs`, `tests/cases/42-account.mjs`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 17:45] Creati i 3 profili di prova
 

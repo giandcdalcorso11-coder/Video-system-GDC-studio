@@ -7,13 +7,15 @@ export async function run() {
   const src = fs.readFileSync(path.join(DOCS, "account.js"), "utf8");
   const mem = {}, reqs = [];
   const profilo = { user_id: "u1", nome: "", piano: "gratis" };
-  let modo = "ok", haProfilo = false;
+  let modo = "ok", haProfilo = false; const db = [];
   const fetch = async (url, o = {}) => {
     const u = url.replace("https://mjcnvpwjvwrucwjptgiu.supabase.co", ""), b = o.body ? JSON.parse(o.body) : null; reqs.push([u, o.method || "GET", b]);
     const r = (status, j) => ({ ok: status < 400, status, json: async () => j });
     if (u.startsWith("/auth/v1/signup")) return modo === "conferma" ? r(200, { id: "u1", email: b.email }) : modo === "ripetuta" ? r(200, { id: "u1", email: b.email, identities: [] }) : modo === "esiste" ? r(422, { error_code: "user_already_exists", msg: "User already registered" }) : r(200, { access_token: "A1", refresh_token: "R1", expires_in: 3600, user: { id: "u1", email: b.email } });
     if (u.startsWith("/auth/v1/token?grant_type=password")) return b.password === "giusta" ? r(200, { access_token: "A2", refresh_token: "R2", expires_in: 3600, user: { id: "u1", email: b.email } }) : r(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
     if (u.startsWith("/auth/v1/otp") || u.startsWith("/auth/v1/recover") || u.startsWith("/auth/v1/logout")) return r(200, {});
+    if (u.startsWith("/rest/v1/ciak_preset")) { if (o.method === "POST") { db.push({ id: "p" + (db.length + 1), nome: b.nome, info: b.info, valori: b.valori }); return r(201, {}); } if (o.method === "PATCH") { const x = db.find((q) => u.includes(q.id)); Object.assign(x, { nome: b.nome, info: b.info, valori: b.valori }); return r(204, {}); } if (o.method === "DELETE") { db.splice(db.findIndex((q) => u.includes(q.id)), 1); return r(204, {}); } return r(200, db); }
+    if (u.startsWith("/rest/v1/ciak_sessioni")) return r(200, []);
     if (u.startsWith("/rest/v1/ciak_profili")) return r(200, haProfilo ? [profilo] : []);
     if (u.startsWith("/rest/v1/rpc/ciak_crea_profilo")) { haProfilo = true; return r(200, { ...profilo, nome: b.p_nome }); }
     return r(404, {});
@@ -46,5 +48,18 @@ export async function run() {
   r = await A.recover({ email: "a@b.it" });
   ok("i link nelle email tornano alla pagina dell'app (redirect_to)", reqs.filter((q) => /signup|otp|recover/.test(q[0])).every((q) => q[0].includes("redirect_to=https%3A%2F%2Fx.y%2Fdashboard.html")));
   ok("password dimenticata", r.ok && reqs.some((q) => q[0].startsWith("/auth/v1/recover")));
+  ok("account nuovo: nessun preset, nessuno storico", (await A.loadPresets()).length === 0 && A.storico.length === 0);
+  r = await A.savePreset({ name: "Intervista", info: "Due camere", loc: "Studio", res: "4K", rec: true });
+  ok("salva un preset (formato piatto della Home)", r.ok && A.presets.length === 1 && A.presets[0].nome === "Intervista" && A.presets[0].valori.res === "4K" && A.presets[0].valori.rec === true, JSON.stringify(r));
+  r = await A.savePreset({ nome: "Concerto", valori: { main: "Video" } });
+  ok("salva un secondo preset (formato del contratto)", r.ok && A.presets.length === 2);
+  await A.savePreset({ id: A.presets[0].id, name: "Intervista 2", info: "", res: "1080p" });
+  ok("modifica un preset esistente", A.presets.length === 2 && A.presets[0].nome === "Intervista 2" && A.presets[0].valori.res === "1080p");
+  await A.duplicatePreset(A.presets[0].id);
+  ok("duplica", A.presets.length === 3 && /copia/.test(A.presets[2].nome));
+  await A.deletePreset(A.presets[2].id);
+  ok("elimina", A.presets.length === 2);
+  r = await A.savePreset({ name: "  " });
+  ok("un preset senza nome non si salva", !r.ok && A.presets.length === 2);
   ok("la chiave usata è solo quella pubblica", !/service_role|eyJ/.test(src) && /sb_publishable_/.test(src));
 }

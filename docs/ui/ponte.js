@@ -50,7 +50,7 @@ const CiakBridge = (() => {
     "indietro": () => { if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
-    ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
+    ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
     // account (schermata 02): modulo docs/account.js
     "accedi": (p) => (p && p.email !== undefined ? accEsegui("accedi", p) : openAcc("accedi")),
     "crea-account": (p) => { if (!p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("crea", p); },
@@ -59,6 +59,10 @@ const CiakBridge = (() => {
     "accedi-google": () => { ACC.errore = "L'accesso con Google non è ancora attivo."; }, "accedi-apple": () => { ACC.errore = "L'accesso con Apple non è ancora attivo."; },
     "usa-codice-invito": () => { ACC.errore = "I codici invito non sono ancora attivi."; },
     "continua-senza-account": () => closeAcc(),
+    // preset dell'account (Home e 05)
+    "salva-preset": async (p) => { const r = await GDC_ACCT.savePreset(p.preset || p); dbg(r.ok ? "info" : "warn", "account", `salva-preset: ${r.ok ? "ok" : r.errore}`); },
+    "elimina-preset": async (p) => { if (confirm("Eliminare questo preset?")) await GDC_ACCT.deletePreset(p.id); },
+    "duplica-preset": (p) => GDC_ACCT.duplicatePreset(p.id),
   };
   /* dati dell'app -> "stato" per la schermata regia */
   function statoRegia() {
@@ -87,7 +91,7 @@ const CiakBridge = (() => {
     return {
       bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", "nome-sessione": T(() => Session.cur.name || "", ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
       liste: {
-        preset: [], /* i preset base (Studio, Sport, Esperienze, Eventi) sono nella schermata; qui solo quelli dell account, ancora nessuno */
+        preset: presetListe(), /* i preset base (Studio, Sport, Esperienze, Eventi) sono nella schermata; qui solo quelli dell account */
         camere: cams.map((c, i) => ({ id: c.id, nome: T(() => camTitle(c), c.name || c.id), stato: "collegata" })).concat(pend.map((id) => ({ id, nome: T(() => Join.pending[id].m.name || id, id), stato: "in-attesa" }))),
       },
     };
@@ -112,7 +116,8 @@ const CiakBridge = (() => {
     if (r.fase === "dentro") closeAcc(); else ACC.fase = "link-inviato";
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
-  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: {} }; };
+  const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
@@ -145,6 +150,8 @@ const CiakBridge = (() => {
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
   function mount(host, nome, file, opt = {}) {
     const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "v=" + String(PAGE_VERSION).split(" ").pop() + "&tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
+    /* con gli account veri, i pulsanti «Esempio: …» delle schermate non servono più: li nascondo (finché Grafica non li toglie dall'app) */
+    f.addEventListener("load", () => T(() => { const st = f.contentDocument.createElement("style"); st.textContent = '[data-ciak-action^="esempio"]{display:none!important}'; f.contentDocument.head.appendChild(st); }, null));
     host.appendChild(f);
     const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
   }
