@@ -46,3 +46,7 @@ Accento blu leggibile: tema scuro `#8DB4E8`, tema chiaro `#2B5F9E`.
 - **Logo — angoli (2026-12-07):** angoli lievemente smussati su tutto il logo Ciak Stuff, lineette e monogramma compresi. Tinte unite previste: nero, carta, blu Athlete, verde Maker, giallo, sabbia. Caricamenti dell'app: *Si allungano e battono* (pagine) e *Barra di caricamento* a lineette (download e invii).
 
 - **Nell'app non si nomina DaVinci Resolve** (2026-12-10, Gianluca): niente riferimenti a software di montaggio specifici nei testi dell'app e della Home; si dice "pronti per il montaggio". Restano solo l'esportazione CSV dei segnali.
+
+
+## Personalizzazione dei colori (idea, 2026-12-13)
+Sezione «Personalizzazione» nelle Impostazioni, solo con account e Pro/pass: l'utente sceglie **3 colori** (principale, secondario, terziario). Oggi: blu, sabbia e bianco. Il resto dell'app si ricalcola da ruoli, non da colori fissi per sezione. Dettagli e ruoli in discussione (vedi sessione Grafica): principale = azioni e selezione, secondario = superfici e sfondi morbidi, terziario = accenti (badge, evidenziazioni); restano fissi i colori di sistema (REC rosso, ok verde, avvisi, errori) e i neutri dei temi chiaro/scuro.

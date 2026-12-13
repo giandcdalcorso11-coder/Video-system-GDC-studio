@@ -1,5 +1,7 @@
 # Preset: cosa può contenere (bozza di lavoro)
 
+**Versione 2 · 2026-12-13.** Decisioni di Gianluca (v2): (1) molte voci sono **spunte**, non selettori; (2) i modi di ripresa non si escludono: il preset sceglie solo il **pulsante principale di avvio** (gerarchia dei pulsanti), gli altri restano disponibili; (3) identità = campi di testo (nome e, facoltativo, info aggiuntive); (4) il **colore** del preset segue l'app: senza account+Pro/pass è quello dell'app e non si cambia, con account+Pro/pass si può scegliere; (5) tipo di attività e numero di camere non sono più voci del preset. Già nel mockup Home (editor dei preset).
+
 **Versione 1 · 2026-12-13.** Elenco ricavato dalle pagine dei mockup (Home, Nuova sessione, Regia, Dettagli camera, File e trasferimenti, Impostazioni) e dal prototipo (`docs/`). Serve a decidere cosa mettere in un preset «degno di essere salvato, tenuto e riutilizzato». Regole già decise: i preset sono dell'account gratuito; le funzioni Pro si salvano comunque ma restano bloccate senza Pro o pass; il numero di camere NON è un'impostazione (è un limite del piano: 4 gratis, 8 con Pro o pass).
 
 Legenda: ✅ già presente nei mockup · 🧩 nel prototipo ma non ancora nei mockup · 💡 proposta nuova · 💰 funzione Pro.
