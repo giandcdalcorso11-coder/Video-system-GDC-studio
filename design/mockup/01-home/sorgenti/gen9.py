@@ -108,7 +108,7 @@ def corect(c):
 def taps(cx,cy,sx,sy):
     ptr='<svg class="fng" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="left:{x}px;top:{y}px;animation-delay:{d}s"><path d="M5 3l14 7-6 2-2 6z" style="fill:var(--tx);stroke:var(--bg)" stroke-width="1.2" stroke-linejoin="round"/></svg>'
     one=lambda x,y,d,xp,yp:f'<i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d}s"></i><i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d+0.35}s"></i>'+ptr.format(x=xp,y=yp,d=d)
-    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0,cx+4,cy+6)+one('{{sx0}}','{{sy0}}',4,'{{tpx}}','{{tpy}}')+'</sc-if>'
+    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0,cx+4,cy+6)+'<sc-if value="{{tapCam}}" hint-placeholder-val="{{ true }}">'+one('{{tcx}}','{{tcy}}',4,'{{tpx}}','{{tpy}}')+'</sc-if></sc-if>'
 def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True,two=False,lab=42):
     cy=top+110*hs
     return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow,two,lab) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,0,0)+'</div>'
@@ -319,7 +319,7 @@ flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; f
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const G = this.cg(), okp = this.state.posKey === this.layKey();
 slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q < G.pts.length ? q : 0, p = G.pts[pi]; flags['px' + i] = p[0]; flags['py' + i] = p[1]; flags['sx' + i] = p[0] + G.w / 2; flags['sy' + i] = p[1] + G.cy0; }});
-flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
+const ti = slots.findIndex((o) => o.st === 3); flags.tapCam = ti >= 0; if (ti >= 0) {{ flags.tcx = flags['sx' + ti]; flags.tcy = flags['sy' + ti]; flags.tpx = flags.tcx + 4; flags.tpy = flags.tcy + 6; }} 
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...this.edVals(), tmOpen: this.state.tmenu, tmExp: String(this.state.tmenu), toggleTm: () => this.setState({{ tmenu: !this.state.tmenu }}), closeTm: () => this.setState({{ tmenu: false }}), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
