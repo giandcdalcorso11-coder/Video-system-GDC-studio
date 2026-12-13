@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 142
-**Ultimo aggiornamento:** 2026-12-13 14:45
+**Versione:** 143
+**Ultimo aggiornamento:** 2026-12-13 15:15
 
 ## Vision
 
@@ -213,6 +213,28 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 15:15] Profili: tabelle `ciak_*` nel progetto GDC project 2
+
+**Riepilogo:** Decisione di Gianluca di partire dai profili sul progetto Supabase "GDC project 2" (`mjcnvpwjvwrucwjptgiu`) con prefisso `ciak_` a tutte le tabelle; applicata la prima migrazione (profili, preset, sessioni, funzioni) e verificata con il controllo di sicurezza.
+
+**Decisioni prese:**
+- Contesto: serviva sapere dove creare i profili. Il collegamento `supabase_GDC` punta a un altro progetto con dati di altre app (tabella `profiles` già usata), quindi scartato.
+- Decisione: progetto GDC project 2, solo tabelle/funzioni `ciak_*`, nessun trigger su `auth.users` (l'auth è condiviso con l'app "thumb": il profilo Ciak si crea dall'app con `ciak_crea_profilo()` al primo accesso). Profili di prova: 3/4 account veri (email+password) creati dall'app come farebbero gli utenti reali. Tipologie di account: nessun account (nessuna riga), gratis, pro/pass (campo `piano` = gratis|pro).
+- Alternative scartate: nuovo progetto vuoto (rimandato: si migra più avanti, quando ci saranno dominio e marchio); progetto `supabase_GDC` (dati di altre app).
+- Da rivedere se: vogliamo auth separato dall'altra app (migrazione a progetto dedicato).
+
+**Cosa è stato fatto:**
+- Migrazione `supabase/migrations/0010_ciak_profili.sql`, applicata: `ciak_profili` (nome, lingua, tema, piano), `ciak_preset` (nome, info, valori jsonb), `ciak_sessioni`; sicurezza a livello di riga: ognuno vede solo le sue righe; l'utente può cambiare solo nome/lingua/tema, il piano solo l'amministratore via SQL; `ciak_crea_profilo(nome)` e `ciak_diritti()` (camere_max, res_max, colori) solo per utenti collegati.
+- I limiti per piano in `ciak_diritti()` (nessuno 2 camere/720p, gratis 4/1080p, pro 16/4K con colori) sono valori PROVVISORI inventati, da decidere con Gianluca.
+- Controllo di sicurezza Supabase: le nostre funzioni non sono eseguibili da utenti anonimi; restano avvisi preesistenti dell'altra app (`is_master`, `owns_client`, `owns_storage_path`) e la protezione password compromesse disattivata (impostazione del pannello Supabase).
+
+**Da fare:** modulo account nell'app (registrazione, accesso, uscita, profilo) quando Grafica consegna la schermata di accesso con il selettore tipologia (nessun account / gratis / pro-pass, solo per le prove); controllare se la conferma email è attiva per i profili di prova; collegare `ciak_diritti()` al posto di `Plan.max`; salvare preset e sessioni.
+
+**File consegnati/modificati:** `supabase/migrations/0010_ciak_profili.sql`.
+
+---
+
 
 ### [2026-12-13 14:45] r119: qualità (res) al posto di hq/land e altezza pagine
 
