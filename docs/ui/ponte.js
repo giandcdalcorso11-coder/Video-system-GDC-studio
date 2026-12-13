@@ -112,7 +112,7 @@ const CiakBridge = (() => {
     if (r.fase === "dentro") closeAcc(); else ACC.fase = "link-inviato";
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
-  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Pro" : "Gratis", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: {} }; };
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: {} }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */

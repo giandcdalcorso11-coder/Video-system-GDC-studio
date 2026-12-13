@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 145
-**Ultimo aggiornamento:** 2026-12-13 16:10
+**Versione:** 146
+**Ultimo aggiornamento:** 2026-12-13 16:25
 
 ## Vision
 
@@ -213,6 +213,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 16:25] r122: tipo di account nel profilo (nessun selettore)
+
+**Riepilogo:** Gianluca ha deciso che il selettore della tipologia di account non serve (il piano lo cambia Claude via SQL) e ha chiesto un badge nel profilo con il tipo di account; la Home di Grafica ha già il testo `account-piano` nei quattro layout, quindi l'app lo riempie con «Account gratuito» / «Account Pro» (rilasciata r122). Nessuna richiesta a Grafica.
+
+**Decisioni prese:**
+- Contesto: serviva distinguere i profili di prova.
+- Decisione: nessun selettore nelle schermate; badge = `account-piano` della Home; piano cambiato via SQL su `ciak_profili.piano`.
+- Da rivedere se: servono più tipi (es. Pass a ore attivo) nel badge.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/dashboard.html`, `docs/camera.html`, `docs/ui/*`.
+
+---
+
 
 ### [2026-12-13 16:10] r121: schermata 02 Accesso e modulo account (Preview)
 
