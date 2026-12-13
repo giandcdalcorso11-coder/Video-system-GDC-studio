@@ -70,7 +70,7 @@
     var sc = $('script[data-dc-script]'); var code = sc ? sc.textContent : '';
     var Comp = new Function('DCLogic', code + '\nreturn Component;')(DCLogic);
     var inst = new Comp(); var root = document.createElement('div'); root.id = 'dc-root'; document.body.appendChild(root); var cur = null;
-    var render = function () { var d = pick(); if (cur && cur !== d) root.textContent = ''; cur = d; var vals = inst.renderVals ? inst.renderVals() : {}; var frag = document.createElement('div'); build(d.tmpl, vals, frag); patch(root, frag); };
+    var render = function () { var d = pick(); if (cur && cur !== d) root.textContent = ''; cur = d; var vals = inst.renderVals ? inst.renderVals() : {}; var frag = document.createElement('div'); build(d.tmpl, vals, frag); if (window.CIAK && window.CIAK.modo === 'app') { [].slice.call(frag.querySelectorAll('[data-ciak-action^="esempio-"],.mock,.mockb')).forEach(function (e) { e.remove(); }); [].slice.call(frag.querySelectorAll('[data-ciak-demo]')).forEach(function (e) { e.textContent = ''; }); } patch(root, frag); };
     inst.__r = function () { render(); if (window.CIAK) window.CIAK.applica(); if (inst.dopo) inst.dopo(); }; window.CIAK && (window.CIAK.istanza = inst); pick(); inst.__r(); if (window.CIAK) setTimeout(window.CIAK.avvia, 0);
     addEventListener('resize', function () { inst.__r(); });
     ['click', 'input', 'change'].forEach(function (ev) { document.addEventListener(ev, function (e) { for (var t = e.target; t && t !== document; t = t.parentNode) { if (t.__h && t.__h[ev]) { t.__h[ev].call(inst, e); break; } } }, true); });
@@ -108,7 +108,7 @@
   };
   C.elenco = function () {
     var u = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
-    var az = u([].map.call(document.querySelectorAll('[data-ciak-action]'), function (e) { return e.getAttribute('data-ciak-action'); }));
+    var az = u([].map.call(document.querySelectorAll('[data-ciak-action]'), function (e) { return e.getAttribute('data-ciak-action'); })).filter(function (x) { return x.indexOf('esempio-') !== 0; });
     var bd = u([].map.call(document.querySelectorAll('[data-ciak-bind]'), function (e) { return e.getAttribute('data-ciak-bind'); }));
     var ls = u([].map.call(document.querySelectorAll('[data-ciak-list]'), function (e) { return e.getAttribute('data-ciak-list'); }));
     return { azioni: az, bind: bd, liste: ls };
