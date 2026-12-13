@@ -9,8 +9,8 @@ RULES=[
  ('onClick="{{togglePers}}"','data-ciak-action="personalizza" data-ciak-locale'),
  ('onClick="{{camDown}}"','data-ciak-action="camere-previste" data-ciak-locale',True),
  ('onClick="{{camUp}}"','data-ciak-action="camere-previste" data-ciak-locale',True),
- ('onClick="{{tCmd}}"','data-ciak-action="comandi-telefoni" data-ciak-locale'),
- ('onClick="{{tConf}}"','data-ciak-action="chiedi-conferma" data-ciak-locale'),
+ ('onClick="{{tCmd}}"','data-ciak-action="comandi-telefoni" data-ciak-locale',True),
+ ('onClick="{{tConf}}"','data-ciak-action="chiedi-conferma" data-ciak-locale',True),
  ('onClick="{{toggleAcc}}"','data-ciak-action="esempio-account" data-ciak-locale'),
  ('onClick="{{copyCode}}"','data-ciak-action="copia-codice" data-ciak-payload="{{codePay}}" data-ciak-locale'),
  ('onClick="{{addCam}}"','data-ciak-action="esempio-arriva-camera" data-ciak-locale'),
@@ -34,18 +34,25 @@ REPL=[
 ]
 
 _gn=open(os.path.join(M.HERE,'../06-nuova-sessione/sorgenti/gen_nuova.py')).read()
-_i=_gn.index('const PL = [{ id: null'); _j=_gn.index('\n',_gn.index('o.newPay = JSON.stringify'))
+_i=_gn.index('const CF = (c)'); _j=_gn.index('\n',_gn.index('o.newPay = JSON.stringify'))
 PRESET_CANVAS=_gn[_i:_j]
 LREPL=[
  ("state = { live: false,","state = { nome: 'Sessione del 9 dicembre', live: false,"),
  ("o.isForm = !s.live; o.isLive = s.live;","o.isForm = hb.fase ? hb.fase === 'form' : !s.live; o.isLive = hb.fase ? hb.fase === 'pronta' : s.live;"),
- (PRESET_CANVAS,"""const PL = [{ id: null, nome: 'Nessuno', nota: '', camere: 0 }, { id: 'studio', nome: 'Studio', nota: NT[1], camere: 0 }, { id: 'sport', nome: 'Sport', nota: NT[2], camere: 4 }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], camere: 4 }, { id: 'eventi', nome: 'Eventi', nota: NT[4], camere: 4 }].concat((hli.preset || []).map((h) => ({ id: h.id, nome: h.nome, nota: h.nota || '', camere: h.camere }))).concat(s.custom);
-o.presets = PL.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), p: JSON.stringify({ id: h.id }), go: () => st({ preset: i }) })); o.presetNote = (PL[s.preset] && PL[s.preset].nota) || '';
-o.newP = s.newP; o.npName = s.npName; o.openNew = () => st({ newP: true, npName: '' }); o.cancelNew = () => st({ newP: false }); o.inNp = (e) => this.setState({ npName: e.target.value });
-o.saveNew = () => { const nm = (s.npName || '').trim(); if (!nm) return; if (hli.preset) { st({ newP: false }); return; } st({ custom: s.custom.concat([{ id: 'nuovo-' + s.custom.length, nome: nm, nota: nm + ': preset personale.' }]), preset: 5 + s.custom.length, newP: false }); };
-o.newPay = JSON.stringify({ preset: { nome: (s.npName || '').trim(), comandi: s.cmd, conferma: s.conf } });
-o.nome = s.nome; o.inNome = (e) => this.setState({ nome: e.target.value }); o.createPay = JSON.stringify({ nome: s.nome, preset: PL[s.preset] ? PL[s.preset].id : null, comandi: s.cmd, conferma: s.conf }); o.codePay = JSON.stringify({ codice: hb['codice-sessione'] || '7F3K-92QD' });"""),
- ("o.hasAcc = s.acc; o.noAcc = !s.acc;","const ha = hb.account ? hb.account === 'si' : s.acc; o.hasAcc = ha; o.noAcc = !ha;"),
+ (PRESET_CANVAS,"""const CF = (c) => Object.assign({ main: 'Video', hq: false, land: false, cmd: false, conf: true, stat: false, pc: false, del: false, view: 'Automatico' }, c || {});
+const PL = [{ id: null, nome: 'Nessuno', nota: '', cfg: CF() }, { id: 'studio', nome: 'Studio', nota: NT[1], cfg: CF() }, { id: 'sport', nome: 'Sport', nota: NT[2], cfg: CF({ land: true, pc: true, conf: false, view: 'Scorrimento' }) }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], cfg: CF({ cmd: true, conf: false, stat: true }) }, { id: 'eventi', nome: 'Eventi', nota: NT[4], cfg: CF({ land: true, pc: true, del: true, stat: true, view: 'Scorrimento' }) }].concat((hli.preset || []).map((h) => ({ id: h.id, nome: h.nome, nota: h.info || '', cfg: CF(Object.assign({}, h.valori || {}, { cmd: !!(h.valori && h.valori.rec) })) }))).concat(s.custom);
+const CUR = { main: s.main, hq: s.hq, land: s.land, cmd: s.cmd, conf: s.conf, stat: s.stat, pc: s.pc, del: s.del, view: s.view };
+o.presets = PL.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), p: JSON.stringify({ id: h.id }), go: () => st(Object.assign({ preset: i }, CF(h.cfg))) })); o.presetNote = (PL[s.preset] && PL[s.preset].nota) || '';
+o.mains = ['Video', 'Foto', 'Time-lapse', 'Rallentatore 2×'].map((m, i) => ({ nome: m, pro: i > 1 ? 'pro' : '', on: s.main === m ? 'on' : '', a: String(s.main === m), p: JSON.stringify({ modo: m }), go: () => st({ main: m }) }));
+o.views = ['Automatico', 'Singola', 'Scorrimento', 'Personalizzato'].map((m) => ({ nome: m, on: s.view === m ? 'on' : '', a: String(s.view === m), p: JSON.stringify({ vista: m }), go: () => st({ view: m }) }));
+['hq', 'land', 'cmd', 'conf', 'stat', 'pc', 'del'].forEach((k) => { o['k_' + k] = s[k] ? 'on' : ''; o['a_' + k] = String(!!s[k]); o['t_' + k] = () => st({ [k]: !s[k] }); });
+const why = []; if (s.main === 'Time-lapse') why.push('il time-lapse'); if (s.main === 'Rallentatore 2×') why.push('il rallentatore'); if (s.hq) why.push('la qualità alta'); o.hasPro = why.length > 0; o.proWhy = 'Hai scelto funzioni Pro: ' + why.join(', ') + '.';
+o.newP = s.newP; o.npName = s.npName; o.npInfo = s.npInfo; o.openNew = () => st({ newP: true, npName: '', npInfo: '' }); o.cancelNew = () => st({ newP: false }); o.inNp = (e) => this.setState({ npName: e.target.value }); o.inNpInfo = (e) => this.setState({ npInfo: e.target.value });
+o.saveNew = () => { const nm = (s.npName || '').trim(); if (!nm) return; if (hli.preset) { st({ newP: false }); return; } st({ custom: s.custom.concat([{ id: 'nuovo-' + s.custom.length, nome: nm, nota: (s.npInfo || '').trim() || (nm + ': le impostazioni di questa sessione.'), cfg: CUR }]), preset: 5 + s.custom.length, newP: false }); };
+o.newPay = JSON.stringify({ preset: { nome: (s.npName || '').trim(), info: (s.npInfo || '').trim(), valori: Object.assign({}, CUR, { rec: CUR.cmd }) } });
+o.nome = s.nome; o.inNome = (e) => this.setState({ nome: e.target.value }); o.createPay = JSON.stringify({ nome: s.nome, preset: PL[s.preset] ? PL[s.preset].id : null, comandi: s.cmd, conferma: s.conf, impostazioni: Object.assign({}, CUR, { rec: CUR.cmd }) }); o.codePay = JSON.stringify({ codice: hb['codice-sessione'] || '7F3K-92QD' });"""),
+
+ ("o.hasAcc = s.acc; o.noAcc = !s.acc;","const ha = s.accSet ? s.acc : (hb.account ? hb.account === 'si' : s.acc); o.hasAcc = ha; o.noAcc = !ha;"),
  ("o.back = () => st({ live: false });","""const camL = hli.camere ? hli.camere.map((h) => ({ id: h.id, nome: h.nome, ok: h.stato === 'collegata', wait: h.stato !== 'collegata', pa: JSON.stringify({ id: h.id }), acc: () => {}, rif: () => {} })) : [[1, s.c1, () => st({ c1: 2 }), () => st({ c1: 0 })], [2, s.c2, () => st({ c2: 2 }), () => st({ c2: 0 })]].filter((c) => c[1] !== 0).map((c) => ({ id: c[0], nome: 'Camera ' + c[0], ok: c[1] === 2, wait: c[1] === 1, pa: JSON.stringify({ id: c[0] }), acc: c[2], rif: c[3] }));
 o.camL = camL; o.nCol = camL.filter((c) => c.ok).length; o.noCam = camL.length === 0;
 o.back = () => st({ live: false });"""),
