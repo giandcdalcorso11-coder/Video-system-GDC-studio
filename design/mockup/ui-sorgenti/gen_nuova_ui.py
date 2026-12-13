@@ -1,4 +1,5 @@
 # Schermata 05 · Nuova sessione in formato "codice vivo".
+import os
 import multi_ui as M
 RULES=[
  ('class="bk"','data-ciak-action="indietro"',True),
@@ -15,12 +16,14 @@ RULES=[
  ('onClick="{{addCam}}"','data-ciak-action="esempio-arriva-camera" data-ciak-locale'),
  ('onClick="{{back}}"','data-ciak-action="esempio-indietro" data-ciak-locale'),
  ('>Apri la regia<','data-ciak-action="apri-regia"'),
+ ('onClick="{{saveNew}}"','data-ciak-action="salva-preset" data-ciak-payload="{{newPay}}" data-ciak-locale',True),
+ ('onClick="{{cancelNew}}"','data-ciak-action="annulla-preset" data-ciak-locale',True),
  ('>Aiuto<','data-ciak-action="aiuto"',True),
  ('>Accedi o crea un account<','data-ciak-action="accedi"',True),
 ]
 REPL=[
  ('<input id="sn" class="inp" type="text" value="Sessione del 9 dicembre" style="letter-spacing:0">','<input id="sn" class="inp" type="text" value="{{nome}}" style="letter-spacing:0" onInput="{{inNome}}" data-ciak-bind="nome-sessione">'),
- (r'RE:<div class="chs" role="group" aria-label="Preset">.*?</div>(?=<p class="sm2">\{\{presetNote\}\}</p>)','<div class="chs" role="group" aria-label="Preset" data-ciak-list="preset"><sc-for list="{{presets}}" as="h"><button class="pp {{h.on}}" aria-pressed="{{h.a}}" data-ciak-action="scegli-preset" data-ciak-payload="{{h.p}}" data-ciak-locale onClick="{{h.go}}">{{h.nome}}</button></sc-for></div>'),
+ (r'RE:<div class="chs" role="group" aria-label="Preset">.*?</div>(?=<p class="sm2">\{\{presetNote\}\}</p>)','<div class="chs" role="group" aria-label="Preset" data-ciak-list="preset"><sc-for list="{{presets}}" as="h"><button class="pp {{h.on}}" aria-pressed="{{h.a}}" data-ciak-action="scegli-preset" data-ciak-payload="{{h.p}}" data-ciak-locale onClick="{{h.go}}">{{h.nome}}</button></sc-for><button class="pp new" data-ciak-action="nuovo-preset" data-ciak-locale onClick="{{openNew}}">+ Nuovo preset</button></div>'),
  ('RE:<sc-if value="\\{\\{c1\\}\\}".*?</div></sc-if>\n<sc-if value="\\{\\{c2\\}\\}".*?</div></sc-if>','<sc-for list="{{camL}}" as="h"><div data-ciak-camera="{{h.id}}"><span>{{h.nome}}</span><sc-if value="{{h.ok}}" hint-placeholder-val="{{ false }}"><span class="st">Collegata</span></sc-if><sc-if value="{{h.wait}}" hint-placeholder-val="{{ false }}"><span class="bt"><button data-ciak-action="rifiuta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.rif}}">Rifiuta</button><button class="ok" data-ciak-action="accetta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.acc}}">Accetta</button></span></sc-if></div></sc-for>'),
  ('<div class="cams gl">','<div class="cams gl" data-ciak-list="camere">'),
  ('<span class="cod">7F3K-92QD</span>','<span class="cod" data-ciak-bind="codice-sessione">7F3K-92QD</span>'),
@@ -30,12 +33,19 @@ REPL=[
  ('<b>{{camsTitle}}</b>','<b>Camere collegate: <span data-ciak-bind="camere-n">{{nCol}}</span> di <span data-ciak-bind="camere-max">{{cams}}</span></b>'),
 ]
 
+_gn=open(os.path.join(M.HERE,'../06-nuova-sessione/sorgenti/gen_nuova.py')).read()
+_i=_gn.index('const PL = [{ id: null'); _j=_gn.index('\n',_gn.index('o.newPay = JSON.stringify'))
+PRESET_CANVAS=_gn[_i:_j]
 LREPL=[
  ("state = { live: false,","state = { nome: 'Sessione del 9 dicembre', live: false,"),
  ("o.isForm = !s.live; o.isLive = s.live;","o.isForm = hb.fase ? hb.fase === 'form' : !s.live; o.isLive = hb.fase ? hb.fase === 'pronta' : s.live;"),
- ("o.presetNote = NT[s.preset];","""const PR = hli.preset || [{ id: 1, nome: 'Intervista', nota: NT[1], camere: 3 }, { id: 2, nome: 'Concerto', nota: NT[2], camere: 4 }, { id: 3, nome: 'Escape room', nota: NT[3], camere: 4 }]; const plist = [{ id: null, nome: 'Nessuno', nota: '' }].concat(PR);
-o.presets = plist.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), p: JSON.stringify({ id: h.id }), go: () => st({ preset: i, cams: i === 0 ? s.cams : (h.camere || s.cams) }) })); o.presetNote = (plist[s.preset] && plist[s.preset].nota) || '';
-o.nome = s.nome; o.inNome = (e) => this.setState({ nome: e.target.value }); o.createPay = JSON.stringify({ nome: s.nome, preset: plist[s.preset] ? plist[s.preset].id : null, camere: s.cams, comandi: s.cmd, conferma: s.conf }); o.codePay = JSON.stringify({ codice: hb['codice-sessione'] || '7F3K-92QD' });"""),
+ (PRESET_CANVAS,"""const PL = [{ id: null, nome: 'Nessuno', nota: '', camere: 0 }, { id: 'studio', nome: 'Studio', nota: NT[1], camere: 3 }, { id: 'sport', nome: 'Sport', nota: NT[2], camere: 4 }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], camere: 4 }, { id: 'eventi', nome: 'Eventi', nota: NT[4], camere: 4 }].concat((hli.preset || []).map((h) => ({ id: h.id, nome: h.nome, nota: h.nota || '', camere: h.camere }))).concat(s.custom);
+o.presets = PL.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), p: JSON.stringify({ id: h.id }), go: () => st({ preset: i, cams: i === 0 ? s.cams : (h.camere || s.cams) }) })); o.presetNote = (PL[s.preset] && PL[s.preset].nota) || '';
+o.newP = s.newP; o.npName = s.npName; o.openNew = () => st({ newP: true, npName: '' }); o.cancelNew = () => st({ newP: false }); o.inNp = (e) => this.setState({ npName: e.target.value });
+o.saveNew = () => { const nm = (s.npName || '').trim(); if (!nm) return; if (hli.preset) { st({ newP: false }); return; } st({ custom: s.custom.concat([{ id: 'nuovo-' + s.custom.length, nome: nm, nota: nm + ': ' + s.cams + ' camere.', camere: s.cams }]), preset: 5 + s.custom.length, newP: false }); };
+o.newPay = JSON.stringify({ preset: { nome: (s.npName || '').trim(), camere: s.cams, comandi: s.cmd, conferma: s.conf } });
+o.nome = s.nome; o.inNome = (e) => this.setState({ nome: e.target.value }); o.createPay = JSON.stringify({ nome: s.nome, preset: PL[s.preset] ? PL[s.preset].id : null, camere: s.cams, comandi: s.cmd, conferma: s.conf }); o.codePay = JSON.stringify({ codice: hb['codice-sessione'] || '7F3K-92QD' });"""),
+ ("o.hasAcc = s.acc; o.noAcc = !s.acc;","const ha = hb.account ? hb.account === 'si' : s.acc; o.hasAcc = ha; o.noAcc = !ha;"),
  ("o.back = () => st({ live: false });","""const camL = hli.camere ? hli.camere.map((h) => ({ id: h.id, nome: h.nome, ok: h.stato === 'collegata', wait: h.stato !== 'collegata', pa: JSON.stringify({ id: h.id }), acc: () => {}, rif: () => {} })) : [[1, s.c1, () => st({ c1: 2 }), () => st({ c1: 0 })], [2, s.c2, () => st({ c2: 2 }), () => st({ c2: 0 })]].filter((c) => c[1] !== 0).map((c) => ({ id: c[0], nome: 'Camera ' + c[0], ok: c[1] === 2, wait: c[1] === 1, pa: JSON.stringify({ id: c[0] }), acc: c[2], rif: c[3] }));
 o.camL = camL; o.nCol = camL.filter((c) => c.ok).length; o.noCam = camL.length === 0;
 o.back = () => st({ live: false });"""),
