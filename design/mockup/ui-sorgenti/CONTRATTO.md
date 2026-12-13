@@ -54,7 +54,7 @@ Quattro layout nello stesso file (PC, wide per iPad orizzontale, iPad, telefono)
 Azioni di servizio
 - `crea-sessione` `{nome, preset, comandi, conferma, impostazioni}` (`preset` è l'`id` del preset o `null`; `impostazioni` = `{main, hq, land, cmd, conf, stat, pc, del, view, rec}`, stessi nomi dei `valori` dei preset; `rec` = `cmd`).
 - `accetta-camera` `{id}`, `rifiuta-camera` `{id}`, `apri-regia`, `copia-link`.
-- `salva-preset` `{preset:{nome, camere, comandi, conferma}}`: «+ Nuovo preset» (solo con account): l'app lo salva nell'account e lo rimanda nella lista `preset`.
+- `salva-preset` `{preset:{nome, info, valori}}` (`valori` come nei preset della Home): «+ Nuovo preset» (solo con account): l'app lo salva nell'account e lo rimanda nella lista `preset`.
 - `accedi`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
 
 Solo aspetto (locali, segnalate): `personalizza`, `spunta` `{voce}` (hq, land, cmd, conf, stat, pc, del), `scegli-modo` `{modo}`, `scegli-vista` `{vista}`, `nuovo-preset` (apre il mini-modulo), `annulla-preset`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
