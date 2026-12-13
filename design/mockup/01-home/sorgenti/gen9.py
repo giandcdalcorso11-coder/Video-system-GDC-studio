@@ -105,13 +105,14 @@ def callout(x,y,w,al,vt=26,vs=16):
     return f'<button class="co {"l" if al=="left" else "r" if al=="right" else "c"}" style="left:{x}px;top:{y}px;width:{w}px;text-align:{al};filter:{{{{satF}}}}" onClick="{{{{pickCamera}}}}" aria-label="Camera: usa questo telefono per riprendere"><b class="pill" style="font-size:{vt}px">CAMERA · <span class="gb">Gira</span> <span aria-hidden="true">→</span></b><span style="font-size:{vs}px">Usa questo telefono per riprendere</span></button>'
 def corect(c):
     x,y,w,al,vt,vs=c; return (x,y,w,round(vt*1.84+8+vs*1.4))
-def taps(cx,cy,sx,sy):
+def taps(cx,cy,n):
     ptr='<svg class="fng" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="left:{x}px;top:{y}px;animation-delay:{d}s"><path d="M5 3l14 7-6 2-2 6z" style="fill:var(--tx);stroke:var(--bg)" stroke-width="1.2" stroke-linejoin="round"/></svg>'
     one=lambda x,y,d,xp,yp:f'<i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d}s"></i><i class="tap" style="left:{x}px;top:{y}px;animation-delay:{d+0.35}s"></i>'+ptr.format(x=xp,y=yp,d=d)
-    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0,cx+4,cy+6)+one('{{sx0}}','{{sy0}}',4,'{{tpx}}','{{tpy}}')+'</sc-if>'
+    cam=''.join('<sc-if value="{{tp%d}}" hint-placeholder-val="{{ %s }}">'%(k,'true' if k==0 else 'false')+one('{{sx%d}}'%k,'{{sy%d}}'%k,0,'{{ax%d}}'%k,'{{ay%d}}'%k)+'</sc-if>' for k in range(n))
+    return '<sc-if value="{{isNone}}" hint-placeholder-val="{{ true }}">'+one(cx,cy,0,cx+4,cy+6)+cam+'</sc-if>'
 def stage(W,H,cx,top,hs,sats,cos,vt=26,vs=16,svt=14,swe=120,arrow=True,two=False,lab=42):
     cy=top+110*hs
-    return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow,two,lab) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,0,0)+'</div>'
+    return f'<div class="stage" style="width:{W}px;height:{H}px;max-width:100%">{lines(W,H,cx,cy,sats)}{hub(cx,top,hs,vt,vs)}'+''.join(sat(x,y,w,h,k,swe,svt,arrow,two,lab) for k,(x,y,w,h) in enumerate(sats))+''.join(callout(*c) for c in cos)+taps(cx,cy,len(sats))+'</div>'
 def choice(mt,c=True):
     return f'''<div class="chw {{{{choiceOn}}}}"><div><div style="padding-top:{mt}px;text-align:center">
 <sc-if value="{{{{isRegia}}}}" hint-placeholder-val="{{{{ false }}}}"><h2 style="font-size:26px">Regia</h2><p class="mut" style="font-size:19px;margin:4px 0 16px">Crea una sessione e dirigi tutte le camere da qui.</p><div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="#">Inizia una sessione</a><a class="btn s" href="#">Accedi</a></div></sc-if>
@@ -140,7 +141,7 @@ def scenes():
     s1=f'''<div class="scene gl"><span class="lid" style="left:50%;margin-left:-85px;top:26px;width:170px;height:112px;border-radius:10px"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0">{qr(60)}</span></span><span class="base" style="left:50%;margin-left:-100px;top:138px;width:200px;height:8px"></span><span class="j" style="left:0;right:0;top:162px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">Sulla regia compare il QR</span></div>'''
     s2=f'''<div class="scene gl"><span class="body" style="left:50%;margin-left:-48px;top:14px;width:96px;height:182px;border-radius:20px"><span class="vf" style="position:absolute;inset:8px;width:auto;height:auto"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0">{qr(44)}</span><span class="scan" style="position:absolute"></span></span></span></div>'''
     mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{scene(KIND[k],'on','--b:%s;--q:%s;--a:%s'%cam_pal(k),k)}</span></span>' for k in range(3))
-    s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}<span class="j" style="left:176px;top:62px;font:600 24px Jost,sans-serif;color:var(--acl)">→</span></span><span class="body" style="left:50%;margin-left:62px;top:38px;width:56px;height:70px;border-radius:8px;border-width:2px"><span style="position:absolute;left:6px;top:26px;font:600 10px Jost,sans-serif;color:var(--mu)">.mp4</span></span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
+    s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}</span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
     return [s1,s2,s3]
 STEPS=[('<span class="gb">Dirigi</span> · Apri la regia','Crei la sessione: compare un QR con il codice.'),
 ('<span class="gb">Gira</span> · Inquadra il QR','Inquadra il QR, o inserisci il codice: il dispositivo diventa una camera. Non c’è nulla da installare.'),
@@ -173,7 +174,7 @@ def feats(cols,gap,tel=False):
         a=fl.split('|'); pro=a[0]=='pro'; tag=a[1] if len(a)>1 else ''; soon=len(a)>2 and a[2]=='cloud'
         w=t.rsplit(" ",1); tt=(w[0]+" " if len(w)>1 else "")+'<span style="white-space:nowrap;font:inherit;color:inherit">'+w[-1]+(COIN if pro else "")+'</span>'
         pill=f'<span class="j" style="font-size:13px;font-weight:600;color:var(--acl);border:1px solid var(--ln3);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap">{tag}</span>' if tag else ''
-        return f'<div style="display:flex;min-width:0"><div class="card gl dkc{" rvl" if tel else ""}"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--lg:{(i%cols)*0.35:.2f};--dk:{1 if cols>1 else 0.2}{";padding:14px" if tel else ""}"><h3 style="font-size:{17 if tel else 21}px;line-height:1.25">{tt}{pill}</h3><p class="mut" style="font-size:{15 if tel else 18}px;margin-top:6px;line-height:{1.4 if tel else 1.5}">{d}</p></div></div>'
+        return f'<div style="display:flex;min-width:0"><div class="{"dkc rvl" if tel else "card gl dkc"}"{" data-soon=\"cloud\"" if soon else ""} style="flex:1;--n:{cols};--j:{i%cols};--lg:{(i%cols)*0.35:.2f};--dk:{1 if cols>1 else 0.2}">{'<i class="gl shl"></i><div class="cnt" style="padding:14px">' if tel else ''}<h3 style="font-size:{17 if tel else 21}px;line-height:1.25">{tt}{pill}</h3><p class="mut" style="font-size:{15 if tel else 18}px;margin-top:6px;line-height:{1.4 if tel else 1.5}">{d}</p>{'</div>' if tel else ''}</div></div>'
     out=''
     for g,(nome,sub,items) in enumerate(FEATS):
         cards=''.join(card(i,*f) for i,f in enumerate(items))
@@ -242,7 +243,7 @@ def header(px,full,h=76,W=1440):
     return f'<header class="gl{" hc" if W<=820 else ""}" style="display:{"grid;grid-template-columns:1fr auto 1fr"};align-items:center;gap:{gap}px;height:{h-12}px;margin:{mt}px {px//2 if full else 14}px 0;padding:0 {g}px;border-radius:999px">{nav}<a href="#" style="display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;justify-self:center">{LOGO}{word}</a><div style="display:flex;align-items:center;gap:{gap}px;justify-self:end">{themectl(full) if full else ''}'+acctl(full,px)+'</div></header>'+spazio(full,px)+('' if full else tmenu())
 def footer(px,col):
     fd='column' if col else 'row'
-    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Impostazioni</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
+    return f'<footer style="border-top:1px solid var(--ln);padding:28px {px}px;display:flex;flex-direction:{fd};gap:14px;justify-content:space-between;align-items:{"flex-start" if col else "center"}"><span class="mut" style="font-size:16px">Ciak Stuff · by GDC Stuff · © 2026</span><div style="display:flex;gap:24px;flex-wrap:wrap"><a class="fl" href="#">Privacy</a><a class="fl" href="#">Termini</a><a class="fl" href="#">Aiuto</a><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{replayIntro}}}}">Rivedi l’apertura</button><button class="fl" style="background:none;border:0;padding:0;cursor:pointer;font:inherit" onClick="{{{{toggleAcc}}}}">{{{{accText}}}}</button></div></footer>'
 H1='Il tuo set multicamera, con i telefoni che hai già.'
 SUB='Usa i telefoni come camere, in verticale o in orizzontale, dirigile da una regia e fatti consegnare i file, pronti per il montaggio.'
 POOLMETH=r'''cg() { return this.POOLS[this.layKey()] || this.POOLS.pc; }
@@ -255,7 +256,9 @@ const R = (p, m) => [p[0] - m, p[1] - m, g.w + 2 * m, g.h + 2 * m], C = (p) => [
 const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
 for (const c of order) { const a = g.pts[c], ca = C(a); let ok = true; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
 return -1; }'''
-REVMETH=r'''rules() { return { every: 6, minLive: 2, keep0: true }; }
+REVMETH=r'''saveTheme(t) { try { localStorage.setItem('ciak-tema-home', t); } catch (e) {} }
+savedTheme() { try { const v = localStorage.getItem('ciak-tema-home'); return v === 'auto' || v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+rules() { return { every: 6, minLive: 2, keep0: true, pAdd: 0.85 }; }
 showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
 sc() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); }); }
 paint() { const els = document.querySelectorAll('[data-sc]'); if (!els.length) return; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -303,7 +306,7 @@ timer = null;
 {PRESETS_JS}
 tick() {{ const t = this.state.t + 1, N = {N}; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
 slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
-if (t % this.rules().every === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
+if (t % this.rules().every === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => i < N && slots[i].st === 0); const pAdd = act < 4 ? this.rules().pAdd : act >= N ? 0 : 0.5;
 if (free.length && Math.random() < pAdd) {{ const sl = free[Math.floor(Math.random() * free.length)], pp = this.pickPos(slots, pos, sl); if (pp >= 0) {{ slots[sl] = {{ st: 1, age: 0 }}; pos[sl] = pp; }} }}
 else if (live > this.rules().minLive) {{ const c = idx.filter((i) => (i !== 0 || !this.rules().keep0) && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
 this.setState({{ t, slots, pos }}); this.paint(); }}
@@ -319,7 +322,7 @@ flags['s' + i] = st >= 1 ? 'on' : ''; flags['v' + i] = st === 3 ? 'live' : ''; f
 flags['cs' + i] = st === 3 ? 'on' : ''; }});
 const G = this.cg(), okp = this.state.posKey === this.layKey();
 slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q < G.pts.length ? q : 0, p = G.pts[pi]; flags['px' + i] = p[0]; flags['py' + i] = p[1]; flags['sx' + i] = p[0] + G.w / 2; flags['sy' + i] = p[1] + G.cy0; }});
-flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
+const ti = slots.findIndex((o) => o.st === 3 && o.age >= 4); slots.forEach((o, i) => {{ flags['tp' + i] = i === ti; flags['ax' + i] = flags['sx' + i] + 4; flags['ay' + i] = flags['sy' + i] + 6; }}); 
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
 return {{ ...this.edVals(), tmOpen: this.state.tmenu, tmExp: String(this.state.tmenu), toggleTm: () => this.setState({{ tmenu: !this.state.tmenu }}), closeTm: () => this.setState({{ tmenu: false }}), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
@@ -327,8 +330,8 @@ isNone: w === 'none', choiceOn: w === 'none' ? '' : 'on', isRegia: w === 'regia'
 pickRegia: () => {{ this.setState({{ who: 'regia' }}); this.showChoice(); }},
 pickCamera: () => {{ this.setState({{ who: 'camera' }}); this.showChoice(); }},
 cls: 'th-' + res, onAuto: th === 'auto' ? 'on' : '', onLight: th === 'light' ? 'on' : '', onDark: th === 'dark' ? 'on' : '',
-tPos: {{ auto: 0, light: 100, dark: 200 }}[th], aAuto: String(th === 'auto'), aLight: String(th === 'light'), aDark: String(th === 'dark'), setAuto: () => this.setState({{ theme: 'auto' }}), setLight: () => this.setState({{ theme: 'light' }}), setDark: () => this.setState({{ theme: 'dark' }}),
-cycleTheme: () => this.setState({{ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }}), themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', themeDot: th,
+tPos: {{ auto: 0, light: 100, dark: 200 }}[th], aAuto: String(th === 'auto'), aLight: String(th === 'light'), aDark: String(th === 'dark'), setAuto: () => {{ this.setState({{ theme: 'auto' }}); this.saveTheme('auto'); }}, setLight: () => {{ this.setState({{ theme: 'light' }}); this.saveTheme('light'); }}, setDark: () => {{ this.setState({{ theme: 'dark' }}); this.saveTheme('dark'); }},
+cycleTheme: () => {{ const nt = th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark'; this.setState({{ theme: nt }}); this.saveTheme(nt); }}, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', themeDot: th,
 hubF: w === 'camera' ? 'opacity(.4)' : 'none', satF: w === 'regia' ? 'opacity(.4)' : 'none',
 hubRing: w === 'regia' ? 'var(--acl)' : 'transparent',
 satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
