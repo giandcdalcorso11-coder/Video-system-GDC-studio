@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 149
-**Ultimo aggiornamento:** 2026-12-13 17:25
+**Versione:** 150
+**Ultimo aggiornamento:** 2026-12-13 17:45
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 17:45] Creati i 3 profili di prova
+
+**Riepilogo:** Creati direttamente nel database (già confermati, senza email) tre profili di prova: `gdciateam.ciak1@gmail.com` (piano gratis), `gdciateam.ciak2@gmail.com` (Pro), `gdciateam.ciak3@gmail.com` (pronto ma sospeso).
+
+**Cosa è stato fatto:** inserimento in `auth.users`/`auth.identities` e riga in `ciak_profili` (nomi «Prova 1/2/3»). Il profilo 3 ha l'accesso bloccato fino al 2099 (`banned_until`): per attivarlo basta azzerare quel campo. La password è comunicata a Gianluca in chat e NON è scritta nel repository (pubblico). Accesso non provato dall'app: da questo ambiente il Supabase non è raggiungibile.
+Nota: gli indirizzi con il punto non sono alias di gdciateam@gmail.com (per Gmail il punto non conta, quindi sono indirizzi diversi): le email di recupero password e di conferma NON arriverebbero a Gianluca.
+
+**File consegnati/modificati:** nessun file di codice (solo database).
+
+---
+
 
 ### [2026-12-13 17:25] r125: registrazione senza email (account già esistenti, limite email)
 
