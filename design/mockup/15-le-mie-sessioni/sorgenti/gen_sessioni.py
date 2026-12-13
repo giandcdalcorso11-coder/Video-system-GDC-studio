@@ -34,7 +34,7 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 DATA=[
  ('Dicembre 2026','Sessione del 9 dicembre','Oggi · dalle 17:58','4 camere · 1 h 05','5 clip','lv','In corso','7F3K-92QD'),
  ('','Intervista in cantina','Ieri · 18:20','3 camere · 41 min','4 clip','ok','Tutto trasferito','3KQ8-W4MD'),
- ('','Sessione del 5 dicembre','Sab 5 dicembre · 15:05','2 camere · 1 h 05','2 clip','wr','1 clip sul telefono','R9TX-62HB'),
+ ('','Sessione del 5 dicembre','Sab 5 dicembre · 15:05','2 camere · 1 h 05','2 clip','wr','1 clip sulla camera','R9TX-62HB'),
  ('','Sessione del 4 dicembre','Ven 4 dicembre · 10:40','4 camere · 28 min','4 clip','ok','Tutto trasferito','5HDN-7XPA'),
  ('','Sessione del 3 dicembre','Gio 3 dicembre · 21:10','1 camera · 12 min','1 clip','ok','Tutto trasferito','K2WM-84CY'),
  ('Novembre 2026','Sessione del 28 novembre','Sab 28 novembre · 16:30','3 camere · 54 min','6 clip','ok','Tutto trasferito','W6ZC-31PE'),
@@ -50,9 +50,9 @@ def row(i):
           +'<button class="btn s" onClick="{{pr@I@}}">Salva come preset</button><button class="btn s" style="color:var(--rec)" onClick="{{ask@I@}}">Elimina dallo storico</button>')
     if cs=='wr': acts+= ''
     extra=('<dl class="mdl"><div><dt>Codice</dt><dd>%s</dd></div><div><dt>Durata</dt><dd>%s</dd></div><div><dt>Clip</dt><dd>%s</dd></div><div><dt>Punti segnati</dt><dd>%d</dd></div></dl>'%(code,m.split(' · ')[1],cl,(i*2)%5))
-    note={'lv':'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.','wr':'Una clip è ancora sul telefono. Tieni il telefono acceso e scaricala dalla pagina File e trasferimenti.'}.get(cs,'')
+    note={'lv':'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.','wr':'Una clip è ancora sulla camera. Tieni la camera accesa e scaricala dalla pagina File e trasferimenti.'}.get(cs,'')
     s=(hdr+'<article class="msr gl {{h@I@}}"><button class="msh" aria-expanded="{{x@I@}}" aria-controls="det@I@" onClick="{{tg@I@}}"><span class="mst"><b>%s</b><span>%s · %s</span></span><span class="mch %s">%s</span>'%(t,w,m,cs,stt)+CV
-       +'</button><div id="det@I@" class="mdt {{d@I@}}">'+extra+('<p class="mnote">%s</p>'%note if note else '')+'<div class="mact">'+acts+'</div><div class="mcf {{cf@I@}}" role="alert"><span><strong>Eliminare questa sessione dallo storico?</strong> I file già sul tuo PC non vengono toccati.</span><div class="mact"><button class="btn p" onClick="{{yes@I@}}">Sì, elimina</button><button class="btn s" onClick="{{no@I@}}">Annulla</button></div></div></div></article>')
+       +'</button><div id="det@I@" class="mdt {{d@I@}}">'+extra+('<p class="mnote">%s</p>'%note if note else '')+'<div class="mact">'+acts+'</div><div class="mcf {{cf@I@}}" role="alert"><span><strong>Eliminare questa sessione dallo storico?</strong> I file già sulla tua regia non vengono toccati.</span><div class="mact"><button class="btn p" onClick="{{yes@I@}}">Sì, elimina</button><button class="btn s" onClick="{{no@I@}}">Annulla</button></div></div></div></article>')
     return s.replace('@I@',str(i))
 def build(name,W,H,theme,px,hm,h1):
     rows=''.join(row(i) for i in range(len(DATA)))
@@ -99,13 +99,13 @@ const qq = s.q.trim().toLowerCase(); let shown = 0; const vis = [];
 D.forEach((d, i) => { const hid = s.empty || s.gone.indexOf(i) >= 0 || (qq && (d.t + ' ' + d.c).toLowerCase().indexOf(qq) < 0) || (s.f === 'pend' && d.k !== 'wr'); vis.push(!hid); if (!hid) shown++;
  o['h' + i] = hid ? 'hd0' : ''; o['x' + i] = String(s.open === i); o['v' + i] = s.open === i ? 'up' : ''; o['d' + i] = s.open === i ? '' : 'hd0'; o['cf' + i] = s.ask === i ? '' : 'hd0';
  o['tg' + i] = () => st({ open: s.open === i ? -1 : i, ask: -1, msg: '' }); o['ask' + i] = () => st({ ask: i });
- o['yes' + i] = () => st({ gone: s.gone.concat([i]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sul PC sono rimasti dove sono.' }); o['no' + i] = () => st({ ask: -1 });
+ o['yes' + i] = () => st({ gone: s.gone.concat([i]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sulla regia sono rimasti dove sono.' }); o['no' + i] = () => st({ ask: -1 });
  o['pr' + i] = () => st({ msg: 'Preset creato da «' + d.t + '». Lo trovi in Il tuo spazio, nella Home.' }); });
 o.g0 = vis.slice(0, 5).some(Boolean) ? '' : 'hd0'; o.g5 = vis.slice(5).some(Boolean) ? '' : 'hd0';
 o.count = s.empty ? '' : shown === 1 ? '1 sessione' : shown + ' sessioni';
 const none = shown === 0; o.emCls = none ? '' : 'hd0';
 o.emTitle = s.empty ? 'Non hai ancora sessioni' : s.f === 'pend' && !qq ? 'Niente da scaricare' : 'Nessun risultato';
-o.emText = s.empty ? 'Quando fai una sessione con il tuo account, la trovi qui.' : s.f === 'pend' && !qq ? 'Tutte le clip delle tue sessioni sono arrivate sul PC.' : 'Prova con un altro nome o un altro codice.';
+o.emText = s.empty ? 'Quando fai una sessione con il tuo account, la trovi qui.' : s.f === 'pend' && !qq ? 'Tutte le clip delle tue sessioni sono arrivate alla regia.' : 'Prova con un altro nome o un altro codice.';
 o.msg = s.msg; o.emptyText = s.empty ? 'Esempio: con le sessioni' : 'Esempio: nessuna sessione'; o.toggleEmpty = () => st({ empty: !s.empty, open: -1, ask: -1, msg: '' });
 return o;
 }

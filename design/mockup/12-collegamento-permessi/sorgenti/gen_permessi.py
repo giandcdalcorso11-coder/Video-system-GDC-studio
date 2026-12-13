@@ -23,10 +23,10 @@ EXTRA=BACK_CSS+ACC_CSS+COD_CSS+'''
 '''
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Perché serve</h2>
-<ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta sola.</span></div></li>
-<li><div><b>I video restano sul telefono</b><span>Non vengono mandati a nessun server. Arrivano al PC della regia solo quando lo decidi tu.</span></div></li>
-<li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del telefono.</span></div></li></ol>
-<small>Tieni il telefono fermo e lo schermo acceso mentre riprendi.</small></div>'''
+<ol class="nr pl gl"><li><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il dispositivo te li chiede una volta sola.</span></div></li>
+<li><div><b>I video restano sul dispositivo</b><span>Non vengono mandati a nessun server. Arrivano alla regia solo quando lo decidi tu.</span></div></li>
+<li><div><b>Puoi cambiare idea</b><span>Il permesso si toglie quando vuoi dalle impostazioni del dispositivo.</span></div></li></ol>
+<small>Tieni il dispositivo fermo e lo schermo acceso mentre riprendi.</small></div>'''
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -50,18 +50,18 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <p class="sub mut">{{sub}}</p>
 <sc-if value="{{isAsk}}" hint-placeholder-val="{{ true }}"><div class="chk gl"><div><span>Collegato a “Sessione del 9 dicembre”</span><span class="ok">✓</span></div><div><span>La regia ti ha accettato come Camera 3</span><span class="ok">✓</span></div></div>
 <button class="btn p w" onClick="{{ask}}">Consenti fotocamera e microfono</button>
-<p class="tip">Il telefono ti mostrerà una richiesta. Tocca “Consenti”.</p></sc-if>
-<sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del telefono"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}">Non consentire</button><button class="y" onClick="{{allow}}">Consenti</button></div></div><p class="tip">Mockup della richiesta del telefono: sul telefono vero l’aspetto cambia secondo il sistema.</p></sc-if>
+<p class="tip">Il dispositivo ti mostrerà una richiesta. Tocca “Consenti”.</p></sc-if>
+<sc-if value="{{isSys}}" hint-placeholder-val="{{ false }}"><div class="sysd" role="alertdialog" aria-label="Richiesta di permesso del dispositivo"><b>“Ciak Stuff” vorrebbe usare la fotocamera e il microfono.</b><div class="bb"><button onClick="{{deny}}">Non consentire</button><button class="y" onClick="{{allow}}">Consenti</button></div></div><p class="tip">Mockup della richiesta del sistema: sul dispositivo vero l’aspetto cambia secondo il sistema.</p></sc-if>
 <sc-if value="{{isReady}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="ok">✓ Pronto</span></div><div><span>Collegamento</span><em>Diretto · 88 ms</em></div><div><span>Spazio per riprendere</span><em>2 h 10 min</em></div><div><span>Batteria</span><em>64%</em></div></div>
-<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il telefono fermo e lo schermo acceso.</p>
+<p class="tip">Tutto pronto. La regia può far partire la registrazione quando vuole. Tieni il dispositivo fermo e lo schermo acceso.</p>
 <button class="btn p w" onClick="{{noop}}">Vai alla camera</button></sc-if>
-<sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del telefono.</p>
+<sc-if value="{{isDeny}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert" style="border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4"><strong>Senza il permesso la camera non può riprendere.</strong> Puoi cambiarlo adesso dalle impostazioni del dispositivo.</p>
 <div class="hows"><div><b>iPhone e iPad</b><br>Impostazioni › Safari › Fotocamera e Microfono › Consenti.</div><div><b>Android</b><br>Tocca il lucchetto accanto all’indirizzo › Autorizzazioni › Fotocamera e Microfono › Consenti.</div></div>
 <button class="btn p w" onClick="{{ask}}">Riprova</button><div class="row2" style="justify-content:center"><button class="lk" onClick="{{noop}}">Lascia la sessione</button></div></sc-if>
 <sc-if value="{{isMic}}" hint-placeholder-val="{{ false }}"><div class="vf2" role="img" aria-label="Anteprima della fotocamera"><span>Camera 3</span></div>
 <div class="chk gl"><div><span>Fotocamera</span><span class="ok">✓ Pronta</span></div><div><span>Microfono</span><span class="no">Non consentito</span></div></div>
-<p class="tip"><strong>I video non avranno l’audio.</strong> Se non ti serve, puoi continuare. Altrimenti consenti il microfono dalle impostazioni del telefono.</p>
+<p class="tip"><strong>I video non avranno l’audio.</strong> Se non ti serve, puoi continuare. Altrimenti consenti il microfono dalle impostazioni del dispositivo.</p>
 <button class="btn p w" onClick="{{noop}}">Continua senza audio</button><button class="btn s w" onClick="{{ask}}">Riprova con il microfono</button></sc-if>
 <p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{micCase}}">Esempio: solo il microfono negato</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{restart}}">Ricomincia</button></p>
 </section>
@@ -75,7 +75,7 @@ state = { step: 'ask', theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);
-const T = { ask: ['Camera 3', 'Ultimo passo: i permessi', 'La regia ti ha accettato. Ora serve il permesso per riprendere.'], sys: ['Camera 3', 'Ultimo passo: i permessi', 'Rispondi alla richiesta del telefono.'], ready: ['Pronta', 'Sei pronto a riprendere', 'Il telefono è una camera della sessione.'], deny: ['Permesso negato', 'Serve il permesso', 'Puoi riprovare quando vuoi.'], mic: ['Quasi pronta', 'Manca il microfono', 'La fotocamera funziona, il microfono no.'] }[s.step];
+const T = { ask: ['Camera 3', 'Ultimo passo: i permessi', 'La regia ti ha accettato. Ora serve il permesso per riprendere.'], sys: ['Camera 3', 'Ultimo passo: i permessi', 'Rispondi alla richiesta del dispositivo.'], ready: ['Pronta', 'Sei pronto a riprendere', 'Questo dispositivo è una camera della sessione.'], deny: ['Permesso negato', 'Serve il permesso', 'Puoi riprovare quando vuoi.'], mic: ['Quasi pronta', 'Manca il microfono', 'La fotocamera funziona, il microfono no.'] }[s.step];
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.stepText = T[0]; o.title = T[1]; o.sub = T[2];
 o.isAsk = s.step === 'ask'; o.isSys = s.step === 'sys'; o.isReady = s.step === 'ready'; o.isDeny = s.step === 'deny'; o.isMic = s.step === 'mic';

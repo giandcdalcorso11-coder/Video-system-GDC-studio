@@ -1,4 +1,4 @@
-# Pagina 7 dell'app: Aggiungi camera (finestra aperta dalla regia: QR, codice, link, conferma dei telefoni nuovi).
+# Pagina 7 dell'app: Aggiungi camera (finestra aperta dalla regia: QR, codice, link, conferma delle camere nuove).
 # Uscita: ../../01-home/sorgenti/project/Aggiungi-*.dc.html, registrate nel canvas da gen9.py (pagina "aggiungi").
 import os,json,sys,re,importlib.util
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -50,20 +50,20 @@ def build(name,W,H,theme,al,sp,sw,sr,spd):
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dim" aria-hidden="true"></div>
 <div class="stage"><section class="sheet gl" role="dialog" aria-label="Aggiungi camera">
 <div class="sht"><h1>Aggiungi camera</h1><button class="spx" aria-label="Chiudi" onClick="{{noop}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<p class="sub2">Fai leggere il QR al telefono, oppure dai il codice. La sessione è “Sessione del 9 dicembre”.</p>
+<p class="sub2">Fai leggere il QR al dispositivo, oppure dai il codice. La sessione è “Sessione del 9 dicembre”.</p>
 <div class="qrw"><div style="flex:none;width:190px;max-width:100%">@QR@</div><div class="cd"><span class="hint">Codice della sessione</span><span class="cod">7F3K-92QD</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" onClick="{{copyCode}}">{{copyText}}</button><button class="btn s" onClick="{{noop}}">Copia il link</button></div></div></div>
-<div class="swr"><span>Chiedi conferma ai nuovi telefoni</span><button class="sw {{sConf}}" role="switch" aria-checked="{{aConf}}" aria-label="Chiedi conferma ai nuovi telefoni" onClick="{{tConf}}"></button></div>
+<div class="swr"><span>Chiedi conferma alle nuove camere</span><button class="sw {{sConf}}" role="switch" aria-checked="{{aConf}}" aria-label="Chiedi conferma alle nuove camere" onClick="{{tConf}}"></button></div>
 <div class="gh2"><span>Camere collegate: {{conn}} di {{lim}}@COIN@</span></div>
 <div class="cams gl">
 <sc-if value="{{noPend}}" hint-placeholder-val="{{ true }}"><div><span class="hint">{{emptyText}}</span></div></sc-if>
-<sc-if value="{{p0}}" hint-placeholder-val="{{ false }}"><div><span>Telefono nuovo · {{nm0}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
-<sc-if value="{{p1}}" hint-placeholder-val="{{ false }}"><div><span>Telefono nuovo · {{nm1}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
-<sc-if value="{{p2}}" hint-placeholder-val="{{ false }}"><div><span>Telefono nuovo · {{nm2}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
+<sc-if value="{{p0}}" hint-placeholder-val="{{ false }}"><div><span>Camera nuova · {{nm0}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
+<sc-if value="{{p1}}" hint-placeholder-val="{{ false }}"><div><span>Camera nuova · {{nm1}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
+<sc-if value="{{p2}}" hint-placeholder-val="{{ false }}"><div><span>Camera nuova · {{nm2}}</span><span class="bt"><button onClick="{{rej}}">Rifiuta</button><button class="ok" onClick="{{acc}}">Accetta</button></span></div></sc-if>
 </div>
 <sc-if value="{{many}}" hint-placeholder-val="{{ false }}"><button class="btn p" onClick="{{accAll}}">Accetta tutte</button></sc-if>
-<sc-if value="{{proMsg}}" hint-placeholder-val="{{ false }}"><p class="pnote" role="status">Più di 4 camere è una funzione Pro. Con un pass a ore o il Pro mensile puoi accettare anche questo telefono. <a href="#" style="color:var(--acl)">Vedi i pass</a></p></sc-if>
-<p class="hint" style="margin:0">I telefoni già noti rientrano da soli, senza conferma.</p>
-<p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{arrive}}">Esempio: arriva un telefono</button></p>
+<sc-if value="{{proMsg}}" hint-placeholder-val="{{ false }}"><p class="pnote" role="status">Più di 4 camere è una funzione Pro. Con un pass a ore o il Pro mensile puoi accettare anche questa camera. <a href="#" style="color:var(--acl)">Vedi i pass</a></p></sc-if>
+<p class="hint" style="margin:0">Le camere già note rientrano da sole, senza conferma.</p>
+<p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{arrive}}">Esempio: arriva una camera</button></p>
 </section></div>
 </div>
 </x-dc>
@@ -75,7 +75,7 @@ renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), LIM = 4;
 const o = { cls: 'th-' + res, noop: () => {} };
 o.sConf = s.conf ? 'on' : ''; o.aConf = String(s.conf); o.tConf = () => st({ conf: !s.conf });
-o.conn = s.conn; o.lim = LIM; o.noPend = s.pend === 0; o.emptyText = s.conf ? 'Nessun telefono in attesa. Appena uno entra, compare qui.' : 'Con la conferma spenta i telefoni nuovi entrano subito.';
+o.conn = s.conn; o.lim = LIM; o.noPend = s.pend === 0; o.emptyText = s.conf ? 'Nessuna camera in attesa. Appena una entra, compare qui.' : 'Con la conferma spenta le camere nuove entrano subito.';
 for (let i = 0; i < 3; i++) { o['p' + i] = i < s.pend; o['nm' + i] = 'Camera ' + (s.conn + 1 + i); }
 o.many = s.pend > 1;
 o.arrive = () => { if (s.pend < 3) st({ pend: s.pend + 1 }); };

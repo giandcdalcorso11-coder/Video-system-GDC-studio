@@ -61,7 +61,7 @@ def build(name,W,H,theme,px,hm,h1,cols,sidew):
 <div class="sum"><span>{{doneT}}</span><span>{{gbT}}</span></div>
 <div class="bar2 {{allOk}}" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%"></i></div>
 <p class="sb2" style="font-size:16px">{{etaT}}</p>
-<sc-if value="{{disk}}" hint-placeholder-val="{{ false }}"><div class="ban" role="alert"><span><strong>La cartella non risponde.</strong> Disco scollegato o pieno: i trasferimenti sono in pausa e ripartono da soli appena torna disponibile. I file restano sempre sul telefono finché non sono arrivati e controllati.</span><div class="acts"><button class="bsm p" onClick="{{fixDisk}}">Riprova adesso</button></div></div></sc-if>
+<sc-if value="{{disk}}" hint-placeholder-val="{{ false }}"><div class="ban" role="alert"><span><strong>La cartella non risponde.</strong> Disco scollegato o pieno: i trasferimenti sono in pausa e ripartono da soli appena torna disponibile. I file restano sempre sulla camera finché non sono arrivati e controllati.</span><div class="acts"><button class="bsm p" onClick="{{fixDisk}}">Riprova adesso</button></div></div></sc-if>
 <div class="acts"><button class="bsm p" onClick="{{toggleRun}}">{{runText}}</button><sc-if value="{{isManual}}" hint-placeholder-val="{{ false }}"><button class="bsm" onClick="{{noop}}">Trasferisci tutto</button></sc-if><button class="bsm" onClick="{{breakDisk}}">{{diskText}}</button></div>
 </section>
 <section class="card gl" aria-label="Clip">
@@ -70,14 +70,14 @@ def build(name,W,H,theme,px,hm,h1,cols,sidew):
 </div>
 <div class="side">
 <section class="card gl" aria-label="Dove vanno i file"><h2>Dove vanno i file</h2>
-<div class="pl3" role="group" aria-label="Destinazione"><button class="{{dF}}" aria-pressed="{{adF}}" onClick="{{setF}}">Cartella del computer</button><button class="{{dM}}" aria-pressed="{{adM}}" onClick="{{setM}}">Memoria del dispositivo</button></div>
+<div class="pl3" role="group" aria-label="Destinazione"><button class="{{dF}}" aria-pressed="{{adF}}" onClick="{{setF}}">Cartella della regia</button><button class="{{dM}}" aria-pressed="{{adM}}" onClick="{{setM}}">Memoria del dispositivo</button></div>
 <sc-if value="{{isF}}" hint-placeholder-val="{{ true }}"><span class="pth">Documenti › Ciak › 9 dicembre</span><span class="chp"><i></i>Cartella pronta · prova riuscita</span><div class="acts"><button class="bsm" onClick="{{noop}}">Cambia cartella</button></div></sc-if>
 <sc-if value="{{isM}}" hint-placeholder-val="{{ false }}"><span class="pth">In attesa di Salva · 0,8 di 1,5 GB</span><p class="sb2" style="font-size:16px">Su iPad e Safari i file restano nella memoria finché non tocchi Salva. Il tetto è 1,5 GB.</p><div class="acts"><button class="bsm p" onClick="{{noop}}">Salva i file</button></div></sc-if>
 </section>
 <section class="card gl" aria-label="Quando partono"><h2>Quando partono</h2>
-<div class="pl3" role="group" aria-label="Modo dei trasferimenti"><button class="{{mA}}" aria-pressed="{{amA}}" onClick="{{setA}}">Automatico</button><button class="{{mM}}" aria-pressed="{{amM}}" onClick="{{setMn}}">Manuale</button><button class="{{mT}}" aria-pressed="{{amT}}" onClick="{{setT}}">Tieni sui telefoni</button></div>
+<div class="pl3" role="group" aria-label="Modo dei trasferimenti"><button class="{{mA}}" aria-pressed="{{amA}}" onClick="{{setA}}">Automatico</button><button class="{{mM}}" aria-pressed="{{amM}}" onClick="{{setMn}}">Manuale</button><button class="{{mT}}" aria-pressed="{{amT}}" onClick="{{setT}}">Tieni sulle camere</button></div>
 <p class="sb2" style="font-size:16px">{{modeNote}}</p>
-<div class="swr"><span>Elimina dal telefono dopo il controllo<small>Il telefono tiene solo ciò che non è ancora arrivato.</small></span><button class="sw {{sDel}}" role="switch" aria-checked="{{aDel}}" aria-label="Elimina dal telefono dopo il controllo" onClick="{{tDel}}"></button></div>
+<div class="swr"><span>Elimina dalla camera dopo il controllo<small>La camera tiene solo ciò che non è ancora arrivato.</small></span><button class="sw {{sDel}}" role="switch" aria-checked="{{aDel}}" aria-label="Elimina dalla camera dopo il controllo" onClick="{{tDel}}"></button></div>
 <div class="swr"><span>Anteprima durante i trasferimenti<small>Può rallentare i file.</small></span><button class="sw {{sPrev}}" role="switch" aria-checked="{{aPrev}}" aria-label="Anteprima durante i trasferimenti" onClick="{{tPrev}}"></button></div>
 </section>
 <section class="card gl" aria-label="Percorso dei file"><h2>Percorso dei file</h2>
@@ -103,18 +103,18 @@ const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) =
 const act = this.active(s.p), o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100), f = (x) => x.toFixed(1).replace('.', ',');
 o.doneT = done + ' di ' + CL.length + ' clip trasferite'; o.gbT = f(gb) + ' GB di ' + f(tot) + ' GB'; o.pct = pct; o.allOk = done === CL.length ? 'ok' : '';
-o.etaT = done === CL.length ? 'Tutto arrivato e controllato.' : s.mode === 'T' ? 'I file restano sui telefoni: si scaricano dopo.' : s.disk ? 'In pausa: la cartella non risponde.' : s.run ? 'Mancano circa ' + Math.max(1, Math.round((tot - gb) * 1.2)) + ' min · fino a 2 camere insieme' : 'In pausa.';
+o.etaT = done === CL.length ? 'Tutto arrivato e controllato.' : s.mode === 'T' ? 'I file restano sulle camere: si scaricano dopo.' : s.disk ? 'In pausa: la cartella non risponde.' : s.run ? 'Mancano circa ' + Math.max(1, Math.round((tot - gb) * 1.2)) + ' min · fino a 2 camere insieme' : 'In pausa.';
 o.disk = s.disk; o.fixDisk = () => st({ disk: false }); o.breakDisk = () => st({ disk: !s.disk }); o.diskText = s.disk ? 'Esempio: il disco torna' : 'Esempio: disco pieno';
 o.runText = s.run ? 'Pausa' : 'Riprendi'; o.toggleRun = () => st({ run: !s.run }); o.isManual = s.mode === 'M';
 for (let i = 0; i < CL.length; i++) {
 const v = s.p[i], isDone = v >= 100, running = act.includes(i) && s.run && !s.disk && s.mode !== 'T';
 o['h' + i] = i === 0 || CL[i - 1].c !== CL[i].c; o['ct' + i] = 'Camera ' + CL[i].c; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB';
-o['ss' + i] = isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sul telefono' : s.disk ? 'In pausa' : running ? 'In trasferimento · ' + v + '%' : 'In coda';
+o['ss' + i] = isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sulla camera' : s.disk ? 'In pausa' : running ? 'In trasferimento · ' + v + '%' : 'In coda';
 o['sc' + i] = isDone ? 'ok' : ''; o['r' + i] = !isDone && v > 0; o['w' + i] = v; o['b' + i] = !isDone && !running;
 o['go' + i] = () => { const p = s.p.slice(); p[i] = Math.max(p[i], 4); st({ p, run: true, mode: s.mode === 'T' ? 'A' : s.mode }); };
 }
 o.rA = s.route === 'A' ? 'on' : ''; o.rD = s.route === 'D' ? 'on' : ''; o.rR = s.route === 'R' ? 'on' : ''; o.arA = String(s.route === 'A'); o.arD = String(s.route === 'D'); o.arR = String(s.route === 'R'); o.setRA = () => st({ route: 'A' }); o.setRD = () => st({ route: 'D' }); o.setRR = () => st({ route: 'R' });
-o.routeNote = { A: 'Prima il collegamento diretto. Il relay parte da solo solo se la rete lo blocca. È la scelta consigliata.', D: 'Mai il relay. Se la rete blocca il collegamento diretto, il trasferimento non parte e i file restano sul telefono.', R: 'Per le Wi-Fi che bloccano il collegamento diretto. È più lento e consuma traffico del servizio.' }[s.route];
+o.routeNote = { A: 'Prima il collegamento diretto. Il relay parte da solo solo se la rete lo blocca. È la scelta consigliata.', D: 'Mai il relay. Se la rete blocca il collegamento diretto, il trasferimento non parte e i file restano sulla camera.', R: 'Per le Wi-Fi che bloccano il collegamento diretto. È più lento e consuma traffico del servizio.' }[s.route];
 o.routeNow = { A: 'Ora: diretto su tutte le camere', D: 'Ora: diretto su tutte le camere', R: 'Ora: tramite relay su tutte le camere' }[s.route];
 o.isF = s.dest === 'F'; o.isM = s.dest === 'M'; o.dF = s.dest === 'F' ? 'on' : ''; o.dM = s.dest === 'M' ? 'on' : ''; o.adF = String(s.dest === 'F'); o.adM = String(s.dest === 'M'); o.setF = () => st({ dest: 'F' }); o.setM = () => st({ dest: 'M' });
 o.mA = s.mode === 'A' ? 'on' : ''; o.mM = s.mode === 'M' ? 'on' : ''; o.mT = s.mode === 'T' ? 'on' : ''; o.amA = String(s.mode === 'A'); o.amM = String(s.mode === 'M'); o.amT = String(s.mode === 'T');
