@@ -150,8 +150,6 @@ const CiakBridge = (() => {
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
   function mount(host, nome, file, opt = {}) {
     const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "v=" + String(PAGE_VERSION).split(" ").pop() + "&tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
-    /* con gli account veri, i pulsanti «Esempio: …» delle schermate non servono più: li nascondo (finché Grafica non li toglie dall'app) */
-    f.addEventListener("load", () => T(() => { const st = f.contentDocument.createElement("style"); st.textContent = '[data-ciak-action^="esempio"]{display:none!important}'; f.contentDocument.head.appendChild(st); }, null));
     host.appendChild(f);
     const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
   }
