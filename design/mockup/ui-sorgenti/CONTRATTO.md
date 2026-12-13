@@ -61,7 +61,7 @@ Azioni di servizio (l'app le gestisce)
 
 Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `usa-password`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
 
-Bind (l'app guida la schermata, tutti facoltativi): `fase` (`form` o `link-inviato`), `scheda` (`accedi` o `crea`), `errore` (testo rosso sopra il pulsante: password sbagliata, email non valida…), `codice-esito` (`valido`, `non-valido`, `scaduto`, `gia-usato`, `troppi-tentativi`; apre il campo del codice e mostra il messaggio e la riga di spiegazione standard), `email` (valore del campo e testo di «Abbiamo mandato un link a…»).
+Bind (l'app guida la schermata, tutti facoltativi): `fase` (`form` o `link-inviato`), `scheda` (`accedi` o `crea`: vale come scheda iniziale e ogni volta che l'app cambia valore; se l'app lo manda uguale a ogni stato, la scelta dell'utente non viene sovrascritta), `errore` (testo rosso sopra il pulsante: password sbagliata, email non valida…), `codice-esito` (`valido`, `non-valido`, `scaduto`, `gia-usato`, `troppi-tentativi`; apre il campo del codice e mostra il messaggio e la riga di spiegazione standard), `email` (valore del campo e testo di «Abbiamo mandato un link a…»).
 Stati: modulo con link, modulo con password, «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
 
 ## 05 · Nuova sessione
