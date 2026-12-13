@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 136
-**Ultimo aggiornamento:** 2026-12-13 11:55
+**Versione:** 137
+**Ultimo aggiornamento:** 2026-12-13 12:15
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 12:15] r114: ripristino stile campi/card e layout iPad della schermata 05
+
+**Riepilogo:** Unito il ramo di Grafica che ripristina lo stile di `.inp` e `.card` (persi nelle schermate non Home da ~r105 perché `gen_ui.py` tagliava il CSS per numero di riga) e aggiunge il layout `wide` iPad alla schermata 05; rilasciata r114.
+
+**Cosa è stato fatto:**
+**Bug: campi di testo e card senza stile nelle schermate 05/06/11/12/13**
+**Sintomo:** campi come "Nome della sessione" non arrotondati.
+**Causa:** (indicata da Grafica) righe nuove dell'header Home hanno spostato le regole fuori dal taglio di `gen_ui.py`.
+**Fix applicato:** riordino lato Grafica; ho rigenerato `docs/ui` e verificato che `.inp` sia di nuovo in `componenti.css`. Resta da confermare a vista su iPad.
+Contratto 05: su layout iPad/wide non c'è più `cambia-tema`; `aiuto` anche dal pallino "?".
+
+**File consegnati/modificati:** `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`, `design/mockup/`.
+
+---
+
 
 ### [2026-12-13 11:55] r113: ritocchi Home (freccia per camera) e verifica tema automatico
 
