@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 133
-**Ultimo aggiornamento:** 2026-12-13 11:00
+**Versione:** 134
+**Ultimo aggiornamento:** 2026-12-13 11:20
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 11:20] r111: ritocchi Home di Grafica (pulsante Impostazioni)
+
+**Riepilogo:** Unito il commit di Grafica con il pulsante "Impostazioni" nell'header della Home (azione `impostazioni` già esistente) e l'altezza del formato live senza spazio vuoto; rilasciata r111.
+
+**Cosa è stato fatto:** merge di `claude/grafica-mockup`, rigenerazione `docs/ui`, versioni portate a r111 (dashboard e camera), `versiona.py`, test 00/40/41 (114/114 OK).
+
+**File consegnati/modificati:** `docs/ui/*.html`, `docs/dashboard.html`, `docs/camera.html`, sorgenti in `design/mockup/`.
+
+---
+
 
 ### [2026-12-13 11:00] Punto della situazione: Preview con schermate di Grafica (r83–r110) e cosa resta aperto
 
