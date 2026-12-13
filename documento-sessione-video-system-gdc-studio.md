@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 147
-**Ultimo aggiornamento:** 2026-12-13 16:40
+**Versione:** 148
+**Ultimo aggiornamento:** 2026-12-13 17:00
 
 ## Vision
 
@@ -213,6 +213,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 17:00] r124: link delle email di Supabase che non si aprivano
+
+**Riepilogo:** Il link di conferma dell'email portava a un indirizzo non raggiungibile («Safari non può aprire la pagina»); l'app ora indica a Supabase la pagina a cui tornare, ma resta da impostare l'indirizzo del sito nel pannello Supabase.
+
+**Cosa è stato fatto:**
+**Bug: link di conferma email non apribile**
+**Sintomo:** dopo la registrazione, il link nella email dà «connessione al server non riuscita» su Safari.
+**Causa (probabile, non verificata dal pannello):** `account.js` non passava `redirect_to` e Supabase usa l'indirizzo di default del sito (localhost).
+**Fix applicato:** r124: `redirect_to` = pagina dell'app su registrazione, link via email e password dimenticata (test 42). Da fare nel pannello Supabase (Authentication → URL Configuration): Site URL = `https://giandcdalcorso11-coder.github.io/Video-system-GDC-studio/` e in Redirect URLs `https://giandcdalcorso11-coder.github.io/Video-system-GDC-studio/**`. L'email è con ogni probabilità già confermata dal primo clic: basta accedere con la password.
+
+**File consegnati/modificati:** `docs/account.js`, `tests/cases/42-account.mjs`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 16:40] r123: correzione scheda Accedi/Crea account nella 02
 

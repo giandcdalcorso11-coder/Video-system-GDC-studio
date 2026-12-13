@@ -24,6 +24,7 @@
     if (m.includes("failed to fetch") || m.includes("network")) return "Nessuna connessione: riprova.";
     return "Operazione non riuscita. Riprova.";
   }
+  const back = () => "?redirect_to=" + encodeURIComponent(location.origin + location.pathname);
   const ok = (r) => ({ ok: true, ...r });
   const ko = (e) => ({ ok: false, errore: msg(e) });
 
@@ -48,7 +49,7 @@
 
   async function signUp({ email, password, nome }) {
     try {
-      const j = await call("/auth/v1/signup", { body: { email: String(email || "").trim(), password, data: { nome: String(nome || "").slice(0, 60) } } });
+      const j = await call("/auth/v1/signup" + back(), { body: { email: String(email || "").trim(), password, data: { nome: String(nome || "").slice(0, 60) } } });
       if (takeSession(j)) { await profile(true, nome); emit(); return ok({ fase: "dentro" }); }
       return ok({ fase: "conferma" }); // conferma via email attiva: nessuna sessione finché non si apre il link
     } catch (e) { return ko(e); }
@@ -58,10 +59,10 @@
   }
   /* link via email (senza password); crea = true consente di creare l'account */
   async function magic({ email, crea }) {
-    try { await call("/auth/v1/otp", { body: { email: String(email || "").trim(), create_user: !!crea, options: { emailRedirectTo: location.origin + location.pathname } } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
+    try { await call("/auth/v1/otp" + back(), { body: { email: String(email || "").trim(), create_user: !!crea } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
   }
   async function recover({ email }) {
-    try { await call("/auth/v1/recover", { body: { email: String(email || "").trim() } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
+    try { await call("/auth/v1/recover" + back(), { body: { email: String(email || "").trim() } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
   }
   async function signOut() {
     const t = ses && ses.access; ses = null; prof = null; save(null);

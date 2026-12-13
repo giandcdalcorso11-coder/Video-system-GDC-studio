@@ -42,6 +42,7 @@ export async function run() {
   r = await A.magic({ email: "a@b.it", crea: true });
   ok("link via email: richiesta con create_user", r.ok && reqs.some((q) => q[0].startsWith("/auth/v1/otp") && q[2].create_user === true));
   r = await A.recover({ email: "a@b.it" });
+  ok("i link nelle email tornano alla pagina dell'app (redirect_to)", reqs.filter((q) => /signup|otp|recover/.test(q[0])).every((q) => q[0].includes("redirect_to=https%3A%2F%2Fx.y%2Fdashboard.html")));
   ok("password dimenticata", r.ok && reqs.some((q) => q[0].startsWith("/auth/v1/recover")));
   ok("la chiave usata è solo quella pubblica", !/service_role|eyJ/.test(src) && /sb_publishable_/.test(src));
 }
