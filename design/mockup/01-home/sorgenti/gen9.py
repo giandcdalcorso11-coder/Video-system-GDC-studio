@@ -266,7 +266,8 @@ const e = Math.min(1, cl((top - B) / Math.max(1, vh - B)) * (1 + lag)), x = sy >
 if (w.getAttribute('data-e') !== E + '/' + X) { w.setAttribute('data-e', E + '/' + X); w.style.setProperty('--e', E); w.style.setProperty('--x', X); } }); }'''
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
     RV=' rvl' if key=='tel' else ''
-    TCM=' tcm' if key=='tel' else ''
+    TCM=''
+    TL=' tl' if key=='tel' else ''
     POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH; REVM=REVMETH
     return f'''<!doctype html>
 <html lang="it">
@@ -280,7 +281,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 <helmet>
 {CSS}
 </helmet>
-<div class="r {{{{cls}}}} {{{{goCls}}}}" style="width:{W}px;min-height:{H}px;--T:5s;--t0:4s">
+<div class="r {{{{cls}}}} {{{{goCls}}}}{TL}" style="width:{W}px;min-height:{H}px;--T:5s;--t0:4s">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 {INTRO[W]}
 {hdr}
