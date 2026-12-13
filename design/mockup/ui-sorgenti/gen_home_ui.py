@@ -82,6 +82,7 @@ def logic(s):
         assert s.count(a)==n,(a[:60],s.count(a)); s=s.replace(a,b)
     rep("theme: 'dark', sys: 'dark', t: 0,","theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto', dark: 'dark', light: 'light' })[window.CIAK.tema] || 'auto', sys: 'dark', t: 0,")
     rep("tick() { const t = this.state.t + 1, N = 8; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({ st: o.st, age: o.age + 1 }));","tick() { const t = this.state.t + 1, N = ({ pc: 8, tel: 2 })[window.CIAK.layout] || 6; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o, i) => (i >= N ? { st: 0, age: 0 } : { st: o.st, age: o.age + 1 }));")
+    rep("rules() { return { every: 6, minLive: 2, keep0: true }; }","rules() { return ({ tel: { every: 16, minLive: 1, keep0: false } })[window.CIAK.layout] || { every: 6, minLive: 2, keep0: true }; }")
     rep("layKey() { return 'pc'; }","layKey() { return window.CIAK.layout || 'pc'; }")
     rep("componentDidMount() { this.timer = setInterval(() => this.tick(), 500);","dopo() { this.paint(); const lk = this.layKey(); if (this.state.posKey !== lk) this.setState({ posKey: lk, pos: this.initPos(this.state.slots) }); const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }\ncomponentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 500);")
     rep("P = s.presets || this.PRESETS0,","P = this.hostPresets() || s.presets || this.PRESETS0,")
@@ -99,6 +100,7 @@ def build(page,BACKCSS=None):
     css=css.replace('</style>','')+'\n'+VSW_CSS
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
+    xs={n:re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*?)min-height:\d+px',lambda m:m.group(1)+'min-height:0',x,1) for n,x in xs.items()}
     DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':700})
     DW={'pc':1440,'wide':1180,'ipad':820,'tel':390}
     tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','ipad','tel'))
