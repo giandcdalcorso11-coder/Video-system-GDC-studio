@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="it" data-ciak-schermata="02-accesso">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accesso e registrazione · Ciak Stuff</title>
+<link rel="stylesheet" href="tokens.css?v=r121"><link rel="stylesheet" href="componenti.css?v=r121">
+<style></style>
+<script src="ciak-ui.js?v=r121"></script>
+</head>
+<body>
+<template data-x data-layout="pc" data-dw="1440" data-dh="980"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:980px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<main class="acc"><div class="cols" style="flex-direction:row">
+<section class="fc gl" aria-label="Accesso e registrazione">
+<div class="seg2 gl" role="group" aria-label="Accedi o crea un account"><button class="{{onIn}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"accedi"}' data-ciak-locale onClick="{{goIn}}">Accedi</button><button class="{{onReg}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"crea"}' data-ciak-locale onClick="{{goReg}}">Crea account</button></div>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<div class="soc"><button class="btn s" data-ciak-action="accedi-google"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Continua con Google</button><button class="btn s" data-ciak-action="accedi-apple"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c1.5-1.8 4-1.6 5 .1-2 1-2.6 3.8-.6 5.4-.5 2.4-2.2 5.5-4.4 5.5-1 0-1.4-.6-2.4-.6s-1.4.6-2.4.6c-2.2 0-4.6-3.4-4.6-6.7 0-3 2-4.6 4-4.6 1.2 0 2 .7 2.7.7.4 0 .9-.4 1.7-.4z" fill="currentColor"/></svg>Continua con Apple</button></div>
+<div class="dv">oppure con l’email</div>
+<div class="fld"><label for="em">Email</label><input id="em" class="inp" type="email" autocomplete="email" placeholder="nome@esempio.it" value="{{email}}" onInput="{{inEmail}}" data-ciak-bind="email"></div>
+<sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}"><div class="fld"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri" value="{{pw}}" onInput="{{inPw}}"></div></sc-if>
+<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p class="cm er" role="alert" data-ciak-bind="errore">{{errTxt}}</p></sc-if>
+<button class="btn p w" data-ciak-action="{{ctaAct}}" data-ciak-payload="{{ctaPay}}" onClick="{{send}}">{{cta}}</button>
+<div class="row2"><button class="lk" data-ciak-action="usa-password" data-ciak-locale onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk" data-ciak-action="password-dimenticata" data-ciak-payload="{{emailPay}}">Password dimenticata?</button></sc-if></div>
+</sc-if>
+<sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a <span data-ciak-bind="email">{{emailShown}}</span></p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s" data-ciak-action="reinvia-link" data-ciak-payload="{{emailPay}}">Reinvia tra 30 s</button><button class="lk" data-ciak-action="cambia-email" data-ciak-locale onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" data-ciak-action="apri-codice" data-ciak-locale onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX" value="{{inv}}" onInput="{{inInv}}"><button class="btn p" data-ciak-action="usa-codice-invito" data-ciak-payload="{{codePay}}" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
+<div class="free"><a href="#" data-ciak-action="continua-senza-account">Continua senza account →</a></div>
+</section>
+<div class="bn"><h2>Cosa ottieni</h2>
+<div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
+</div></div>
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl gl">
+<div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
+<div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
+<div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" data-ciak-action="cosa-include-pro" data-ciak-locale onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
+</div></div></div>
+<small>Prezzi indicativi, ancora da definire.</small></div>
+</div></main>
+</div></div></template>
+<template data-x data-layout="wide" data-dw="1180" data-dh="688"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}} wd h2l" style="width:1180px;min-height:688px;--px:32px;--hm:20px;--mt:30px;--cp:28px;--h1:46px;--fcw:590px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl hd2"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><a class="lgc" href="#" aria-label="Ciak Stuff"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg><span class="j">CIAK <span>STUFF</span></span></a><a class="hlp" href="#" aria-label="Aiuto" title="Aiuto" data-ciak-action="aiuto">?</a></header>
+<main class="acc"><div class="cols" style="flex-direction:row">
+<section class="fc gl" aria-label="Accesso e registrazione">
+<div class="seg2 gl" role="group" aria-label="Accedi o crea un account"><button class="{{onIn}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"accedi"}' data-ciak-locale onClick="{{goIn}}">Accedi</button><button class="{{onReg}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"crea"}' data-ciak-locale onClick="{{goReg}}">Crea account</button></div>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<div class="soc"><button class="btn s" data-ciak-action="accedi-google"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Continua con Google</button><button class="btn s" data-ciak-action="accedi-apple"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c1.5-1.8 4-1.6 5 .1-2 1-2.6 3.8-.6 5.4-.5 2.4-2.2 5.5-4.4 5.5-1 0-1.4-.6-2.4-.6s-1.4.6-2.4.6c-2.2 0-4.6-3.4-4.6-6.7 0-3 2-4.6 4-4.6 1.2 0 2 .7 2.7.7.4 0 .9-.4 1.7-.4z" fill="currentColor"/></svg>Continua con Apple</button></div>
+<div class="dv">oppure con l’email</div>
+<div class="fld"><label for="em">Email</label><input id="em" class="inp" type="email" autocomplete="email" placeholder="nome@esempio.it" value="{{email}}" onInput="{{inEmail}}" data-ciak-bind="email"></div>
+<sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}"><div class="fld"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri" value="{{pw}}" onInput="{{inPw}}"></div></sc-if>
+<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p class="cm er" role="alert" data-ciak-bind="errore">{{errTxt}}</p></sc-if>
+<button class="btn p w" data-ciak-action="{{ctaAct}}" data-ciak-payload="{{ctaPay}}" onClick="{{send}}">{{cta}}</button>
+<div class="row2"><button class="lk" data-ciak-action="usa-password" data-ciak-locale onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk" data-ciak-action="password-dimenticata" data-ciak-payload="{{emailPay}}">Password dimenticata?</button></sc-if></div>
+</sc-if>
+<sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a <span data-ciak-bind="email">{{emailShown}}</span></p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s" data-ciak-action="reinvia-link" data-ciak-payload="{{emailPay}}">Reinvia tra 30 s</button><button class="lk" data-ciak-action="cambia-email" data-ciak-locale onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" data-ciak-action="apri-codice" data-ciak-locale onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX" value="{{inv}}" onInput="{{inInv}}"><button class="btn p" data-ciak-action="usa-codice-invito" data-ciak-payload="{{codePay}}" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
+<div class="free"><a href="#" data-ciak-action="continua-senza-account">Continua senza account →</a></div>
+</section>
+<aside class="bn bnc gl"><h2>Cosa ottieni</h2>
+<div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl">
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
+</div></div>
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl">
+<div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
+<div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
+<div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" data-ciak-action="cosa-include-pro" data-ciak-locale onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
+</div></div></div>
+<small>Prezzi indicativi, ancora da definire.</small></aside>
+</div></main>
+</div></div></template>
+<template data-x data-layout="ipad" data-dw="820" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}} h2l" style="width:820px;min-height:1000px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl hd2"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><a class="lgc" href="#" aria-label="Ciak Stuff"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--tx)"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1.2"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg><span class="j">CIAK <span>STUFF</span></span></a><a class="hlp" href="#" aria-label="Aiuto" title="Aiuto" data-ciak-action="aiuto">?</a></header>
+<main class="acc"><div class="cols" style="flex-direction:row">
+<section class="fc gl" aria-label="Accesso e registrazione">
+<div class="seg2 gl" role="group" aria-label="Accedi o crea un account"><button class="{{onIn}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"accedi"}' data-ciak-locale onClick="{{goIn}}">Accedi</button><button class="{{onReg}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"crea"}' data-ciak-locale onClick="{{goReg}}">Crea account</button></div>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<div class="soc"><button class="btn s" data-ciak-action="accedi-google"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Continua con Google</button><button class="btn s" data-ciak-action="accedi-apple"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c1.5-1.8 4-1.6 5 .1-2 1-2.6 3.8-.6 5.4-.5 2.4-2.2 5.5-4.4 5.5-1 0-1.4-.6-2.4-.6s-1.4.6-2.4.6c-2.2 0-4.6-3.4-4.6-6.7 0-3 2-4.6 4-4.6 1.2 0 2 .7 2.7.7.4 0 .9-.4 1.7-.4z" fill="currentColor"/></svg>Continua con Apple</button></div>
+<div class="dv">oppure con l’email</div>
+<div class="fld"><label for="em">Email</label><input id="em" class="inp" type="email" autocomplete="email" placeholder="nome@esempio.it" value="{{email}}" onInput="{{inEmail}}" data-ciak-bind="email"></div>
+<sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}"><div class="fld"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri" value="{{pw}}" onInput="{{inPw}}"></div></sc-if>
+<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p class="cm er" role="alert" data-ciak-bind="errore">{{errTxt}}</p></sc-if>
+<button class="btn p w" data-ciak-action="{{ctaAct}}" data-ciak-payload="{{ctaPay}}" onClick="{{send}}">{{cta}}</button>
+<div class="row2"><button class="lk" data-ciak-action="usa-password" data-ciak-locale onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk" data-ciak-action="password-dimenticata" data-ciak-payload="{{emailPay}}">Password dimenticata?</button></sc-if></div>
+</sc-if>
+<sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a <span data-ciak-bind="email">{{emailShown}}</span></p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s" data-ciak-action="reinvia-link" data-ciak-payload="{{emailPay}}">Reinvia tra 30 s</button><button class="lk" data-ciak-action="cambia-email" data-ciak-locale onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" data-ciak-action="apri-codice" data-ciak-locale onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX" value="{{inv}}" onInput="{{inInv}}"><button class="btn p" data-ciak-action="usa-codice-invito" data-ciak-payload="{{codePay}}" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
+<div class="free"><a href="#" data-ciak-action="continua-senza-account">Continua senza account →</a></div>
+</section>
+<aside class="bn bnc gl"><h2>Cosa ottieni</h2>
+<div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl">
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
+</div></div>
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl">
+<div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
+<div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
+<div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" data-ciak-action="cosa-include-pro" data-ciak-locale onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
+</div></div></div>
+<small>Prezzi indicativi, ancora da definire.</small></aside>
+</div></main>
+</div></div></template>
+<template data-x data-layout="tel" data-dw="390" data-dh="1640"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:1640px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<main class="acc"><div class="cols" style="flex-direction:column">
+<section class="fc gl" aria-label="Accesso e registrazione">
+<div class="seg2 gl" role="group" aria-label="Accedi o crea un account"><button class="{{onIn}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"accedi"}' data-ciak-locale onClick="{{goIn}}">Accedi</button><button class="{{onReg}}" data-ciak-action="scheda" data-ciak-payload='{"scheda":"crea"}' data-ciak-locale onClick="{{goReg}}">Crea account</button></div>
+<h1>{{title}}</h1>
+<p class="sub mut">{{sub}}</p>
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+<div class="soc"><button class="btn s" data-ciak-action="accedi-google"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Continua con Google</button><button class="btn s" data-ciak-action="accedi-apple"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c1.5-1.8 4-1.6 5 .1-2 1-2.6 3.8-.6 5.4-.5 2.4-2.2 5.5-4.4 5.5-1 0-1.4-.6-2.4-.6s-1.4.6-2.4.6c-2.2 0-4.6-3.4-4.6-6.7 0-3 2-4.6 4-4.6 1.2 0 2 .7 2.7.7.4 0 .9-.4 1.7-.4z" fill="currentColor"/></svg>Continua con Apple</button></div>
+<div class="dv">oppure con l’email</div>
+<div class="fld"><label for="em">Email</label><input id="em" class="inp" type="email" autocomplete="email" placeholder="nome@esempio.it" value="{{email}}" onInput="{{inEmail}}" data-ciak-bind="email"></div>
+<sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}"><div class="fld"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri" value="{{pw}}" onInput="{{inPw}}"></div></sc-if>
+<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p class="cm er" role="alert" data-ciak-bind="errore">{{errTxt}}</p></sc-if>
+<button class="btn p w" data-ciak-action="{{ctaAct}}" data-ciak-payload="{{ctaPay}}" onClick="{{send}}">{{cta}}</button>
+<div class="row2"><button class="lk" data-ciak-action="usa-password" data-ciak-locale onClick="{{swap}}">{{swapText}}</button><sc-if value="{{showForgot}}" hint-placeholder-val="{{ false }}"><button class="lk" data-ciak-action="password-dimenticata" data-ciak-payload="{{emailPay}}">Password dimenticata?</button></sc-if></div>
+</sc-if>
+<sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a <span data-ciak-bind="email">{{emailShown}}</span></p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s" data-ciak-action="reinvia-link" data-ciak-payload="{{emailPay}}">Reinvia tra 30 s</button><button class="lk" data-ciak-action="cambia-email" data-ciak-locale onClick="{{back}}">Cambia email</button></div></div></sc-if>
+<div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" data-ciak-action="apri-codice" data-ciak-locale onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX" value="{{inv}}" onInput="{{inInv}}"><button class="btn p" data-ciak-action="usa-codice-invito" data-ciak-payload="{{codePay}}" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
+<div class="free"><a href="#" data-ciak-action="continua-senza-account">Continua senza account →</a></div>
+</section>
+<div class="bn"><h2>Cosa ottieni</h2>
+<div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
+<div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
+</div></div>
+<div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl gl">
+<div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
+<div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
+<div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" data-ciak-action="cosa-include-pro" data-ciak-locale onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
+</div></div></div>
+<small>Prezzi indicativi, ancora da definire.</small></div>
+</div></main>
+</div></div></template>
+
+<script type="text/x-dc" data-dc-script>
+const DH = {"pc": 980, "wide": 688, "ipad": 1000, "tel": 1640}, DHF = {"pc": 980, "wide": 688, "ipad": 1000, "tel": 1640};
+
+class Component extends DCLogic {
+state = { tab: 'in', pwd: false, sent: false, open: false, cop: false, cs: 0, email: '', pw: '', cons: false, inv: '', err: '', theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
+dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }
+componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
+renderVals() {
+const MS = [['', 'Il codice te lo dà chi ti ha invitato. Non serve per girare.', ''], ['Pass attivo per 6 ore.', 'Parte adesso e finisce alle 18:40. Poi continui gratis o crei un account.', 'ok'], ['Codice non valido.', 'Controlla di averlo scritto giusto: tre gruppi, come GDC-XXXX-XXXX.', 'er'], ['Codice scaduto.', 'Chiedi un nuovo codice a chi ti ha invitato.', 'er'], ['Codice già usato.', 'Questo codice è arrivato al numero massimo di usi. Se l’hai usato tu, entra con il tuo account.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
+const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, { cs: B['codice-esito'] ? ['', 'valido', 'non-valido', 'scaduto', 'gia-usato', 'troppi-tentativi'].indexOf(B['codice-esito']) : this.state.cs, cop: B['codice-esito'] ? true : this.state.cop, sent: B.fase ? B.fase === 'link-inviato' : this.state.sent, tab: B.scheda ? (B.scheda === 'crea' ? 'reg' : 'in') : this.state.tab, err: B.errore || this.state.err }), th = s.theme, res = th === 'auto' ? s.sys : th, reg = s.tab === 'reg';
+document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1 : L === 'wide' ? 1.4 : 1.25)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm; const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res,
+themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
+cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }),
+onIn: reg ? '' : 'on', onReg: reg ? 'on' : '',
+goIn: () => this.setState({ tab: 'in', sent: false }), goReg: () => this.setState({ tab: 'reg', sent: false }),
+title: s.sent ? 'Controlla la posta' : reg ? 'Crea il tuo account' : 'Accedi',
+sub: s.sent ? 'Manca un solo passo.' : reg ? 'È gratis. Ti dà i preset salvati e lo storico delle sessioni. Per girare non serve.' : 'Ritrovi i tuoi preset e il tuo storico delle sessioni.',
+isForm: !s.sent, isSent: s.sent, isPwd: s.pwd, isReg: reg, showForgot: s.pwd && !reg,
+cta: s.pwd ? (reg ? 'Crea account' : 'Accedi') : 'Mandami il link',
+swapText: s.pwd ? (reg ? 'Registrati con il link via email' : 'Entra con il link via email') : (reg ? 'Scegli una password' : 'Inserisci la tua password'),
+swap: () => this.setState({ pwd: !s.pwd }),
+send: () => this.setState({ sent: !s.pwd }), inEmail: (e) => this.setState({ email: e.target.value }), inPw: (e) => this.setState({ pw: e.target.value }), inInv: (e) => this.setState({ inv: e.target.value }), tCons: () => this.setState({ cons: !s.cons }), hasErr: !!s.err, errTxt: s.err, email: s.email, pw: s.pw, inv: s.inv, emailShown: s.email || 'nome@esempio.it', emailPay: JSON.stringify({ email: s.email }), codePay: JSON.stringify({ codice: s.inv }), ctaAct: reg ? (s.pwd ? 'crea-account' : 'manda-link') : (s.pwd ? 'accedi' : 'manda-link'), ctaPay: JSON.stringify(reg ? { email: s.email, password: s.pwd ? s.pw : null, consenso: s.cons, modo: 'crea' } : { email: s.email, password: s.pwd ? s.pw : null, modo: 'accedi' }),
+back: () => this.setState({ sent: false }),
+codeCls: s.cop ? 'op' : '', cexp: s.cop ? 'true' : 'false', toggleCode: () => this.setState({ cop: !s.cop }), useCode: () => this.setState({ cs: (s.cs + 1) % 6 }), tone: MS[s.cs][2], cmsg: MS[s.cs][0], csub: MS[s.cs][1],
+openCls: s.open ? 'op' : '', expanded: s.open ? 'true' : 'false', moreText: s.open ? 'Nascondi' : 'Cosa include Pro', toggleMore: () => this.setState({ open: !s.open })
+};
+return o;
+}
+}
+
+</script>
+</body>
+</html>

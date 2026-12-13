@@ -13,8 +13,8 @@ export async function run() {
     state: { a: { online: true, rec: true, recStart: Date.now() - 65000, battery: 0.5, charging: false, space: { known: true, minLeft: 40 }, res: "1080p" }, b: { online: false } },
     Session: { rename: (t) => calls.push(["titolo", t]), label: () => "Padel", code: () => "A3F9-0C2B" }, Plan: { max: 8 }, Marks: { list: [1, 2] }, camTitle: (c) => c.name,
     Views: { openAdd: () => calls.push(["add"]), set: (m) => calls.push(["vista", m]) }, Perm: { setAll: (v) => calls.push(["perm", v]), setCam: (id, v) => calls.push(["permCam", id, v]) },
-    Xfer: { jobs: new Map(), route: "auto", refresh() {} }, store: { set() {} }, dbg: (l, c, m) => log.push([l, m]),
-    document: { getElementById: () => null, querySelector: () => null, createElement: () => ({ style: {} }) }, window: { addEventListener() {}, GDC_DEV: null }, addEventListener() {}, setInterval() {}, requestAnimationFrame() {}, setTimeout() {}, location: {},
+    Xfer: { jobs: new Map(), route: "auto", refresh() {} }, store: { set() {}, get: (k, d) => d }, PAGE_VERSION: "dashboard r0", dbg: (l, c, m) => log.push([l, m]),
+    document: { getElementById: () => null, querySelector: () => null, body: { appendChild() {} }, createElement: () => ({ style: {}, appendChild() {}, remove() {} }) }, window: { addEventListener() {}, GDC_DEV: null }, addEventListener() {}, setInterval() {}, requestAnimationFrame() {}, setTimeout() {}, location: {},
   };
   const B = new Function(...Object.keys(g), src + ";return CiakBridge;")(...Object.values(g));
   B.AZ["rec"]({ id: "a" }); B.AZ["stop"]({ id: "a" }); B.AZ["rec-tutte"](); B.AZ["comandi-telefoni"]({ on: true }); B.AZ["vista"]({ vista: "singola" }); B.AZ["rallentatore"]({ id: "a", on: true }); B.AZ["percorso-file"]({ percorso: "relay" });
@@ -24,7 +24,7 @@ export async function run() {
   ok("percorso-file relay imposta la rotta", g.Xfer.route === "relay");
   B.AZ["modo"]({ id: "a", modo: "timelapse" }); B.AZ["comandi-telefono"]({ id: "b", on: true }); B.AZ["scatto-perpetuo"]({ id: "a", on: true }); B.AZ["modifica-titolo"]({ titolo: "Finale" }); B.AZ["modo-tutte"]({ modo: "foto" });
   ok("modo, comandi-telefono per camera, scatto perpetuo, titolo, modo-tutte", calls.some((c) => c[0] === "modo" && c[2] === "timelapse") && calls.some((c) => c[0] === "permCam" && c[1] === "b" && c[2] === true) && calls.some((c) => c[0] === "serie" && c[1] === "a") && calls.some((c) => c[0] === "titolo" && c[1] === "Finale") && calls.some((c) => c[0] === "modoTutte" && c[1] === "foto"));
-  ok("azioni segnaposto della Home registrate senza errore", ["accedi", "apri-sessione", "usa-preset", "come-funziona", "privacy"].every((k) => typeof B.AZ[k] === "function") && (() => { B.AZ["accedi"]({}); return log.some((l) => /non ancora disponibile/.test(l[1])); })());
+  ok("azioni segnaposto della Home registrate senza errore", ["accedi", "apri-sessione", "usa-preset", "come-funziona", "privacy"].every((k) => typeof B.AZ[k] === "function") && (() => { B.AZ["apri-sessione"]({}); B.AZ["accedi"]({}); return log.some((l) => /non ancora disponibile/.test(l[1])); })());
   ok("azioni di Nuova sessione (05) registrate", ["crea-sessione", "accetta-camera", "rifiuta-camera", "apri-regia", "copia-link", "indietro"].every((k) => typeof B.AZ[k] === "function"));
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");

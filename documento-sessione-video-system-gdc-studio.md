@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 144
-**Ultimo aggiornamento:** 2026-12-13 15:25
+**Versione:** 145
+**Ultimo aggiornamento:** 2026-12-13 16:10
 
 ## Vision
 
@@ -213,6 +213,28 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 16:10] r121: schermata 02 Accesso e modulo account (Preview)
+
+**Riepilogo:** Unita la schermata 02 «Accesso e registrazione» di Grafica e scritto il modulo account dell'app (registrazione, accesso, link via email, password dimenticata, uscita, profilo) collegato al Supabase GDC project 2; rilasciata r121. Non provato con un account vero: da questo ambiente il Supabase non è raggiungibile.
+
+**Cosa è stato fatto:**
+- `docs/account.js` (`GDC_ACCT`): Supabase Auth via REST, sessione in localStorage con rinnovo del token, profilo letto da `ciak_profili` (creato con `ciak_crea_profilo` al primo accesso), piano `nessuno|gratis|pro`, errori in italiano, rientro dal link della email (`#access_token`).
+- `docs/ui/ponte.js`: azioni `accedi`, `crea-account`, `manda-link`, `password-dimenticata`, `reinvia-link`, `continua-senza-account`, `indietro`; la schermata 02 si apre a tutto schermo da «Accedi»; la Home riceve `account`, `account-nome`, `account-iniziale`, `account-piano`, `colori-modificabili`; `esci` fa uscire dall'account se si è dentro.
+- `accedi-google`, `accedi-apple`, `usa-codice-invito`: per ora mostrano «non ancora attivo» (provider non configurati; la funzione `redeem_code` della migrazione 0002 non è applicata).
+- Test nuovo 42 (rete finta) e test 40 aggiornato: 126/126.
+- Grafica ha anche cambiato i testi in «camere/regia/dispositivi»; sulle schermate 11/12/13 «questo dispositivo».
+
+**Da fare / da verificare:**
+- Gianluca crea 3/4 profili di prova dalla schermata; se Supabase chiede la conferma via email, disattivarla nel pannello (Authentication) per le prove.
+- Per passare un profilo a «pro» lo cambio io via SQL (`ciak_profili.piano`).
+- Salvataggio dei preset e delle sessioni su `ciak_preset`/`ciak_sessioni`; `ciak_diritti()` al posto di `Plan.max`.
+- Selettore tipologia account (solo prove) richiesto a Grafica: non è nella 02 ricevuta.
+
+**File consegnati/modificati:** `docs/account.js`, `docs/ui/ponte.js`, `docs/dashboard.html`, `docs/camera.html`, `docs/ui/*`, `tests/cases/40-ponte-schermate.mjs`, `tests/cases/42-account.mjs`.
+
+---
+
 
 ### [2026-12-13 15:25] r120: testi «camere/regia/dispositivi»
 

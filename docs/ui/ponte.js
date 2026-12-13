@@ -40,17 +40,25 @@ const CiakBridge = (() => {
     // home
     "scegli-regia": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     "scegli-camera": () => { location.href = "camera.html"; },
-    "esci": () => { if (window.GDC_DEV) GDC_DEV.setMode("base"); },
+    "esci": () => { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.signOut(); else if (window.GDC_DEV) GDC_DEV.setMode("base"); },
     // nuova sessione (05)
     "crea-sessione": (p) => { if (typeof PubUI !== "undefined") PubUI.createFrom(p); },
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); }, // la schermata lo applica da sola; qui lo ricordiamo per le prossime
-    "indietro": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    "indietro": () => { if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "salva-preset", "duplica-preset", "elimina-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
+    // account (schermata 02): modulo docs/account.js
+    "accedi": (p) => (p && p.email !== undefined ? accEsegui("accedi", p) : openAcc("accedi")),
+    "crea-account": (p) => { if (!p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("crea", p); },
+    "manda-link": (p) => { if (p.modo === "crea" && !p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("link", p); },
+    "password-dimenticata": (p) => accEsegui("recupero", p), "reinvia-link": (p) => accEsegui("link", p),
+    "accedi-google": () => { ACC.errore = "L'accesso con Google non è ancora attivo."; }, "accedi-apple": () => { ACC.errore = "L'accesso con Apple non è ancora attivo."; },
+    "usa-codice-invito": () => { ACC.errore = "I codici invito non sono ancora attivi."; },
+    "continua-senza-account": () => closeAcc(),
   };
   /* dati dell'app -> "stato" per la schermata regia */
   function statoRegia() {
@@ -84,7 +92,29 @@ const CiakBridge = (() => {
       },
     };
   }
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: () => ({ bind: { account: "no" }, liste: {} }) };
+  /* ---- Accesso (schermata 02) a tutto schermo sopra la pagina ---- */
+  const ACC = { fase: "form", scheda: "accedi", errore: "", email: "" };
+  let accBox = null;
+  const temaFiltro = () => { const t = store.get("gdc.pvTheme", "auto"); return t === "light" ? "chiaro" : t === "dark" ? "scuro" : "auto"; };
+  function openAcc(scheda) {
+    ACC.fase = "form"; ACC.errore = ""; ACC.email = ""; if (scheda) ACC.scheda = scheda;
+    if (accBox) return;
+    accBox = document.createElement("div"); accBox.id = "pvAcc"; accBox.style.cssText = "position:fixed;inset:0;z-index:50;background:#1C1713";
+    document.body.appendChild(accBox); mount(accBox, "accesso", "ui/02-accesso.html", { tema: temaFiltro() });
+  }
+  function closeAcc() { if (!accBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "accesso")); accBox.remove(); accBox = null; }
+  async function accEsegui(cosa, p) {
+    if (!window.GDC_ACCT) { ACC.errore = "Account non disponibile."; return; }
+    ACC.errore = ""; ACC.email = String(p.email || "").trim();
+    const A = GDC_ACCT, r = cosa === "accedi" ? await A.signIn(p) : cosa === "crea" ? await A.signUp(p) : cosa === "link" ? await A.magic({ email: p.email, crea: p.modo === "crea" }) : await A.recover(p);
+    dbg(r.ok ? "info" : "warn", "account", `${cosa}: ${r.ok ? r.fase : r.errore}`);
+    if (!r.ok) { ACC.errore = r.errore; return; }
+    if (r.fase === "dentro") closeAcc(); else ACC.fase = "link-inviato";
+  }
+  const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Pro" : "Gratis", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: {} }; };
+  const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
