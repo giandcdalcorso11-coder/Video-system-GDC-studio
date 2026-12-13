@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 148
-**Ultimo aggiornamento:** 2026-12-13 17:00
+**Versione:** 149
+**Ultimo aggiornamento:** 2026-12-13 17:25
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 17:25] r125: registrazione senza email (account già esistenti, limite email)
+
+**Riepilogo:** Dai log di Supabase: le email usate nelle prove (gdciateam@gmail.com, giangino1@libero.it) erano già account dell'altra app (settembre); la registrazione ripetuta non manda email, e i link via email hanno superato il limite orario di Supabase (429 over_email_send_rate_limit). L'app ora lo dice chiaramente (r125).
+
+**Cosa è stato fatto:**
+**Bug: «non arriva la mail» e «Accedi» non funziona**
+**Sintomo:** nessuna email dopo «Crea account» e dopo «Mandami il link»; accesso con password rifiutato.
+**Causa (accertata dai log auth):** `user_repeated_signup` (account già esistente: Supabase non manda nulla e l'app mostrava «link inviato»); poi 429 sul limite di invio email del servizio email integrato di Supabase; l'account gdciateam@gmail.com non ha password (nato con link), quello libero.it ha una password impostata a settembre dall'altra app.
+**Fix applicato:** `signUp` riconosce la risposta senza identità («esiste già un account»); messaggio del limite email più chiaro; test 42 (127→128 controlli). Da fare lato Gianluca: disattivare «Confirm email» per le prove o usare indirizzi mai usati.
+Il servizio email integrato di Supabase ha un limite molto basso: per i profili veri serve un SMTP proprio (dopo dominio).
+
+**File consegnati/modificati:** `docs/account.js`, `tests/cases/42-account.mjs`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 17:00] r124: link delle email di Supabase che non si aprivano
 

@@ -11,7 +11,7 @@ export async function run() {
   const fetch = async (url, o = {}) => {
     const u = url.replace("https://mjcnvpwjvwrucwjptgiu.supabase.co", ""), b = o.body ? JSON.parse(o.body) : null; reqs.push([u, o.method || "GET", b]);
     const r = (status, j) => ({ ok: status < 400, status, json: async () => j });
-    if (u.startsWith("/auth/v1/signup")) return modo === "conferma" ? r(200, { id: "u1", email: b.email }) : modo === "esiste" ? r(422, { error_code: "user_already_exists", msg: "User already registered" }) : r(200, { access_token: "A1", refresh_token: "R1", expires_in: 3600, user: { id: "u1", email: b.email } });
+    if (u.startsWith("/auth/v1/signup")) return modo === "conferma" ? r(200, { id: "u1", email: b.email }) : modo === "ripetuta" ? r(200, { id: "u1", email: b.email, identities: [] }) : modo === "esiste" ? r(422, { error_code: "user_already_exists", msg: "User already registered" }) : r(200, { access_token: "A1", refresh_token: "R1", expires_in: 3600, user: { id: "u1", email: b.email } });
     if (u.startsWith("/auth/v1/token?grant_type=password")) return b.password === "giusta" ? r(200, { access_token: "A2", refresh_token: "R2", expires_in: 3600, user: { id: "u1", email: b.email } }) : r(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
     if (u.startsWith("/auth/v1/otp") || u.startsWith("/auth/v1/recover") || u.startsWith("/auth/v1/logout")) return r(200, {});
     if (u.startsWith("/rest/v1/ciak_profili")) return r(200, haProfilo ? [profilo] : []);
@@ -28,6 +28,8 @@ export async function run() {
   ok("password sbagliata: errore in italiano, nessuna sessione", !r.ok && /non corrette/.test(r.errore) && !A.logged, JSON.stringify(r));
   modo = "esiste"; r = await A.signUp({ email: "a@b.it", password: "12345678", nome: "Gian" });
   ok("registrazione con email già usata: messaggio chiaro", !r.ok && /già un account/.test(r.errore), JSON.stringify(r));
+  modo = "ripetuta"; r = await A.signUp({ email: "a@b.it", password: "12345678" });
+  ok("email già registrata (risposta senza identità): errore chiaro, non 'link inviato'", !r.ok && /già un account/.test(r.errore), JSON.stringify(r));
   modo = "conferma"; r = await A.signUp({ email: "a@b.it", password: "12345678" });
   ok("registrazione con conferma email: fase 'conferma', ancora fuori", r.ok && r.fase === "conferma" && !A.logged, JSON.stringify(r));
   modo = "ok"; r = await A.signUp({ email: "a@b.it", password: "12345678", nome: "Gian" });

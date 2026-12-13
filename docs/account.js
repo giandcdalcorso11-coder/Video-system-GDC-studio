@@ -20,7 +20,7 @@
     if (c === "user_already_exists" || m.includes("already registered")) return "Esiste già un account con questa email: prova ad accedere.";
     if (c === "weak_password" || m.includes("password should")) return "Password troppo debole: usa almeno 8 caratteri.";
     if (c === "validation_failed" || m.includes("unable to validate email") || m.includes("invalid email")) return "Email non valida.";
-    if (c === "over_email_send_rate_limit" || c === "over_request_rate_limit" || m.includes("rate limit") || m.includes("security purposes")) return "Troppi tentativi: aspetta un minuto e riprova.";
+    if (c === "over_email_send_rate_limit" || c === "over_request_rate_limit" || m.includes("rate limit") || m.includes("security purposes")) return "Limite di email raggiunto: riprova tra circa un'ora, oppure accedi con la password.";
     if (m.includes("failed to fetch") || m.includes("network")) return "Nessuna connessione: riprova.";
     return "Operazione non riuscita. Riprova.";
   }
@@ -50,6 +50,7 @@
   async function signUp({ email, password, nome }) {
     try {
       const j = await call("/auth/v1/signup" + back(), { body: { email: String(email || "").trim(), password, data: { nome: String(nome || "").slice(0, 60) } } });
+      if (j && Array.isArray(j.identities) && j.identities.length === 0) return ko({ error_code: "user_already_exists" }); // email già registrata: Supabase non manda nessuna email
       if (takeSession(j)) { await profile(true, nome); emit(); return ok({ fase: "dentro" }); }
       return ok({ fase: "conferma" }); // conferma via email attiva: nessuna sessione finché non si apre il link
     } catch (e) { return ko(e); }
