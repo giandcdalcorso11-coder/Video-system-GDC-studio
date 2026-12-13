@@ -3,7 +3,7 @@
    Grafica dal mockup (tema scuro, Space Grotesk + Inter). Senza un abbinamento (nessuna sessione) la modalità Pubblica mostra la home del cliente;
    con una sessione aperta la regia è quella di sempre, senza gli strumenti da sviluppatore (li nasconde la classe "pub"). */
 const PubUI = {
-  step: "home", sel: { preset: "generico", color: "verde", venue: "", name: "", hours: 12, approve: true },
+  step: "home", sel: { preset: "studio", color: "verde", venue: "", name: "", hours: 12, approve: true },
   note: "",
   top(nome, back) { const P = GDC_PUB; return `<div class="pb-top${back ? " line" : ""}">${P.LOGO}<span class="nm">Video System GDC Studio${nome ? ` <span>· ${nome}</span>` : ""}</span>${back ? `<button class="pb-back" id="pubBack">${back}</button>` : `<button class="pb-back" id="pubExit">Esci dalla prova</button>`}</div>`; },
   arrow: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
@@ -54,7 +54,7 @@ const PubUI = {
   },
   closeForm() { store.set("gdc.pvForm", false); this.step = "home"; this.sync(); },
   createFrom(p) {
-    const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "generico";
+    const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "studio";
     store.set("gdc.camsExpected", Math.max(1, Math.min(64, Number(p.camere) || 3))); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
     this.create();
   },

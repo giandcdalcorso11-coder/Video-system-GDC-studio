@@ -59,7 +59,7 @@ const CiakBridge = (() => {
     return {
       bind: {
         "titolo-sessione": T(() => Session.label(), ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length),
-        "camere-max": String(T(() => Plan.max, 8)), "tempo-sessione": rec.length ? fmt(Math.max(...rec.map((c) => Date.now() - (st[c.id].recStart || Date.now())))) : "00:00:00",
+        account: "no", "camere-max": String(T(() => Plan.max, 8)), "tempo-sessione": rec.length ? fmt(Math.max(...rec.map((c) => Date.now() - (st[c.id].recStart || Date.now())))) : "00:00:00",
         "segni-n": String(T(() => (Marks.list ? Marks.list.length : 0), 0)),
       },
       liste: {
@@ -79,7 +79,7 @@ const CiakBridge = (() => {
     return {
       bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", "nome-sessione": T(() => Session.cur.name || "", ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
       liste: {
-        preset: T(() => GDC_PUB.PRESETS.map((x) => ({ id: x.id, nome: x.name, nota: x.note, camere: 3 })), []),
+        preset: [], /* i preset base (Studio, Sport, Esperienze, Eventi) sono nella schermata; qui solo quelli dell account, ancora nessuno */
         camere: cams.map((c, i) => ({ id: c.id, nome: T(() => camTitle(c), c.name || c.id), stato: "collegata" })).concat(pend.map((id) => ({ id, nome: T(() => Join.pending[id].m.name || id, id), stato: "in-attesa" }))),
       },
     };

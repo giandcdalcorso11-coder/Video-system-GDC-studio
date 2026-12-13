@@ -5,10 +5,10 @@
   const CFG = { u: "https://mjcnvpwjvwrucwjptgiu.supabase.co", k: "sb_publishable_yrBSyHO-zale430dzkr1qA_dhssgD5g" };
   // tipi di attività (mockup "Che cosa riprendi?"): per ora solo il nome e la riga; i valori di partenza veri arrivano dopo le prove
   const PRESETS = [
-    { id: "generico", name: "Generico", note: "Studio, creator, prove. Camera 1, Camera 2…" },
+    { id: "studio", name: "Studio", note: "Studio, creator, prove. Camera 1, Camera 2…" },
     { id: "sport", name: "Sport", note: "Partite lunghe: i file restano sui telefoni, REC dal telefono acceso." },
-    { id: "kart", name: "Go-kart ed escape room", note: "Camere fisse e POV. Pista 1, Stanza 1… Trasferimento automatico." },
-    { id: "locali", name: "Locali ed eventi", note: "Serate e discoteche: luce bassa, torcia e bianco a portata di mano." },
+    { id: "esperienze", name: "Esperienze", note: "Go-kart, escape room: camere fisse e POV. Trasferimento automatico." },
+    { id: "eventi", name: "Eventi", note: "Serate e discoteche: luce bassa, torcia e bianco a portata di mano." },
   ];
   const COLORS = [{ id: "verde", hex: "#3DDC97", name: "Verde" }, { id: "rosso", hex: "#FF5A4A", name: "Rosso" }, { id: "arancio", hex: "#FFB84D", name: "Arancio" }, { id: "blu", hex: "#5AA9FF", name: "Blu" }, { id: "viola", hex: "#B58CFF", name: "Viola" }];
   const HOURS = [4, 12, 24];

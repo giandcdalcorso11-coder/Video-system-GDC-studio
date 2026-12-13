@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 137
-**Ultimo aggiornamento:** 2026-12-13 12:15
+**Versione:** 138
+**Ultimo aggiornamento:** 2026-12-13 12:40
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 12:40] r115: preset base di Grafica e intro Home
+
+**Riepilogo:** Unito il commit di Grafica (05 iPad + Home): i preset base Studio/Sport/Esperienze/Eventi stanno ora nella schermata, quindi l'app non li invia più come lista (evita doppioni) e usa gli stessi id; rilasciata r115.
+
+**Cosa è stato fatto:** `GDC_PUB.PRESETS` rinominati (studio, sport, esperienze, eventi; default "studio" al posto di "generico"); `ponte.js`: lista `preset` vuota e bind `account`="no" (nascondendo «+ Nuovo preset» finché non c'è un account). Intro Home: ora solo alla prima volta per scheda (comportamento di Grafica, nessuna modifica nostra). `salva-preset` resta senza funzione (serve account).
+
+**Decisioni prese:**
+- Contesto: Grafica ha spostato i preset base nella schermata.
+- Decisione: l'app passa solo i preset dell'account (nessuno per ora).
+- Da rivedere se: i preset base devono avere valori di partenza veri (camere, comandi) letti dall'app.
+
+**File consegnati/modificati:** `docs/pub.js`, `docs/dashboard/18-pubblica.js`, `docs/ui/ponte.js`, `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 12:15] r114: ripristino stile campi/card e layout iPad della schermata 05
 
