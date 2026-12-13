@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 141
-**Ultimo aggiornamento:** 2026-12-13 14:30
+**Versione:** 142
+**Ultimo aggiornamento:** 2026-12-13 14:45
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 14:45] r119: qualità (res) al posto di hq/land e altezza pagine
+
+**Riepilogo:** Unito il commit di Grafica: nei preset/impostazioni `hq` e `land` sono sostituiti da `res` ('720p'|'1080p'|'4K', il 4K è Pro); corretto il bug dell'altezza delle schermate multi-layout; rilasciata r119. Discussione con Gianluca sul nuovo Supabase: proposto di creare il progetto dedicato (UE, solo email) e partire dai profili con una migrazione da rivedere; in attesa della sua risposta.
+
+**Cosa è stato fatto:**
+**Bug: pagina tagliata a 688 px su iPad orizzontale / spazio vuoto in fondo**
+**Sintomo:** quando il contenuto cresceva con una transizione CSS la pagina restava tagliata e non scorreva.
+**Causa:** (Grafica) l'altezza `rh` veniva misurata una sola volta dopo il render.
+**Fix applicato:** ResizeObserver lato Grafica; rigenerato `docs/ui`. Da confermare su iPad.
+Contratto: `impostazioni` di `crea-sessione` = {main,res,cmd,conf,stat,pc,del,view,rec}; azione locale `scegli-qualita`. L'app per ora ignora `impostazioni`.
+
+**File consegnati/modificati:** `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 14:30] r118: preset visibili con l'esempio e «Personalizza prima» nella 05
 

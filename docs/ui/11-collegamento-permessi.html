@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Collegamento e permessi · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r118"><link rel="stylesheet" href="componenti.css?v=r118">
+<link rel="stylesheet" href="tokens.css?v=r119"><link rel="stylesheet" href="componenti.css?v=r119">
 <style>
 .cr3{display:flex;gap:10px;align-items:stretch}.cr3 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:26px!important;text-align:center}
 .scan{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -31,7 +31,7 @@
 .hows{display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45}.hows b{font:600 17px Jost,sans-serif}
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 </style>
-<script src="ciak-ui.js?v=r118"></script>
+<script src="ciak-ui.js?v=r119"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -136,7 +136,7 @@ const DH = {"pc": 1000, "ipad": 1200, "tel": 1500}, DHF = {"pc": 1000, "ipad": 1
 
 class Component extends DCLogic {
 state = { step: 'ask', theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
-dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }
+dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }
 componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, (B.fase && ({ ask: 'ask', richiesta: 'sys', pronta: 'ready', negato: 'deny', microfono: 'mic' })[B.fase] ? { step: ({ ask: 'ask', richiesta: 'sys', pronta: 'ready', negato: 'deny', microfono: 'mic' })[B.fase] } : {})), th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);

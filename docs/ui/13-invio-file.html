@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invio file e fine sessione · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r118"><link rel="stylesheet" href="componenti.css?v=r118">
+<link rel="stylesheet" href="tokens.css?v=r119"><link rel="stylesheet" href="componenti.css?v=r119">
 <style>
 .cr3{display:flex;gap:10px;align-items:stretch}.cr3 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:26px!important;text-align:center}
 .scan{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -29,7 +29,7 @@
 .chs2{display:flex;gap:8px;flex-wrap:wrap}.chs2 span{padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);font:600 14px Jost,sans-serif;color:var(--mu)}
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 </style>
-<script src="ciak-ui.js?v=r118"></script>
+<script src="ciak-ui.js?v=r119"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0">
@@ -131,7 +131,7 @@ CL = [{ n: 'Camera3_Intervista_2026-12-09_18-02-12.mp4', g: 0.6 }, { n: 'Camera3
 state = { step: 'send', p: [100, 62, 0], paused: false, tries: 1, keep: false, theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
 timer = null;
 componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
-dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }
+dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }
 componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 800); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 tick() { const s = this.state; if (s.step !== 'send' || s.paused || s.keep) return; const p = s.p.slice(); const i = p.findIndex((v) => v < 100); if (i < 0) return; p[i] = Math.min(100, p[i] + 5); this.setState(p.every((v) => v >= 100) ? { p, step: 'done' } : { p }); }
 renderVals() {
