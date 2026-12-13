@@ -33,7 +33,7 @@ SCALE_LOGIC="const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 82
 def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=None,fit=False,override=None,fith=None):
     """prefix: es. 'Nuova' -> Nuova-PC-Scuro / iPad / Telefono. rules: [(needle, attrs, opt)]. repl: sostituzioni nel modello. lrepl: sostituzioni nella logica."""
     xs={};S=None;STY=None;DH={}
-    for name,dev in [d for d in (('pc','PC'),('ipad','iPad'),('tel','Telefono')) if not only or d[0]==only]:
+    for name,dev in [d for d in (('pc','PC'),('wide','Wide'),('ipad','iPad'),('tel','Telefono')) if (not only or d[0]==only) and os.path.exists(os.path.join(PROJ,'%s-%s-Scuro.dc.html'%(prefix,d[1])))]:
         x,s,sty=parts('%s-%s-Scuro.dc.html'%(prefix,dev))
         x=scale_root(x.replace('%%','%'))
         for needle,attrs,*o in rules: x=tag_with(x,needle,attrs,bool(o and o[0]))
@@ -57,8 +57,8 @@ def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=No
     css=extra_css+'\n'+'\n'.join(STY[1:]) if len(STY)>1 else extra_css
     # css specifico della pagina (tutto ciò che non è nel css9 base): gli stili della pagina stanno nello <style> dell'helmet, dopo css9
     css=STY[0].replace('\n'.join(C9[1:3]),'') if False else css
-    DW={'pc':1440,'ipad':820,'tel':390}
-    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','ipad','tel') if n in xs)
+    DW={'pc':1440,'wide':1180,'ipad':820,'tel':390}
+    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','ipad','tel') if n in xs)
     return page(sid,title,PAGE_CSS(STY[1])+extra_css,tpl,s,inline_tpl=True)
 def PAGE_CSS(sty0):
     """dal blocco <style> dell'helmet toglie ciò che è già in tokens.css/componenti.css (css9 righe 2-23, BACK_CSS, ACC_CSS)"""
