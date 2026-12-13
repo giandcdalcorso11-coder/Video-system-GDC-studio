@@ -32,7 +32,8 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 
 .nr{counter-reset:n;margin:0;padding:0}.nr li{counter-increment:n;list-style:none;display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px 22px}.nr li::before{content:counter(n);width:32px;height:32px;border-radius:50%;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;font:700 16px Jost,sans-serif;color:var(--acl)}.nr li+li{border-top:1px solid var(--ln)}.nr b{font:600 19px Jost,sans-serif;display:block}.nr span{font-size:17px;line-height:1.4;color:var(--mu)}
 .pp{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 16px Jost,sans-serif;cursor:pointer}.pp.on{background:var(--ac);color:#fff;border-color:transparent}
-.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.pp.new{border-style:dashed;color:var(--acl)}.npf{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px dashed var(--ln2);border-radius:18px}
+.h2l .cols{align-items:stretch}.h2l .bnc{border-radius:32px;padding:var(--cp);gap:14px;max-width:none;flex:1;min-width:0;display:flex;flex-direction:column}.h2l .bnc h2{margin:0}.h2l .bnc .nr{flex:none;display:flex;flex-direction:column}.h2l .bnc .nr li{padding:16px 0}.h2l .bnc .nr li+li{border-top:1px solid var(--ln)}.h2l .bnc small{color:var(--mu);margin-top:auto}
 .swr{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 17px Jost,sans-serif;min-height:44px}
 .sw{position:relative;flex:none;width:56px;height:44px;border:0;background:none;cursor:pointer;padding:0}.sw::before{content:"";position:absolute;left:0;top:7px;width:56px;height:30px;border-radius:999px;background:var(--ln2);border:1px solid var(--ln3);transition:background .2s}.sw::after{content:"";position:absolute;left:4px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--tx);transition:transform .2s}.sw.on::before{background:var(--ac);border-color:transparent}.sw.on::after{transform:translateX(26px);background:#fff}
 .stp{display:inline-flex;align-items:center;gap:6px}.stp button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:none;color:var(--tx);font:600 22px Jost,sans-serif;cursor:pointer}.stp output{min-width:28px;text-align:center;font:700 20px Jost,sans-serif}
@@ -54,6 +55,12 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
 <li><div><b>Tu accetti</b><span>Se “Chiedi conferma” è acceso, ogni telefono nuovo aspetta il tuo OK. I telefoni già noti rientrano da soli.</span></div></li>
 <li><div><b>Giri e consegni</b><span>REC e STOP per tutte le camere insieme. I file si portano nella cartella del PC.</span></div></li></ol>
 <small>Il nome, il preset e le camere previste si cambiano anche dopo, dalla regia.</small></div>'''
+    right2='''<aside class="bn bnc gl"><h2>Cosa succede dopo</h2>
+<ol class="nr"><li><div><b>Le camere si collegano</b><span>Fai leggere il QR ai telefoni, oppure dai il codice. Ogni telefono diventa una camera.</span></div></li>
+<li><div><b>Tu accetti</b><span>Se “Chiedi conferma” è acceso, ogni telefono nuovo aspetta il tuo OK. I telefoni già noti rientrano da soli.</span></div></li>
+<li><div><b>Giri e consegni</b><span>REC e STOP per tutte le camere insieme. I file si portano nella cartella del PC.</span></div></li></ol>
+<small>Il nome, il preset e le camere previste si cambiano anche dopo, dalla regia.</small></aside>'''
+    if hd2: right=right2
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -80,7 +87,8 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
 <div class="dr {{persCls}}" id="pers"><div class="dri"><div style="display:flex;flex-direction:column;gap:16px;padding:6px 2px 2px">
 <div class="fld"><label for="sn">Nome della sessione</label><input id="sn" class="inp" type="text" value="Sessione del 9 dicembre" style="letter-spacing:0"></div>
 <div class="fld"><span class="lb" style="font:600 15px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)">Parti da un preset</span>
-<sc-if value="{{hasAcc}}" hint-placeholder-val="{{ true }}"><div class="chs" role="group" aria-label="Preset"><button class="pp {{p0}}" aria-pressed="{{a0}}" onClick="{{pick0}}">Nessuno</button><button class="pp {{p1}}" aria-pressed="{{a1}}" onClick="{{pick1}}">Intervista</button><button class="pp {{p2}}" aria-pressed="{{a2}}" onClick="{{pick2}}">Concerto</button><button class="pp {{p3}}" aria-pressed="{{a3}}" onClick="{{pick3}}">Escape room</button></div><p class="sm2">{{presetNote}}</p></sc-if>
+<sc-if value="{{hasAcc}}" hint-placeholder-val="{{ true }}"><div class="chs" role="group" aria-label="Preset"><sc-for list="{{presets}}" as="h"><button class="pp {{h.on}}" aria-pressed="{{h.a}}" onClick="{{h.go}}">{{h.nome}}</button></sc-for><button class="pp new" onClick="{{openNew}}">+ Nuovo preset</button></div><p class="sm2">{{presetNote}}</p>
+<sc-if value="{{newP}}" hint-placeholder-val="{{ false }}"><div class="npf"><label for="np" style="font:600 15px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)">Nome del nuovo preset</label><input id="np" class="inp" type="text" value="{{npName}}" placeholder="Es. Intervista" style="letter-spacing:0" onInput="{{inNp}}"><p class="sm2">Il preset salva le impostazioni di adesso: camere previste, comandi sui telefoni e conferma ai nuovi telefoni.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" style="min-height:48px" onClick="{{saveNew}}">Salva preset</button><button class="btn s" style="min-height:48px" onClick="{{cancelNew}}">Annulla</button></div></div></sc-if></sc-if>
 <sc-if value="{{noAcc}}" hint-placeholder-val="{{ false }}"><p class="sm2">I preset salvati ti aspettano con un account gratuito. <a href="#" style="color:var(--acl)">Accedi o crea un account</a></p></sc-if></div>
 <div class="swr"><span>Camere previste@COIN@</span><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <sc-if value="{{camPro}}" hint-placeholder-val="{{ false }}"><p class="sm2" role="status">Più di 4 camere è una funzione Pro: puoi sceglierle, ma restano bloccate finché non hai un pass a ore o il Pro mensile.</p></sc-if>
@@ -112,18 +120,21 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { live: false, pers: false, acc: true, preset: 0, cams: 3, conf: true, cmd: false, cp: false, c1: 0, c2: 0, theme: '@THEME@', sys: 'dark' };
+state = { live: false, pers: false, acc: true, preset: 0, cams: 3, conf: true, cmd: false, cp: false, c1: 0, c2: 0, custom: [], newP: false, npName: '', theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
-const NT = ['', 'Intervista: 3 camere, file sui telefoni, REC solo dalla regia.', 'Concerto: 4 camere, file al PC in automatico, vista a scorrimento.', 'Escape room: 4 camere, file sui telefoni, REC anche dal telefono.'];
+const NT = ['', 'Studio: 3 camere, file sui telefoni, REC solo dalla regia.', 'Sport: 4 camere, file al PC in automatico, vista a scorrimento.', 'Esperienze: 4 camere, file sui telefoni, REC anche dal telefono.', 'Eventi: 4 camere, file al PC in automatico, vista a scorrimento.'];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }) };
 o.isForm = !s.live; o.isLive = s.live; o.pexp = String(s.pers); o.persCls = s.pers ? 'op' : '';
 o.togglePers = () => st({ pers: !s.pers }); o.create = () => st({ live: true, c1: 0, c2: 0, cp: false });
 o.hasAcc = s.acc; o.noAcc = !s.acc; o.toggleAcc = () => st({ acc: !s.acc }); o.accText = s.acc ? 'Esempio: senza account' : 'Esempio: con account';
-[0, 1, 2, 3].forEach((i) => { o['p' + i] = s.preset === i ? 'on' : ''; o['a' + i] = String(s.preset === i); o['pick' + i] = () => st({ preset: i, cams: i === 0 ? s.cams : [3, 3, 4, 4][i] }); });
-o.presetNote = NT[s.preset];
+const PL = [{ id: null, nome: 'Nessuno', nota: '', camere: 0 }, { id: 'studio', nome: 'Studio', nota: NT[1], camere: 3 }, { id: 'sport', nome: 'Sport', nota: NT[2], camere: 4 }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], camere: 4 }, { id: 'eventi', nome: 'Eventi', nota: NT[4], camere: 4 }].concat(s.custom);
+o.presets = PL.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), go: () => st({ preset: i, cams: i === 0 ? s.cams : (h.camere || s.cams) }) })); o.presetNote = (PL[s.preset] && PL[s.preset].nota) || '';
+o.newP = s.newP; o.npName = s.npName; o.openNew = () => st({ newP: true, npName: '' }); o.cancelNew = () => st({ newP: false }); o.inNp = (e) => this.setState({ npName: e.target.value });
+o.saveNew = () => { const nm = (s.npName || '').trim(); if (!nm) return; st({ custom: s.custom.concat([{ id: 'nuovo-' + s.custom.length, nome: nm, nota: nm + ': ' + s.cams + ' camere' + (s.cmd ? ', REC anche dal telefono' : ', REC solo dalla regia') + (s.conf ? ', conferma ai nuovi telefoni' : ', entrano subito') + '.', camere: s.cams }]), preset: 5 + s.custom.length, newP: false }); };
+o.newPay = JSON.stringify({ preset: { nome: (s.npName || '').trim(), camere: s.cams, comandi: s.cmd, conferma: s.conf } });
 o.cams = s.cams; o.camUp = () => st({ cams: Math.min(8, s.cams + 1) }); o.camDown = () => st({ cams: Math.max(1, s.cams - 1) }); o.camPro = s.cams > 4;
 o.sCmd = s.cmd ? 'on' : ''; o.aCmd = String(s.cmd); o.tCmd = () => st({ cmd: !s.cmd }); o.sConf = s.conf ? 'on' : ''; o.aConf = String(s.conf); o.tConf = () => st({ conf: !s.conf });
 const k = (c) => c !== 0;
@@ -143,7 +154,7 @@ return o;
 '''
     HDR1='<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px">@HELP@<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>'
     HDR2='<header class="hd gl hd2">@BACK@<a class="lgc" href="#" aria-label="Ciak Stuff">'+LOGO+'<span class="j">CIAK <span>STUFF</span></span></a><a class="hlp" href="#" aria-label="Aiuto" title="Aiuto">?</a></header>'
-    page=page.replace('@HEADER@',HDR2 if hd2 else HDR1).replace('@WD@',' wd' if wd else '')
+    page=page.replace('@HEADER@',HDR2 if hd2 else HDR1).replace('@WD@',(' wd' if wd else '')+(' h2l' if hd2 else ''))
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@BACK@':BACK_HTML,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@THEME@':theme,'@FCW@':str(fcw),'@COIN@':COIN,'@QR@':QR}.items():
         page=page.replace(k,v)
     return page

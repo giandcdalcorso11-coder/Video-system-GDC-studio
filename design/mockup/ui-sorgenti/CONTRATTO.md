@@ -49,19 +49,24 @@ Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tr
 
 ## 05 · Nuova sessione
 
-Tre layout nello stesso file. Due fasi: `form` (crea) e `pronta` (QR e codice, camere che entrano).
+Quattro layout nello stesso file (PC, wide per iPad orizzontale, iPad, telefono). Due fasi: `form` (crea) e `pronta` (QR e codice, camere che entrano).
 
 Azioni di servizio
 - `crea-sessione` `{nome, preset, camere, comandi, conferma}` (`preset` è l'`id` del preset o `null`).
 - `accetta-camera` `{id}`, `rifiuta-camera` `{id}`, `apri-regia`, `copia-link`.
-- `accedi`, `aiuto`, `indietro`.
+- `salva-preset` `{preset:{nome, camere, comandi, conferma}}`: «+ Nuovo preset» (solo con account): l'app lo salva nell'account e lo rimanda nella lista `preset`.
+- `accedi`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
 
-Solo aspetto (locali, segnalate): `personalizza`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
+Solo aspetto (locali, segnalate): `personalizza`, `nuovo-preset` (apre il mini-modulo), `annulla-preset`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
 
 Bind: `fase` (`form` o `pronta`, decide quale parte si vede), `nome-sessione` (campo di testo), `codice-sessione`, `camere-n`, `camere-max`.
-Liste: `preset` (`id`, `nome`, `nota`, `camere`: l'elenco «Parti da un preset», si aggiunge «Nessuno» in testa), `camere` (`id`, `nome`, `stato`: `collegata` o `in-attesa`).
+Bind aggiuntivo: `account` (`si`/`no`: mostra i preset e «+ Nuovo preset» solo con `si`).
+Liste: `preset` (`id`, `nome`, `nota`, `camere`: i preset dell'account; la schermata mostra sempre «Nessuno» e i quattro base `studio`, `sport`, `esperienze`, `eventi`, poi questi), `camere` (`id`, `nome`, `stato`: `collegata` o `in-attesa`).
 Slot: `data-ciak-slot="qr"` (l'app svuota lo slot e ci mette il suo QR; finché non lo fa si vede un QR d'esempio).
 Stati: modulo semplice, modulo personalizzato, sessione pronta senza camere, con camere in attesa, con camere collegate; senza account (i preset sono proposti solo a chi ha un account).
+
+## Apertura della Home (animazione del logo)
+Per non rifare l'apertura quando si torna indietro, la Home riproduce l'animazione solo la prima volta per scheda del browser (sessionStorage `ciak-intro`). `?intro=no` la salta sempre, `?intro=si` la forza; il clic sul logo la fa rivedere.
 
 ## 06 · Regia in sessione
 
