@@ -55,7 +55,7 @@ const PubUI = {
   closeForm() { store.set("gdc.pvForm", false); this.step = "home"; this.sync(); },
   createFrom(p) {
     const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "studio";
-    store.set("gdc.camsExpected", Math.max(1, Math.min(64, Number(p.camere) || 3))); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
+    store.set("gdc.camsExpected", Plan.max); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
     this.create();
   },
   create() {

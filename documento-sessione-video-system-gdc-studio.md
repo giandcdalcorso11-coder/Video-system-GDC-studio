@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 138
-**Ultimo aggiornamento:** 2026-12-13 12:40
+**Versione:** 139
+**Ultimo aggiornamento:** 2026-12-13 13:50
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-13 13:50] r116: 05 senza selettore camere (limite dal piano)
+
+**Riepilogo:** Unito il commit di Grafica che toglie «camere previste» dalla 05; `crea-sessione` non porta più `camere`, quindi il numero massimo di camere ora è sempre quello del piano (`Plan.max`). Rilasciata r116.
+
+**Cosa è stato fatto:** `PubUI.createFrom` salva `gdc.camsExpected = Plan.max` (prima `p.camere` o 3, che senza il campo sarebbe diventato 3 per errore). Grafica ha aggiunto `design/PRESET.md` (bozza delle voci di un preset, da decidere con Gianluca): serve per il futuro modello dati dei preset.
+
+**File consegnati/modificati:** `docs/dashboard/18-pubblica.js`, `docs/ui/*`, `docs/dashboard.html`, `docs/camera.html`, `design/PRESET.md`.
+
+---
+
 
 ### [2026-12-13 12:40] r115: preset base di Grafica e intro Home
 
