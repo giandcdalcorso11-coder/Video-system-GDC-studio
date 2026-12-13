@@ -190,7 +190,7 @@ def themectl(full,sw=False):
         return '<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button>'
     return '<div class="vsw gl" role="radiogroup" aria-label="Tema"><i class="vth" style="transform:translateX({{tPos}}%)"></i>'+tbtn('auto','onAuto','automatico',IC_AUTO)+tbtn('light','onLight','chiaro',IC_SUN)+tbtn('dark','onDark','scuro',IC_MOON)+'</div><i data-vsw hidden></i>'
 def acctl(full,px):
-    return ('<sc-if value="{{noAcc}}" hint-placeholder-val="{{ true }}"><a class="btn s hbo" href="#" style="min-height:44px;padding:0 '+('18' if full else '14')+'px;font-size:16px">Accedi</a></sc-if>'
+    return ('<sc-if value="{{noAcc}}" hint-placeholder-val="{{ true }}"><a class="btn s hbo" href="#" style="min-height:44px;padding:0 '+('18' if full else '12')+'px;font-size:'+('16' if full else '15')+'px">Accedi</a></sc-if>'
     '<sc-if value="{{hasAcc}}" hint-placeholder-val="{{ false }}"><button class="btn s acb'+('' if full else ' ab')+'" aria-expanded="{{menuExp}}" aria-controls="spazio" aria-label="Il tuo spazio, Chiara M." onClick="{{toggleMenu}}"><span class="av" aria-hidden="true">C</span><span class="nm">Chiara M.</span></button></sc-if>')
 ED_METHOD="edVals() {\nconst { ACTS, COLS, DEF } = this; const s = this.state, P = s.presets || this.PRESETS0, d = s.draft || DEF, o = {}, st = (u) => this.setState(u);\nconst SET = (k, v) => () => st({ draft: Object.assign({}, this.state.draft || DEF, { [k]: v }) });\nconst pills = (k, list) => list.forEach((v, i) => { o['c_' + k + i] = d[k] === v ? 'on' : ''; o['a_' + k + i] = String(d[k] === v); o['h_' + k + i] = SET(k, v); });\npills('act', ACTS); pills('mode', ['Video', 'Time-lapse']); pills('q', ['Standard', 'Alta']); pills('files', ['Sui telefoni', 'Al PC, in automatico']); pills('view', ['Automatico', 'Scorrimento']);\nCOLS.forEach((c, i) => { o['col' + i] = d.col === i ? 'on' : ''; o['ca' + i] = String(d.col === i); o['colh' + i] = SET('col', i); });\no.s_rec = d.rec ? 'on' : ''; o.a_rec = String(d.rec); o.t_rec = SET('rec', !d.rec);\no.inName = (e) => SET('name', e.target.value)(); o.inLoc = (e) => SET('loc', e.target.value)(); o.inCam = (e) => SET('cam', e.target.value)();\no.dName = d.name; o.dLoc = d.loc; o.dCam = d.cam; o.dCams = d.cams;\no.camUp = SET('cams', Math.min(8, d.cams + 1)); o.camDown = SET('cams', Math.max(1, d.cams - 1));\nconst why = []; if (d.mode === 'Time-lapse') why.push('il time-lapse'); if (d.q === 'Alta') why.push('la qualità alta'); if (d.cams > 4) why.push('più di 4 camere');\no.hasPro = why.length > 0; o.proWhy = 'Hai scelto funzioni Pro: ' + why.join(', ') + '.';\no.pvLocale = d.loc || 'Nome del locale'; o.pvCam = d.cam || 'Camera'; o.pvAct = d.act; o.pcol = COLS[d.col];\no.isList = s.view === 'list'; o.isEdit = s.view === 'edit'; o.spzCls = s.view === 'edit' ? 'ed' : ''; o.canNew = P.length < 6; o.isOld = s.edIdx >= 0;\no.edTitle = s.edIdx >= 0 ? (d.name || 'Preset') : 'Nuovo preset';\nfor (let i = 0; i < 6; i++) { o['pr' + i] = i < P.length; o['pn' + i] = i < P.length ? P[i].name : ''; o['po' + i] = () => st({ view: 'edit', edIdx: i, draft: Object.assign({}, P[i]) }); }\no.newPreset = () => st({ view: 'edit', edIdx: -1, draft: Object.assign({}, DEF), presets: P });\no.backList = () => st({ view: 'list', draft: null, edIdx: -1 });\no.savePreset = () => { const dr = Object.assign({}, d); if (!dr.name.trim()) dr.name = 'Nuovo preset'; const a = P.slice(); if (s.edIdx >= 0) a[s.edIdx] = dr; else a.push(dr); st({ presets: a, view: 'list', draft: null, edIdx: -1 }); };\no.dupPreset = () => { const a = P.slice(); if (a.length < 6) a.push(Object.assign({}, P[s.edIdx], { name: P[s.edIdx].name + ' (copia)' })); st({ presets: a, view: 'list', draft: null, edIdx: -1 }); };\no.delPreset = () => { const a = P.slice(); a.splice(s.edIdx, 1); st({ presets: a, view: 'list', draft: null, edIdx: -1 }); };\nreturn o;\n}\n"
 ED_CONST="\nACTS = ['Generico', 'Sport', 'Go-kart ed escape room', 'Locali ed eventi']; COLS = ['#2B5F9E', '#C8A96E', '#4A7C59', '#8B7355', '#E8C547'];\nDEF = { name: '', act: 'Generico', loc: '', cam: 'Camera', col: 0, mode: 'Video', q: 'Standard', cams: 3, files: 'Sui telefoni', rec: false, view: 'Automatico' };\n"
@@ -229,12 +229,12 @@ def spazio(full,px):
     '<sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}">'+editor()+'</sc-if></section></sc-if>')
 MENUBTN='<button class="hb mb" aria-expanded="{{tmExp}}" aria-controls="tmenu" aria-label="Menu" title="Menu" onClick="{{toggleTm}}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
 def tmenu():
-    return ('<sc-if value="{{tmOpen}}" hint-placeholder-val="{{ false }}"><section id="tmenu" class="mtl gl" role="dialog" aria-label="Menu">'
-    '<div class="mtr"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></div>'
+    return ('<sc-if value="{{tmOpen}}" hint-placeholder-val="{{ false }}"><div class="tmx" aria-hidden="true" onClick="{{closeTm}}"></div><section id="tmenu" class="mtl gl" role="dialog" aria-label="Menu">'
+    '<div class="mtr"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#" onClick="{{closeTm}}">Aiuto</a><a class="fl hb" href="#" onClick="{{closeTm}}">Impostazioni</a></div>'
     '<div class="mtr"><span class="lb">Tema</span>'+themectl(True,True).replace('<i data-vsw hidden></i>','')+'</div>'
     '<div class="mtr"><span class="lb">Vista</span><i data-vsw hidden></i></div></section></sc-if>')
 def header(px,full,h=76,W=1440):
-    nav='<nav aria-label="Principale" style="display:flex;gap:10px;justify-self:start;white-space:nowrap"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a></nav>' if full else '<div style="justify-self:start">'+MENUBTN+'</div>'
+    nav='<nav aria-label="Principale" style="display:flex;gap:10px;justify-self:start;white-space:nowrap"><a class="fl hb" href="#come">Come funziona</a><a class="fl hb" href="#">Aiuto</a><a class="fl hb" href="#">Impostazioni</a></nav>' if full else '<div style="justify-self:start">'+MENUBTN+'</div>'
     word='<span class="j" style="font:700 20px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>' if full else '<span class="j" style="font:700 18px Jost,sans-serif;letter-spacing:.12em">CIAK <span style="font-weight:500;font-size:1em;color:var(--mu)">STUFF</span></span>'
     gap=12 if full else 8
     mt=6 if W==1180 else 14
@@ -255,7 +255,8 @@ const R = (p, m) => [p[0] - m, p[1] - m, g.w + 2 * m, g.h + 2 * m], C = (p) => [
 const order = g.pts.map((_, i) => i).sort(() => Math.random() - 0.5);
 for (const c of order) { const a = g.pts[c], ca = C(a); let ok = true; for (const b of used) { if (!ok) break; const cb = C(b); if (this.hit(R(a, 0), R(b, 0), g.sep) || this.seg(ca[0], ca[1], g.cx, g.cy, R(b, 8)) || this.seg(cb[0], cb[1], g.cx, g.cy, R(a, 8))) { ok = false; break; } } if (ok) return c; }
 return -1; }'''
-REVMETH=r'''showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
+REVMETH=r'''rules() { return { every: 6, minLive: 2, keep0: true }; }
+showChoice() { setTimeout(() => { const e = document.querySelector('.chw'); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 180); }
 sc() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); }); }
 paint() { const els = document.querySelectorAll('[data-sc]'); if (!els.length) return; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 const de = document.documentElement, vh = window.innerHeight, sy = window.pageYOffset || de.scrollTop || 0, tot = de.scrollHeight - vh; if (tot < 8) return; const mx = Math.max(0, tot - sy), cl = (v) => Math.max(0, Math.min(1, v)), m = vh * 0.08, dz = vh * 0.04;
@@ -265,6 +266,7 @@ const e = Math.min(1, cl((top - B) / Math.max(1, vh - B)) * (1 + lag)), x = sy >
 if (w.getAttribute('data-e') !== E + '/' + X) { w.setAttribute('data-e', E + '/' + X); w.style.setProperty('--e', E); w.style.setProperty('--x', X); } }); }'''
 def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=6,key="pc"):
     RV=' rvl' if key=='tel' else ''
+    TCM=' tcm' if key=='tel' else ''
     POOLJ=json.dumps(POOLS,separators=(',',':')); POOLM=POOLMETH; REVM=REVMETH
     return f'''<!doctype html>
 <html lang="it">
@@ -283,7 +285,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 {INTRO[W]}
 {hdr}
 {hero}
-<section id="come" style="padding:{secpad}px {px}px"><div class="gl comep" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
+<section id="come" style="padding:{secpad}px {px}px"><div class="gl comep{TCM}" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
 <section style="padding:0 {px}px {secpad}px"><div data-sc style="margin-bottom:28px"><h2 class="sca{RV}" style="font-size:{h2}px;line-height:1.15">Pensato per girare</h2><p class="mut sca{RV}" style="font-size:18px;margin-top:8px">Tutto quello che serve per girare con più telefoni. Il simbolo della moneta indica le funzioni Pro.</p></div>{feats(*fcols)}</section>
 {ft}
 </div>
@@ -300,9 +302,9 @@ timer = null;
 {PRESETS_JS}
 tick() {{ const t = this.state.t + 1, N = {N}; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({{ st: o.st, age: o.age + 1 }}));
 slots.forEach((o) => {{ if (o.st === 1 && o.age >= 8) {{ o.st = 2; o.age = 0; }} else if (o.st === 2 && o.age >= 3) {{ o.st = 3; o.age = 0; }} }});
-if (t % 6 === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
+if (t % this.rules().every === 0) {{ const act = slots.filter((o) => o.st > 0).length, live = slots.filter((o) => o.st === 3).length; const idx = slots.map((o, i) => i); const free = idx.filter((i) => slots[i].st === 0); const pAdd = act < 4 ? 0.85 : act >= N ? 0 : 0.5;
 if (free.length && Math.random() < pAdd) {{ const sl = free[Math.floor(Math.random() * free.length)], pp = this.pickPos(slots, pos, sl); if (pp >= 0) {{ slots[sl] = {{ st: 1, age: 0 }}; pos[sl] = pp; }} }}
-else if (live > 2) {{ const c = idx.filter((i) => i !== 0 && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
+else if (live > this.rules().minLive) {{ const c = idx.filter((i) => (i !== 0 || !this.rules().keep0) && slots[i].st === 3); slots[c[Math.floor(Math.random() * c.length)]] = {{ st: 0, age: 0 }}; }} }}
 this.setState({{ t, slots, pos }}); this.paint(); }}
 componentWillUnmount() {{ if (this.timer) clearInterval(this.timer); window.removeEventListener('scroll', this.onSc); window.removeEventListener('resize', this.onSc); }}
 componentDidMount() {{ this.timer = setInterval(() => this.tick(), 500); this.onSc = () => this.sc(); window.addEventListener('scroll', this.onSc, {{ passive: true }}); window.addEventListener('resize', this.onSc); try {{ const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({{ sys: m.matches ? 'light' : 'dark' }}); }} catch (e) {{}} }}
@@ -319,7 +321,7 @@ slots.forEach((o, i) => {{ const q = this.state.pos[i], pi = okp && q >= 0 && q 
 flags.tpx = flags.sx0 + 4; flags.tpy = flags.sy0 + 6; 
 const tiles = live.map((i) => {{ const c = PALN[(i + Math.floor(i / 3)) % 3], kd = i % 3; return {{ n: i + 1, b: c[0], q: c[1], a: c[2], kA: kd === 0 ? 'on' : '', kC: kd === 1 ? 'on' : '', kE: kd === 2 ? 'on' : '' }}; }});
 const w = this.state.who, th = this.state.theme, res = th === 'auto' ? this.state.sys : th;
-return {{ ...this.edVals(), tmOpen: this.state.tmenu, tmExp: String(this.state.tmenu), toggleTm: () => this.setState({{ tmenu: !this.state.tmenu }}), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
+return {{ ...this.edVals(), tmOpen: this.state.tmenu, tmExp: String(this.state.tmenu), toggleTm: () => this.setState({{ tmenu: !this.state.tmenu }}), closeTm: () => this.setState({{ tmenu: false }}), noAcc: !this.state.acc, hasAcc: this.state.acc, menuOpen: this.state.acc && this.state.menu, menuExp: String(this.state.acc && this.state.menu), toggleMenu: () => this.setState({{ menu: !this.state.menu, view: 'list', draft: null, edIdx: -1 }}), toggleAcc: () => this.setState({{ acc: !this.state.acc, menu: !this.state.acc, view: 'list' }}), accText: this.state.acc ? 'Esempio: senza account' : 'Esempio: con account', goCls: this.state.go ? 'pl' : '', replayIntro: () => {{ this.setState({{ go: false }}); setTimeout(() => this.setState({{ go: true }}), 120); }}, ...flags, tiles, tc, count: n, hubQ: joining ? 'on' : '', colsLap: Math.max(1, n <= 4 ? n : Math.ceil(n / 2)), colsPh: n <= 2 ? 1 : 2,
 isNone: w === 'none', choiceOn: w === 'none' ? '' : 'on', isRegia: w === 'regia', isCamera: w === 'camera',
 pickRegia: () => {{ this.setState({{ who: 'regia' }}); this.showChoice(); }},
 pickCamera: () => {{ this.setState({{ who: 'camera' }}); this.showChoice(); }},
@@ -356,19 +358,20 @@ def mkpool(W,H,hr,swe,fh,obst,gap,seed,stx,sty):
             x+=stx
         y+=sty
     return pts
-def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=False,gap=80,lab=42,stp=(44,40),seed=3):
+def build(key,W,H,cx,top,hs,vt,vs,co,n,sw,sh,svt,arrow,slots=None,perm=None,two=False,gap=80,lab=42,stp=(44,40),seed=3,xz=None):
     hr=hubgeom(cx,top,hs,vt,vs)
     swe=round(max(sw,lw(svt,arrow)))+2*PAD; fh=sh+2*PAD+lab; cyh=top+110*hs
     if slots:
         pts=[slots[i] for i in perm]; fixed=True
     else:
         pts=mkpool(W,H,hr,swe,fh,[],gap,seed,*stp); fixed=False
+        if xz: pts=[q for q in pts if any(a<=q[0]<=b for a,b in xz)]
     POOLS[key]={'fixed':fixed,'pts':[[int(a),int(b)] for a,b in pts],'w':swe,'h':fh,'cy0':PAD+sh/2,'cx':cx,'cy':cyh,'sep':16,'lmin':round(swe/2+hr[2]/2+135),'hr':list(hr)}
     return stage(W,H,cx,top,hs,[(0,0,sw,sh)]*n,[],vt,vs,round(svt*1.15,1),swe,arrow,two,lab)
 stPC=build('pc',1200,960,600,290,1.3,30,18,[(770,0,430,'right',30,18)],8,96,170,18,True,stp=(48,44))
 stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
-stPH=build('tel',350,470,175,12,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=44,stp=(30,18),seed=5)
+stPH=build('tel',350,470,175,12,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=44,stp=(20,18),seed=5,xz=[(0,40),(181,225)])
 LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
 ('Wide','','Home-Wide',1180,40,True,68,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
 ('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
