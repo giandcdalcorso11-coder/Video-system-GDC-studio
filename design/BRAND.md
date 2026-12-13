@@ -50,3 +50,6 @@ Accento blu leggibile: tema scuro `#8DB4E8`, tema chiaro `#2B5F9E`.
 
 ## Personalizzazione dei colori (idea, 2026-12-13)
 Sezione «Personalizzazione» nelle Impostazioni, solo con account e Pro/pass: l'utente sceglie **3 colori** (principale, secondario, terziario). Oggi: blu, sabbia e bianco. Il resto dell'app si ricalcola da ruoli, non da colori fissi per sezione. Dettagli e ruoli in discussione (vedi sessione Grafica): principale = azioni e selezione, secondario = superfici e sfondi morbidi, terziario = accenti (badge, evidenziazioni); restano fissi i colori di sistema (REC rosso, ok verde, avvisi, errori) e i neutri dei temi chiaro/scuro.
+
+## Linguaggio generico: camere e regia (2026-12-13)
+Le camere non sono solo telefoni (in futuro anche orologi e altri dispositivi) e la regia non è solo un PC. Nei testi si scrive «camera/camere», «regia», «dispositivo/dispositivi»; «telefono», «PC» e «iPad» si usano solo dove descrivono una cosa vera e specifica (per esempio una guida di sistema operativo). Eccezione: i nomi interni di azioni e campi (`comandi-telefoni`, `pc`, ecc.) non si vedono e restano. Passate già fatte: Home, Nuova sessione. Da fare: Regia, Aggiungi camera, Dettagli camera, File, Fine sessione, Collegamento, Camera in ripresa, Invio file, Le mie sessioni, Impostazioni, Accesso.
