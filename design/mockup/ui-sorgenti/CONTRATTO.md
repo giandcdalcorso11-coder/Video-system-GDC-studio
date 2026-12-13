@@ -43,7 +43,7 @@ Azioni di servizio (l'app le gestisce)
 Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema` `{tema:auto|light|dark}` (selettore a tre posizioni con icone), `rivedi-apertura`, `esempio-account`.
 
 Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`, decide se la schermata mostra l'account o «Accedi»), `colori-modificabili` (`si` se ha account e Pro/pass: nell'editor dei preset si può scegliere il colore, altrimenti è quello dell'app).
-Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga mostra `quando` e `dettaglio`); `preset` (`id`, `nome`, `info` (testo facoltativo), `valori`: oggetto con gli altri campi dell'editor: `loc`, `cam`, `col` (indice del colore), `main` (`Video`|`Foto`|`Time-lapse`|`Rallentatore 2×`: il pulsante di avvio in primo piano, gli altri modi restano disponibili), `hq`, `land`, `rec`, `conf`, `stat`, `pc`, `del` (spunte vere/false), `view` (`Automatico`|`Singola`|`Scorrimento`|`Personalizzato`)).
+Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga mostra `quando` e `dettaglio`); `preset` (`id`, `nome`, `info` (testo facoltativo), `valori`: oggetto con gli altri campi dell'editor: `loc`, `cam`, `col` (indice del colore), `main` (`Video`|`Foto`|`Time-lapse`|`Rallentatore 2×`: il pulsante di avvio in primo piano, gli altri modi restano disponibili), `res` (`720p`|`1080p`|`4K`), `rec`, `conf`, `stat`, `pc`, `del` (spunte vere/false), `view` (`Automatico`|`Singola`|`Scorrimento`|`Personalizzato`)).
 Stati: apertura animata, senza account, con account, pannello «Il tuo spazio», editor del preset, nessun dispositivo scelto, regia scelta, camera scelta.
 Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tre preset, quattro sessioni nello storico.
 
@@ -52,12 +52,12 @@ Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tr
 Quattro layout nello stesso file (PC, wide per iPad orizzontale, iPad, telefono). Due fasi: `form` (crea) e `pronta` (QR e codice, camere che entrano).
 
 Azioni di servizio
-- `crea-sessione` `{nome, preset, comandi, conferma, impostazioni}` (`preset` è l'`id` del preset o `null`; `impostazioni` = `{main, hq, land, cmd, conf, stat, pc, del, view, rec}`, stessi nomi dei `valori` dei preset; `rec` = `cmd`).
+- `crea-sessione` `{nome, preset, comandi, conferma, impostazioni}` (`preset` è l'`id` del preset o `null`; `impostazioni` = `{main, res (720p|1080p|4K), cmd, conf, stat, pc, del, view, rec}`, stessi nomi dei `valori` dei preset; `rec` = `cmd`).
 - `accetta-camera` `{id}`, `rifiuta-camera` `{id}`, `apri-regia`, `copia-link`.
 - `salva-preset` `{preset:{nome, info, valori}}` (`valori` come nei preset della Home): «+ Nuovo preset» (solo con account): l'app lo salva nell'account e lo rimanda nella lista `preset`.
 - `accedi`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
 
-Solo aspetto (locali, segnalate): `personalizza`, `spunta` `{voce}` (hq, land, cmd, conf, stat, pc, del), `scegli-modo` `{modo}`, `scegli-vista` `{vista}`, `nuovo-preset` (apre il mini-modulo), `annulla-preset`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
+Solo aspetto (locali, segnalate): `personalizza`, `spunta` `{voce}` (cmd, conf, stat, pc, del), `scegli-modo` `{modo}`, `scegli-qualita` `{qualita}`, `scegli-vista` `{vista}`, `nuovo-preset` (apre il mini-modulo), `annulla-preset`, `scegli-preset` `{id}`, `camere-previste`, `comandi-telefoni`, `chiedi-conferma`, `copia-codice` `{codice}`, `cambia-tema`, `esempio-account`, `esempio-arriva-camera`, `esempio-indietro`.
 
 Bind: `fase` (`form` o `pronta`, decide quale parte si vede), `nome-sessione` (campo di testo), `codice-sessione`, `camere-n`, `camere-max`.
 Bind aggiuntivo: `account` (`si`/`no`: mostra i preset e «+ Nuovo preset» solo con `si`).

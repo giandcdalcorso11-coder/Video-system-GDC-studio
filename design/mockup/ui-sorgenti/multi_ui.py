@@ -49,7 +49,7 @@ def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=No
     s=rep(s,"componentDidMount() {","componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' });",1)
     s=rep(s,"const o = { cls: 'th-' + res,","document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; @SCALE@ const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res,",1)
     s=s.replace('@SCALE@',SCALE_FIT if fit else SCALE_LOGIC)
-    s=rep(s,'componentDidMount() {',"dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); }\ncomponentDidMount() {",1)
+    s=rep(s,'componentDidMount() {',"dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }\ncomponentDidMount() {",1)
     DHF=dict(DH); DHF.update(fith or {})
     s="const DH = %s, DHF = %s;\n"%(json.dumps(DH),json.dumps(DHF))+s
     if override: s=rep(s,'const s = this.state, th = s.theme,',"const B = (window.CIAK.host && window.CIAK.host.bind) || {}, s = Object.assign({}, this.state, %s), th = s.theme,"%override,1)
