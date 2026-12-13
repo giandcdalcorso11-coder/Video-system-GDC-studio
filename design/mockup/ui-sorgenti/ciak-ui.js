@@ -45,8 +45,8 @@
       else if (o.nodeType !== n.nodeType || (o.nodeType === 1 && (o.localName !== n.localName || o.namespaceURI !== n.namespaceURI))) { oldP.replaceChild(n, o); o = n.nextSibling; n = nn; continue; }
       else if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; }
       else {
-        var k; for (k = o.attributes.length - 1; k >= 0; k--) { var an = o.attributes[k].name; if (!n.hasAttribute(an)) o.removeAttribute(an); }
-        for (k = 0; k < n.attributes.length; k++) { var at = n.attributes[k]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+        var k; for (k = o.attributes.length - 1; k >= 0; k--) { var an = o.attributes[k].name; if (an === 'data-e' && o.hasAttribute('data-sc')) continue; if (!n.hasAttribute(an)) o.removeAttribute(an); }
+        for (k = 0; k < n.attributes.length; k++) { var at = n.attributes[k]; if (at.name === 'style' && o.hasAttribute('data-sc') && o.hasAttribute('data-e')) continue; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
         if (o.localName === 'input' || o.localName === 'textarea') { if (o.value !== n.value && document.activeElement !== o) o.value = n.value; }
         o.__h = n.__h; patch(o, n);
       }
