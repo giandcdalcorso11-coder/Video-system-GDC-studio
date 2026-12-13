@@ -31,8 +31,8 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Dove trovo il codice?</h2>
 <ol class="nr pl gl"><li><div><b>Sul dispositivo della regia</b><span>È sotto il QR: otto caratteri, come <strong style="color:var(--tx)">7F3K-92QD</strong>.</span></div></li>
 <li><div><b>Con il QR</b><span>Tocca “Scansiona il QR” e inquadra lo schermo della regia. Entri subito, senza scrivere niente.</span></div></li>
-<li><div><b>Dal link</b><span>Se la regia ti ha mandato un link, aprilo da questo telefono: non serve scrivere niente.</span></div></li></ol>
-<small>La regia può chiederti conferma prima di accettare il telefono. È normale.</small></div>'''
+<li><div><b>Dal link</b><span>Se la regia ti ha mandato un link, aprilo da questo dispositivo: non serve scrivere niente.</span></div></li></ol>
+<small>La regia può chiederti conferma prima di accettare il dispositivo. È normale.</small></div>'''
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -66,12 +66,12 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <sc-if value="{{isScan}}" hint-placeholder-val="{{ false }}"><div class="scan"><div class="vf" role="img" aria-label="Inquadratura della fotocamera"><i></i><i></i><i></i><i></i><b></b></div><p class="mut" style="font-size:18px;text-align:center">Inquadra il QR sullo schermo della regia.</p><div class="row2" style="justify-content:center"><button class="btn p" onClick="{{foundQr}}">Esempio: QR letto, entri subito</button><button class="lk" onClick="{{backCode}}">Scrivo il codice</button></div></div></sc-if>
 <sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
 <div class="fld"><label for="nm">Nome di questa camera</label><input id="nm" class="inp" type="text" autocomplete="off" value="Camera 3" style="letter-spacing:0"></div>
-<div class="perm gl"><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il telefono te li chiede una volta.</span></div><div><b>I video restano qui</b><span>Sul telefono, finché non li trasferisci al PC della regia.</span></div></div>
+<div class="perm gl"><div><b>Fotocamera e microfono</b><span>Servono per riprendere. Il dispositivo te li chiede una volta.</span></div><div><b>I video restano qui</b><span>Sul dispositivo, finché non li trasferisci alla regia.</span></div></div>
 <button class="btn p w" onClick="{{join}}">Collegati</button>
 <div class="row2"><button class="lk" onClick="{{backCode}}">Cambia codice</button></div>
 </sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="ld" role="progressbar" aria-label="In attesa della regia"></div><p class="big">Aspetta che la regia ti accetti.</p><p class="mut" style="font-size:18px">Di solito basta qualche secondo. Tieni aperta questa pagina.</p><div class="row2"><button class="btn s" onClick="{{accept}}">Esempio: accettata</button><button class="btn s" onClick="{{refuse}}">Esempio: rifiutata</button></div><button class="lk" onClick="{{backCode}}">Annulla</button></div></sc-if>
-<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div><p class="big">Sei collegato come Camera 3.</p><p class="mut" style="font-size:18px">Ora si apre la camera: il telefono ti chiede il permesso per fotocamera e microfono. Il nome lo cambi quando vuoi, dalle impostazioni della camera.</p><button class="lk" onClick="{{backCode}}">Ricomincia (mockup)</button></div></sc-if>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div><p class="big">Sei collegato come Camera 3.</p><p class="mut" style="font-size:18px">Ora si apre la camera: il dispositivo ti chiede il permesso per fotocamera e microfono. Il nome lo cambi quando vuoi, dalle impostazioni della camera.</p><button class="lk" onClick="{{backCode}}">Ricomincia (mockup)</button></div></sc-if>
 <sc-if value="{{isNo}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk er" aria-hidden="true">@CROSS@</div><p class="big">La regia non ti ha accettato.</p><p class="mut" style="font-size:18px">Può essere stato un errore. Chiedi alla regia di accettarti, poi riprova con lo stesso codice.</p><button class="btn p w" onClick="{{join}}">Riprova</button><button class="lk" onClick="{{backCode}}">Cambia codice</button></div></sc-if>
 </section>
 @RIGHT@
@@ -85,7 +85,7 @@ componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: 
 renderVals() {
 const MS = [['', '', ''], ['Codice non trovato.', 'Controllalo: sono otto caratteri, come 7F3K-92QD. Le lettere O e I non si usano.', 'er'], ['Sessione conclusa.', 'La regia ha chiuso questa sessione. Chiedi un nuovo codice o un nuovo QR.', 'er'], ['Sessione al completo.', 'Ha già tutte le camere che può avere. Chiedi alla regia di fare posto.', 'wr'], ['Troppi tentativi.', 'Per sicurezza riprova tra 10 minuti.', 'er']];
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, m = MS[s.cs];
-const T = { code: ['Camera', 'Entra in una sessione', 'Scrivi il codice o scansiona il QR. Il nome della camera lo scegli dopo, se vuoi.'], scan: ['Camera', 'Scansiona il QR', 'Appena legge il QR, entri nella sessione.'], name: ['Facoltativo', 'Sessione di Studio Rossi', 'Regia trovata. Dai un nome a questa camera, oppure entra con quello proposto.'], wait: ['Quasi fatto', 'Quasi fatto', 'La regia sta controllando.'], ok: ['Fatto', 'Collegato', 'Il telefono è una camera della sessione.'], no: ['Non accettato', 'Non accettato', 'La regia ha rifiutato questo telefono.'] }[s.step];
+const T = { code: ['Camera', 'Entra in una sessione', 'Scrivi il codice o scansiona il QR. Il nome della camera lo scegli dopo, se vuoi.'], scan: ['Camera', 'Scansiona il QR', 'Appena legge il QR, entri nella sessione.'], name: ['Facoltativo', 'Sessione di Studio Rossi', 'Regia trovata. Dai un nome a questa camera, oppure entra con quello proposto.'], wait: ['Quasi fatto', 'Quasi fatto', 'La regia sta controllando.'], ok: ['Fatto', 'Collegato', 'Questo dispositivo è una camera della sessione.'], no: ['Non accettato', 'Non accettato', 'La regia ha rifiutato questo dispositivo.'] }[s.step];
 return {
 cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro',
 cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }),

@@ -1,4 +1,4 @@
-# Pagina 13 dell'app: Invio file e fine sessione (il telefono manda i file alla regia; la regia termina la sessione).
+# Pagina 13 dell'app: Invio file e fine sessione (il dispositivo manda i file alla regia; la regia termina la sessione).
 # Uscita: ../../01-home/sorgenti/project/Invio-*.dc.html, registrate nel canvas da gen9.py (pagina "invio").
 import os,json,sys,re
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -30,8 +30,8 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Cosa succede</h2>
 <ol class="nr pl gl"><li><div><b>I file partono da soli</b><span>Quando la camera non registra, ogni clip pronta viene mandata alla regia, una alla volta.</span></div></li>
 <li><div><b>Se il collegamento salta</b><span>Riprende da dove era arrivato, fino a 6 tentativi. Poi compare “Riprendi”.</span></div></li>
-<li><div><b>Non cancellare niente</b><span>Finché la regia non li ha ricevuti e controllati, i file esistono solo su questo telefono.</span></div></li></ol>
-<small>Tieni la pagina aperta e il telefono acceso e in carica, se puoi.</small></div>'''
+<li><div><b>Non cancellare niente</b><span>Finché la regia non li ha ricevuti e controllati, i file esistono solo su questo dispositivo.</span></div></li></ol>
+<small>Tieni la pagina aperta e il dispositivo acceso e in carica, se puoi.</small></div>'''
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -57,13 +57,13 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <div class="sum2"><span>{{doneT}}</span><span>{{gbT}}</span></div>
 <div class="bar4" role="progressbar" aria-label="Avanzamento totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%%"></i></div>
 <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><div class="ban2" role="alert"><span><strong>Collegamento interrotto.</strong> Riprendo da solo da dove ero arrivato (tentativo {{tries}} di 6).</span><button class="btn p" onClick="{{resume}}">Riprendi adesso</button></div></sc-if>
-<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sui telefoni: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
+<sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sulle camere: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
 <div class="cl2 gl">@ROWS@</div>
 <div class="chs2"><span>{{net}}</span><span>Batteria 64%</span><span>Schermo acceso</span></div>
 </sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div><p class="big">Tutti i file sono arrivati e controllati.</p><div class="cl2 gl">@ROWS@</div><p class="mut" style="font-size:18px;margin:0">{{delNote}}</p><button class="btn p w" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>
 <sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div>
-<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><p class="ban2" role="alert" style="margin:0"><strong>Attenzione: 2 clip (1,1 GB) sono ancora solo su questo telefono.</strong> Non cancellare i dati del sito e non svuotare la memoria. Chiedi alla regia come scaricarle.</p></sc-if>
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><p class="ban2" role="alert" style="margin:0"><strong>Attenzione: 2 clip (1,1 GB) sono ancora solo su questo dispositivo.</strong> Non cancellare i dati del sito e non svuotare la memoria. Chiedi alla regia come scaricarle.</p></sc-if>
 <sc-if value="{{noLeft}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Tutte le tue clip sono arrivate e controllate. Puoi chiudere la pagina.</p></sc-if>
 <button class="btn p w" onClick="{{noop}}">Torna alla Home</button><button class="lk" onClick="{{restart}}">Ricomincia (mockup)</button></div></sc-if>
 <p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cut}}">Esempio: il collegamento si interrompe</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{keep}}">{{keepText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{endIt}}">Esempio: la regia termina la sessione</button></p>
@@ -83,16 +83,16 @@ tick() { const s = this.state; if (s.step !== 'send' || s.paused || s.keep) retu
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CL = this.CL, f = (x) => x.toFixed(1).replace('.', ',');
 const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100);
-const T = { send: ['Invio dei file', 'Sto mandando i file alla regia', 'Tieni aperta questa pagina e il telefono acceso. Percorso: diretto.'], done: ['Fatto', 'File consegnati', 'La regia ha ricevuto tutto.'], end: ['Sessione terminata', 'La regia ha terminato la sessione', 'Il codice non è più valido.'] }[s.step];
+const T = { send: ['Invio dei file', 'Sto mandando i file alla regia', 'Tieni aperta questa pagina e il dispositivo acceso. Percorso: diretto.'], done: ['Fatto', 'File consegnati', 'La regia ha ricevuto tutto.'], end: ['Sessione terminata', 'La regia ha terminato la sessione', 'Il codice non è più valido.'] }[s.step];
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.stepText = T[0]; o.title = T[1]; o.sub = T[2];
 o.isSend = s.step === 'send'; o.isDone = s.step === 'done'; o.isEnd = s.step === 'end';
 o.doneT = done + ' di ' + CL.length + ' clip consegnate'; o.gbT = f(gb) + ' GB di ' + f(tot) + ' GB'; o.pct = pct;
 o.paused = s.paused; o.tries = s.tries; o.resume = () => st({ paused: false }); o.cut = () => st({ paused: true, tries: Math.min(6, s.tries + 1), step: 'send' });
-o.keepMode = s.keep; o.keepText = s.keep ? 'Esempio: la regia riattiva l’invio' : 'Esempio: la regia tiene i file sui telefoni'; o.keep = () => st({ keep: !s.keep });
+o.keepMode = s.keep; o.keepText = s.keep ? 'Esempio: la regia riattiva l’invio' : 'Esempio: la regia tiene i file sulle camere'; o.keep = () => st({ keep: !s.keep });
 o.net = s.paused ? 'Collegamento perso' : 'Diretto · 88 ms';
-for (let i = 0; i < 3; i++) { const v = s.p[i], act = s.p.findIndex((x) => x < 100) === i; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB'; o['ss' + i] = v >= 100 ? 'Consegnata e controllata ✓' : s.keep ? 'Resta sul telefono' : s.paused && act ? 'In pausa · ' + v + '%' : act ? 'Invio · ' + v + '%' : 'In coda'; o['sc' + i] = v >= 100 ? 'ok' : ''; o['r' + i] = v > 0 && v < 100; o['w' + i] = v; }
-o.delNote = 'La regia ha scelto di tenere i file anche sul telefono: puoi cancellarli quando vuoi.';
+for (let i = 0; i < 3; i++) { const v = s.p[i], act = s.p.findIndex((x) => x < 100) === i; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB'; o['ss' + i] = v >= 100 ? 'Consegnata e controllata ✓' : s.keep ? 'Resta sul dispositivo' : s.paused && act ? 'In pausa · ' + v + '%' : act ? 'Invio · ' + v + '%' : 'In coda'; o['sc' + i] = v >= 100 ? 'ok' : ''; o['r' + i] = v > 0 && v < 100; o['w' + i] = v; }
+o.delNote = 'La regia ha scelto di tenere i file anche sul dispositivo: puoi cancellarli quando vuoi.';
 o.endIt = () => st({ step: 'end' }); o.left = s.p.some((v) => v < 100); o.noLeft = !o.left; o.restart = () => st({ step: 'send', p: [100, 62, 0], paused: false, tries: 1, keep: false });
 return o;
 }

@@ -1,4 +1,4 @@
-# Pagina 12 dell'app: Camera in ripresa (il telefono mentre riprende). I comandi (REC, STOP, foto) si vedono solo se la regia li ha dati a quella camera.
+# Pagina 12 dell'app: Camera in ripresa (il dispositivo mentre riprende). I comandi (REC, STOP, foto) si vedono solo se la regia li ha dati a quella camera.
 # Uscita: ../../01-home/sorgenti/project/Camera-*.dc.html, registrate nel canvas da gen9.py (pagina "camera").
 import os,json,sys,re
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +34,7 @@ EXTRA='''
 '''
 MENU='<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><div class="sheet2 gl" role="dialog" aria-label="Menu della camera" style="position:absolute;right:12px;top:60px;z-index:4;border-radius:20px;padding:8px;display:flex;flex-direction:column;min-width:210px"><button class="mi" onClick="{{noop}}">Cambia il nome</button><button class="mi" onClick="{{noop}}">Tieni lo schermo acceso</button><button class="mi dg" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>'
 def build(name,W,H,theme,cw,ch,cr,zb,side):
-    sidehtml='''<div class="side0"><div class="gl"><h2>Cosa vede chi riprende</h2><p><strong>Comandi sul telefono: sì</strong> → compaiono REC, STOP e foto.</p><p><strong>Comandi sul telefono: no</strong> → il telefono non ha pulsanti: mostra la ripresa e lo stato, e comanda la regia.</p><p>Lo STOP della regia ferma sempre la camera.</p><div class="mockb"><button onClick="{{togglePerm}}">{{permText}}</button><button onClick="{{regiaRec}}">{{regiaText}}</button></div></div></div>''' if side else ''
+    sidehtml='''<div class="side0"><div class="gl"><h2>Cosa vede chi riprende</h2><p><strong>Comandi sulla camera: sì</strong> → compaiono REC, STOP e foto.</p><p><strong>Comandi sulla camera: no</strong> → il dispositivo non ha pulsanti: mostra la ripresa e lo stato, e comanda la regia.</p><p>Lo STOP della regia ferma sempre la camera.</p><div class="mockb"><button onClick="{{togglePerm}}">{{permText}}</button><button onClick="{{regiaRec}}">{{regiaText}}</button></div></div></div>''' if side else ''
     mock='' if side else '<div class="mockb" style="position:absolute;left:16px;top:@MT@px;z-index:3;background:rgba(10,12,16,.55);border-radius:12px;padding:4px 10px"><button style="color:#fff" onClick="{{togglePerm}}">{{permText}}</button></div>'
     page='''<!doctype html>
 <html lang="it">
@@ -83,8 +83,8 @@ o.hasToast = s.toast !== ''; o.toast = s.toast; o.flash = s.flash % 2 === 1 ? 'g
 o.canCmd = s.perm; o.noCmd = !s.perm;
 o.stpCls = s.rec ? 'stp' : ''; o.recLabel = s.rec ? 'STOP' : 'REC';
 o.toggleRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('Registrazione fermata'); } else { st({ rec: true, t: 0 }); this.say('Registrazione avviata'); } };
-o.shot = () => { st({ photos: s.photos + 1, flash: s.flash + 1 }); this.say('Foto salvata sul telefono (' + (s.photos + 1) + ')'); setTimeout(() => this.setState({ flash: this.state.flash + 1 }), 400); };
-o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il telefono fermo.';
+o.shot = () => { st({ photos: s.photos + 1, flash: s.flash + 1 }); this.say('Foto salvata sul dispositivo (' + (s.photos + 1) + ')'); setTimeout(() => this.setState({ flash: this.state.flash + 1 }), 400); };
+o.waitTitle = s.rec ? 'Sta registrando' : 'In attesa della regia'; o.waitSub = s.rec ? 'La regia ha avviato la ripresa. Lo STOP lo dà la regia.' : 'I comandi li dà la regia: qui non servono pulsanti. Tieni il dispositivo fermo.';
 o.modeText = 'Video · Standard · scelto dalla regia'; o.clips = s.clips;
 o.permText = s.perm ? 'Esempio: la regia toglie i comandi' : 'Esempio: la regia dà i comandi'; o.togglePerm = () => st({ perm: !s.perm });
 o.regiaText = s.rec ? 'Esempio: la regia ferma la ripresa' : 'Esempio: la regia avvia la ripresa'; o.regiaRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('La regia ha fermato la registrazione'); } else { st({ rec: true, t: 0 }); this.say('La regia ha avviato la registrazione'); } };

@@ -62,12 +62,12 @@ I_REPL=[
  ('<div class="sum2"><span>{{doneT}}</span><span>{{gbT}}</span></div>','<div class="sum2"><span data-ciak-bind="clip-testo">{{doneT}}</span><span data-ciak-bind="gb-testo">{{gbT}}</span></div>'),
  ('<span>{{net}}</span>','<span data-ciak-bind="collegamento">{{net}}</span>'),
  ('{{delNote}}</p>','<span data-ciak-bind="nota-file">{{delNote}}</span></p>'),
- ('<strong>Attenzione: 2 clip (1,1 GB) sono ancora solo su questo telefono.</strong>','<strong>Attenzione: <span data-ciak-bind="clip-rimaste">2 clip (1,1 GB)</span> sono ancora solo su questo telefono.</strong>'),
+ ('<strong>Attenzione: 2 clip (1,1 GB) sono ancora solo su questo dispositivo.</strong>','<strong>Attenzione: <span data-ciak-bind="clip-rimaste">2 clip (1,1 GB)</span> sono ancora solo su questo dispositivo.</strong>'),
  ('{{tries}} di 6','<span data-ciak-bind="tentativo">{{tries}}</span> di 6'),
  ('<p class="step">{{stepText}}</p>','<p class="step">{{stepText}}</p>'),
 ]
 I_LREPL=[("o.endIt = () => st({ step: 'end' });","""const hlc = hli.clip, CLS = { consegnata: 'ok' };
-o.clips = hlc ? hlc.map((c) => ({ n: c.nome, z: c.dimensione || '', s: c.testo || ({ consegnata: 'Consegnata e controllata ✓', 'in-invio': 'Invio · ' + (c.percentuale || 0) + '%', 'in-coda': 'In coda', 'in-pausa': 'In pausa · ' + (c.percentuale || 0) + '%', 'sul-telefono': 'Resta sul telefono' })[c.stato] || '', sc: c.stato === 'consegnata' ? 'ok' : '', r: c.stato === 'in-invio' || c.stato === 'in-pausa', w: c.percentuale || 0 })) : [0, 1, 2].map((i) => ({ n: o['fn' + i], z: o['sz' + i], s: o['ss' + i], sc: o['sc' + i], r: o['r' + i], w: o['w' + i] }));
+o.clips = hlc ? hlc.map((c) => ({ n: c.nome, z: c.dimensione || '', s: c.testo || ({ consegnata: 'Consegnata e controllata ✓', 'in-invio': 'Invio · ' + (c.percentuale || 0) + '%', 'in-coda': 'In coda', 'in-pausa': 'In pausa · ' + (c.percentuale || 0) + '%', 'sul-telefono': 'Resta sul dispositivo' })[c.stato] || '', sc: c.stato === 'consegnata' ? 'ok' : '', r: c.stato === 'in-invio' || c.stato === 'in-pausa', w: c.percentuale || 0 })) : [0, 1, 2].map((i) => ({ n: o['fn' + i], z: o['sz' + i], s: o['ss' + i], sc: o['sc' + i], r: o['r' + i], w: o['w' + i] }));
 if (hb['avanzamento-pct'] != null) o.pct = +hb['avanzamento-pct']; if (hb['clip-rimaste-n'] != null) { o.left = +hb['clip-rimaste-n'] > 0; o.noLeft = !o.left; }
 o.paused = hb.fase === 'interrotto' ? true : o.paused;
 o.endIt = () => st({ step: 'end' });""")]

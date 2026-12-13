@@ -99,7 +99,7 @@ def build(name,W,H,theme,lay):
 <div class="pr"><div><b>Numero camere</b><span>Quante camere al massimo nella stessa sessione.</span></div><div class="stp"><button aria-label="Meno camere" onClick="{{camDown}}">−</button><output>{{cams}}</output><button aria-label="Più camere" onClick="{{camUp}}">+</button></div></div>
 <div class="pr"><div><b>Qualità alta</b><span>Risoluzione e bitrate massimi.</span></div><button class="sw {{sQual}}" role="switch" aria-checked="{{aQual}}" aria-label="Qualità alta" onClick="{{tQual}}"></button></div>
 <div class="pr"><div><b>Rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo</b><span>Modalità speciali di ripresa.</span></div><button class="sw {{sSlow}}" role="switch" aria-checked="{{aSlow}}" aria-label="Slow-mo e time-lapse" onClick="{{tSlow}}"></button></div>
-<div class="pr"><div><b>Trasferire i file</b><span>Portare i file nella cartella del PC.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
+<div class="pr"><div><b>Trasferire i file</b><span>Portare i file alla regia.</span></div><button class="sw {{sFile}}" role="switch" aria-checked="{{aFile}}" aria-label="Trasferire i file" onClick="{{tFile}}"></button></div>
 <div class="pr" data-soon="cloud"><div><b>Copia online</b><span>Cloud per 7 giorni (in arrivo).</span></div><button class="sw {{sCloud}}" role="switch" aria-checked="{{aCloud}}" aria-label="Copia online" onClick="{{tCloud}}"></button></div>
 </div></div>
 <div class="sum gl"><b>Il pass darà:</b> {{summary}}</div>
