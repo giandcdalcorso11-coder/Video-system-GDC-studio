@@ -37,7 +37,7 @@ Azioni di servizio (l'app le gestisce)
 - `scegli-regia`: tocco sul portatile al centro. `scegli-camera` `{n}`: tocco su un telefono.
 - `inizia-sessione`, `entra-con-codice`, `accedi`.
 - `apri-sessione` `{id}`: riga dello storico. `vedi-tutte-le-sessioni`.
-- `usa-preset` `{id}`, `salva-preset` `{preset}`, `duplica-preset` `{id}`, `elimina-preset` `{id}`.
+- `usa-preset` `{id}`, `salva-preset` `{preset}` (dall'editor della Home: `preset` è la bozza piatta `{id?, name, info, loc, cam, col, main, res, rec, conf, stat, pc, del, view}`; dalla schermata 05: `{preset:{nome, info, valori}}`, l'app accetta entrambe), `duplica-preset` `{id}`, `elimina-preset` `{id}`.
 - `impostazioni`, `esci`, `come-funziona`, `aiuto`, `privacy`, `termini`.
 
 Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema` `{tema:auto|light|dark}` (selettore a tre posizioni con icone), `rivedi-apertura`, `esempio-account`.
@@ -144,3 +144,6 @@ Il video non passa per i messaggi. Dove serve c'è un segnaposto `<div data-ciak
 ## Segnaposto
 
 Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `accedi` e i collegamenti a Privacy, Termini, Aiuto non portano da nessuna parte.
+
+## Dati d'esempio e comandi «Esempio»
+Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
