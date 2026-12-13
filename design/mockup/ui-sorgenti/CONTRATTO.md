@@ -47,6 +47,23 @@ Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga 
 Stati: apertura animata, senza account, con account, pannello «Il tuo spazio», editor del preset, nessun dispositivo scelto, regia scelta, camera scelta.
 Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tre preset, quattro sessioni nello storico.
 
+## 02 · Accesso e registrazione
+
+File `02-accesso.html`. Quattro layout (PC, wide per iPad orizzontale, iPad, telefono). Due schede («Accedi» e «Crea account»), accesso con Google, Apple, link via email o password, campo «Hai un codice invito?» con i sei esiti e «Continua senza account».
+
+Azioni di servizio (l'app le gestisce)
+- `accedi` `{email, password, modo:'accedi'}`: con la password. `crea-account` `{email, password, consenso, modo:'crea'}`: con la password, `consenso` = spunta di privacy e termini (obbligatoria per creare).
+- `manda-link` `{email, password:null, modo:'accedi'|'crea', consenso}`: link via email (senza password). Nella scheda «Crea account» il `consenso` va controllato.
+- `accedi-google`, `accedi-apple`.
+- `password-dimenticata` `{email}`, `reinvia-link` `{email}`.
+- `usa-codice-invito` `{codice}`.
+- `continua-senza-account`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
+
+Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `usa-password`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
+
+Bind (l'app guida la schermata, tutti facoltativi): `fase` (`form` o `link-inviato`), `scheda` (`accedi` o `crea`), `errore` (testo rosso sopra il pulsante: password sbagliata, email non valida…), `codice-esito` (`valido`, `non-valido`, `scaduto`, `gia-usato`, `troppi-tentativi`; apre il campo del codice e mostra il messaggio e la riga di spiegazione standard), `email` (valore del campo e testo di «Abbiamo mandato un link a…»).
+Stati: modulo con link, modulo con password, «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
+
 ## 05 · Nuova sessione
 
 Quattro layout nello stesso file (PC, wide per iPad orizzontale, iPad, telefono). Due fasi: `form` (crea) e `pronta` (QR e codice, camere che entrano).

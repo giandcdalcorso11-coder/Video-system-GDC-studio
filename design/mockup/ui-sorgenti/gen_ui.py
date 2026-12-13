@@ -49,6 +49,8 @@ def build_all():
     open(os.path.join(OUT,'01-home.html'),'w',encoding='utf-8').write(gen_home_ui.build(page))
     import gen_camera_ui
     for fn,b in (('11-collegamento-permessi.html',gen_camera_ui.build_permessi),('12-camera-in-ripresa.html',gen_camera_ui.build_camera),('13-invio-file.html',gen_camera_ui.build_invio)): open(os.path.join(OUT,fn),'w',encoding='utf-8').write(b(page))
+    import gen_accesso_ui
+    open(os.path.join(OUT,'02-accesso.html'),'w',encoding='utf-8').write(gen_accesso_ui.build(page))
     import gen_nuova_ui
     open(os.path.join(OUT,'05-nuova-sessione.html'),'w',encoding='utf-8').write(gen_nuova_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
