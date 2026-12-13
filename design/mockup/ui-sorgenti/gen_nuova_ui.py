@@ -2,7 +2,8 @@
 import multi_ui as M
 RULES=[
  ('class="bk"','data-ciak-action="indietro"',True),
- ('onClick="{{cycleTheme}}"','data-ciak-action="cambia-tema" data-ciak-locale'),
+ ('onClick="{{cycleTheme}}"','data-ciak-action="cambia-tema" data-ciak-locale',True),
+ ('class="hlp"','data-ciak-action="aiuto"',True),
  ('onClick="{{create}}"','data-ciak-action="crea-sessione" data-ciak-payload="{{createPay}}"'),
  ('onClick="{{togglePers}}"','data-ciak-action="personalizza" data-ciak-locale'),
  ('onClick="{{camDown}}"','data-ciak-action="camere-previste" data-ciak-locale'),
