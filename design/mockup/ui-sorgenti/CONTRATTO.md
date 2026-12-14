@@ -85,6 +85,14 @@ Stati: modulo semplice, modulo personalizzato, sessione pronta senza camere, con
 ## Apertura della Home (animazione del logo)
 Per non rifare l'apertura quando si torna indietro, la Home riproduce l'animazione solo la prima volta per scheda del browser (sessionStorage `ciak-intro`). `?intro=no` la salta sempre, `?intro=si` la forza; il clic sul logo la fa rivedere.
 
+## 05 · Entra con codice (la camera entra in una sessione)
+Layout: pc, wide, ipad, tel. Non è la pagina del codice invito/pass a ore (quella sta in Accesso, `usa-codice-invito`).
+- Passi guidati dal bind `fase` (vale quando cambia): `codice` · `scansione` · `nome` (regia trovata, nome facoltativo) · `attesa` (aspetta la regia) · `collegato` · `rifiutata`.
+- Azioni: `scansiona-qr` (locale: apre la scansione; l'app avvia la fotocamera nello slot `scanner`); `entra-con-codice {codice}`; `entra-con-nome {codice}`; `collegati {codice, nome}` (anche «Riprova»); `cambia-codice` (locale); `annulla-attesa` (locale); `aiuto`, `indietro`; locale `cambia-tema`.
+- Bind `esito` (messaggio sotto il campo): `non-trovato` · `conclusa` · `al-completo` · `troppi-tentativi`; vuoto = nessun messaggio.
+- Altri binds: `nome-sessione` (titolo del passo `nome`), `nome-camera` (campo e frase «Sei collegato come …»).
+- Slot `scanner` per il video della fotocamera. «Esempio: …» solo in modo prova.
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)
@@ -150,6 +158,12 @@ Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): As
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.
+
+## 17 · Nuova password
+Layout: pc, wide, ipad, tel. Si apre dal link «Password dimenticata» ricevuto per email.
+- Azioni: `cambia-password {password}` (parte solo se la password ha ≥ 8 caratteri e le due coincidono: i controlli base sono locali); `continua` (dopo il cambio); `chiedi-nuovo-link` (link scaduto); `indietro`; locali `mostra-password`, `cambia-tema`.
+- Binds di stato: `fase` (`form`|`fatto`|`scaduto`), `in-corso` (si/no: il pulsante mostra «Salvo…»), `errore` (testo mostrato sopra il pulsante, es. password già usata o troppo debole).
+- Nessun dato d'esempio in app; «Esempio: …» solo in modo prova.
 
 ## 11 · Collegamento e permessi (telefono)
 

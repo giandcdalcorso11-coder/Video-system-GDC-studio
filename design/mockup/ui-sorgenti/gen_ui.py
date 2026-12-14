@@ -61,6 +61,10 @@ def build_all():
     open(os.path.join(OUT,'10-fine-sessione.html'),'w',encoding='utf-8').write(gen_fine_ui.build(page))
     import gen_impostazioni_ui
     open(os.path.join(OUT,'15-impostazioni.html'),'w',encoding='utf-8').write(gen_impostazioni_ui.build(page))
+    import gen_nuovapw_ui
+    open(os.path.join(OUT,'17-nuova-password.html'),'w',encoding='utf-8').write(gen_nuovapw_ui.build(page))
+    import gen_codice_ui
+    open(os.path.join(OUT,'05-entra-con-codice.html'),'w',encoding='utf-8').write(gen_codice_ui.build(page))
     import gen_nuova_ui
     open(os.path.join(OUT,'05-nuova-sessione.html'),'w',encoding='utf-8').write(gen_nuova_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
