@@ -10,8 +10,8 @@ exec("import random\n"+QRFN)
 QR=qr()
 COIN='<span class="cn" role="img" aria-label="Funzione Pro" title="Funzione Pro"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span>'
 EXTRA='''
-.bg{position:absolute;inset:0;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;filter:blur(2px)}
-.bg i{display:block;aspect-ratio:16/10;border-radius:24px;background:linear-gradient(160deg,var(--pn),transparent);border:1px solid var(--ln2)}
+.fnd{position:absolute;inset:0;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;filter:blur(2px)}
+.fnd i{display:block;aspect-ratio:16/10;border-radius:24px;background:linear-gradient(160deg,var(--pn),transparent);border:1px solid var(--ln2)}
 .dim{position:absolute;inset:0;background:rgba(8,10,14,.55)}.th-light .dim{background:rgba(240,240,245,.55)}
 .stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:@AL@;min-height:@H@px;padding:@SP@}
 .sheet{width:100%;max-width:@SW@px;border-radius:@SR@;padding:@SPD@px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
@@ -47,7 +47,7 @@ def build(name,W,H,theme,al,sp,sw,sr,spd):
 </helmet>
 <div class="r {{cls}}" style="width:@W@px;min-height:@H@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dim" aria-hidden="true"></div>
+<div class="fnd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dim" aria-hidden="true"></div>
 <div class="stage"><section class="sheet gl" role="dialog" aria-label="Aggiungi camera">
 <div class="sht"><h1>Aggiungi camera</h1><button class="spx" aria-label="Chiudi" onClick="{{noop}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <p class="sub2">Fai leggere il QR al dispositivo, oppure dai il codice. La sessione è “Sessione del 9 dicembre”.</p>
@@ -94,7 +94,7 @@ return o;
         page=page.replace(k,v)
     return page
 # nome, W, H, align, padding stage, max sheet, radius, padding sheet
-LAY=[('PC',1440,980,'center','40px',600,'32px',28),('iPad',820,1060,'center','32px',600,'32px',26),('Telefono',390,1300,'flex-end','0',390,'32px 32px 0 0',20)]
+LAY=[('PC',1440,980,'center','40px',600,'32px',28),('Wide',1180,688,'center','24px',620,'32px',26),('iPad',820,1060,'center','32px',600,'32px',26),('Telefono',390,1300,'flex-end','0',390,'32px 32px 0 0',20)]
 boards={}
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -102,6 +102,7 @@ for th,row in (('dark',0),('light',1)):
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'Aggiungi-{lay}-{thn}.dc.html'
         open(os.path.join(PROJ,fn),'w').write(build(f'Aggiungi camera · {lay} · {thn.lower()}',W,H,th,al,sp,sw,sr,spd))
+        if lay=='Wide': continue
         boards[fn]={"page":"aggiungi","x":x,"y":row*(1300+120),"w":W,"h":H,"title":f'Aggiungi camera · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)

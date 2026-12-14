@@ -120,14 +120,15 @@ body{margin:0}
 .pfoot{display:flex;gap:10px;margin-top:12px}.pfoot .btn{flex:1}
 .lk2{background:none;border:0;min-height:44px;color:var(--acl);font:600 16px Jost,sans-serif;cursor:pointer;padding:0}.lk2.dg{color:var(--rec)}
 @media (prefers-reduced-motion:reduce){.spz .sw::before,.spz .sw::after{transition:none}}
+.spz .spv{font-size:15px;line-height:1.45;color:var(--mu);margin:0 0 6px}
 .spz .gh2{font:700 13px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acl);margin:12px 0 -2px}.spz .opt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--ln)}.spz .opt b{font:600 16px Jost,sans-serif;line-height:1.3}.spz .opt>span{font-size:14.5px;line-height:1.4;color:var(--mu)}
 .tks{display:flex;flex-direction:column;gap:2px}.tk{display:flex;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:var(--tx);font:600 16px Jost,sans-serif;text-align:left;cursor:pointer}.tk .bx{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--ln3);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .15s,border-color .15s}.tk .bx svg{opacity:0}.tk.on .bx{background:var(--ac);border-color:transparent}.tk.on .bx svg{opacity:1}.tk:focus-visible .bx{outline:2px solid var(--acl);outline-offset:2px}.sm3{font-size:14.5px;line-height:1.4;color:var(--mu);margin:2px 0 0}
 .spz .sg{display:flex;padding:4px;border-radius:999px;gap:4px}.spz .sg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 16px Jost,sans-serif;cursor:pointer}.spz .sg button.on{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 </style>
 
 <style>
-.bg{position:absolute;inset:0;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;filter:blur(2px)}
-.bg i{display:block;aspect-ratio:16/10;border-radius:24px;background:linear-gradient(160deg,var(--pn),transparent);border:1px solid var(--ln2)}
+.fnd{position:absolute;inset:0;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;filter:blur(2px)}
+.fnd i{display:block;aspect-ratio:16/10;border-radius:24px;background:linear-gradient(160deg,var(--pn),transparent);border:1px solid var(--ln2)}
 .dim{position:absolute;inset:0;background:rgba(8,10,14,.55)}.th-light .dim{background:rgba(240,240,245,.55)}
 .stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;min-height:1300px;padding:0}
 .sheet{width:100%;max-width:390px;border-radius:32px 32px 0 0;padding:20px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
@@ -150,7 +151,7 @@ body{margin:0}
 </helmet>
 <div class="r {{cls}}" style="width:390px;min-height:1300px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dim" aria-hidden="true"></div>
+<div class="fnd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dim" aria-hidden="true"></div>
 <div class="stage"><section class="sheet gl" role="dialog" aria-label="Aggiungi camera">
 <div class="sht"><h1>Aggiungi camera</h1><button class="spx" aria-label="Chiudi" onClick="{{noop}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <p class="sub2">Fai leggere il QR al dispositivo, oppure dai il codice. La sessione è “Sessione del 9 dicembre”.</p>
