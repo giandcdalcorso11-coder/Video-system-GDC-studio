@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 154
-**Ultimo aggiornamento:** 2026-12-14 11:40
+**Versione:** 155
+**Ultimo aggiornamento:** 2026-12-14 12:30
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 12:30] r131: pagina 08 «Dettagli camera» collegata
+
+**Riepilogo:** Unita la pagina 08 di Grafica e collegata come finestra sopra la regia in Preview (tocco sul nome della camera): stato, REC/STOP, modo, intervallo time-lapse, qualità, zoom, comandi dal telefono, postazione fissa, standby, rinomina, rimuovi, apri trasferimenti; il video vivo si vede nella finestra.
+
+**Cosa è stato fatto:** `ponte.js`: `openDet/closeDet`, `statoDettagli` (nome, numero, REC, modo, intervallo, qualità standard|alta, zoom, comandi telefono, postazione fissa, standby, batteria, spazio, collegamento, stato, nota trasferimento, `pro-attivo` dal piano dell'account), nuove azioni `intervallo-timelapse`, `qualita-camera` (4K solo con piano Pro), `zoom-camera`, `postazione-fissa`, `rinomina-camera`, `rimuovi` (senza la pagina vecchia); `chiudi` chiude prima i Dettagli poi Aggiungi camera. Video: con i Dettagli aperti il livello video passa sopra la finestra e i video della regia dietro si nascondono; la scelta di quali video mostrare ora è calcolata una volta per fotogramma su tutte le schermate. Test 40: 137/137. Verificata la schermata in Chromium con dati finti.
+Da fare/da sapere: la schermata segna «Time-lapse» come funzione Pro, ma l'azione `modo` non blocca ancora i non-Pro; `file-titolo` resta vuoto finché non c'è la pagina 09; in Preview la Regia mostra ancora i comandi vecchi `modo-tutte` ecc. senza blocco Pro.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/ui/*`, `tests/cases/40-ponte-schermate.mjs`, `docs/dashboard.html`, `docs/camera.html`, `design/`.
+
+---
+
 
 ### [2026-12-14 11:40] r130: pagina 07 «Aggiungi camera» collegata
 

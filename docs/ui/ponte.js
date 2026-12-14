@@ -20,8 +20,8 @@ const CiakBridge = (() => {
     "scatto-perpetuo": (p) => { const s0 = state[p.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(p.id); },
     "comandi-telefono": (p) => Perm.setCam(p.id, !!p.on),
     "apri-trasferimenti": (p) => { location.hash = "#/cam/" + (p.id || (cameras[0] && cameras[0].id)); },
-    "dettagli": (p) => { location.hash = "#/cam/" + p.id; },
-    "rimuovi": (p) => { const b = document.getElementById("rmCam"); if (b) b.click(); },
+    "dettagli": (p) => { if (window.GDC_PUB && GDC_PUB.active() && document.getElementById("pvRegia")) openDet(p.id); else location.hash = "#/cam/" + p.id; },
+    "rimuovi": (p) => { transport.remove(p.id); delete state[p.id]; cameras = cameras.filter((x) => x.id !== p.id); saveCams(); closeDet(); },
     "rallentatore": (p) => command(p.id, { cmd: "slow_cfg", on: !!p.on }),
     // regia, globali
     "rec-tutte": () => cameras.forEach((c) => Mode.start(c.id)),
@@ -52,7 +52,13 @@ const CiakBridge = (() => {
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
     // Aggiungi camera (07): finestra sopra la regia
-    "chiudi": () => closeAdd(),
+    "chiudi": () => { if (detBox) closeDet(); else closeAdd(); },
+    // Dettagli camera (08)
+    "intervallo-timelapse": (p) => Mode.saveTl(p.id, { mode: "man", int: Number(p.secondi) || 5 }),
+    "qualita-camera": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; command(p.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 }); },
+    "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
+    "postazione-fissa": (p) => command(p.id, { cmd: "station_cfg", on: !!p.on }),
+    "rinomina-camera": (p) => { const c = camById(p.id), n = String(p.nome || "").replace(/[<>&"]/g, "").trim().slice(0, 40); if (!c || !n) return; c.name = n; c.renamed = true; saveCams(); transport.send(p.id, { cmd: "rename", name: c.name, device: c.device }); },
     "copia-codice": () => { try { navigator.clipboard.writeText(Session.code()); } catch { /* ok */ } },
     "conferma-nuove-camere": (p) => { Join.approve = !!p.on; store.set("gdc.approve", Join.approve); },
     "accetta-tutte": () => Object.keys(Join.pending).forEach((id) => Join.accept(id)),
@@ -135,7 +141,25 @@ const CiakBridge = (() => {
   function closeAdd() { if (!addBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "aggiungi")); addBox.remove(); addBox = null; }
   const statoAggiungi = () => ({ bind: { "codice-sessione": T(() => Session.code(), ""), "nome-sessione": T(() => Session.label(), ""), "camere-n": String(T(() => cameras.length, 0)), "camere-max": String(T(() => Plan.max, 8)), conferma: T(() => (Join.approve ? "si" : "no"), "si"), "limite-raggiunto": T(() => (Plan.isFull() ? "si" : "no"), "no") },
     liste: { "in-attesa": T(() => Object.keys(Join.pending).map((id) => ({ id, nome: Join.pending[id].m.name || id })), []) } });
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi };
+  /* ---- Dettagli camera (schermata 08) sopra la regia ---- */
+  let detBox = null, detId = null;
+  function openDet(id) {
+    detId = id; if (detBox) return;
+    detBox = document.createElement("div"); detBox.id = "pvDet"; detBox.style.cssText = "position:fixed;inset:0;z-index:45;background:transparent";
+    document.body.appendChild(detBox); mount(detBox, "dettagli", "ui/08-dettagli-camera.html", { tema: temaFiltro() });
+  }
+  function closeDet() { if (!detBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "dettagli")); detBox.remove(); detBox = null; detId = null; }
+  function statoDettagli() {
+    const c = T(() => camById(detId), null), st = T(() => state[detId], null) || {};
+    if (!c) return { bind: { "camera-id": detId || "", rimossa: "si" }, liste: {} };
+    const t = T(() => Mode.tl(c), {}), z = st.zoom && st.zoom.cur ? Number(st.zoom.cur) : 1;
+    return { bind: {
+      "camera-id": detId, "nome-camera": T(() => camTitle(c), c.name || detId), numero: String(c.num || ""), registrando: st.rec ? "si" : "no", modo: T(() => (Mode.of(c) === "timelapse" ? "timelapse" : "video"), "video"),
+      intervallo: String(t.int || 5), qualita: /4K|2160/i.test(st.res || "") ? "alta" : "standard", zoom: String(Math.round(z * 2) / 2), "comandi-telefono": c.localRec === true ? "si" : "no", "postazione-fissa": st.station ? "si" : "no", standby: st.standby ? "si" : "no", rimossa: "no",
+      "pro-attivo": T(() => (GDC_ACCT.piano === "pro" ? "si" : "no"), "no"), batteria: st.battery == null ? "" : `Batteria ${Math.round(st.battery * (st.battery <= 1 ? 100 : 1))}%`, spazio: st.space && st.space.known ? `Spazio per circa ${st.space.minLeft} min` : "", collegamento: st.online ? "Collegata" : "Non collegata", stato: st.rec ? "In registrazione" : st.standby ? "In pausa" : st.online ? "Pronta" : "Offline",
+      "file-titolo": "", "file-nota": T(() => { const p = xferPct(detId); return p == null ? "" : `Trasferimento ${p}%`; }, "") }, liste: {} };
+  }
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
@@ -177,7 +201,9 @@ const CiakBridge = (() => {
     /* i <video> restano nel documento principale (l'app li trova da lì): li metto sopra la schermata, nella posizione dei segnaposto */
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
     let lay = document.getElementById("pvVideo"); if (!lay) { lay = document.createElement("div"); lay.id = "pvVideo"; lay.style.cssText = "position:fixed;inset:0;z-index:36;pointer-events:none;overflow:hidden"; document.body.appendChild(lay); }
-    const fr = m.frame.getBoundingClientRect(), seen = new Set();
+    lay.style.zIndex = detBox ? "46" : "36"; // con i Dettagli aperti il video sta sopra la finestra
+    const fr = m.frame.getBoundingClientRect(), seen = seenAll;
+    if (detBox && m.nome !== "dettagli") return; // dietro la finestra dei Dettagli i video della regia non si vedono
     d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => {
       const id = sl.dataset.id; if (!id) return;
       const v = document.querySelector(`video[data-vid="${id}"]`); if (!v) return;
@@ -189,8 +215,8 @@ const CiakBridge = (() => {
       const full = sl.getBoundingClientRect();
       v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
     });
-    [...lay.children].forEach((v) => { if (!seen.has(v)) v.style.display = "none"; });
   }
+  const seenAll = new Set();
   function giveBackVideos() { const lay = document.getElementById("pvVideo"); if (!lay) return; [...lay.children].forEach((v) => { const c = document.querySelector(`#homeGrid [data-cam="${v.dataset.vid}"]`); v.removeAttribute("style"); if (c) c.insertBefore(v, c.firstChild); }); lay.remove(); }
   function onMessage(e) {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak) return;
@@ -200,6 +226,6 @@ const CiakBridge = (() => {
   }
   window.addEventListener("message", onMessage);
   setInterval(() => { mounted.forEach((m) => { if (m.ready) push(m); }); verBadge(mounted.find((m) => m.ready)); }, 1000);
-  const tick = () => { mounted.forEach((m) => { if (m.ready) T(() => slots(m), 0); }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  const tick = () => { seenAll.clear(); mounted.forEach((m) => { if (m.ready) T(() => slots(m), 0); }); const lay = document.getElementById("pvVideo"); if (lay) [...lay.children].forEach((v) => { if (!seenAll.has(v)) v.style.display = "none"; }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { V, AZ, mount, push, statoRegia, fmt, mounted, loose: false };
 })();
