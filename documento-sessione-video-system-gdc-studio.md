@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 169
-**Ultimo aggiornamento:** 2026-12-14 21:00
+**Versione:** 170
+**Ultimo aggiornamento:** 2026-12-14 21:30
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 21:30] r146: personalizzazione a 3 colori (Pro) collegata
+
+**Riepilogo:** Collegata la personalizzazione a 3 colori di Grafica: solo per account Pro, salvata sul profilo.
+
+**Cosa è stato fatto:** migrazione 0011 (colonna `ciak_profili.colori jsonb`, grant update) applicata su GDC project 2; `GDC_ACCT.colori` e `salvaColori`; in `ponte.js` i bind `personalizzazione` (si solo con account Pro), `colore-principale/secondario/terziario` inviati a OGNI schermata; azioni `colori` (salva su account + browser) e `colori-ripristina`. Grafica ha inoltre introdotto la chiusura delle finestre toccando fuori (nessuna azione nuova). Nota: il vincolo Pro è solo lato app (la colonna è scrivibile da ogni utente col proprio profilo); da blindare lato server se serve. Camera (telefono): bind non inviati, colori originali. Test 145/145.
+
+**File consegnati/modificati:** supabase/migrations/0011_ciak_colori.sql, docs/account.js, docs/ui/ponte.js, docs/ui (generati), tests/cases/40, dashboard/camera.html (r146)
+
+---
+
 
 ### [2026-12-14 21:00] r145: anteprima live non visibile sull'iPad (diagnosi e tentativo di fix)
 

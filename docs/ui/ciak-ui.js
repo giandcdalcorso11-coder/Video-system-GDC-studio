@@ -150,6 +150,20 @@
     var el = e.target; if (!el || el.tagName !== 'INPUT' || el.type !== 'color' || !el.hasAttribute('data-ciak-action')) return;
     post({ ciak: 'azione', action: el.getAttribute('data-ciak-action'), payload: C.payload(el) });
   }, true);
+
+  // Finestre (role="dialog"): si chiudono anche toccando o cliccando fuori. Se la finestra ha un «Chiudi» si usa quello
+  // (nell'editor dei preset non c'è: così una bozza non si perde per sbaglio); altrimenti si tocca il pulsante che l'ha aperta.
+  document.addEventListener('click', function (e) {
+    var ds = document.querySelectorAll('[role="dialog"]'); if (!ds.length) return;
+    var t = e.target; if (!t || !t.closest) return;
+    for (var i = 0; i < ds.length; i++) { if (ds[i].contains(t)) return; }
+    if (t.closest('[aria-expanded]') || t.closest('[aria-controls]')) return;
+    for (var k = 0; k < ds.length; k++) {
+      var d = ds[k], x = d.querySelector('[aria-label="Chiudi"],[data-ciak-close]');
+      if (!x) { var lb = d.getAttribute('aria-label'), id = d.id; x = (id && document.querySelector('[aria-expanded="true"][aria-controls="' + id + '"]')) || (lb && document.querySelector('[aria-expanded="true"][aria-label="' + lb + '"]')); }
+      if (x && x !== d) { x.click(); break; }
+    }
+  }, true);
   C.elenco = function () {
     var u = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
     var az = u([].map.call(document.querySelectorAll('[data-ciak-action]'), function (e) { return e.getAttribute('data-ciak-action'); })).filter(function (x) { return x.indexOf('esempio-') !== 0; });

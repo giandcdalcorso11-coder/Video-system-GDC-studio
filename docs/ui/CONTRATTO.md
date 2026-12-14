@@ -32,6 +32,9 @@ Dall'app alla schermata:
 ## Logo al centro dell'header (tutte le pagine interne)
 In ogni pagina interna il logo diventa la freccia «indietro» a sinistra e dopo l'animazione ricompare al centro dell'header: azione `home` (porta alla Home). Sta in tutti i layout, anche nell'header con «?» (iPad e wide).
 
+## Finestre: si chiudono anche toccando fuori
+Ogni finestra (`role="dialog"`: «Il tuo spazio», Aggiungi camera, Dettagli camera, menu della camera) si chiude toccando o cliccando fuori. Il motore tocca il «Chiudi» della finestra (quindi parte la stessa azione `chiudi`, o il pulsante locale), oppure il pulsante che l'ha aperta. Nell'editor dei preset non succede (non c'è «Chiudi»), per non perdere la bozza. Nessuna azione nuova: se l'app apre le finestre da sé deve solo gestire `chiudi` come già fa.
+
 ## 01 · Home
 
 Tre layout (PC, iPad, telefono) nello stesso file, scelti dalla larghezza, con la stessa logica. La pagina si adatta alla larghezza con un ingrandimento proporzionale.
@@ -170,6 +173,7 @@ Layout: pc, wide, ipad, tel. Il dettaglio di una sessione è la riga che si apre
 - «Esempio: …» solo in modo prova.
 
 ## Personalizzazione dei tre colori (tutte le schermate + Impostazioni)
+In Impostazioni sta nella stessa scheda dell'«Aspetto», sotto il tema: due blocchi, «Tema chiaro o scuro» e «Personalizzazione app» (i 3 colori).
 Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate ricolora tutta l'app da tre ruoli; REC, ok, avvisi, errori e i neutri dei temi chiaro/scuro non cambiano mai.
 - Ruoli: **principale** (pulsanti, selezioni, link, interruttori; sempre scurito se serve per tenere il testo bianco leggibile, contrasto ≥ 4,5), **secondario** (sfondi morbidi e sfere colorate), **terziario** (etichette, bordi e riflessi del vetro). Predefiniti: blu `#2B5F9E`, sabbia `#C8A96E`, bianco `#FFFFFF` (con i predefiniti non cambia nulla).
 - **Binds validi su OGNI schermata** (l'app li manda come tutti gli altri): `personalizzazione` (`si`|`no`: `no` = funzione bloccata, i colori tornano quelli originali), `colore-principale`, `colore-secondario`, `colore-terziario` (esadecimali `#RRGGBB`). Se `personalizzazione` è `si` e manca un colore vale il predefinito.
@@ -180,7 +184,7 @@ Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate 
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
 - Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
-- Sezione «Personalizzazione»: vedi il capitolo dei tre colori.
+- Scheda «Aspetto»: tema chiaro/scuro + «Personalizzazione app» (vedi il capitolo dei tre colori).
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.

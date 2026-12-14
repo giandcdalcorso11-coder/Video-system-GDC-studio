@@ -73,6 +73,13 @@
   async function eliminaSessione(id) {
     try { await rest("ciak_sessioni?id=eq." + encodeURIComponent(id), { method: "DELETE" }); sessioni = sessioni.filter((x) => x.id !== id); emit(); return ok({}); } catch (e) { return ko(e); }
   }
+  /* tre colori dell'app (Pro): {principale, secondario, terziario} oppure null per i predefiniti */
+  async function salvaColori(c) {
+    if (!ses) return ko("Non sei dentro.");
+    const hex = (x) => (/^#[0-9a-fA-F]{6}$/.test(String(x || "")) ? String(x).toUpperCase() : null);
+    const v = c && hex(c.principale) && hex(c.secondario) && hex(c.terziario) ? { principale: hex(c.principale), secondario: hex(c.secondario), terziario: hex(c.terziario) } : null;
+    try { await rest("ciak_profili?user_id=eq." + encodeURIComponent(ses.id), { method: "PATCH", body: { colori: v } }); if (prof) prof.colori = v; emit(); return ok({}); } catch (e) { return ko(e); }
+  }
   async function setNome(nome) {
     if (!ses) return ko("Non sei dentro.");
     const n = String(nome || "").trim().slice(0, 60); if (!n) return ko("Scrivi un nome.");
@@ -150,8 +157,9 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get sessioniLista() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: "", stato: x.stato === "attiva" ? "in-corso" : "ok", "stato-testo": x.stato === "attiva" ? "In corso" : "Conclusa", codice: x.codice || "" })); },
+    get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),

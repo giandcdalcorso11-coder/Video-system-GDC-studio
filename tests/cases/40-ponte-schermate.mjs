@@ -35,6 +35,7 @@ export async function run() {
   ok("azioni di Le mie sessioni (14) registrate", ["vedi-tutte-le-sessioni", "elimina-sessione", "nuova-da-sessione", "scarica-file-mancanti", "torna-alla-regia", "nuova-sessione", "indietro"].every((k) => typeof B.AZ[k] === "function"));
   ok("azioni delle pagine di testo (18-20) registrate", ["apri-aiuto", "apri-come-funziona", "apri-privacy", "apri-impostazioni", "aiuto", "privacy", "termini", "come-funziona"].every((k) => typeof B.AZ[k] === "function"));
   ok("azione home (logo) registrata", typeof B.AZ.home === "function");
+  ok("azioni dei colori (Pro) registrate", typeof B.AZ.colori === "function" && typeof B.AZ["colori-ripristina"] === "function");
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");
   ok("stato: tempo di sessione in REC", /^00:01:0\d$/.test(s.bind["tempo-sessione"]), s.bind["tempo-sessione"]);
