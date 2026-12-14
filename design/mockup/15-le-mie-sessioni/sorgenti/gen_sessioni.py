@@ -31,32 +31,25 @@ EXTRA=BACK_CSS+ACC_CSS+'''
 .th-dark{--rec:#E5484D}.th-light{--rec:#C62A2F}
 '''.replace('%%','%')
 # giorno, titolo, quando, camere, durata, clip, stato (ok/wr/lv), codice
+
 DATA=[
- ('Dicembre 2026','Sessione del 9 dicembre','Oggi · dalle 17:58','4 camere · 1 h 05','5 clip','lv','In corso','7F3K-92QD'),
- ('','Intervista in cantina','Ieri · 18:20','3 camere · 41 min','4 clip','ok','Tutto trasferito','3KQ8-W4MD'),
- ('','Sessione del 5 dicembre','Sab 5 dicembre · 15:05','2 camere · 1 h 05','2 clip','wr','1 clip sulla camera','R9TX-62HB'),
- ('','Sessione del 4 dicembre','Ven 4 dicembre · 10:40','4 camere · 28 min','4 clip','ok','Tutto trasferito','5HDN-7XPA'),
- ('','Sessione del 3 dicembre','Gio 3 dicembre · 21:10','1 camera · 12 min','1 clip','ok','Tutto trasferito','K2WM-84CY'),
- ('Novembre 2026','Sessione del 28 novembre','Sab 28 novembre · 16:30','3 camere · 54 min','6 clip','ok','Tutto trasferito','W6ZC-31PE'),
- ('','Sessione del 24 novembre','Mar 24 novembre · 09:15','2 camere · 20 min','2 clip','ok','Tutto trasferito','H8NB-47TL'),
+ dict(g='Dicembre 2026',t='Sessione del 9 dicembre',w='Oggi · dalle 17:58',m='4 camere',dur='1 h 05',clip='5',cs='lv',stt='In corso',code='7F3K-92QD',seg='3'),
+ dict(g='',t='Intervista in cantina',w='Ieri · 18:20',m='3 camere',dur='41 min',clip='4',cs='ok',stt='Tutto trasferito',code='3KQ8-W4MD',seg='1'),
+ dict(g='',t='Sessione del 5 dicembre',w='Sab 5 dicembre · 15:05',m='2 camere',dur='1 h 05',clip='2',cs='wr',stt='1 clip sulla camera',code='R9TX-62HB',seg='0'),
+ dict(g='',t='Sessione del 4 dicembre',w='Ven 4 dicembre · 10:40',m='4 camere',dur='28 min',clip='4',cs='ok',stt='Tutto trasferito',code='5HDN-7XPA',seg='2'),
+ dict(g='',t='Sessione del 3 dicembre',w='Gio 3 dicembre · 21:10',m='1 camera',dur='12 min',clip='1',cs='ok',stt='Tutto trasferito',code='K2WM-84CY',seg='0'),
+ dict(g='Novembre 2026',t='Sessione del 28 novembre',w='Sab 28 novembre · 16:30',m='3 camere',dur='54 min',clip='6',cs='ok',stt='Tutto trasferito',code='W6ZC-31PE',seg='4'),
+ dict(g='',t='Sessione del 24 novembre',w='Mar 24 novembre · 09:15',m='2 camere',dur='20 min',clip='2',cs='ok',stt='Tutto trasferito',code='H8NB-47TL',seg='0'),
 ]
-CV='<svg class="mcv {{v@I@}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-def row(i):
-    g,t,w,m,cl,cs,stt,code=DATA[i]
-    hdr='<p class="mmo {{g@I@}}">%s</p>'%g if g else ''
-    live=cs=='lv'
-    acts=('<button class="btn p" onClick="{{noop}}">Torna alla regia</button>' if live else
-          ('<button class="btn p" onClick="{{noop}}">Scarica i file mancanti</button>' if cs=='wr' else '<button class="btn s" onClick="{{noop}}">Apri la cartella</button>')
-          +'<button class="btn s" onClick="{{pr@I@}}">Salva come preset</button><button class="btn s" style="color:var(--rec)" onClick="{{ask@I@}}">Elimina dallo storico</button>')
-    if cs=='wr': acts+= ''
-    extra=('<dl class="mdl"><div><dt>Codice</dt><dd>%s</dd></div><div><dt>Durata</dt><dd>%s</dd></div><div><dt>Clip</dt><dd>%s</dd></div><div><dt>Punti segnati</dt><dd>%d</dd></div></dl>'%(code,m.split(' · ')[1],cl,(i*2)%5))
-    note={'lv':'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.','wr':'Una clip è ancora sulla camera. Tieni la camera accesa e scaricala dalla pagina File e trasferimenti.'}.get(cs,'')
-    s=(hdr+'<article class="msr gl {{h@I@}}"><button class="msh" aria-expanded="{{x@I@}}" aria-controls="det@I@" onClick="{{tg@I@}}"><span class="mst"><b>%s</b><span>%s · %s</span></span><span class="mch %s">%s</span>'%(t,w,m,cs,stt)+CV
-       +'</button><div id="det@I@" class="mdt {{d@I@}}">'+extra+('<p class="mnote">%s</p>'%note if note else '')+'<div class="mact">'+acts+'</div><div class="mcf {{cf@I@}}" role="alert"><span><strong>Eliminare questa sessione dallo storico?</strong> I file già sulla tua regia non vengono toccati.</span><div class="mact"><button class="btn p" onClick="{{yes@I@}}">Sì, elimina</button><button class="btn s" onClick="{{no@I@}}">Annulla</button></div></div></div></article>')
-    return s.replace('@I@',str(i))
+CV='<svg class="mcv {{r.v}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ROWS='''<sc-for list="{{items}}" as="r"><sc-if value="{{r.gh}}" hint-placeholder-val="{{ false }}"><p class="mmo">{{r.g}}</p></sc-if><article class="msr gl" data-ciak-sessione="{{r.id}}"><button class="msh" aria-expanded="{{r.x}}" aria-controls="det{{r.id}}" onClick="{{r.tg}}"><span class="mst"><b>{{r.t}}</b><span>{{r.w}} · {{r.m}}</span></span><span class="mch {{r.cs}}">{{r.stt}}</span>'''+CV+'''</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div id="det{{r.id}}" class="mdt"><dl class="mdl"><div><dt>Codice</dt><dd>{{r.code}}</dd></div><div><dt>Durata</dt><dd>{{r.dur}}</dd></div><div><dt>Clip</dt><dd>{{r.clip}}</dd></div><div><dt>Punti segnati</dt><dd>{{r.seg}}</dd></div></dl>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ false }}"><p class="mnote">{{r.note}}</p></sc-if>
+<div class="mact"><sc-if value="{{r.live}}" hint-placeholder-val="{{ false }}"><button class="btn p" onClick="{{r.go}}">Torna alla regia</button></sc-if><sc-if value="{{r.wr}}" hint-placeholder-val="{{ false }}"><button class="btn p" onClick="{{r.go}}">Scarica i file mancanti</button></sc-if><sc-if value="{{r.ok}}" hint-placeholder-val="{{ false }}"><button class="btn s" onClick="{{r.go}}">Apri la cartella</button></sc-if><sc-if value="{{r.past}}" hint-placeholder-val="{{ false }}"><button class="btn s" onClick="{{r.same}}">Nuova sessione così</button><button class="btn s" onClick="{{r.pr}}">Salva come preset</button><button class="btn s" style="color:var(--rec)" onClick="{{r.ask}}">Elimina dallo storico</button></sc-if></div>
+<sc-if value="{{r.asking}}" hint-placeholder-val="{{ false }}"><div class="mcf" role="alert"><span><strong>Eliminare questa sessione dallo storico?</strong> I file già sulla tua regia non vengono toccati.</span><div class="mact"><button class="btn p" onClick="{{r.yes}}">Sì, elimina</button><button class="btn s" onClick="{{r.no}}">Annulla</button></div></div></sc-if></div></sc-if></article></sc-for>'''
+
 def build(name,W,H,theme,px,hm,h1):
-    rows=''.join(row(i) for i in range(len(DATA)))
-    live=DATA[0]
+    rows=ROWS
     page='''<!doctype html>
 <html lang="it">
 <head>
@@ -90,22 +83,23 @@ state = { q: '', f: 'all', open: -1, ask: -1, gone: [], msg: '', empty: false, t
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);
-const D = @DJSON@;
+const D = (this.hostD && this.hostD()) || @DJSON@; const EMP = s.empty || !D.length;
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.q = s.q; o.inQ = (e) => this.setState({ q: e.target.value, open: -1, ask: -1 });
 o.fAll = s.f === 'all' ? 'on' : ''; o.fPend = s.f === 'pend' ? 'on' : ''; o.afAll = String(s.f === 'all'); o.afPend = String(s.f === 'pend');
 o.setAll = () => st({ f: 'all', open: -1, ask: -1 }); o.setPend = () => st({ f: 'pend', open: -1, ask: -1 });
-const qq = s.q.trim().toLowerCase(); let shown = 0; const vis = [];
-D.forEach((d, i) => { const hid = s.empty || s.gone.indexOf(i) >= 0 || (qq && (d.t + ' ' + d.c).toLowerCase().indexOf(qq) < 0) || (s.f === 'pend' && d.k !== 'wr'); vis.push(!hid); if (!hid) shown++;
- o['h' + i] = hid ? 'hd0' : ''; o['x' + i] = String(s.open === i); o['v' + i] = s.open === i ? 'up' : ''; o['d' + i] = s.open === i ? '' : 'hd0'; o['cf' + i] = s.ask === i ? '' : 'hd0';
- o['tg' + i] = () => st({ open: s.open === i ? -1 : i, ask: -1, msg: '' }); o['ask' + i] = () => st({ ask: i });
- o['yes' + i] = () => st({ gone: s.gone.concat([i]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sulla regia sono rimasti dove sono.' }); o['no' + i] = () => st({ ask: -1 });
- o['pr' + i] = () => st({ msg: 'Preset creato da «' + d.t + '». Lo trovi in Il tuo spazio, nella Home.' }); });
-o.g0 = vis.slice(0, 5).some(Boolean) ? '' : 'hd0'; o.g5 = vis.slice(5).some(Boolean) ? '' : 'hd0';
-o.count = s.empty ? '' : shown === 1 ? '1 sessione' : shown + ' sessioni';
+const qq = s.q.trim().toLowerCase(); const items = []; let lastG = '';
+D.forEach((d, i) => { if (EMP || s.gone.indexOf(d.id) >= 0 || (qq && (d.t + ' ' + d.code).toLowerCase().indexOf(qq) < 0) || (s.f === 'pend' && d.cs !== 'wr')) return;
+ const gh = !!d.g && d.g !== lastG; if (d.g) lastG = d.g; const op = s.open === d.id;
+ items.push({ id: d.id, gh, g: d.g, t: d.t, w: d.w, m: d.m, cs: d.cs, stt: d.stt, code: d.code, dur: d.dur, clip: d.clip, seg: d.seg, x: String(op), v: op ? 'up' : '', open: op, live: d.cs === 'lv', wr: d.cs === 'wr', ok: d.cs === 'ok', past: d.cs !== 'lv', asking: s.ask === d.id,
+  note: d.cs === 'lv' ? 'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.' : d.cs === 'wr' ? 'Una clip è ancora sulla camera. Tieni la camera accesa e scaricala dalla pagina File e trasferimenti.' : '',
+  tg: () => st({ open: op ? -1 : d.id, ask: -1, msg: '' }), go: () => {}, same: () => {}, ask: () => st({ ask: d.id }), no: () => st({ ask: -1 }),
+  yes: () => st({ gone: s.gone.concat([d.id]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sulla regia sono rimasti dove sono.' }), pr: () => st({ msg: 'Preset creato da «' + d.t + '». Lo trovi in Il tuo spazio, nella Home.' }), pa: JSON.stringify({ id: d.id }) }); });
+o.items = items; const shown = items.length;
+o.count = EMP ? '' : shown === 1 ? '1 sessione' : shown + ' sessioni';
 const none = shown === 0; o.emCls = none ? '' : 'hd0';
-o.emTitle = s.empty ? 'Non hai ancora sessioni' : s.f === 'pend' && !qq ? 'Niente da scaricare' : 'Nessun risultato';
-o.emText = s.empty ? 'Quando fai una sessione con il tuo account, la trovi qui.' : s.f === 'pend' && !qq ? 'Tutte le clip delle tue sessioni sono arrivate alla regia.' : 'Prova con un altro nome o un altro codice.';
+o.emTitle = EMP ? 'Non hai ancora sessioni' : s.f === 'pend' && !qq ? 'Niente da scaricare' : 'Nessun risultato';
+o.emText = EMP ? 'Quando fai una sessione con il tuo account, la trovi qui.' : s.f === 'pend' && !qq ? 'Tutte le clip delle tue sessioni sono arrivate alla regia.' : 'Prova con un altro nome o un altro codice.';
 o.msg = s.msg; o.emptyText = s.empty ? 'Esempio: con le sessioni' : 'Esempio: nessuna sessione'; o.toggleEmpty = () => st({ empty: !s.empty, open: -1, ask: -1, msg: '' });
 return o;
 }
@@ -114,13 +108,12 @@ return o;
 </body>
 </html>
 '''
-    dj=json.dumps([{'t':d[1],'c':d[7],'k':d[5]} for d in DATA],ensure_ascii=False)
+    dj=json.dumps([dict(d,id=i+1) for i,d in enumerate(DATA)],ensure_ascii=False)
     # intestazioni dei mesi: g0 e g5
-    rows=rows.replace('{{g0}}','{{g0}}')
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@H1@':str(h1),'@BACK@':BACK_HTML,'@THEME@':theme,'@ROWS@':rows,'@DJSON@':dj}.items():
         page=page.replace(k,v)
     return page
-LAY=[('PC',1440,1100,48,24,40),('iPad',820,1200,24,20,34),('Telefono',390,1500,16,14,28)]
+LAY=[('PC',1440,1100,48,24,40),('Wide',1180,688,36,22,38),('iPad',820,1200,24,20,34),('Telefono',390,1500,16,14,28)]
 boards={}
 for th,row_ in (('dark',0),('light',1)):
     x=0
@@ -128,6 +121,7 @@ for th,row_ in (('dark',0),('light',1)):
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'Sessioni-{lay}-{thn}.dc.html'
         open(os.path.join(PROJ,fn),'w').write(build(f'Le mie sessioni · {lay} · {thn.lower()}',W,H,th,px,hm,h1))
+        if lay=='Wide': continue
         boards[fn]={"page":"sessioni","x":x,"y":row_*(1500+120),"w":W,"h":H,"title":f'Le mie sessioni · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)
