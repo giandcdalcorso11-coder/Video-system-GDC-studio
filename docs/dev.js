@@ -67,10 +67,11 @@ body.adv #gdcMode label{display:inline-flex}
     css();
     const box = document.createElement("div"); box.id = "gdcMode";
     box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Preview</button></span>
-<label><input type="checkbox" id="gdcSend"> Invia i log a Claude</label><span class="st" id="gdcSendSt"></span><span class="st adv-only" id="gdcVer"></span>`;
+<a id="gdcNav" style="font-size:12px;margin-left:8px"></a><label><input type="checkbox" id="gdcSend"> Invia i log a Claude</label><span class="st" id="gdcSendSt"></span><span class="st adv-only" id="gdcVer"></span>`;
     host.appendChild(box);
     { const n = document.createElement("div"); n.className = "st pub-only"; n.style.margin = "4px 0 8px"; n.textContent = "Prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio."; host.appendChild(n); }
     if (forced) { const n = document.createElement("div"); n.className = "st"; n.style.margin = "4px 0 8px"; n.textContent = "Modalità prova: vengono inviati log tecnici (modello, browser, rete, funzioni disponibili). Nessuna foto, video o audio."; host.appendChild(n); }
+    { const a = box.querySelector("#gdcNav"), cam = /camera\.html$/.test(location.pathname); a.href = cam ? "dashboard.html" : "camera.html"; a.textContent = cam ? "Vai alla regia ›" : "Vai alla camera ›"; }
     box.addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
     box.querySelector("#gdcSend").addEventListener("change", (e) => setSending(e.target.checked));
     box.querySelector("#gdcVer").textContent = cfg && cfg.ver ? cfg.ver : "";

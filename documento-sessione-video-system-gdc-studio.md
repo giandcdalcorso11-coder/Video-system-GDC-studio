@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 164
-**Ultimo aggiornamento:** 2026-12-14 18:00
+**Versione:** 165
+**Ultimo aggiornamento:** 2026-12-14 18:30
 
 ## Vision
 
@@ -213,6 +213,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 18:30] r141: collegamento camera ⇄ regia in Avanzata
+
+**Riepilogo:** Dopo aver lasciato la sessione dalla camera in Avanzata si restava sul pannello di abbinamento senza vie d'uscita (tolta la Base, nessuna pagina collegava camera e regia).
+
+**Bug: vicolo cieco nella pagina camera in Avanzata**
+**Sintomo:** da PC, dopo «Hai lasciato la sessione», solo il pannello Abbinamento: nessun link verso la regia/home.
+**Causa:** i collegamenti tra camera.html e dashboard.html erano solo nelle schermate Preview; in Avanzata la Base li offriva.
+**Fix applicato:** `dev.js` aggiunge nella barra modalità il link «Vai alla regia ›» / «Vai alla camera ›». Verificato in Chromium (compare in entrambe le pagine); Preview già funzionava (pagina «Entra in una sessione» con «Sono la regia» e pulsante «‹ Avanzata»).
+
+**File consegnati/modificati:** docs/dev.js, dashboard/camera.html (r141)
+
+---
+
 
 ### [2026-12-14 18:00] r140: fix navigazione (Schermate non caricate, indietro della camera)
 
