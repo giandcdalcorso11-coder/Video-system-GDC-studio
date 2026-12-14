@@ -144,6 +144,13 @@ Layout: pc, wide, ipad, tel. Pagina intera con 4 passi guidati dal bind `passo`.
 - Binds (testi): `titolo-sessione`, `codice-sessione`, `durata`, `camere-n`, `clip-n`, `segni-n`, `clip-sospese` («2 clip · 1,1 GB»), `cartella-percorso`.
 - «Esempio: …» e l'avanzamento finto esistono solo in modo prova.
 
+## 15 · Impostazioni (con Account/Profilo)
+Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
+- Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
+- Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
+- Gli «Esempio: …» esistono solo in modo prova.
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.

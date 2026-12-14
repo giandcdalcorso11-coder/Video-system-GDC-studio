@@ -49,8 +49,11 @@ def build(name,W,H,theme,px,hm,h1):
 <div class="ip3" role="group" aria-label="Tema"><button class="{{tAuto}}" aria-pressed="{{atAuto}}" onClick="{{setAuto}}">Automatico</button><button class="{{tLight}}" aria-pressed="{{atLight}}" onClick="{{setLight}}">Chiaro</button><button class="{{tDark}}" aria-pressed="{{atDark}}" onClick="{{setDark}}">Scuro</button></div>
 <p class="mut" style="margin:0;font-size:16px">Automatico segue il tema del tuo dispositivo. Vale anche per il pallino in alto.</p></div></div></div></section>
 <section class="icd gl {{accCls}}" aria-label="Account"><button class="ihd" aria-expanded="{{xac}}" aria-controls="ibac" onClick="{{tgac}}"><span><b>Account</b><small>{{sumAc}}</small></span><svg class="icv {{vac}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ibw {{bac}}"><div id="ibac" class="ibd"><div class="ibi">
-<div class="irw"><span>tu@esempio.it<small>Account gratuito · profili e preset salvati</small></span></div>
-<div class="irw"><span>Piano<small>Gratuito. Le funzioni Pro si possono provare con un pass a ore, in ogni momento.</small></span><a class="btn s" href="#" style="min-height:48px">Vedi i piani</a></div>
+<div class="irw"><span>{{email}}<small>{{planTxt}} · profili e preset salvati</small></span></div>
+<div class="irw"><span>Il tuo nome<small>Come compari alla regia e nello storico.</small></span></div>
+<div class="iac" style="align-items:center"><input class="inp" type="text" maxlength="40" value="{{nm}}" aria-label="Il tuo nome" onInput="{{inNm}}" style="flex:1;min-width:160px"><button class="btn s" onClick="{{saveNm}}">Salva il nome</button></div>
+<p class="msg" role="status">{{nmMsg}}</p>
+<div class="irw"><span>Piano<small>{{planNote}}</small></span><a class="btn s" href="#" style="min-height:48px">Vedi i piani</a></div>
 <div class="iac"><button class="btn s" onClick="{{noop}}">Esci</button><button class="btn s" style="color:var(--rec)" onClick="{{askDel}}">Elimina il mio account</button></div>
 <div class="icf {{cfCls}}" role="alert"><span><strong>Eliminare l'account?</strong> Si perdono lo storico delle sessioni e i preset. I file già sulla tua regia non vengono toccati.</span><div class="iac"><button class="btn p" onClick="{{yesDel}}">Sì, elimina</button><button class="btn s" onClick="{{noDel}}">Annulla</button></div></div></div></div></div></section>
 <section class="icd gl {{noAccCls}}" aria-label="Senza account"><button class="ihd" aria-expanded="{{xna}}" aria-controls="ibna" onClick="{{tgna}}"><span><b>Senza account</b><small>Stai usando l'app senza account</small></span><svg class="icv {{vna}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ibw {{bna}}"><div id="ibna" class="ibd"><div class="ibi"><p class="mut" style="margin:0">Stai usando Ciak Stuff senza account. Le sessioni restano solo sulla tua regia. Con un account gratuito tieni lo storico e i preset.</p><div class="iac"><button class="btn p" onClick="{{noop}}">Crea un account gratuito</button><button class="btn s" onClick="{{noop}}">Accedi</button></div></div></div></div></section>
@@ -68,17 +71,18 @@ def build(name,W,H,theme,px,hm,h1):
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":@W@,"height":@H@}}'>
 class Component extends DCLogic {
-state = { open: {}, acc: true, sess: true, del: false, n1: true, n2: true, n3: false, msg: '', theme: '@THEME@', sys: 'dark' };
+state = { nm: 'Marta', nmMsg: '', open: {}, acc: true, sess: true, del: false, n1: true, n2: true, n3: false, msg: '', theme: '@THEME@', sys: 'dark' };
 componentDidMount() { try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u);
 const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 o.tAuto = th === 'auto' ? 'on' : ''; o.tLight = th === 'light' ? 'on' : ''; o.tDark = th === 'dark' ? 'on' : ''; o.atAuto = String(th === 'auto'); o.atLight = String(th === 'light'); o.atDark = String(th === 'dark');
 o.setAuto = () => st({ theme: 'auto' }); o.setLight = () => st({ theme: 'light' }); o.setDark = () => st({ theme: 'dark' });
+o.email = 'tu@esempio.it'; o.planTxt = 'Account gratuito'; o.planNote = 'Gratuito. Le funzioni Pro si possono provare con un pass a ore, in ogni momento.'; o.nm = s.nm; o.nmMsg = s.nmMsg; o.inNm = (e) => this.setState({ nm: e.target.value, nmMsg: '' }); o.saveNm = () => st({ nmMsg: 'Nome salvato.' });
 o.accCls = s.acc ? '' : 'hd0'; o.noAccCls = s.acc ? 'hd0' : '';
 ['ap', 'ac', 'na', 'no', 'as', 'in'].forEach((k) => { const on = !!s.open[k]; o['x' + k] = String(on); o['v' + k] = on ? 'up' : ''; o['b' + k] = on ? 'open' : ''; o['tg' + k] = () => st({ open: Object.assign({}, s.open, { [k]: !on }), del: k === 'ac' ? false : s.del }); });
 const nn = [s.n1, s.n2, s.n3].filter(Boolean).length;
-o.sumAp = th === 'auto' ? 'Automatico' : th === 'light' ? 'Chiaro' : 'Scuro'; o.sumAc = 'tu@esempio.it · Gratuito'; o.sumNo = nn === 0 ? 'Tutte spente' : nn === 3 ? 'Tutte accese' : nn + ' accese su 3'; o.sumAs = s.sess ? 'Codice della sessione in corso' : "Codice dell'ultima sessione"; o.cfCls = s.del ? '' : 'hd0'; o.askDel = () => st({ del: true }); o.noDel = () => st({ del: false }); o.yesDel = () => st({ del: false, acc: false, msg: '' });
+o.sumAp = th === 'auto' ? 'Automatico' : th === 'light' ? 'Chiaro' : 'Scuro'; o.sumAc = o.email + ' · Gratuito'; o.sumNo = nn === 0 ? 'Tutte spente' : nn === 3 ? 'Tutte accese' : nn + ' accese su 3'; o.sumAs = s.sess ? 'Codice della sessione in corso' : "Codice dell'ultima sessione"; o.cfCls = s.del ? '' : 'hd0'; o.askDel = () => st({ del: true }); o.noDel = () => st({ del: false }); o.yesDel = () => st({ del: false, acc: false, msg: '' });
 ['1', '2', '3'].forEach((k) => { o['s' + k] = s['n' + k] ? 'on' : ''; o['a' + k] = String(s['n' + k]); o['t' + k] = () => st({ ['n' + k]: !s['n' + k] }); });
 o.code = s.sess ? '7F3K-92QD' : '3KQ8-W4MD'; o.codeLabel = s.sess ? 'Sessione in corso' : 'Ultima sessione, ieri';
 o.copy = () => st({ msg: 'Codice copiato.' }); o.msg = s.msg;
@@ -95,7 +99,7 @@ return o;
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@H1@':str(h1),'@BACK@':BACK_HTML,'@THEME@':theme,'@SW1@':sws[0],'@SW2@':sws[1],'@SW3@':sws[2]}.items():
         page=page.replace(k,v)
     return page
-LAY=[('PC',1440,860,48,24,40),('iPad',820,960,24,20,34),('Telefono',390,1150,16,14,28)]
+LAY=[('PC',1440,860,48,24,40),('Wide',1180,688,36,22,38),('iPad',820,960,24,20,34),('Telefono',390,1150,16,14,28)]
 boards={}
 for th,row_ in (('dark',0),('light',1)):
     x=0
@@ -103,6 +107,7 @@ for th,row_ in (('dark',0),('light',1)):
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'Impostazioni-{lay}-{thn}.dc.html'
         open(os.path.join(PROJ,fn),'w').write(build(f'Impostazioni · {lay} · {thn.lower()}',W,H,th,px,hm,h1))
+        if lay=='Wide': continue
         boards[fn]={"page":"impostazioni","x":x,"y":row_*(1200+120),"w":W,"h":H,"title":f'Impostazioni · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)
