@@ -32,6 +32,14 @@ const CiakBridge = (() => {
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
+    impostazioni: () => openImp(),
+    "scegli-tema": (p) => { const t = p && p.tema; const m = { auto: "auto", chiaro: "light", scuro: "dark" }[t]; if (m) store.set("gdc.pvTheme", m); },
+    "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
+    notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },
+    "vedi-piani": () => dbg("info", "ui", "vedi-piani: non ancora disponibile"),
+    "elimina-account": () => dbg("warn", "ui", "elimina-account: serve una funzione sul server, non ancora attiva"),
+    "apri-privacy": () => dbg("info", "ui", "apri-privacy: pagina non ancora disponibile"),
+    "apri-aiuto": () => dbg("info", "ui", "apri-aiuto: pagina non ancora disponibile"),
     "termina-sessione": () => { if (fineBox) return fineEsegui(); if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) openFine(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
     "vista-successiva": () => Views.step(1), "vista-precedente": () => Views.step(-1),
     "comandi-telefoni": (p) => Perm.setAll(!!p.on),
@@ -40,17 +48,17 @@ const CiakBridge = (() => {
     // home
     "scegli-regia": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     "scegli-camera": () => { location.href = "camera.html"; },
-    "esci": () => { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.signOut(); else if (window.GDC_DEV) { GDC_DEV.setMode("adv"); location.reload(); } },
+    "esci": () => { if (impBox) closeImp(); if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.signOut(); else if (window.GDC_DEV) { GDC_DEV.setMode("adv"); location.reload(); } },
     // nuova sessione (05)
     "crea-sessione": (p) => { if (typeof PubUI !== "undefined") PubUI.createFrom(p); },
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); }, // la schermata lo applica da sola; qui lo ricordiamo per le prossime
-    "indietro": () => { if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (fileBox) { closeFile(); return; } if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    "indietro": () => { if (impBox) { closeImp(); return; } if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (fileBox) { closeFile(); return; } if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
-    ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
+    ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
     // Aggiungi camera (07): finestra sopra la regia
     "chiudi": () => { if (detBox) closeDet(); else closeAdd(); },
     // Fine sessione (10)
@@ -80,7 +88,7 @@ const CiakBridge = (() => {
     "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
     "postazione-fissa": (p) => command(p.id, { cmd: "station_cfg", on: !!p.on }),
     "rinomina-camera": (p) => { const c = camById(p.id), n = String(p.nome || "").replace(/[<>&"]/g, "").trim().slice(0, 40); if (!c || !n) return; c.name = n; c.renamed = true; saveCams(); transport.send(p.id, { cmd: "rename", name: c.name, device: c.device }); },
-    "copia-codice": () => { try { navigator.clipboard.writeText(Session.code()); } catch { /* ok */ } },
+    "copia-codice": (p) => { try { navigator.clipboard.writeText((p && p.codice) || Session.code()); } catch { /* ok */ } },
     "conferma-nuove-camere": (p) => { Join.approve = !!p.on; store.set("gdc.approve", Join.approve); },
     "accetta-tutte": () => Object.keys(Join.pending).forEach((id) => Join.accept(id)),
     "vedi-pass": () => dbg("info", "ui", "vedi-pass: i pass a ore non sono ancora attivi"),
@@ -205,6 +213,21 @@ const CiakBridge = (() => {
       "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
       "cartella-stato": h ? h.msg || "" : "", "memoria-stato": T(() => Xfer.memState || "", "") }, liste: { clip } };
   }
+  /* ---- Impostazioni / Profilo (schermata 15) ---- */
+  let impBox = null;
+  function openImp() {
+    if (impBox) return;
+    impBox = document.createElement("div"); impBox.id = "pvImp"; impBox.style.cssText = "position:fixed;inset:0;z-index:48;background:#1C1713";
+    document.body.appendChild(impBox); mount(impBox, "impostazioni", "ui/15-impostazioni.html", { tema: temaFiltro() });
+  }
+  function closeImp() { if (!impBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "impostazioni")); impBox.remove(); impBox = null; }
+  function statoImpostazioni() {
+    const lg = T(() => GDC_ACCT.logged, false), pi = T(() => GDC_ACCT.piano, "nessuno");
+    const nt = (k) => (store.get("gdc.notif." + k, true) ? "si" : "no");
+    return { bind: { account: lg ? "si" : "no", piano: pi === "pro" ? "pro" : "gratuito", "sessione-in-corso": T(() => GDC_PUB.active() && PubUI.live(), false) ? "si" : "no",
+      "notifica-trasferimenti": nt("trasferimenti"), "notifica-camera": nt("camera"), "notifica-fine": nt("fine"),
+      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza" }, liste: {} };
+  }
   /* ---- Fine sessione (schermata 10) ---- */
   const FIN = { passo: "chiedi", snap: null };
   let fineBox = null;
@@ -236,7 +259,7 @@ const CiakBridge = (() => {
       "camere-n": String(snap ? snap.camere : cameras.length), "clip-n": String(snap ? snap.clip : cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0)),
       "segni-n": String(snap ? snap.segni : T(() => (Marks.list ? Marks.list.length : 0), 0)), "clip-sospese": sosp.n ? `${sosp.n} clip · ${sosp.mb >= 1024 ? (sosp.mb / 1024).toFixed(1) + " GB" : Math.round(sosp.mb) + " MB"}` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), "") }, liste: {} };
   }
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine };
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine, impostazioni: statoImpostazioni };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");

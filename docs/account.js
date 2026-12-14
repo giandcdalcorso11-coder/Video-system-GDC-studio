@@ -65,6 +65,11 @@
   async function recover({ email }) {
     try { await call("/auth/v1/recover" + back(), { body: { email: String(email || "").trim() } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
   }
+  async function setNome(nome) {
+    if (!ses) return ko("Non sei dentro.");
+    const n = String(nome || "").trim().slice(0, 60); if (!n) return ko("Scrivi un nome.");
+    try { await rest("ciak_profili?user_id=eq." + encodeURIComponent(ses.id), { method: "PATCH", body: { nome: n } }); if (prof) prof.nome = n; emit(); return ok({}); } catch (e) { return ko(e); }
+  }
   async function signOut() {
     const t = ses && ses.access; ses = null; prof = null; save(null);
     if (t) { try { await call("/auth/v1/logout", { token: t }); } catch { /* ok */ } }
@@ -133,7 +138,7 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),
