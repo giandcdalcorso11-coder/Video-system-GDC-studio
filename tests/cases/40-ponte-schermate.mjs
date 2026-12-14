@@ -31,6 +31,7 @@ export async function run() {
   ok("azioni di File e trasferimenti (09) registrate", ["pausa-trasferimenti", "riprendi-trasferimenti", "trasferisci-tutto", "invia-ora", "riprova-cartella", "cambia-cartella", "destinazione", "salva-file", "modo-trasferimento", "elimina-dopo-controllo", "anteprima-durante", "percorso-file", "esporta-csv"].every((k) => typeof B.AZ[k] === "function"));
   ok("azioni di Fine sessione (10) registrate", ["termina-sessione", "aspetta-trasferimenti", "termina-comunque", "conferma-termina-comunque", "torna-alla-regia", "salva-come-preset", "crea-account", "apri-cartella", "esporta-segnali", "nuova-sessione"].every((k) => typeof B.AZ[k] === "function"));
   ok("azioni di Impostazioni (15) registrate", ["impostazioni", "scegli-tema", "salva-nome", "notifiche", "vedi-piani", "elimina-account", "apri-privacy", "apri-aiuto", "copia-codice", "esci", "indietro"].every((k) => typeof B.AZ[k] === "function"));
+  ok("azioni di Nuova password (17) registrate", ["cambia-password", "continua", "chiedi-nuovo-link"].every((k) => typeof B.AZ[k] === "function"));
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");
   ok("stato: tempo di sessione in REC", /^00:01:0\d$/.test(s.bind["tempo-sessione"]), s.bind["tempo-sessione"]);

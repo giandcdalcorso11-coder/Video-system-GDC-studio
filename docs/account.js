@@ -65,6 +65,11 @@
   async function recover({ email }) {
     try { await call("/auth/v1/recover" + back(), { body: { email: String(email || "").trim() } }); return ok({ fase: "link" }); } catch (e) { return ko(e); }
   }
+  async function cambiaPassword(password) {
+    if (!ses) return ko("Link scaduto: chiedine uno nuovo.");
+    const t = await token(); if (!t) return ko("Link scaduto: chiedine uno nuovo.");
+    try { await call("/auth/v1/user", { method: "PUT", token: t, body: { password: String(password || "") } }); return ok({}); } catch (e) { return ko(e); }
+  }
   async function setNome(nome) {
     if (!ses) return ko("Non sei dentro.");
     const n = String(nome || "").trim().slice(0, 60); if (!n) return ko("Scrivi un nome.");
@@ -76,8 +81,12 @@
     emit(); return ok({});
   }
   /* se si torna dal link della email, l'indirizzo contiene i token nel frammento (#access_token=...) */
+  let recupero = ""; /* "" | "form" (link di recupero valido) | "scaduto" */
   function fromHash() {
-    const h = location.hash || ""; if (!/access_token=/.test(h)) return false;
+    const h = location.hash || "";
+    if (/error_code=otp_expired|error=access_denied/.test(h)) { recupero = "scaduto"; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ok */ } return false; }
+    if (!/access_token=/.test(h)) return false;
+    if (/type=recovery/.test(h)) recupero = "form";
     const q = new URLSearchParams(h.replace(/^#\/?/, "")); const a = q.get("access_token"); if (!a) return false;
     ses = { access: a, refresh: q.get("refresh_token"), exp: Date.now() + (Number(q.get("expires_in")) || 3600) * 1000 - 30000, id: null, email: null };
     save(ses); try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ok */ }
@@ -138,7 +147,7 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),

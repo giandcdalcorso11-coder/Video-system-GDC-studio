@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 158
-**Ultimo aggiornamento:** 2026-12-14 15:00
+**Versione:** 159
+**Ultimo aggiornamento:** 2026-12-14 15:30
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 15:30] r135: pagina 17 Nuova password collegata
+
+**Riepilogo:** Collegata la pagina 17 di Grafica: tornando dal link «Password dimenticata» si apre da sola la schermata per scegliere la nuova password.
+
+**Cosa è stato fatto:** `account.js` riconosce `type=recovery` (form) o link scaduto (`otp_expired`) nel frammento dell'indirizzo; nuova `cambiaPassword` (PUT /auth/v1/user). `ponte.js`: overlay `#pvPw`, azioni `cambia-password`, `continua`, `chiedi-nuovo-link`, `indietro`. Non testato contro Supabase reale. Test 141/141. Unita anche la pagina 05-entra-con-codice di Grafica (lato camera): NON ancora collegata.
+
+**File consegnati/modificati:** docs/account.js, docs/ui/ponte.js, docs/ui/17-nuova-password.html e 05-entra-con-codice.html (generati), tests/cases/40-ponte-schermate.mjs, dashboard/camera.html (r135)
+
+---
+
 
 ### [2026-12-14 15:00] r134: pagina 15 Impostazioni/Profilo collegata
 

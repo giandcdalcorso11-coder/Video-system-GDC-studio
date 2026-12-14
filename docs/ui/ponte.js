@@ -33,6 +33,9 @@ const CiakBridge = (() => {
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     impostazioni: () => openImp(),
+    "cambia-password": async (p) => { PW.inCorso = true; PW.errore = ""; const r = await GDC_ACCT.cambiaPassword(p && p.password); PW.inCorso = false; if (r.ok) { PW.fase = "fatto"; } else { PW.errore = r.errore; if (/Link scaduto/.test(r.errore)) PW.fase = "scaduto"; } },
+    continua: () => { if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); } },
+    "chiedi-nuovo-link": () => { closePw(); GDC_ACCT.chiudiRecupero(); openAcc("accedi"); },
     "scegli-tema": (p) => { const t = p && p.tema; const m = { auto: "auto", chiaro: "light", scuro: "dark" }[t]; if (m) store.set("gdc.pvTheme", m); },
     "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
     notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },
@@ -55,7 +58,7 @@ const CiakBridge = (() => {
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); }, // la schermata lo applica da sola; qui lo ricordiamo per le prossime
-    "indietro": () => { if (impBox) { closeImp(); return; } if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (fileBox) { closeFile(); return; } if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    "indietro": () => { if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); return; } if (impBox) { closeImp(); return; } if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (fileBox) { closeFile(); return; } if (accBox) { closeAcc(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
@@ -213,6 +216,17 @@ const CiakBridge = (() => {
       "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
       "cartella-stato": h ? h.msg || "" : "", "memoria-stato": T(() => Xfer.memState || "", "") }, liste: { clip } };
   }
+  /* ---- Nuova password (schermata 17): si apre tornando dal link di recupero ---- */
+  const PW = { fase: "form", inCorso: false, errore: "" };
+  let pwBox = null;
+  function openPw(fase) {
+    PW.fase = fase; PW.inCorso = false; PW.errore = ""; if (pwBox) return;
+    pwBox = document.createElement("div"); pwBox.id = "pvPw"; pwBox.style.cssText = "position:fixed;inset:0;z-index:52;background:#1C1713";
+    document.body.appendChild(pwBox); mount(pwBox, "nuovapw", "ui/17-nuova-password.html", { tema: temaFiltro() });
+  }
+  function closePw() { if (!pwBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "nuovapw")); pwBox.remove(); pwBox = null; }
+  const statoNuovaPw = () => ({ bind: { fase: PW.fase, "in-corso": PW.inCorso ? "si" : "no", errore: PW.errore }, liste: {} });
+  setInterval(() => { const r = T(() => GDC_ACCT.recupero, ""); if (r && !pwBox) openPw(r); }, 800);
   /* ---- Impostazioni / Profilo (schermata 15) ---- */
   let impBox = null;
   function openImp() {
@@ -259,7 +273,7 @@ const CiakBridge = (() => {
       "camere-n": String(snap ? snap.camere : cameras.length), "clip-n": String(snap ? snap.clip : cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0)),
       "segni-n": String(snap ? snap.segni : T(() => (Marks.list ? Marks.list.length : 0), 0)), "clip-sospese": sosp.n ? `${sosp.n} clip · ${sosp.mb >= 1024 ? (sosp.mb / 1024).toFixed(1) + " GB" : Math.round(sosp.mb) + " MB"}` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), "") }, liste: {} };
   }
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine, impostazioni: statoImpostazioni };
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine, impostazioni: statoImpostazioni, nuovapw: statoNuovaPw };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
