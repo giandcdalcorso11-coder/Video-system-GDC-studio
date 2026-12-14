@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 162
-**Ultimo aggiornamento:** 2026-12-14 17:00
+**Versione:** 163
+**Ultimo aggiornamento:** 2026-12-14 17:30
 
 ## Vision
 
@@ -213,6 +213,15 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 17:30] r139: correzione schermo grande (Home XL)
+
+**Riepilogo:** Sostituito il fix r138: niente zoom oltre 1:1, PC/wide a larghezza fluida, nuovo layout XL della Home (1920, da 1700×720).
+
+**File consegnati/modificati:** docs/ui (generati), dashboard/camera.html (r139)
+
+---
+
 
 ### [2026-12-14 17:00] r138: fix schermi grandi di Grafica
 
