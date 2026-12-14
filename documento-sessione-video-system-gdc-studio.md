@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 160
-**Ultimo aggiornamento:** 2026-12-14 16:00
+**Versione:** 161
+**Ultimo aggiornamento:** 2026-12-14 16:30
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 16:30] r137: pagine di testo 18-20 collegate
+
+**Riepilogo:** Aiuto (18), Come funziona (19), Privacy e Termini (20) aprono come overlay dalla Home e dalle Impostazioni.
+
+**Cosa è stato fatto:** `openTesto/closeTesto` in ponte.js (z-index 49); azioni `apri-aiuto`, `apri-come-funziona`, `apri-privacy`, `apri-impostazioni`, e quelle della Home (aiuto, come-funziona, privacy, termini); `indietro` chiude. Test 143/143. Ancora da collegare: 05-entra-con-codice (camera), nuova-sessione per telefono.
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/ui/18/19/20 (generati), tests/cases/40-ponte-schermate.mjs, dashboard/camera.html (r137)
+
+---
+
 
 ### [2026-12-14 16:00] r136: pagina 14 Le mie sessioni collegata
 
