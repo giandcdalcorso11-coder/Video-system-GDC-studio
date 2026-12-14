@@ -107,6 +107,49 @@
       if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { if (document.activeElement !== el && el.value !== v) el.value = v; } else if (el.textContent !== v) el.textContent = v;
     });
   };
+
+  // ----- Personalizzazione: tre colori (principale, secondario, terziario) -----
+  // Ricolora l'app da ruoli, non da colori fissi. REC, ok, avvisi, errori e i neutri dei temi restano uguali.
+  C.colDef = { principale: '#2B5F9E', secondario: '#C8A96E', terziario: '#FFFFFF' };
+  C.colori = null;
+  var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); };
+  var hex = function (a) { return '#' + a.map(function (v) { return Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0'); }).join(''); };
+  var lum = function (h) { var c = rgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  var mix = function (a, b, t) { var x = rgb(a), y = rgb(b); return hex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]); };
+  var ratio = function (a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+  var ok = function (h) { return /^#[0-9a-fA-F]{6}$/.test(h || ''); };
+  var rgba = function (h, a) { var c = rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+  C.colCss = function (o) {
+    var P = o.principale, S = o.secondario, T = o.terziario, n = 0;
+    while (ratio('#FFFFFF', P) < 4.5 && n++ < 14) P = mix(P, '#000000', 0.1);
+    var al = P, m = 0; while (ratio('#1C1713', al) < 4.5 && m++ < 14) al = mix(al, '#FFFFFF', 0.12);
+    var at = ratio('#F5F0E8', T) >= 3 ? T : null, atd = ratio('#1C1713', T) >= 3 ? T : null;
+    var base = '--pp:' + o.principale + ';--ps:' + S + ';--pt:' + T;
+    var dark = '.th-dark{' + base + ';--ac:' + P + ';--acl:' + al + ';--acg:' + mix(P, '#FFFFFF', 0.18) + ';--acs:' + rgba(P, 0.5) + ';--pill:' + rgba(P, 0.55) + ';--o1:' + P + ';--o2:' + mix(P, S, 0.5) + ';--o3:' + S + ';--o4:' + mix(T, S, 0.5) + ';--hi:' + rgba(T, 0.28) + (atd ? ';--at:' + atd : '') + '}';
+    var light = '.th-light{' + base + ';--ac:' + P + ';--acl:' + P + ';--acg:' + mix(P, '#FFFFFF', 0.18) + ';--acs:' + rgba(P, 0.4) + ';--pill:' + rgba(P, 0.93) + ';--o1:' + mix(P, '#FFFFFF', 0.5) + ';--o2:' + mix(mix(P, S, 0.5), '#FFFFFF', 0.35) + ';--o3:' + S + ';--o4:' + mix(mix(T, S, 0.5), '#FFFFFF', 0.2) + (at ? ';--at:' + at : '') + '}';
+    return dark + '\n' + light;
+  };
+  C.applicaColori = function (o, salva) {
+    var st = document.getElementById('ciak-colori');
+    var d = C.colDef;
+    if (!o || !ok(o.principale) || !ok(o.secondario) || !ok(o.terziario) || (o.principale.toLowerCase() === d.principale.toLowerCase() && o.secondario.toLowerCase() === d.secondario.toLowerCase() && o.terziario.toLowerCase() === d.terziario.toLowerCase())) {
+      C.colori = o && ok(o.principale) && ok(o.secondario) && ok(o.terziario) ? { principale: o.principale, secondario: o.secondario, terziario: o.terziario } : null;
+      if (st) st.remove();
+      if (salva && C.modo !== 'app') { try { if (C.colori) localStorage.setItem('ciak-colori', JSON.stringify(C.colori)); else localStorage.removeItem('ciak-colori'); } catch (e) {} }
+      return;
+    }
+    var css = C.colCss(o);
+    if (!st) { st = document.createElement('style'); st.id = 'ciak-colori'; document.head.appendChild(st); }
+    if (st.textContent !== css) st.textContent = css;
+    C.colori = { principale: o.principale, secondario: o.secondario, terziario: o.terziario };
+    if (salva && C.modo !== 'app') { try { localStorage.setItem('ciak-colori', JSON.stringify(C.colori)); } catch (e) {} }
+  };
+  try { var _c = JSON.parse(localStorage.getItem('ciak-colori') || 'null'); if (_c) C.applicaColori(_c, false); } catch (e) {}
+  // il campo colore manda l'azione solo a scelta fatta (evento change), non a ogni trascinamento
+  document.addEventListener('change', function (e) {
+    var el = e.target; if (!el || el.tagName !== 'INPUT' || el.type !== 'color' || !el.hasAttribute('data-ciak-action')) return;
+    post({ ciak: 'azione', action: el.getAttribute('data-ciak-action'), payload: C.payload(el) });
+  }, true);
   C.elenco = function () {
     var u = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
     var az = u([].map.call(document.querySelectorAll('[data-ciak-action]'), function (e) { return e.getAttribute('data-ciak-action'); })).filter(function (x) { return x.indexOf('esempio-') !== 0; });
@@ -117,6 +160,8 @@
   addEventListener('message', function (e) {
     var m = e.data; if (!m || typeof m !== 'object' || !m.ciak || m.ciak !== 'stato') return;
     var o = C.host || { bind: {}, liste: {} }; C.modo = 'app'; document.documentElement.classList.add('ciak-app'); C.host = { bind: Object.assign({}, o.bind, m.bind || {}), liste: Object.assign({}, o.liste, m.liste || {}) }; if (m.tema) C.setTema && C.setTema(m.tema);
+    var hb = C.host.bind; if ('personalizzazione' in hb || 'colore-principale' in hb) { if (hb.personalizzazione === 'no') C.applicaColori(null, false); else if (hb['colore-principale']) C.applicaColori({ principale: hb['colore-principale'], secondario: hb['colore-secondario'] || C.colDef.secondario, terziario: hb['colore-terziario'] || C.colDef.terziario }, false); else C.applicaColori(null, false); } else if (!C.hostCol) { C.applicaColori(null, false); }
+    C.hostCol = true;
     if (C.istanza) C.istanza.setState({ __h: Date.now() }); else C.applica();
   });
   C.avvia = function () { var d = C.elenco(); post({ ciak: 'pronto', schermata: C.schermata, azioni: d.azioni, bind: d.bind, liste: d.liste }); };

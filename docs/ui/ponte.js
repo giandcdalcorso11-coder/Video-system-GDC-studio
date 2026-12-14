@@ -33,6 +33,7 @@ const CiakBridge = (() => {
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     impostazioni: () => openImp(),
+    home: () => { closePw(); closeAcc(); closeTesto(); closeSes(); closeImp(); closeFile(); closeDet(); closeAdd(); if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "vedi-tutte-le-sessioni": () => openSes(),
     "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
     "nuova-da-sessione": () => { closeSes(); fineHome(true); },

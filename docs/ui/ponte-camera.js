@@ -55,6 +55,7 @@ const CiakCam = (() => {
   const AZ = {
     "richiedi-permessi": ask, "riprova-permessi": ask, "riprova-microfono": ask,
     "vai-alla-camera": () => { store.set("gdc.camGo", pairing.c); if (typeof PubCam !== "undefined") PubCam.tick(true); },
+    home: () => { if (helpBox) closeHelp(); exitSession(); },
     "lascia-sessione": exitSession, "esci-sessione": exitSession,
     rec: () => { if (cfg.localRec && !recording) startRec(); }, stop: () => { if (cfg.localRec && recording) stopRec(true); },
     foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },

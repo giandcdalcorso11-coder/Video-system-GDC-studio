@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 166
-**Ultimo aggiornamento:** 2026-12-14 19:30
+**Versione:** 167
+**Ultimo aggiornamento:** 2026-12-14 20:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 20:00] r143: logo → Home, Accesso riordinato, testi Home
+
+**Riepilogo:** Unite le modifiche di Grafica (logo al centro dell'header con nuova azione `home`, Accesso con email+password sempre visibili e «Mandami il link» secondario, testi della Home) e collegata `home`.
+
+**Cosa è stato fatto:** azione `home` nella regia (chiude tutti gli overlay, poi mostra la Home: se la sessione è aperta torna alla Home sopra la regia, se c'è il modulo lo chiude; da Fine sessione conclusa ricarica) e nella camera (lascia la sessione con conferma). Accesso: i payload `accedi`/`crea-account`/`manda-link` sono già compatibili. Confermato da Grafica (Gianluca): i preset restano nel piano gratuito; la personalizzazione a 3 colori è la cosa Pro, ancora da fare. Test 144/144.
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/ui/ponte-camera.js, docs/ui (generati), tests/cases/40, dashboard/camera.html (r143)
+
+---
+
 
 ### [2026-12-14 19:30] r142: giro completo di navigazione dopo la rimozione della Base
 

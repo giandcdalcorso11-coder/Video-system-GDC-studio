@@ -10,6 +10,10 @@ html.ciak-app .mock,html.ciak-app .mockb{display:none!important}
 .inp{height:52px;min-width:0;flex:1;border-radius:999px;border:1px solid var(--ln2);background:var(--pn);color:var(--tx);padding:0 20px;font:500 18px Jost,sans-serif;letter-spacing:.14em;box-shadow:inset 0 1px 0 var(--hi)}.inp::placeholder{color:var(--mu);letter-spacing:0;font-family:"Times New Roman",serif;font-size:17px}
 .card{border-radius:24px;padding:20px}
 
+.r .tg.pro,.r .soon,.r .nr li::before,.r .sn{color:var(--at,var(--acl))}
+
+.lgc0{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;min-height:44px;font:700 19px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap}.lgc0 i{font-style:normal;font-weight:500;color:var(--mu)}.lgc0:focus-visible{outline:2px solid var(--acl);outline-offset:3px;border-radius:12px}.hd2 .lgc0{display:none}
+@media (prefers-reduced-motion:no-preference){.lgc0{opacity:0;animation:lgin0 .9s ease 1.5s forwards}}@keyframes lgin0{to{opacity:1}}
 .bk{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;min-height:44px;min-width:44px;font:700 19px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap}.bk:focus-visible{outline:2px solid var(--acl);outline-offset:3px;border-radius:12px}
 .bk svg{overflow:visible;transition:transform .2s}.bk:hover svg{transform:translateX(-3px)}
 .bk .wm{overflow:hidden;max-width:0;opacity:0}.bk .wm span{font-weight:500;color:var(--mu)}

@@ -3,45 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invio file e fine sessione · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r142"><link rel="stylesheet" href="componenti.css?v=r142">
+<link rel="stylesheet" href="tokens.css?v=r143"><link rel="stylesheet" href="componenti.css?v=r143">
 <style>
-.acc{padding:0 var(--px) 56px}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;margin:14px var(--hm) 0;padding:0 16px 0 22px;border-radius:999px}
-.hd a.lg{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 19px Jost,sans-serif;letter-spacing:.14em}.hd a.lg span{font-weight:500;color:var(--mu)}
-.cols{display:flex;gap:32px;align-items:flex-start;justify-content:center;margin-top:var(--mt)}
-.fc{width:100%;max-width:var(--fcw);border-radius:32px;padding:var(--cp);display:flex;flex-direction:column;gap:18px;flex:none}
-.seg2{display:flex;padding:4px;border-radius:999px;gap:4px}.seg2 button{flex:1;min-height:44px;border:0;border-radius:999px;background:none;color:var(--mu);font:600 17px Jost,sans-serif;cursor:pointer}.seg2 button.on{background:var(--ac);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.fc h1{font-size:var(--h1);line-height:1.08;letter-spacing:-.01em;font-weight:600}.fc .sub{font-size:19px;line-height:1.4}
-.fld{display:flex;flex-direction:column;gap:8px}.fld label{font:600 15px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.fc .inp{letter-spacing:0;font-size:18px;flex:none;width:100%;box-sizing:border-box}
-.dv{display:flex;align-items:center;gap:14px;color:var(--mu);font:500 15px Jost,sans-serif}.dv::before,.dv::after{content:"";height:1px;flex:1;background:var(--ln2)}
-.soc{display:flex;flex-direction:column;gap:10px}.soc .btn{width:100%;justify-content:center;gap:12px}.soc svg{flex:none}
-.btn.w{width:100%}
-.ck{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--mu);cursor:pointer}.ck input{width:24px;height:24px;margin:0;flex:none;accent-color:#2B5F9E}
-.row2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.lk{background:none;border:0;padding:10px 0;color:var(--acl);font:600 16px Jost,sans-serif;cursor:pointer;min-height:44px;text-align:left}.lk:hover{text-decoration:underline}
-.free{display:flex;flex-direction:column;gap:2px;padding-top:6px;border-top:1px solid var(--ln)}.free a{font:600 17px Jost,sans-serif;color:var(--tx);text-decoration:none;min-height:44px;display:flex;align-items:center}.free p{font-size:16px;color:var(--mu)}
-.bn{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;max-width:520px;padding-top:6px}.bn h2{font-size:26px;line-height:1.15}
-.pl{display:flex;flex-direction:column;gap:0;border-radius:28px;overflow:hidden}.pl>div{padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}.pl>div+div{border-top:1px solid var(--ln)}.pl b{font:600 19px Jost,sans-serif}.pl i{font:600 15px Jost,sans-serif;font-style:normal;color:var(--acl);white-space:nowrap}.pl span{grid-column:1/3;font-size:17px;line-height:1.4;color:var(--mu)}
-.mr{grid-column:1/3;display:inline-flex;align-items:center;gap:8px;margin-top:4px}.chev{transition:transform .3s}.mr[aria-expanded=true] .chev{transform:rotate(180deg)}
-.dr{grid-column:1/3;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.dr.op{grid-template-rows:1fr}.dr>.dri{overflow:hidden;min-height:0}
-.dri h3{font-size:19px;margin:10px 0 8px}.dri ul{margin:0 0 12px;padding:0 0 0 22px;font-size:17px;line-height:1.5;color:var(--mu)}.dri li{margin:2px 0}.dri p{font-size:16px;line-height:1.45;color:var(--mu)}.dri b{color:var(--tx);font-family:Jost,sans-serif}
-@media (prefers-reduced-motion:reduce){.dr,.chev{transition:none}}
-.gp{display:flex;flex-direction:column;gap:8px}.gh{display:flex;align-items:center;justify-content:space-between;gap:10px}.gh b{font:700 15px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-.tg{font:700 13px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--ln2)}.tg.ok{color:var(--ok)}.tg.pro{color:var(--acl)}.tg.coin{padding:4px 8px;display:inline-flex;align-items:center}
-.pl strong{color:var(--tx);font-weight:700}.pl>div{grid-template-columns:minmax(0,1fr)}.pl span,.pl .mr,.pl .dr{grid-column:auto}
-.soon{display:inline-block;font:700 12px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acl);border:1px solid var(--ln2);border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
-.bn small{font-size:15px;color:var(--mu)}
-.sent{display:flex;flex-direction:column;gap:16px}.sent .big{font:600 20px Jost,sans-serif;word-break:break-word}
-.mk{display:flex;gap:6px;flex-direction:column;width:44px}.mk i{display:block;height:6px;border-radius:2px;background:var(--acl)}.mk i+i{background:var(--tx)}
-.th-dark{--ok:#8FD0A5}.th-light{--ok:#2F6B45}
-.cinv{display:flex;flex-direction:column;border-top:1px solid var(--ln);padding-top:2px}
-.cr2{display:flex;gap:10px;align-items:stretch}.cr2 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.08em!important}.cr2 .btn{flex:none;padding:0 20px}
-.cm{font:600 17px Jost,sans-serif;margin:12px 0 0}.cm.ok{color:var(--ok)}.cm.er{color:var(--rec)}.cm.wr{color:var(--tx)}
-.cs2{font-size:16px;line-height:1.45;color:var(--mu);margin:4px 0 0}.mock{font:500 13px Jost,sans-serif;letter-spacing:.04em;color:var(--mu);opacity:.8;margin:12px 0 0;border:1px dashed var(--ln2);border-radius:12px;padding:8px 10px}
-.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 48px}.ov .fc{max-width:none;gap:10px}.ov h2{font-size:22px}
-.tl{margin:0}
-
 .cr3{display:flex;gap:10px;align-items:stretch}.cr3 .inp{flex:1!important;width:auto!important;text-transform:uppercase;letter-spacing:.2em!important;font-size:26px!important;text-align:center}
 .scan{display:flex;flex-direction:column;align-items:center;gap:14px}
 .vf{position:relative;width:100%;aspect-ratio:1/1;max-width:340px;border-radius:28px;background:linear-gradient(160deg,rgba(43,95,158,.45),rgba(20,20,20,.55));overflow:hidden}
@@ -66,12 +29,12 @@
 .chs2{display:flex;gap:8px;flex-wrap:wrap}.chs2 span{padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);font:600 14px Jost,sans-serif;color:var(--mu)}
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 </style>
-<script src="ciak-ui.js?v=r142"></script>
+<script src="ciak-ui.js?v=r143"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><a class="lgc0" href="#" data-ciak-action="home" aria-label="Ciak Stuff, vai alla Home" title="Home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg><span>CIAK <i>STUFF</i></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:row">
 <section class="fc gl" aria-label="Invio file">
 <p class="step">{{stepText}}</p>
@@ -101,7 +64,7 @@
 </div></div></template>
 <template data-x data-layout="ipad" data-dw="820" data-dh="1300"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:820px;min-height:1300px;--px:24px;--hm:20px;--mt:44px;--cp:28px;--h1:44px;--fcw:424px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><a class="lgc0" href="#" data-ciak-action="home" aria-label="Ciak Stuff, vai alla Home" title="Home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg><span>CIAK <i>STUFF</i></span></a><div style="display:flex;align-items:center;gap:12px"><a class="fl" href="#" data-ciak-action="aiuto">Aiuto</a><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:row">
 <section class="fc gl" aria-label="Invio file">
 <p class="step">{{stepText}}</p>
@@ -131,7 +94,7 @@
 </div></div></template>
 <template data-x data-layout="tel" data-dw="390" data-dh="1300"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:1300px;--px:16px;--hm:14px;--mt:28px;--cp:24px;--h1:34px;--fcw:520px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
+<header class="hd gl"><a class="bk" href="#" aria-label="Torna alla pagina precedente" title="Indietro" data-ciak-action="indietro"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" style="color:var(--tx)"><g class="bkg" fill="currentColor"><rect class="b1" x="3" y="19" width="26" height="5" rx="1.2"/><rect class="b2" x="3" y="11" width="26" height="5" rx="1.2"/></g></svg><span class="wm">CIAK <span>STUFF</span></span></a><a class="lgc0" href="#" data-ciak-action="home" aria-label="Ciak Stuff, vai alla Home" title="Home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="3" y="19" width="26" height="5" rx="1"/><rect x="3" y="11" width="26" height="5" rx="1.2" transform="rotate(-15 3 16)"/></g></svg><span>CIAK <i>STUFF</i></span></a><div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}" data-ciak-action="cambia-tema" data-ciak-locale><i></i></button></div></header>
 <main class="acc"><div class="cols" style="flex-direction:column">
 <section class="fc gl" aria-label="Invio file">
 <p class="step">{{stepText}}</p>
