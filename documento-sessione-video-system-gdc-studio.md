@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 172
-**Ultimo aggiornamento:** 2026-12-14 22:30
+**Versione:** 173
+**Ultimo aggiornamento:** 2026-12-14 23:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 23:00] r149: pulsante Profilo nelle pagine interne, colori Pro
+
+**Riepilogo:** Uniti i cambi di Grafica (pulsante Profilo al posto del pallino tema) e collegata l'azione `profilo`; indagato il caso «col profilo Pro vedo ancora la personalizzazione bloccata».
+
+**Cosa è stato fatto:** azione `profilo` (con account apre Impostazioni/Profilo, senza account l'Accesso) e bind `account-iniziale` su ogni schermata. Impostazioni ora rilegge il profilo (`profile(true)`) all'apertura, così un piano cambiato dall'amministratore si vede subito. Nel DB: solo `gdciateam.ciak2` («Account 2») è `pro`; l'app invia `personalizzazione: si` solo con account Pro (gli altri tre account di prova sono gratis) → se si accede con «account 1» il blocco è corretto. Grafica ha reso più tollerante lo sblocco in 15 (accetta si/sì/true/1 e piano:'pro').
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/ui (generati), tests/cases/40, dashboard/camera.html (r149)
+
+---
+
 
 ### [2026-12-14 22:30] r148: pulsante «Torna alla Home» e nome sessione vuoto
 

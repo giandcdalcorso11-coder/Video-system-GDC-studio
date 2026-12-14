@@ -33,6 +33,7 @@ const CiakBridge = (() => {
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     impostazioni: () => openImp(),
+    profilo: () => { if (T(() => GDC_ACCT.logged, false)) openImp(); else openAcc("accedi"); },
     colori: (p) => { if (!T(() => GDC_ACCT.piano === "pro", false)) return; const c = { principale: p.principale, secondario: p.secondario, terziario: p.terziario }; store.set("gdc.colori", c); T(() => GDC_ACCT.salvaColori(c), 0); },
     "colori-ripristina": () => { store.set("gdc.colori", null); T(() => GDC_ACCT.salvaColori(null), 0); },
     "apri-sessione": () => openSes(),
@@ -261,6 +262,7 @@ const CiakBridge = (() => {
   /* ---- Impostazioni / Profilo (schermata 15) ---- */
   let impBox = null;
   function openImp() {
+    T(() => GDC_ACCT.profile(true), 0); // rilegge il piano (può essere cambiato dall'amministratore)
     if (impBox) return;
     impBox = document.createElement("div"); impBox.id = "pvImp"; impBox.style.cssText = "position:fixed;inset:0;z-index:48;background:#1C1713";
     document.body.appendChild(impBox); mount(impBox, "impostazioni", "ui/15-impostazioni.html", { tema: temaFiltro() });
@@ -342,7 +344,7 @@ const CiakBridge = (() => {
     const pro = T(() => GDC_ACCT.logged && GDC_ACCT.piano === "pro", false), c = pro ? T(() => GDC_ACCT.colori, null) || store.get("gdc.colori", null) || COL0 : COL0;
     return { personalizzazione: pro ? "si" : "no", "colore-principale": c.principale || COL0.principale, "colore-secondario": c.secondario || COL0.secondario, "colore-terziario": c.terziario || COL0.terziario };
   }
-  function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), ...(s.bind || {}) } }, "*"); }
+  function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(), ...(s.bind || {}) } }, "*"); }
   function qr(m) {
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
     d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => { const k = T(() => Join.link(), ""); if (!k || sl.dataset.ciakQr === k) return; try { const q = qrcode(0, "L"); q.addData(k); q.make(); sl.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const sv = sl.querySelector("svg"); if (sv) { sv.style.width = "100%"; sv.style.height = "100%"; } sl.dataset.ciakQr = k; } catch { /* ok */ } });

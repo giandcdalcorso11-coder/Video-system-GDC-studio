@@ -37,6 +37,7 @@ export async function run() {
   ok("azione home (logo) registrata", typeof B.AZ.home === "function");
   ok("azioni dei colori (Pro) registrate", typeof B.AZ.colori === "function" && typeof B.AZ["colori-ripristina"] === "function");
   ok("torna-alla-home registrata", typeof B.AZ["torna-alla-home"] === "function");
+  ok("azione profilo registrata", typeof B.AZ.profilo === "function");
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");
   ok("stato: tempo di sessione in REC", /^00:01:0\d$/.test(s.bind["tempo-sessione"]), s.bind["tempo-sessione"]);
