@@ -106,6 +106,9 @@ Pagine di testo, layout pc, wide, ipad, tel; i testi sono nella pagina (provviso
 - 19 Come funziona: `nuova-sessione`, `apri-aiuto`.
 - 20 Privacy e termini: nessuna azione oltre `indietro`.
 
+## 05 · nota sul nome
+Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <data di oggi>» è solo il segnaposto. `crea-sessione` manda `nome:""` se l'utente non scrive nulla (l'app mette la data di oggi).
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)
@@ -160,7 +163,7 @@ Layout: pc, wide, ipad, tel. Pagina intera (non una finestra); si apre da `apri-
 Layout: pc, wide, ipad, tel. Pagina intera con 4 passi guidati dal bind `passo`.
 - `passo`: `chiedi` (Terminare la sessione?) · `attesa` (aspetto i file, barra) · `sicuro` (conferma «Terminare adesso?») · `fatto` (Sessione conclusa).
 - In `chiedi` il bind `situazione` sceglie il riquadro: `registrando` (una camera registra ancora), `in-sospeso` (clip ancora sulle camere), `pulito` (tutto già arrivato).
-- Azioni: `termina-sessione` (ferma tutto e termina / termina adesso / termina la sessione); `aspetta-trasferimenti`; `termina-comunque` (l'app risponde con `passo: sicuro`); `conferma-termina-comunque`; `torna-alla-regia`; `salva-come-preset` (solo con account); `crea-account` (solo senza account); `apri-cartella`; `esporta-segnali`; `nuova-sessione`; `aiuto`, `indietro`; locale `cambia-tema`.
+- Azioni: `termina-sessione` (ferma tutto e termina / termina adesso / termina la sessione); `aspetta-trasferimenti`; `termina-comunque` (l'app risponde con `passo: sicuro`); `conferma-termina-comunque`; `torna-alla-regia`; `salva-come-preset` (solo con account); `crea-account` (solo senza account); `apri-cartella`; `esporta-segnali`; `nuova-sessione`; `torna-alla-home` (stato «Sessione conclusa»: porta alla Home, come `home`); `aiuto`, `indietro`; locale `cambia-tema`.
 - Altri binds di stato: `account` (si/no), `trasferimento-pct` (0–100, in attesa), `rimaste-sulle-camere` (si/no, in fatto: avviso).
 - Binds (testi): `titolo-sessione`, `codice-sessione`, `durata`, `camere-n`, `clip-n`, `segni-n`, `clip-sospese` («2 clip · 1,1 GB»), `cartella-percorso`.
 - «Esempio: …» e l'avanzamento finto esistono solo in modo prova.
