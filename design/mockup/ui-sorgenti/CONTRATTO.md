@@ -29,6 +29,9 @@ Dall'app alla schermata:
 
 **Due modi.** Finché non arriva il primo `stato`, la schermata è in *prova*: tutto funziona da solo con dati d'esempio (come i mockup). Dal primo `stato` è in *app*: le azioni «di servizio» (REC, termina, aggiungi…) non fanno più nulla in locale, mandano solo il messaggio e l'aspetto cambia solo con `stato`. Le azioni «solo aspetto» (cambio tema, aprire un pannello, scegliere la vista) restano locali e vengono comunque segnalate.
 
+## Pulsante profilo nell'header (al posto del pallino del tema)
+In tutte le pagine interne, in alto a destra, il pallino del tema è sostituito dal **pulsante del profilo**: azione `profilo` (l'app decide: con account apre il profilo/«Il tuo spazio», senza account porta all'accesso). Bind facoltativo `account-iniziale` (una lettera, mostrata nel cerchio; senza bind c'è l'icona della persona). Non c'è nelle pagine di accesso e nuova password. Il tema si cambia solo da Impostazioni › Aspetto (`scegli-tema`); l'azione `cambia-tema` non esiste più nelle pagine interne (resta solo nella Home).
+
 ## Logo al centro dell'header (tutte le pagine interne)
 In ogni pagina interna il logo diventa la freccia «indietro» a sinistra e dopo l'animazione ricompare al centro dell'header: azione `home` (porta alla Home). Sta in tutti i layout, anche nell'header con «?» (iPad e wide).
 
@@ -179,7 +182,7 @@ Layout: pc, wide, ipad, tel. Il dettaglio di una sessione è la riga che si apre
 In Impostazioni sta nella stessa scheda dell'«Aspetto», sotto il tema: due blocchi, «Tema chiaro o scuro» e «Personalizzazione app» (i 3 colori).
 Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate ricolora tutta l'app da tre ruoli; REC, ok, avvisi, errori e i neutri dei temi chiaro/scuro non cambiano mai.
 - Ruoli: **principale** (pulsanti, selezioni, link, interruttori; sempre scurito se serve per tenere il testo bianco leggibile, contrasto ≥ 4,5), **secondario** (sfondi morbidi e sfere colorate), **terziario** (etichette, bordi e riflessi del vetro). Predefiniti: blu `#2B5F9E`, sabbia `#C8A96E`, bianco `#FFFFFF` (con i predefiniti non cambia nulla).
-- **Binds validi su OGNI schermata** (l'app li manda come tutti gli altri): `personalizzazione` (`si`|`no`: `no` = funzione bloccata, i colori tornano quelli originali), `colore-principale`, `colore-secondario`, `colore-terziario` (esadecimali `#RRGGBB`). Se `personalizzazione` è `si` e manca un colore vale il predefinito.
+- **Binds validi su OGNI schermata** (l'app li manda come tutti gli altri): `personalizzazione` (`si`|`no`: `no` = funzione bloccata, i colori tornano quelli originali; in Impostazioni, se manca, vale `piano:'pro'` con `account` diverso da `no`), `colore-principale`, `colore-secondario`, `colore-terziario` (esadecimali `#RRGGBB`). Se `personalizzazione` è `si` e manca un colore vale il predefinito.
 - Azioni (Impostazioni › Personalizzazione, parte a ogni scelta; già applicata subito in locale): `colori {principale, secondario, terziario}` (sempre tutti e tre; il selettore libero la manda a scelta fatta, non mentre si trascina), `colori-ripristina` (torna ai predefiniti: l'app deve salvare i tre predefiniti o cancellare i valori). Senza Pro il pannello mostra la spiegazione e `vedi-piani`.
 - Salvataggio: lo fa l'app (account). In modo prova i colori restano nel browser (`localStorage`), così si vedono su tutte le pagine.
 - Limite attuale: restano fissi i colori dei disegni dentro le anteprime (cielo, colline, ciak) e il verde/rosso di stato.
