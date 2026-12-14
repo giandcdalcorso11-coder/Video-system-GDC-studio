@@ -35,7 +35,7 @@ def build(name,W,H,theme,px,h1):
 </helmet>
 <div class="r {{cls}}" style="width:@W@px;min-height:@H@px;--px:@PX@px;--h1:@H1@px">
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
-<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"><button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>
+<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px"></div></header>
 <main class="npw"><section class="npc gl" aria-label="Nuova password">
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Scegli una nuova password</h1>
