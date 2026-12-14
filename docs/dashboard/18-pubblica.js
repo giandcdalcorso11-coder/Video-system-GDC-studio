@@ -46,7 +46,7 @@ const PubUI = {
     const th = store.get("gdc.pvTheme", "auto"); CiakBridge.mount(h, key, file, { tema: th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto" });
   },
   render(el) {
-    if (typeof CiakBridge === "undefined") { el.textContent = "Schermate non caricate"; return; }
+    if (typeof CiakBridge === "undefined") { el.textContent = ""; clearTimeout(this.rt); this.rt = setTimeout(() => this.sync(), 150); return; } // ponte.js si carica dopo di questo file: riprovo
     if (this.step === "home") this.ui(el, "home", "ui/01-home.html"); else this.ui(el, "nuova", "ui/05-nuova-sessione.html");
   },
   /* dal modulo "Nuova sessione" di Grafica: p = { nome, preset, camere, comandi, conferma } */

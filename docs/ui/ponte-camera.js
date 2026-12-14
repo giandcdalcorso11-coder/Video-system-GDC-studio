@@ -38,6 +38,20 @@ const CiakCam = (() => {
   };
   const ask = () => { if (welcomePending) $("wGo").click(); else $("camBtn").click(); };
   const soon = (n) => () => dbg("info", "ui", `azione ${n}: non ancora disponibile (placeholder)`);
+  /* Aiuto / Come funziona / Privacy sopra la schermata della camera */
+  let helpBox = null;
+  function openHelp(file) {
+    const th = T(() => store.get("gdc.pvTheme", "auto"), "auto");
+    if (!helpBox) { helpBox = document.createElement("div"); helpBox.style.cssText = "position:fixed;inset:0;z-index:70;background:#1C1713"; const f = document.createElement("iframe"); f.style.cssText = "border:0;width:100%;height:100%;display:block"; helpBox.appendChild(f); document.body.appendChild(helpBox); }
+    helpBox.firstChild.src = `ui/${file}.html?v=${String(PAGE_VERSION).split(" ").pop()}&tema=${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto"}`;
+  }
+  function closeHelp() { if (helpBox) { helpBox.remove(); helpBox = null; } }
+  window.addEventListener("message", (e) => {
+    const d = e.data; if (!helpBox || !d || e.source !== helpBox.firstChild.contentWindow) return;
+    if (d.ciak === "pronto") { e.source.postMessage({ ciak: "stato", v: V, bind: {}, liste: {} }, "*"); return; }
+    if (d.ciak !== "azione") return;
+    const a = d.action; if (a === "indietro") closeHelp(); else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
+  });
   const AZ = {
     "richiedi-permessi": ask, "riprova-permessi": ask, "riprova-microfono": ask,
     "vai-alla-camera": () => { store.set("gdc.camGo", pairing.c); if (typeof PubCam !== "undefined") PubCam.tick(true); },
@@ -46,7 +60,7 @@ const CiakCam = (() => {
     foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
-    aiuto: soon("aiuto"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: soon("indietro"),
+    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => openHelp("19-come-funziona"), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };
   function show(el, nome) { // monta la schermata a tutta finestra dentro `el`

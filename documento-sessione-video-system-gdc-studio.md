@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 163
-**Ultimo aggiornamento:** 2026-12-14 17:30
+**Versione:** 164
+**Ultimo aggiornamento:** 2026-12-14 18:00
 
 ## Vision
 
@@ -213,6 +213,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 18:00] r140: fix navigazione (Schermate non caricate, indietro della camera)
+
+**Riepilogo:** Corretti due problemi di navigazione segnalati dall'utente da PC.
+
+**Cosa è stato fatto:**
+
+**Bug: «Schermate non caricate» cliccando Regia in Preview**
+**Sintomo:** schermata nera col testo «Schermate non caricate»; tornando in Avanzata e di nuovo in Preview si apriva.
+**Causa:** `18-pubblica.js` fa `PubUI.sync()` appena caricato, ma `ponte.js` (CiakBridge) viene caricato dopo (script defer in ordine): la prima resa trovava il ponte assente e non riprovava.
+**Fix applicato:** `render` riprova ogni 150 ms finché il ponte c'è. Non verificato su dispositivo.
+
+**Bug: freccia «indietro» della camera non funzionava**
+**Sintomo:** su PC (senza fotocamera) la freccia della pagina permessi non faceva nulla.
+**Causa:** nel ponte camera l'azione `indietro` era un segnaposto.
+**Fix applicato:** `indietro` in permessi (non in registrazione) lascia la sessione e torna alla scansione QR; in ripresa chiede conferma (exitSession). `aiuto`/privacy/come funziona della camera aprono le pagine 18/19/20 in overlay. Nella regia, `indietro` ora chiude gli overlay dal più alto (nuova password, accesso, testi, sessioni, impostazioni, fine, dettagli, aggiungi, file).
+
+**File consegnati/modificati:** docs/dashboard/18-pubblica.js, docs/ui/ponte.js, docs/ui/ponte-camera.js, dashboard/camera.html (r140)
+
+---
+
 
 ### [2026-12-14 17:30] r139: correzione schermo grande (Home XL)
 
