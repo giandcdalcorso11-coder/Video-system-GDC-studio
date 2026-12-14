@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 168
-**Ultimo aggiornamento:** 2026-12-14 20:30
+**Versione:** 169
+**Ultimo aggiornamento:** 2026-12-14 21:00
 
 ## Vision
 
@@ -213,6 +213,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 21:00] r145: anteprima live non visibile sull'iPad (diagnosi e tentativo di fix)
+
+**Riepilogo:** Dopo la prova su iPad+iPhone l'anteprima video della camera non si vedeva nella regia di Grafica, anche se i log mostrano il flusso ricevuto: aggiunti riavvio del video e diagnosi.
+
+**Bug: anteprima camera non visibile nella regia (06) su iPad**
+**Sintomo:** nessuna immagine live nelle camere della regia (segnalato da Gianluca).
+**Causa:** NON accertata. I log mostrano che la rete funziona: WebRTC connesso host→host, rtt 7-8 ms, video 202×360 a 15 fps decodificato (19:02:26, 19:02:30, 19:03:45). Un solo «ICE fallito» alle 19:03:19 (poi ripreso). Quindi il problema è nel disegno: il `<video>` viene spostato nello strato `#pvVideo` sopra la schermata; ipotesi: Safari/iPad mette in pausa il video quando lo si sposta (in Chromium non succede: provato).
+**Fix applicato:** in `slots()` (ponte.js) se il video ha un flusso ed è in pausa lo si fa ripartire (muted, playsinline); in più un log di diagnosi ogni 15 s («diagnosi video …»: pausa, stato, dimensioni immagine e riquadro). Da confermare con la prossima prova su iPad.
+
+**File consegnati/modificati:** docs/ui/ponte.js, dashboard/camera.html (r145)
+
+---
+
 
 ### [2026-12-14 20:30] r144: lettura log della prova su iPad+iPhone
 

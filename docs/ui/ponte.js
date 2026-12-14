@@ -350,7 +350,10 @@ const CiakBridge = (() => {
       const id = sl.dataset.id; if (!id) return;
       const v = document.querySelector(`video[data-vid="${id}"]`); if (!v) return;
       if (v.parentNode !== lay) lay.appendChild(v);
+      /* spostare un <video> nel documento lo mette in pausa (Safari/iPad in particolare): lo faccio ripartire */
+      if (v.srcObject && v.paused && !v.hidden && Date.now() - (v.ciakPlayT || 0) > 1000) { v.ciakPlayT = Date.now(); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.play().then(() => dbg("info", "ui", `anteprima ${id}: video ripartito dopo lo spostamento`)).catch((e) => dbg("warn", "ui", `anteprima ${id}: play() ${e.name}`)); }
       seen.add(v);
+      if (Date.now() - (v.ciakDiagT || 0) > 15000) { v.ciakDiagT = Date.now(); const b = v.getBoundingClientRect(); dbg("info", "ui", `diagnosi video ${id}: in pausa ${v.paused}, stato ${v.readyState}, immagine ${v.videoWidth}x${v.videoHeight}, riquadro ${Math.round(b.width)}x${Math.round(b.height)} a ${Math.round(b.left)},${Math.round(b.top)}, nascosto ${v.hidden}, riquadro schermata ${Math.round(fr.width)}x${Math.round(fr.height)}`); }
       let r = sl.getBoundingClientRect(), L = r.left, Tp = r.top, R = r.right, B = r.bottom;
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
