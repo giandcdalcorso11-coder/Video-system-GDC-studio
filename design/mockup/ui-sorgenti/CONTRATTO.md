@@ -151,6 +151,12 @@ Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): As
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.
 
+## 17 · Nuova password
+Layout: pc, wide, ipad, tel. Si apre dal link «Password dimenticata» ricevuto per email.
+- Azioni: `cambia-password {password}` (parte solo se la password ha ≥ 8 caratteri e le due coincidono: i controlli base sono locali); `continua` (dopo il cambio); `chiedi-nuovo-link` (link scaduto); `indietro`; locali `mostra-password`, `cambia-tema`.
+- Binds di stato: `fase` (`form`|`fatto`|`scaduto`), `in-corso` (si/no: il pulsante mostra «Salvo…»), `errore` (testo mostrato sopra il pulsante, es. password già usata o troppo debole).
+- Nessun dato d'esempio in app; «Esempio: …» solo in modo prova.
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
