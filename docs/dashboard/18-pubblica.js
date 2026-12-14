@@ -39,7 +39,6 @@ const PubUI = {
     CiakBridge.mounted.splice(0, CiakBridge.mounted.length, ...CiakBridge.mounted.filter((m) => m.nome !== key));
     const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0"; el.appendChild(h);
     const th = store.get("gdc.pvTheme", "auto"); CiakBridge.mount(h, key, file, { tema: th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto" });
-    const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:41;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px"; x.onclick = () => GDC_DEV.setMode("base"); el.appendChild(x);
   },
   render(el) {
     if (typeof CiakBridge === "undefined") { el.textContent = "Schermate non caricate"; return; }

@@ -57,7 +57,6 @@ const CiakCam = (() => {
     f.src = `ui/${nome === "camera" ? "12-camera-in-ripresa" : "11-collegamento-permessi"}.html?v=${String(PAGE_VERSION).split(" ").pop()}&tema=${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto"}`; f.title = nome;
     f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;background:#1C1713"; el.appendChild(f);
     m = { nome, frame: f, ready: false }; dbg("info", "ui", `camera: schermata ${nome}`);
-    const bk = document.createElement("button"); bk.textContent = "‹ Modalità"; bk.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:41;opacity:.6;font-size:12px;padding:4px 10px;border-radius:999px"; bk.onclick = () => GDC_DEV.setMode("base"); el.appendChild(bk);
   }
   function video() { // la <div id="stage"> della camera sta sopra lo slot "video"
     const st = document.getElementById("stage"); if (!m || m.nome !== "camera" || !st) return;

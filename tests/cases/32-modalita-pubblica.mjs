@@ -52,7 +52,7 @@ export async function run() {
       t.check("'Esci dalla prova' torna al selettore di modalità", await q.evaluate(() => !document.getElementById("pubHome") && !document.body.classList.contains("pub")));
       await q.close(); }
     // tornando a Base la home sparisce
-    await p.evaluate(() => GDC_DEV.setMode("base"));
+    await p.evaluate(() => GDC_DEV.setMode("adv"));
     t.check("tornando a Base il corpo non è più in modalità pub", await p.evaluate(() => !document.body.classList.contains("pub")));
   });
 }

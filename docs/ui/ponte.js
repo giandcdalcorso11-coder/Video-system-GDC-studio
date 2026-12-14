@@ -40,7 +40,7 @@ const CiakBridge = (() => {
     // home
     "scegli-regia": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     "scegli-camera": () => { location.href = "camera.html"; },
-    "esci": () => { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.signOut(); else if (window.GDC_DEV) GDC_DEV.setMode("base"); },
+    "esci": () => { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.signOut(); else if (window.GDC_DEV) { GDC_DEV.setMode("adv"); location.reload(); } },
     // nuova sessione (05)
     "crea-sessione": (p) => { if (typeof PubUI !== "undefined") PubUI.createFrom(p); },
     "accetta-camera": (p) => Join.accept(p.id), "rifiuta-camera": (p) => Join.reject(p.id),
@@ -129,8 +129,6 @@ const CiakBridge = (() => {
     if (!on) { if (box) { giveBackVideos(); mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "regia")); box.remove(); } return; }
     if (box) return;
     box = document.createElement("div"); box.id = "pvRegia"; box.dataset.s = want; box.style.cssText = "position:fixed;inset:0;z-index:35;background:#1C1713";
-    const x = document.createElement("button"); x.textContent = "‹ Modalità"; x.title = "Torna a Base, Avanzata o Preview"; x.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:36;opacity:.75;font-size:12px;padding:4px 10px;border-radius:999px";
-    x.onclick = () => { const h = document.getElementById("modeHost"); if (h) { box.style.display = box.style.display === "none" ? "" : "none"; h.scrollIntoView(); } };
     document.body.appendChild(box);
     const m = mount(box, want, { nuova: "ui/05-nuova-sessione.html", home: "ui/01-home.html", regia: "ui/06-regia.html" }[want], { tema: (store.get("gdc.pvTheme", "auto") === "light" ? "chiaro" : store.get("gdc.pvTheme", "auto") === "dark" ? "scuro" : "auto") });
     dbg("info", "ui", `Preview: schermata ${want} dalla schermata di Grafica`);

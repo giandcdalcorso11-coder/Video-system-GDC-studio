@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 152
-**Ultimo aggiornamento:** 2026-12-13 18:40
+**Versione:** 153
+**Ultimo aggiornamento:** 2026-12-14 09:30
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 09:30] r129: via la modalità Base; Preview resta tra le pagine; pulsante «‹ Avanzata»
+
+**Riepilogo:** Su proposta di Gianluca (la Base non la usa mai) rimossa la modalità Base: restano Avanzata (di partenza) e Preview; la scelta di Preview ora resta anche passando da Home a regia o camera; in Preview c'è sempre, fuori dalle schermate in basso a sinistra, il pulsante «‹ Avanzata».
+
+**Cosa è stato fatto:**
+**Bug: uscendo dalla Home si tornava ad Avanzata**
+**Sintomo:** dalla Home alla regia o alla camera la modalità tornava ad Avanzata e bisognava rimettere Preview.
+**Causa:** `dev.js` accettava Preview solo con una sessione aperta (o con l'indicatore `gdc.pubHome`), altrimenti ripiegava su Base.
+**Fix applicato:** `dev.js`: niente più Base, la modalità salvata resta (default Avanzata), pulsante globale `#gdcBack` («‹ Avanzata», ricarica la pagina); tolti i tre vecchi pulsanti «‹ Modalità» (regia, camera, Home Preview). Test 00/40/41/42 passati; i test con il browser (32 e altri) erano in corso al momento del salvataggio: da riverificare.
+Decisione: la parte di codice «base» (classi `.base-only`, ecc.) non è stata ripulita: è il comportamento normale fuori da Avanzata.
+
+**File consegnati/modificati:** `docs/dev.js`, `docs/ui/ponte.js`, `docs/ui/ponte-camera.js`, `docs/dashboard/18-pubblica.js`, `tests/cases/32-modalita-pubblica.mjs`, `docs/dashboard.html`, `docs/camera.html`.
+
+---
+
 
 ### [2026-12-13 18:40] r128: dati d'esempio tolti dalle schermate (lato Grafica)
 

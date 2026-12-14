@@ -17,7 +17,7 @@
 
   const forced = new URLSearchParams(location.search).get("dev") === "1"; // link di prova: invia i log tecnici anche in modalità Base
   const pubLive = (() => { try { const x = JSON.parse(localStorage.getItem("gdc.session") || "null"); const keep = localStorage.getItem("gdc.pubHome") === "1"; localStorage.removeItem("gdc.pubHome"); return keep || !!(x && x.pub && localStorage.getItem("gdc.pair")); } catch { return false; } })();
-  let cfg = null, mode = ["adv", "pub"].includes(store.get("gdc.mode", "base")) ? store.get("gdc.mode", "base") : "base"; if (mode === "pub" && !pubLive && !/camera\.html/.test(location.pathname)) mode = "base";
+  let cfg = null, mode = store.get("gdc.mode", "adv") === "pub" ? "pub" : "adv"; // niente più modalità Base: si parte da Avanzata e la scelta di Preview resta anche cambiando pagina (regia, camera)
   let sending = store.get("gdc.devsend", true) !== false || forced; // la Pubblica riparte solo con una sessione pubblica aperta: altrimenti si apre dal selettore
   const live = () => sending;
   const queue = []; let seq = 0, timer = 0, sent = 0, failed = 0, lastErr = "", backoff = 0, busy = false, started = false;
@@ -44,7 +44,17 @@ body.adv #gdcMode label{display:inline-flex}
     document.body.classList.toggle("adv", mode === "adv"); document.body.classList.toggle("pub", mode === "pub");
     document.querySelectorAll("#gdcMode [data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
     const cb = document.getElementById("gdcSend"); if (cb) cb.checked = sending;
-    status(); try { document.dispatchEvent(new CustomEvent("gdcmode", { detail: mode })); } catch { /* ok */ }
+    backBtn(); status(); try { document.dispatchEvent(new CustomEvent("gdcmode", { detail: mode })); } catch { /* ok */ }
+  }
+  /* in Preview c'è sempre, fuori dalle pagine (in basso a sinistra), il pulsante per tornare ad Avanzata: nessuna schermata è un vicolo cieco */
+  function backBtn() {
+    let b = document.getElementById("gdcBack");
+    if (mode !== "pub") { if (b) b.remove(); return; }
+    if (b) return;
+    b = document.createElement("button"); b.id = "gdcBack"; b.type = "button"; b.textContent = "‹ Avanzata"; b.title = "Torna alla modalità Avanzata";
+    b.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:2147483000;font:600 12px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,20,20,.78);color:#fff;opacity:.85;cursor:pointer;min-height:32px";
+    b.onclick = () => { setMode("adv"); location.reload(); };
+    document.body.appendChild(b);
   }
   function status() {
     const el = document.getElementById("gdcSendSt"); if (!el) return;
@@ -56,7 +66,7 @@ body.adv #gdcMode label{display:inline-flex}
   function mount(host) {
     css();
     const box = document.createElement("div"); box.id = "gdcMode";
-    box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="base" aria-pressed="false">Base</button><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Preview</button></span>
+    box.innerHTML = `<span class="seg" role="group" aria-label="Modalità"><button data-mode="adv" aria-pressed="false">Avanzata</button><button data-mode="pub" aria-pressed="false">Preview</button></span>
 <label><input type="checkbox" id="gdcSend"> Invia i log a Claude</label><span class="st" id="gdcSendSt"></span><span class="st adv-only" id="gdcVer"></span>`;
     host.appendChild(box);
     { const n = document.createElement("div"); n.className = "st pub-only"; n.style.margin = "4px 0 8px"; n.textContent = "Prova: vengono inviati dati tecnici sul funzionamento (modello, browser, rete, errori). Nessuna foto, video o audio."; host.appendChild(n); }
@@ -68,8 +78,8 @@ body.adv #gdcMode label{display:inline-flex}
   }
 
   function setMode(m) {
-    mode = m === "adv" || m === "pub" ? m : "base"; store.set("gdc.mode", mode); apply();
-    if (cfg && cfg.log) cfg.log("info", `modalità: ${mode === "adv" ? "avanzata" : mode === "pub" ? "pubblica (test)" : "base"}`);
+    mode = m === "pub" ? "pub" : "adv"; store.set("gdc.mode", mode); apply();
+    if (cfg && cfg.log) cfg.log("info", `modalità: ${mode === "adv" ? "avanzata" : "preview"}`);
     schedule();
   }
   function setSending(on) {
