@@ -16,6 +16,7 @@ const PubUI = {
   },
   /* termina la sessione (senza chiedere conferma e senza ricaricare la pagina): la schermata «Fine sessione» mostra poi il riepilogo */
   async finish() {
+    try { if (window.GDC_ACCT && GDC_ACCT.logged) await GDC_ACCT.concludiSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase()); } catch { /* ok */ }
     await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1");
     try { GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); } catch { /* ok */ }
   },
@@ -23,7 +24,7 @@ const PubUI = {
     const on = !!window.GDC_PUB && GDC_PUB.active();
     if (window.GDC_PUB) { GDC_PUB.applyTheme(on && this.live() ? Session.cur.color : (on ? this.sel.color : "")); if (on) GDC_PUB.ensureCss(); }
     if (on && this.live() && Session.cur.until && Date.now() > Session.cur.until) { // sessione scaduta: si torna alla home
-      store.set("gdc.pubNote", "La sessione è scaduta. Creane una nuova: i file già registrati restano sui telefoni."); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); dbg("info", "pubblica", "sessione scaduta"); Session.notifyEnd().then(() => { try { GDC_RT.Pair.clear(); } catch { /* ok */ } location.reload(); }); return;
+      try { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.concludiSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase()); } catch { /* ok */ } store.set("gdc.pubNote", "La sessione è scaduta. Creane una nuova: i file già registrati restano sui telefoni."); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1"); dbg("info", "pubblica", "sessione scaduta"); Session.notifyEnd().then(() => { try { GDC_RT.Pair.clear(); } catch { /* ok */ } location.reload(); }); return;
     }
     { const h = document.querySelector("header h1 a, h1 a"); if (h) h.textContent = on ? "Video System GDC Studio" : "GDC Multicam"; document.title = on ? "Video System GDC Studio" : "GDC Multicam"; }
     { const now = on && this.live(); if (this.lastSess !== undefined && this.lastSess !== now && typeof route === "function") { this.lastSess = now; setTimeout(() => route(), 0); } this.lastSess = now; }

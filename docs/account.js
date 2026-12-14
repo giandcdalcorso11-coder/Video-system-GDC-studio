@@ -154,11 +154,19 @@
     if (!ses) return; const t = await token(); if (!t) return;
     try { await fetch(CFG.u + "/rest/v1/ciak_sessioni", { method: "POST", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ user_id: ses.id, nome: String(nome || "").slice(0, 60), codice: String(codice || "") }) }); } catch { /* ok */ }
   }
+  /* la sessione finisce: la segno conclusa (la riconosco dal codice del canale, scritto alla creazione) */
+  async function concludiSessione(codice) {
+    if (!ses || !codice) return; const t = await token(); if (!t) return;
+    try { await fetch(CFG.u + "/rest/v1/ciak_sessioni?user_id=eq." + encodeURIComponent(ses.id) + "&codice=eq." + encodeURIComponent(codice) + "&stato=eq.attiva", { method: "PATCH", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ stato: "conclusa", conclusa_il: new Date().toISOString() }) }); } catch { /* ok */ }
+    sessioni = sessioni.map((x) => (x.codice === codice && x.stato === "attiva" ? { ...x, stato: "conclusa" } : x)); emit();
+  }
+  const codiceCorrente = () => { try { return String((JSON.parse(localStorage.getItem("gdc.pair") || "null") || {}).c || "").slice(0, 8).toUpperCase(); } catch { return ""; } };
+  const inCorso = (x) => x.stato === "attiva" && !!x.codice && x.codice === codiceCorrente() && (() => { try { return !!JSON.parse(localStorage.getItem("gdc.session") || "null"); } catch { return false; } })();
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
-    get sessioniLista() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: "", stato: x.stato === "attiva" ? "in-corso" : "ok", "stato-testo": x.stato === "attiva" ? "In corso" : "Conclusa", codice: x.codice || "" })); },
+    signUp, signIn, magic, recover, signOut, setNome, concludiSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    get sessioniLista() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: "", stato: inCorso(x) ? "in-corso" : "ok", "stato-testo": inCorso(x) ? "In corso" : "Conclusa", codice: x.codice || "" })); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },

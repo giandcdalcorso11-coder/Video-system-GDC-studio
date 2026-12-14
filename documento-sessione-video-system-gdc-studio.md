@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 170
-**Ultimo aggiornamento:** 2026-12-14 21:30
+**Versione:** 171
+**Ultimo aggiornamento:** 2026-12-14 22:00
 
 ## Vision
 
@@ -213,6 +213,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 22:00] r147: storico «Conclusa», analisi del secondo telefono
+
+**Riepilogo:** Analizzati i log della prova con due telefoni e corretto lo storico che segnava «In corso» le sessioni già finite.
+
+**Bug: sessione finita ma «In corso» nello storico**
+**Sintomo:** nel profilo/storico la sessione appena terminata risultava ancora in corso.
+**Causa:** `ciak_sessioni.stato` veniva creato `attiva` alla creazione e non veniva mai aggiornato alla fine.
+**Fix applicato:** `GDC_ACCT.concludiSessione(codice)` (PATCH stato=conclusa, conclusa_il) chiamata da `PubUI.finish()` e dalla scadenza; la lista segna «In corso» solo se il codice coincide con la sessione aperta ora (le altre sono «Conclusa»); le 2 righe vecchie sono state chiuse via SQL. Test in 42. Azione `torna-alla-home` = `home`; chiesto a Grafica il pulsante «Torna alla Home» nello stato finale della pagina 10.
+
+**Bug: il secondo telefono (iphone15) non si è collegato (prova delle 19:32)**
+**Sintomo:** dei due telefoni solo «chicca iphone» (cam-4khnbt) è entrato e ha registrato; iphone15 no.
+**Causa (dai log):** iphone15 aveva DUE schede aperte della camera nello stesso istante: una nuova (r146, aperta dal link/QR) e una vecchia rimasta aperta (r143, dalla prova precedente, ripartita con l'abbinamento nuovo). La protezione «un'altra scheda ha preso il controllo» ha fermato la nuova, e quella vecchia non è riuscita ad aprire l'archivio (IndexedDB: TypeError) né la camera. La regia aveva accettato iphone15 ma non è mai arrivato un ack di REC. Non è un problema di rete (la camera 4 ha funzionato host→host).
+**Fix applicato:** nessuna modifica al codice; da evitare: chiudere le schede vecchie della camera (o usare «Usa questa scheda comunque»). Da valutare: far vincere sempre la scheda con la versione più recente / avvisare chiaramente a schermo.
+
+**Altro dai log:** il nome sessione «Sessione del 9 dicembre» è il testo di esempio della 05 inviato come nome vero (segnalato a Grafica).
+
+**File consegnati/modificati:** docs/account.js, docs/dashboard/18-pubblica.js, docs/ui/ponte.js, tests/cases/40, 42, dashboard/camera.html (r147)
+
+---
+
 
 ### [2026-12-14 21:30] r146: personalizzazione a 3 colori (Pro) collegata
 

@@ -48,6 +48,8 @@ export async function run() {
   r = await A.recover({ email: "a@b.it" });
   ok("i link nelle email tornano alla pagina dell'app (redirect_to)", reqs.filter((q) => /signup|otp|recover/.test(q[0])).every((q) => q[0].includes("redirect_to=https%3A%2F%2Fx.y%2Fdashboard.html")));
   ok("password dimenticata", r.ok && reqs.some((q) => q[0].startsWith("/auth/v1/recover")));
+  await A.concludiSessione("ABCD1234");
+  ok("fine sessione: la sessione viene segnata conclusa (PATCH per codice)", reqs.some((q) => q[0].startsWith("/rest/v1/ciak_sessioni?") && q[0].includes("codice=eq.ABCD1234") && q[0].includes("stato=eq.attiva") && q[1] === "PATCH" && q[2].stato === "conclusa" && !!q[2].conclusa_il));
   ok("account nuovo: nessun preset, nessuno storico", (await A.loadPresets()).length === 0 && A.storico.length === 0);
   r = await A.savePreset({ name: "Intervista", info: "Due camere", loc: "Studio", res: "4K", rec: true });
   ok("salva un preset (formato piatto della Home)", r.ok && A.presets.length === 1 && A.presets[0].nome === "Intervista" && A.presets[0].valori.res === "4K" && A.presets[0].valori.rec === true, JSON.stringify(r));

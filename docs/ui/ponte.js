@@ -36,6 +36,7 @@ const CiakBridge = (() => {
     colori: (p) => { if (!T(() => GDC_ACCT.piano === "pro", false)) return; const c = { principale: p.principale, secondario: p.secondario, terziario: p.terziario }; store.set("gdc.colori", c); T(() => GDC_ACCT.salvaColori(c), 0); },
     "colori-ripristina": () => { store.set("gdc.colori", null); T(() => GDC_ACCT.salvaColori(null), 0); },
     "apri-sessione": () => openSes(),
+    "torna-alla-home": () => AZ.home(),
     home: () => { closePw(); closeAcc(); closeTesto(); closeSes(); closeImp(); closeFile(); closeDet(); closeAdd(); if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "vedi-tutte-le-sessioni": () => openSes(),
     "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
