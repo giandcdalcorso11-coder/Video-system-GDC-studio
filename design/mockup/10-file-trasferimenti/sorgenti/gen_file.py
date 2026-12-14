@@ -31,12 +31,7 @@ EXTRA=BACK_CSS+ACC_CSS+SW+'''
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 .hd{margin-bottom:0}
 '''
-def rows():
-    out=''
-    for i in range(5):
-        out+=('<sc-if value="{{h%d}}" hint-placeholder-val="{{ false }}"><p class="cg">{{ct%d}}</p></sc-if><div class="fr"><span class="nm">{{fn%d}}</span><div class="st {{sc%d}}"><span>{{ss%d}} · {{sz%d}}</span><sc-if value="{{b%d}}" hint-placeholder-val="{{ false }}"><button class="bsm" onClick="{{go%d}}">Invia ora</button></sc-if></div><sc-if value="{{r%d}}" hint-placeholder-val="{{ false }}"><div class="bar2"><i style="width:{{w%d}}%%"></i></div></sc-if></div>')%((i,)*10)
-    return out
-ROWS=rows()
+ROWS='''<sc-for list="{{rows}}" as="r"><sc-if value="{{r.h}}" hint-placeholder-val="{{ false }}"><p class="cg">{{r.ct}}</p></sc-if><div class="fr" data-ciak-clip="{{r.id}}"><span class="nm">{{r.fn}}</span><div class="st {{r.sc}}"><span>{{r.ss}} · {{r.sz}}</span><sc-if value="{{r.b}}" hint-placeholder-val="{{ false }}"><button class="bsm" onClick="{{r.go}}">Invia ora</button></sc-if></div><sc-if value="{{r.r}}" hint-placeholder-val="{{ false }}"><div class="bar2"><i style="width:{{r.w}}%"></i></div></sc-if></div></sc-for><sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><p class="sb2">Nessun file ancora. Appena una camera finisce di registrare, la clip compare qui.</p></sc-if>'''
 def build(name,W,H,theme,px,hm,h1,cols,sidew):
     page='''<!doctype html>
 <html lang="it">
@@ -100,19 +95,15 @@ active(p) { const cams = []; this.CL.forEach((c, i) => { if (p[i] < 100 && !cams
 tick() { const s = this.state; if (!s.run || s.disk || s.mode === 'T') return; const p = s.p.slice(); this.active(p).forEach((i) => { p[i] = Math.min(100, p[i] + 4); }); this.setState({ p }); }
 renderVals() {
 const s = this.state, th = s.theme, res = th === 'auto' ? s.sys : th, st = (u) => this.setState(u), CL = this.CL;
-const act = this.active(s.p), o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
+const act = this.active(s.p); const o = { cls: 'th-' + res, themeDot: th, themeLabel: th === 'auto' ? 'automatico' : th === 'light' ? 'chiaro' : 'scuro', cycleTheme: () => st({ theme: th === 'dark' ? 'light' : th === 'light' ? 'auto' : 'dark' }), noop: () => {} };
 const gb = CL.reduce((a, c, i) => a + c.g * s.p[i] / 100, 0), tot = CL.reduce((a, c) => a + c.g, 0), done = s.p.filter((v) => v >= 100).length, pct = Math.round(gb / tot * 100), f = (x) => x.toFixed(1).replace('.', ',');
 o.doneT = done + ' di ' + CL.length + ' clip trasferite'; o.gbT = f(gb) + ' GB di ' + f(tot) + ' GB'; o.pct = pct; o.allOk = done === CL.length ? 'ok' : '';
 o.etaT = done === CL.length ? 'Tutto arrivato e controllato.' : s.mode === 'T' ? 'I file restano sulle camere: si scaricano dopo.' : s.disk ? 'In pausa: la cartella non risponde.' : s.run ? 'Mancano circa ' + Math.max(1, Math.round((tot - gb) * 1.2)) + ' min · fino a 2 camere insieme' : 'In pausa.';
 o.disk = s.disk; o.fixDisk = () => st({ disk: false }); o.breakDisk = () => st({ disk: !s.disk }); o.diskText = s.disk ? 'Esempio: il disco torna' : 'Esempio: disco pieno';
 o.runText = s.run ? 'Pausa' : 'Riprendi'; o.toggleRun = () => st({ run: !s.run }); o.isManual = s.mode === 'M';
-for (let i = 0; i < CL.length; i++) {
-const v = s.p[i], isDone = v >= 100, running = act.includes(i) && s.run && !s.disk && s.mode !== 'T';
-o['h' + i] = i === 0 || CL[i - 1].c !== CL[i].c; o['ct' + i] = 'Camera ' + CL[i].c; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB';
-o['ss' + i] = isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sulla camera' : s.disk ? 'In pausa' : running ? 'In trasferimento · ' + v + '%' : 'In coda';
-o['sc' + i] = isDone ? 'ok' : ''; o['r' + i] = !isDone && v > 0; o['w' + i] = v; o['b' + i] = !isDone && !running;
-o['go' + i] = () => { const p = s.p.slice(); p[i] = Math.max(p[i], 4); st({ p, run: true, mode: s.mode === 'T' ? 'A' : s.mode }); };
-}
+o.rows = CL.map((c, i) => { const v = s.p[i], isDone = v >= 100, running = act.includes(i) && s.run && !s.disk && s.mode !== 'T';
+return { id: i + 1, h: i === 0 || CL[i - 1].c !== c.c, ct: 'Camera ' + c.c, fn: c.n, sz: f(c.g) + ' GB', ss: isDone ? 'Trasferita e controllata ✓' : s.mode === 'T' ? 'Sulla camera' : s.disk ? 'In pausa' : running ? 'In trasferimento · ' + v + '%' : 'In coda', sc: isDone ? 'ok' : '', r: !isDone && v > 0, w: v, b: !isDone && !running, go: () => { const p = s.p.slice(); p[i] = Math.max(p[i], 4); st({ p, run: true, mode: s.mode === 'T' ? 'A' : s.mode }); } }; });
+o.noRows = false;
 o.rA = s.route === 'A' ? 'on' : ''; o.rD = s.route === 'D' ? 'on' : ''; o.rR = s.route === 'R' ? 'on' : ''; o.arA = String(s.route === 'A'); o.arD = String(s.route === 'D'); o.arR = String(s.route === 'R'); o.setRA = () => st({ route: 'A' }); o.setRD = () => st({ route: 'D' }); o.setRR = () => st({ route: 'R' });
 o.routeNote = { A: 'Prima il collegamento diretto. Il relay parte da solo solo se la rete lo blocca. È la scelta consigliata.', D: 'Mai il relay. Se la rete blocca il collegamento diretto, il trasferimento non parte e i file restano sulla camera.', R: 'Per le Wi-Fi che bloccano il collegamento diretto. È più lento e consuma traffico del servizio.' }[s.route];
 o.routeNow = { A: 'Ora: diretto su tutte le camere', D: 'Ora: diretto su tutte le camere', R: 'Ora: tramite relay su tutte le camere' }[s.route];
@@ -131,7 +122,7 @@ return o;
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA.replace('@DIR@','row' if cols else 'column').replace('@SIDEW@',str(sidew)),'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@H1@':str(h1),'@BACK@':BACK_HTML,'@THEME@':theme,'@ROWS@':ROWS}.items():
         page=page.replace(k,v)
     return page
-LAY=[('PC',1440,1300,48,24,42,True,440),('iPad',820,1900,24,20,34,False,820),('Telefono',390,2300,16,14,30,False,390)]
+LAY=[('PC',1440,1300,48,24,42,True,440),('Wide',1180,1000,36,22,38,True,400),('iPad',820,1900,24,20,34,False,820),('Telefono',390,2300,16,14,30,False,390)]
 boards={}
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -139,6 +130,7 @@ for th,row in (('dark',0),('light',1)):
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'File-{lay}-{thn}.dc.html'
         open(os.path.join(PROJ,fn),'w').write(build(f'File e trasferimenti · {lay} · {thn.lower()}',W,H,th,px,hm,h1,cols,sidew))
+        if lay=='Wide': continue
         boards[fn]={"page":"file","x":x,"y":row*(2300+120),"w":W,"h":H,"title":f'File e trasferimenti · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)
