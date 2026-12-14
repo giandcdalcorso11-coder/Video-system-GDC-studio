@@ -85,6 +85,14 @@ Stati: modulo semplice, modulo personalizzato, sessione pronta senza camere, con
 ## Apertura della Home (animazione del logo)
 Per non rifare l'apertura quando si torna indietro, la Home riproduce l'animazione solo la prima volta per scheda del browser (sessionStorage `ciak-intro`). `?intro=no` la salta sempre, `?intro=si` la forza; il clic sul logo la fa rivedere.
 
+## 05 · Entra con codice (la camera entra in una sessione)
+Layout: pc, wide, ipad, tel. Non è la pagina del codice invito/pass a ore (quella sta in Accesso, `usa-codice-invito`).
+- Passi guidati dal bind `fase` (vale quando cambia): `codice` · `scansione` · `nome` (regia trovata, nome facoltativo) · `attesa` (aspetta la regia) · `collegato` · `rifiutata`.
+- Azioni: `scansiona-qr` (locale: apre la scansione; l'app avvia la fotocamera nello slot `scanner`); `entra-con-codice {codice}`; `entra-con-nome {codice}`; `collegati {codice, nome}` (anche «Riprova»); `cambia-codice` (locale); `annulla-attesa` (locale); `aiuto`, `indietro`; locale `cambia-tema`.
+- Bind `esito` (messaggio sotto il campo): `non-trovato` · `conclusa` · `al-completo` · `troppi-tentativi`; vuoto = nessun messaggio.
+- Altri binds: `nome-sessione` (titolo del passo `nome`), `nome-camera` (campo e frase «Sei collegato come …»).
+- Slot `scanner` per il video della fotocamera. «Esempio: …» solo in modo prova.
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)
