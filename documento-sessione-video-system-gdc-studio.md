@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 174
-**Ultimo aggiornamento:** 2026-12-14 23:30
+**Versione:** 175
+**Ultimo aggiornamento:** 2026-12-15 00:00
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 00:00] r151: segnalazioni da prova a 3 dispositivi (camera da Home, live in Preview)
+
+**Riepilogo:** Gianluca ha segnalato (1) dalla Home, toccando «Camera», non si può aprire la fotocamera né inserire il codice della regia; (2) in Preview la camera non ha la live e se un dispositivo è in Preview la live si blocca nella regia, anche tornando in Avanzata. Prima misura: diagnosi e ripartenza del video.
+
+**Bug: live bloccata con un dispositivo in Preview (da accertare)**
+**Sintomo:** la live di una camera (iPad, Preview) si ferma nella regia (PC, Avanzata) e non riparte.
+**Causa:** NON accertata. Dai log (19:50-19:59): la camera iPad `cam-l88szo` aveva frame decodificati fermi a 2505, 0 kbps, poi collegamento «disconnected»/«failed» e «ICE fallito» alle 19:58:31; l'iPhone nella stessa sessione era regolare (15 fps, 55-60 kbps). Ipotesi: nella Preview lo stage della camera viene spostato nel documento (`video()` in ponte-camera.js) e Safari mette il `<video>` in pausa.
+**Fix applicato (parziale, da verificare):** dopo lo spostamento (e quando lo stage torna al suo posto) il video viene fatto ripartire; log «diagnosi camera» ogni 15 s (pausa, stato, traccia, visibilità pagina).
+
+**Camera dalla Home:** la Home porta alla pagina camera in Preview, che usa la vecchia pagina «Entra in una sessione»; la pagina di Grafica «Entra con codice» (05-entra-con-codice: scansione QR + codice) non è ancora collegata. Da fare: collegarla (incolla codice/link gdc1 e scansione QR con la fotocamera; il codice breve richiede una tabella sul server).
+
+**File consegnati/modificati:** docs/ui/ponte-camera.js, docs/camera/17-pubblica.js, dashboard/camera.html (r151)
+
+---
+
 
 ### [2026-12-14 23:30] r150: niente popup QR in Preview, QR senza sfarfallio
 

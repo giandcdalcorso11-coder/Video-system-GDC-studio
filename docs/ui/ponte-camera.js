@@ -78,6 +78,12 @@ const CiakCam = (() => {
     const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="video"]'); if (!sl) return;
     if (!st.dataset.ciakCam) { st.dataset.ciakCam = "1"; st.dataset.ciakOrig = st.style.cssText; if (typeof PubCam !== "undefined" && !PubCam.stageHome) PubCam.stageHome = { p: st.parentNode, n: st.nextSibling }; document.body.appendChild(st); }
     const f = m.frame.getBoundingClientRect(), r = sl.getBoundingClientRect();
+    /* spostare lo stage nel documento può mettere in pausa il <video> (Safari): lo faccio ripartire e registro lo stato ogni 15 s */
+    const vd = document.getElementById("vid");
+    if (vd && vd.srcObject) {
+      if (vd.paused && Date.now() - (vd.ciakPlayT || 0) > 1000) { vd.ciakPlayT = Date.now(); vd.play().then(() => dbg("info", "ui", "camera: video ripartito dopo lo spostamento")).catch((e) => dbg("warn", "ui", `camera: play() ${e.name}`)); }
+      if (Date.now() - (vd.ciakDiagT || 0) > 15000) { vd.ciakDiagT = Date.now(); const tr = vd.srcObject.getVideoTracks()[0]; dbg("info", "ui", `diagnosi camera: video in pausa ${vd.paused}, stato ${vd.readyState}, ${vd.videoWidth}x${vd.videoHeight}, traccia ${tr ? tr.readyState + (tr.muted ? " muta" : "") : "assente"}, pagina ${document.visibilityState}`); }
+    }
     st.style.cssText = `position:fixed;left:${f.left + r.left}px;top:${f.top + r.top}px;width:${r.width}px;height:${r.height}px;z-index:36;pointer-events:none;margin:0;max-width:none;border-radius:0;background:#000`;
   }
   window.addEventListener("message", (e) => {

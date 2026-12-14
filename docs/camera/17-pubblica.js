@@ -8,7 +8,7 @@ const PubCam = {
   stageBack() {
     const st = document.getElementById("stage"); if (!st) return;
     if (this.stageHome && st.parentNode !== this.stageHome.p) this.stageHome.p.insertBefore(st, this.stageHome.n);
-    if (st.dataset.ciakCam) { st.style.cssText = st.dataset.ciakOrig || ""; delete st.dataset.ciakCam; }
+    if (st.dataset.ciakCam) { st.style.cssText = st.dataset.ciakOrig || ""; delete st.dataset.ciakCam; const v = document.getElementById("vid"); if (v && v.srcObject) setTimeout(() => { if (v.paused) v.play().catch(() => {}); }, 50); }
   },
   sync() {
     const on = !!window.GDC_PUB && GDC_PUB.active(); if (on) GDC_PUB.ensureCss(); const el = document.getElementById("pubHome");
