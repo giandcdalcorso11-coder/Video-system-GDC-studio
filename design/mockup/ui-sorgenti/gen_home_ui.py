@@ -103,7 +103,7 @@ def build(page,BACKCSS=None):
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
     xs={n:re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*?)min-height:\d+px',lambda m:m.group(1)+'min-height:0',x,1) for n,x in xs.items()}
-    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':700,'xl':900})
+    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':760,'xl':960})
     DW={'pc':1440,'wide':1180,'xl':1920,'ipad':820,'tel':390}
     tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','xl','ipad','tel'))
     L=logic(S).replace('@SCALE@',M.SCALE_LOGIC); L='const DH = %s, DHF = %s;\n'%(json.dumps(DH),json.dumps(DHF))+L

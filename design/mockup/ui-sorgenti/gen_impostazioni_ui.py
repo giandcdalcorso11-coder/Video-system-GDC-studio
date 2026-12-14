@@ -21,6 +21,10 @@ RULES=[
  ('onClick="{{copy}}"','data-ciak-action="copia-codice" data-ciak-payload=\'{{codePay}}\' data-ciak-locale'),
  ('>Privacy e termini<','data-ciak-action="apri-privacy"'),
  ('>Aiuto e guida rapida<','data-ciak-action="apri-aiuto"'),
+ ('onClick="{{s.h}}"',"data-ciak-action=\"colori\" data-ciak-payload='{{s.pay}}' data-ciak-locale"),
+ ('type="color"',"data-ciak-action=\"colori\" data-ciak-payload='{{colPay}}' data-ciak-locale"),
+ ('onClick="{{reset}}"','data-ciak-action="colori-ripristina" data-ciak-locale'),
+ ('onClick="{{toggleProCol}}"','data-ciak-action="esempio-colori" data-ciak-locale'),
  ('onClick="{{toggleAcc}}"','data-ciak-action="esempio-account" data-ciak-locale'),
  ('onClick="{{toggleSess}}"','data-ciak-action="esempio-sessione" data-ciak-locale'),
 ]
@@ -28,9 +32,11 @@ REPL=[
  ('<input class="inp" type="text" maxlength="40"','<input class="inp" data-ciak-bind="nome-account" type="text" maxlength="40"'),
  ('<span>{{email}}<small>','<span><span data-ciak-bind="email">{{email}}</span><small>'),
 ]
-OVERRIDE="{ acc: B.account ? B.account === 'si' : this.state.acc, sess: B['sessione-in-corso'] ? B['sessione-in-corso'] === 'si' : this.state.sess, n1: B['notifica-trasferimenti'] ? B['notifica-trasferimenti'] === 'si' : this.state.n1, n2: B['notifica-camera'] ? B['notifica-camera'] === 'si' : this.state.n2, n3: B['notifica-fine'] ? B['notifica-fine'] === 'si' : this.state.n3 }"
+OVERRIDE="{ cp: B['colore-principale'] && this.hc1 !== B['colore-principale'] ? (this.hc1 = B['colore-principale'], this.state.cp = B['colore-principale']) : this.state.cp, cs: B['colore-secondario'] && this.hc2 !== B['colore-secondario'] ? (this.hc2 = B['colore-secondario'], this.state.cs = B['colore-secondario']) : this.state.cs, ct: B['colore-terziario'] && this.hc3 !== B['colore-terziario'] ? (this.hc3 = B['colore-terziario'], this.state.ct = B['colore-terziario']) : this.state.ct, pro: B.personalizzazione ? B.personalizzazione === 'si' : (window.CIAK.modo === 'app' ? false : this.state.pro), acc: B.account ? B.account === 'si' : this.state.acc, sess: B['sessione-in-corso'] ? B['sessione-in-corso'] === 'si' : this.state.sess, n1: B['notifica-trasferimenti'] ? B['notifica-trasferimenti'] === 'si' : this.state.n1, n2: B['notifica-camera'] ? B['notifica-camera'] === 'si' : this.state.n2, n3: B['notifica-fine'] ? B['notifica-fine'] === 'si' : this.state.n3 }"
 LREPL=[
- ("state = { nm: 'Marta',","state = { nm: '',"),
+ ("state = { cp: '#2B5F9E', cs: '#C8A96E', ct: '#FFFFFF',","state = { cp: (window.CIAK.colori || {}).principale || '#2B5F9E', cs: (window.CIAK.colori || {}).secondario || '#C8A96E', ct: (window.CIAK.colori || {}).terziario || '#FFFFFF',"),
+ ("o.colLocked = !s.pro;","window.CIAK.applicaColori(s.pro ? { principale: col.p, secondario: col.s, terziario: col.t } : null, true); o.colLocked = !s.pro;"),
+ ("pro: true, nm: 'Marta',","pro: true, nm: '',"),
  ("o.email = 'tu@esempio.it'; o.planTxt = 'Account gratuito'; o.planNote = 'Gratuito. Le funzioni Pro si possono provare con un pass a ore, in ogni momento.'; o.nm = s.nm;","const APP = window.CIAK.modo === 'app'; o.email = hb.email || (APP ? '' : 'tu@esempio.it'); o.planTxt = hb.piano === 'pro' ? 'Account Pro' : 'Account gratuito'; o.planNote = hb.piano === 'pro' ? 'Pro. Tutte le funzioni sono attive.' : 'Gratuito. Le funzioni Pro si possono provare con un pass a ore, in ogni momento.'; o.nm = s.nm || (APP ? '' : 'Marta'); o.namePay = JSON.stringify({ nome: (s.nm || '').trim() }); o.p1 = JSON.stringify({ tipo: 'trasferimenti', on: !s.n1 }); o.p2 = JSON.stringify({ tipo: 'camera', on: !s.n2 }); o.p3 = JSON.stringify({ tipo: 'fine', on: !s.n3 });"),
  ("o.cfCls =","o.sumAs = APP ? (hb['codice-assistenza'] ? 'Codice per l\\'assistenza' : 'Nessuna sessione ancora') : o.sumAs; o.cfCls ="),
  ("o.sumAc = o.email + ' · Gratuito';","o.sumAc = (o.email ? o.email + ' · ' : '') + (hb.piano === 'pro' ? 'Pro' : 'Gratuito');"),

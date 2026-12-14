@@ -354,7 +354,7 @@ satRing: w === 'camera' ? 'var(--acl)' : 'transparent'
 eyebrow='<p class="j" style="font-size:24px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acl)">Gira · Dirigi · Consegna</p>'
 CAP='<p class="mut" style="font-size:17px;font-style:italic;margin-top:14px">Ogni camera si collega alla regia · collegate ora: <b style="color:var(--tx)">{{count}}</b></p>'
 def hero_(px,top,h1s,subs,stg,eb,mt,cap=True,g=14):
-    return f'''<section style="padding:{top}px {px}px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa fai in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
+    return f'''<section style="padding:{top}px {px}px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">{eb}<h1 style="font-size:{h1s}px;line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:1100px;margin-top:{g}px">Cosa fai in questa sessione?</h1><p class="mut" style="font-size:{subs}px;line-height:1.2;margin-top:{g}px">Tocca un dispositivo: regia o camera.</p><p class="mut hn" style="font-size:{max(15,round(subs*.72))}px;line-height:1.45;max-width:{'330' if subs<20 else '760'}px;margin-top:10px"><b style="color:var(--tx)">Regia</b> · il dispositivo da cui comandi tutto: ne serve una sola.<br><b style="color:var(--tx)">Camera</b> · ogni dispositivo che riprende: una o più.</p><div style="margin-top:{mt}px;max-width:100%">{stg}</div>{CAP if cap else ''}{choice(18)}</section>'''
 POOLS={}
 def mkpool(W,H,hr,swe,fh,obst,gap,seed,stx,sty):
     rnd=random.Random(seed); pts=[]; y=0
@@ -386,10 +386,10 @@ stIP=build('ipad',740,960,370,300,1.1,26,17,None,6,84,150,16,True,stp=(44,40))
 stWD=build('wide',1100,470,550,30,.8,20,14,None,6,52,92,12.5,True,lab=34,stp=(30,30))
 stXL=build('xl',1560,560,780,30,.95,24,16,None,8,60,104,14,True,lab=38,stp=(34,32))
 stPH=build('tel',350,470,175,12,.58,14,14,None,2,50,88,13,False,two=True,lab=52,gap=44,stp=(20,18),seed=5,xz=[(0,40),(181,225)])
-LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,True,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
+LAY=[('PC','Main','Home-PC',1440,48,True,76,hero_(48,40,68,30,stPC,eyebrow,12,False,18),steps(40),(4,28),30,64,footer(48,False),3460,8),
 ('Wide','','Home-Wide',1180,40,True,68,hero_(40,10,44,21,stWD,eyebrow.replace('24px','18px'),10,False,10),steps(32),(3,24),28,56,footer(40,False),2920,6),
-('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,True,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
-('XL','','Home-XL',1920,64,True,76,hero_(64,36,76,32,stXL,eyebrow,12,True,18),steps(56),(5,28),34,72,footer(64,False),3300,8),
+('iPad','','Home-iPad',820,40,True,76,hero_(40,36,58,26,stIP,eyebrow.replace('24px','21px'),14,False,14),steps(24),(2,28),28,56,footer(40,False),3990,6),
+('XL','','Home-XL',1920,64,True,76,hero_(64,36,76,32,stXL,eyebrow,12,False,18),steps(56),(5,28),34,72,footer(64,False),3300,8),
 ('Telefono','','Home-Telefono',390,20,False,68,hero_(20,14,32,16,stPH,eyebrow.replace("24px","15px"),4,False,8),steps('car'),(2,12,True),26,44,footer(20,True),5660,2)]
 KEYS={'PC':'pc','Wide':'wide','XL':'xl','iPad':'ipad','Telefono':'tel'}
 cj={"v":3,"createdOnFiles":{"v":1,"at":"2026-12-06T12:00:00Z"},"title":"Ciak Stuff — Mockup","launch":{"view":"canvas"},"pages":[{"id":"loghi","name":"1 · Loghi"},{"id":"dashboard","name":"2 · Dashboard del titolare"},{"id":"home","name":"3 · Home"},{"id":"accesso","name":"4 · Accesso e registrazione"},{"id":"codice","name":"5 · Entra con codice"},{"id":"nuova","name":"6 · Nuova sessione"},{"id":"regia","name":"7 · Regia in sessione"},{"id":"aggiungi","name":"8 · Aggiungi camera"},{"id":"dettagli","name":"9 · Dettagli camera"},{"id":"file","name":"10 · File e trasferimenti"},{"id":"fine","name":"11 · Fine sessione"},{"id":"permessi","name":"12 · Collegamento e permessi"},{"id":"camera","name":"13 · Camera in ripresa"},{"id":"invio","name":"14 · Invio file e fine sessione"},{"id":"sessioni","name":"15 · Le mie sessioni"},{"id":"impostazioni","name":"16 · Impostazioni"}],"boards":{},"order":[],"notes":{},"designSystems":[]}

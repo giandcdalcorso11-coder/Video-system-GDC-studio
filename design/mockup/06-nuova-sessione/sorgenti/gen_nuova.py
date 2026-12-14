@@ -171,7 +171,7 @@ return o;
 </html>
 '''
     HDR1='<header class="hd gl">@BACK@<div style="display:flex;align-items:center;gap:12px">@HELP@<button class="tdot gl {{themeDot}}" onClick="{{cycleTheme}}" aria-label="Tema: {{themeLabel}}. Tocca per cambiare tra automatico, chiaro e scuro" title="Tema: {{themeLabel}}"><i></i></button></div></header>'
-    HDR2='<header class="hd gl hd2">@BACK@<a class="lgc" href="#" aria-label="Ciak Stuff">'+LOGO+'<span class="j">CIAK <span>STUFF</span></span></a><a class="hlp" href="#" aria-label="Aiuto" title="Aiuto">?</a></header>'
+    HDR2='<header class="hd gl hd2">@BACK@<a class="lgc" href="#" data-ciak-action="home" aria-label="Ciak Stuff">'+LOGO+'<span class="j">CIAK <span>STUFF</span></span></a><a class="hlp" href="#" aria-label="Aiuto" title="Aiuto">?</a></header>'
     page=page.replace('@HEADER@',HDR2 if hd2 else HDR1).replace('@WD@',(' wd' if wd else '')+(' h2l' if hd2 else ''))
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@BACK@':BACK_HTML,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@THEME@':theme,'@FCW@':str(fcw),'@MH@':str({'Wide':512,'iPad':580}.get(name.split(' · ')[1] if ' · ' in name else '',0)),'@COIN@':COIN,'@QR@':QR}.items():
         page=page.replace(k,v)

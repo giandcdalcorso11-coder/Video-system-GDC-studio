@@ -29,6 +29,9 @@ Dall'app alla schermata:
 
 **Due modi.** Finché non arriva il primo `stato`, la schermata è in *prova*: tutto funziona da solo con dati d'esempio (come i mockup). Dal primo `stato` è in *app*: le azioni «di servizio» (REC, termina, aggiungi…) non fanno più nulla in locale, mandano solo il messaggio e l'aspetto cambia solo con `stato`. Le azioni «solo aspetto» (cambio tema, aprire un pannello, scegliere la vista) restano locali e vengono comunque segnalate.
 
+## Logo al centro dell'header (tutte le pagine interne)
+In ogni pagina interna il logo diventa la freccia «indietro» a sinistra e dopo l'animazione ricompare al centro dell'header: azione `home` (porta alla Home). Sta in tutti i layout, anche nell'header con «?» (iPad e wide).
+
 ## 01 · Home
 
 Tre layout (PC, iPad, telefono) nello stesso file, scelti dalla larghezza, con la stessa logica. La pagina si adatta alla larghezza con un ingrandimento proporzionale.
@@ -49,20 +52,20 @@ Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tr
 
 ## 02 · Accesso e registrazione
 
-File `02-accesso.html`. Quattro layout (PC, wide per iPad orizzontale, iPad, telefono). Due schede («Accedi» e «Crea account»), accesso con Google, Apple, link via email o password, campo «Hai un codice invito?» con i sei esiti e «Continua senza account».
+File `02-accesso.html`. Quattro layout (PC, wide per iPad orizzontale, iPad, telefono). Due schede («Accedi» e «Crea account»), email e password nello stesso modulo, «Mandami il link» (accesso senza password), poi accesso con Google e Apple, campo «Hai un codice invito?» con i sei esiti e «Continua senza account».
 
 Azioni di servizio (l'app le gestisce)
-- `accedi` `{email, password, modo:'accedi'}`: con la password. `crea-account` `{email, password, consenso, modo:'crea'}`: con la password, `consenso` = spunta di privacy e termini (obbligatoria per creare).
-- `manda-link` `{email, password:null, modo:'accedi'|'crea', consenso}`: link via email (senza password). Nella scheda «Crea account» il `consenso` va controllato.
+- `accedi` `{email, password, modo:'accedi'}`: con email e password (i due campi sono sempre visibili). `crea-account` `{email, password, consenso, modo:'crea'}`: con la password, `consenso` = spunta di privacy e termini (obbligatoria per creare).
+- `manda-link` `{email, modo:'accedi'|'crea', consenso}`: link via email (senza password); è il pulsante «Mandami il link» sotto «Accedi»/«Crea account». Nella scheda «Crea account» il `consenso` va controllato.
 - `accedi-google`, `accedi-apple`.
 - `password-dimenticata` `{email}`, `reinvia-link` `{email}`.
 - `usa-codice-invito` `{codice}`.
 - `continua-senza-account`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
 
-Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `usa-password`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
+Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
 
 Bind (l'app guida la schermata, tutti facoltativi): `fase` (`form` o `link-inviato`), `scheda` (`accedi` o `crea`: vale come scheda iniziale e ogni volta che l'app cambia valore; se l'app lo manda uguale a ogni stato, la scelta dell'utente non viene sovrascritta), `errore` (testo rosso sopra il pulsante: password sbagliata, email non valida…), `codice-esito` (`valido`, `non-valido`, `scaduto`, `gia-usato`, `troppi-tentativi`; apre il campo del codice e mostra il messaggio e la riga di spiegazione standard), `email` (valore del campo e testo di «Abbiamo mandato un link a…»).
-Stati: modulo con link, modulo con password, «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
+Stati: modulo (email + password + link), «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
 
 ## 05 · Nuova sessione
 
@@ -166,9 +169,18 @@ Layout: pc, wide, ipad, tel. Il dettaglio di una sessione è la riga che si apre
 - Bind: `messaggio` (conferma mostrata in fondo).
 - «Esempio: …» solo in modo prova.
 
+## Personalizzazione dei tre colori (tutte le schermate + Impostazioni)
+Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate ricolora tutta l'app da tre ruoli; REC, ok, avvisi, errori e i neutri dei temi chiaro/scuro non cambiano mai.
+- Ruoli: **principale** (pulsanti, selezioni, link, interruttori; sempre scurito se serve per tenere il testo bianco leggibile, contrasto ≥ 4,5), **secondario** (sfondi morbidi e sfere colorate), **terziario** (etichette, bordi e riflessi del vetro). Predefiniti: blu `#2B5F9E`, sabbia `#C8A96E`, bianco `#FFFFFF` (con i predefiniti non cambia nulla).
+- **Binds validi su OGNI schermata** (l'app li manda come tutti gli altri): `personalizzazione` (`si`|`no`: `no` = funzione bloccata, i colori tornano quelli originali), `colore-principale`, `colore-secondario`, `colore-terziario` (esadecimali `#RRGGBB`). Se `personalizzazione` è `si` e manca un colore vale il predefinito.
+- Azioni (Impostazioni › Personalizzazione, parte a ogni scelta; già applicata subito in locale): `colori {principale, secondario, terziario}` (sempre tutti e tre; il selettore libero la manda a scelta fatta, non mentre si trascina), `colori-ripristina` (torna ai predefiniti: l'app deve salvare i tre predefiniti o cancellare i valori). Senza Pro il pannello mostra la spiegazione e `vedi-piani`.
+- Salvataggio: lo fa l'app (account). In modo prova i colori restano nel browser (`localStorage`), così si vedono su tutte le pagine.
+- Limite attuale: restano fissi i colori dei disegni dentro le anteprime (cielo, colline, ciak) e il verde/rosso di stato.
+
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
 - Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Sezione «Personalizzazione»: vedi il capitolo dei tre colori.
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.
