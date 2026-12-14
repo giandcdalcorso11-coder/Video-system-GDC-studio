@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 153
-**Ultimo aggiornamento:** 2026-12-14 09:30
+**Versione:** 154
+**Ultimo aggiornamento:** 2026-12-14 11:40
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 11:40] r130: pagina 07 «Aggiungi camera» collegata
+
+**Riepilogo:** Unita la pagina 07 di Grafica e collegata come finestra sopra la regia in Preview (da «Aggiungi camera»): QR vero, codice, conferma nuove camere, camere in attesa con Accetta/Rifiuta/Accetta tutte. Prove con il browser completo (test 32 ecc.): 14 controlli falliti su 555, da analizzare (vedi sotto).
+
+**Cosa è stato fatto:** `ponte.js`: `openAdd/closeAdd`, `statoAggiungi` (codice, nome, camere-n/max, conferma, limite-raggiunto, lista `in-attesa`), azioni `chiudi`, `copia-codice`, `conferma-nuove-camere`, `accetta-tutte`, `vedi-pass` (segnaposto: i pass non sono attivi); test 40 aggiornato (136/136). Verificata la schermata in Chromium con dati finti (nessun errore).
+**Test completi dopo la rimozione di Base (r129):** 541/555. Falliti: «QR: libreria jsqr presente» (manca `npm install` nella cartella tests in questo nuovo ambiente), controlli «in Base» (interfaccia che non esiste più), il test 32/33 sulla vecchia Pubblica (regia/home vecchie, già da aggiornare), «una camera già in elenco rientra anche con la sessione piena» e «camera in verticale: scheda 9:16» da verificare (non è ancora chiaro se dipendano da r129). Eseguita in parallelo la stessa serie sul commit precedente (r128) per confrontare.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/ui/*`, `tests/cases/40-ponte-schermate.mjs`, `docs/dashboard.html`, `docs/camera.html`, `design/`.
+
+---
+
 
 ### [2026-12-14 09:30] r129: via la modalità Base; Preview resta tra le pagine; pulsante «‹ Avanzata»
 

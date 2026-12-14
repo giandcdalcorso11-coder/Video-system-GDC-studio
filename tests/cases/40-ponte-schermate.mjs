@@ -26,6 +26,7 @@ export async function run() {
   ok("modo, comandi-telefono per camera, scatto perpetuo, titolo, modo-tutte", calls.some((c) => c[0] === "modo" && c[2] === "timelapse") && calls.some((c) => c[0] === "permCam" && c[1] === "b" && c[2] === true) && calls.some((c) => c[0] === "serie" && c[1] === "a") && calls.some((c) => c[0] === "titolo" && c[1] === "Finale") && calls.some((c) => c[0] === "modoTutte" && c[1] === "foto"));
   ok("azioni segnaposto della Home registrate senza errore", ["accedi", "apri-sessione", "usa-preset", "come-funziona", "privacy"].every((k) => typeof B.AZ[k] === "function") && (() => { B.AZ["apri-sessione"]({}); B.AZ["accedi"]({}); return log.some((l) => /non ancora disponibile/.test(l[1])); })());
   ok("azioni di Nuova sessione (05) registrate", ["crea-sessione", "accetta-camera", "rifiuta-camera", "apri-regia", "copia-link", "indietro"].every((k) => typeof B.AZ[k] === "function"));
+  ok("azioni di Aggiungi camera (07) registrate", ["chiudi", "copia-codice", "copia-link", "conferma-nuove-camere", "accetta-camera", "rifiuta-camera", "accetta-tutte", "vedi-pass"].every((k) => typeof B.AZ[k] === "function"));
   const s = B.statoRegia();
   ok("stato: titolo, codice e numero di camere", s.bind["titolo-sessione"] === "Padel" && s.bind["codice-sessione"] === "A3F9-0C2B" && s.bind["camere-n"] === "2" && s.bind["camere-max"] === "8");
   ok("stato: tempo di sessione in REC", /^00:01:0\d$/.test(s.bind["tempo-sessione"]), s.bind["tempo-sessione"]);

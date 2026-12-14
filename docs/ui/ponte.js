@@ -31,7 +31,7 @@ const CiakBridge = (() => {
     "modo-tutte": (p) => Mode.setAll(p.modo),
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
-    "aggiungi-camera": () => Views.openAdd(),
+    "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     "termina-sessione": () => { if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) PubUI.leave(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
     "vista-successiva": () => Views.step(1), "vista-precedente": () => Views.step(-1),
     "comandi-telefoni": (p) => Perm.setAll(!!p.on),
@@ -51,6 +51,12 @@ const CiakBridge = (() => {
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "apri-sessione", "vedi-tutte-le-sessioni", "usa-preset", "impostazioni", "entra-con-codice", "come-funziona", "aiuto", "privacy", "termini"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
+    // Aggiungi camera (07): finestra sopra la regia
+    "chiudi": () => closeAdd(),
+    "copia-codice": () => { try { navigator.clipboard.writeText(Session.code()); } catch { /* ok */ } },
+    "conferma-nuove-camere": (p) => { Join.approve = !!p.on; store.set("gdc.approve", Join.approve); },
+    "accetta-tutte": () => Object.keys(Join.pending).forEach((id) => Join.accept(id)),
+    "vedi-pass": () => dbg("info", "ui", "vedi-pass: i pass a ore non sono ancora attivi"),
     // account (schermata 02): modulo docs/account.js
     "accedi": (p) => (p && p.email !== undefined ? accEsegui("accedi", p) : openAcc("accedi")),
     "crea-account": (p) => { if (!p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("crea", p); },
@@ -119,7 +125,17 @@ const CiakBridge = (() => {
   const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
   const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso };
+  /* ---- Aggiungi camera (schermata 07) sopra la regia ---- */
+  let addBox = null;
+  function openAdd() {
+    if (addBox) return;
+    addBox = document.createElement("div"); addBox.id = "pvAdd"; addBox.style.cssText = "position:fixed;inset:0;z-index:45;background:transparent";
+    document.body.appendChild(addBox); mount(addBox, "aggiungi", "ui/07-aggiungi-camera.html", { tema: temaFiltro() });
+  }
+  function closeAdd() { if (!addBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "aggiungi")); addBox.remove(); addBox = null; }
+  const statoAggiungi = () => ({ bind: { "codice-sessione": T(() => Session.code(), ""), "nome-sessione": T(() => Session.label(), ""), "camere-n": String(T(() => cameras.length, 0)), "camere-max": String(T(() => Plan.max, 8)), conferma: T(() => (Join.approve ? "si" : "no"), "si"), "limite-raggiunto": T(() => (Plan.isFull() ? "si" : "no"), "no") },
+    liste: { "in-attesa": T(() => Object.keys(Join.pending).map((id) => ({ id, nome: Join.pending[id].m.name || id })), []) } });
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
