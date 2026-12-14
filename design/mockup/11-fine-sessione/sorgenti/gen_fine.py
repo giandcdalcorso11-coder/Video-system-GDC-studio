@@ -65,6 +65,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <button class="btn s w" onClick="{{noop}}">Apri la cartella</button>
 <p class="mk2"><button class="lk" onClick="{{noop}}">Esporta i segnali (CSV)</button></p>
 <button class="btn p w" onClick="{{again}}">Nuova sessione</button>
+<button class="btn s w" onClick="{{noop}}">Torna alla Home</button>
 </div></sc-if>
 </section>
 @RIGHT@

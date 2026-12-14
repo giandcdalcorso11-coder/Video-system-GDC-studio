@@ -22,7 +22,7 @@ RULES=[
  ('>Accedi o crea un account<','data-ciak-action="accedi"',True),
 ]
 REPL=[
- ('<input id="sn" class="inp" type="text" value="Sessione del 9 dicembre" style="letter-spacing:0">','<input id="sn" class="inp" type="text" value="{{nome}}" style="letter-spacing:0" onInput="{{inNome}}" data-ciak-bind="nome-sessione">'),
+ ('<input id="sn" class="inp" type="text" value="Sessione del 9 dicembre" style="letter-spacing:0">','<input id="sn" class="inp" type="text" value="{{nome}}" placeholder="{{nomePh}}" style="letter-spacing:0" onInput="{{inNome}}" data-ciak-bind="nome-sessione">'),
  (r'RE:<div class="chs" role="group" aria-label="Preset">.*?</div>(?=<p class="sm2">\{\{presetNote\}\}</p>)','<div class="chs" role="group" aria-label="Preset" data-ciak-list="preset"><sc-for list="{{presets}}" as="h"><button class="pp {{h.on}}" aria-pressed="{{h.a}}" data-ciak-action="scegli-preset" data-ciak-payload="{{h.p}}" data-ciak-locale onClick="{{h.go}}">{{h.nome}}</button></sc-for><button class="pp new" data-ciak-action="nuovo-preset" data-ciak-locale onClick="{{openNew}}">+ Nuovo preset</button></div>'),
  ('RE:<sc-if value="\\{\\{c1\\}\\}".*?</div></sc-if>\n<sc-if value="\\{\\{c2\\}\\}".*?</div></sc-if>','<sc-for list="{{camL}}" as="h"><div data-ciak-camera="{{h.id}}"><span>{{h.nome}}</span><sc-if value="{{h.ok}}" hint-placeholder-val="{{ false }}"><span class="st">Collegata</span></sc-if><sc-if value="{{h.wait}}" hint-placeholder-val="{{ false }}"><span class="bt"><button data-ciak-action="rifiuta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.rif}}">Rifiuta</button><button class="ok" data-ciak-action="accetta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.acc}}">Accetta</button></span></sc-if></div></sc-for>'),
  ('<div class="cams gl">','<div class="cams gl" data-ciak-list="camere">'),
@@ -37,8 +37,8 @@ _gn=open(os.path.join(M.HERE,'../06-nuova-sessione/sorgenti/gen_nuova.py')).read
 _i=_gn.index('const CF = (c)'); _j=_gn.index('\n',_gn.index('o.newPay = JSON.stringify'))
 PRESET_CANVAS=_gn[_i:_j]
 LREPL=[
- ("state = { live: false,","state = { nome: 'Sessione del 9 dicembre', live: false,"),
- ("o.isForm = !s.live; o.isLive = s.live;","o.isForm = hb.fase ? hb.fase === 'form' : !s.live; o.isLive = hb.fase ? hb.fase === 'pronta' : s.live;"),
+ ("state = { live: false,","state = { nome: '', live: false,"),
+ ("o.isForm = !s.live; o.isLive = s.live;","o.nomePh = 'Sessione del ' + new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }); o.isForm = hb.fase ? hb.fase === 'form' : !s.live; o.isLive = hb.fase ? hb.fase === 'pronta' : s.live;"),
  (PRESET_CANVAS,"""const CF = (c) => Object.assign({ main: 'Video', res: '1080p', cmd: false, conf: true, stat: false, pc: false, del: false, view: 'Automatico' }, c || {});
 const PL = [{ id: null, nome: 'Nessuno', nota: '', cfg: CF() }, { id: 'studio', nome: 'Studio', nota: NT[1], cfg: CF() }, { id: 'sport', nome: 'Sport', nota: NT[2], cfg: CF({ pc: true, conf: false, view: 'Scorrimento' }) }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], cfg: CF({ cmd: true, conf: false, stat: true }) }, { id: 'eventi', nome: 'Eventi', nota: NT[4], cfg: CF({ pc: true, del: true, stat: true, view: 'Scorrimento' }) }].concat((hli.preset || []).map((h) => ({ id: h.id, nome: h.nome, nota: h.info || '', cfg: CF(Object.assign({}, h.valori || {}, { cmd: !!(h.valori && h.valori.rec) })) }))).concat(s.custom);
 const CUR = { main: s.main, res: s.res, cmd: s.cmd, conf: s.conf, stat: s.stat, pc: s.pc, del: s.del, view: s.view };
