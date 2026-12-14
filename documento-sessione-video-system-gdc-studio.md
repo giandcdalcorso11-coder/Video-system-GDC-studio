@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 167
-**Ultimo aggiornamento:** 2026-12-14 20:00
+**Versione:** 168
+**Ultimo aggiornamento:** 2026-12-14 20:30
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 20:30] r144: lettura log della prova su iPad+iPhone
+
+**Riepilogo:** Prova di Gianluca (iPad regia + iPhone camera, r143) letta dai log: il flusso sessione → camera → REC → Termina → Fine → Home funziona; sistemate azioni non gestite.
+
+**Cosa è stato fatto:** dai log (`gdc_dev_logs`): camera iphone15 collegata (1080p posteriore), clip registrate e verificate ed eliminate dal telefono dopo il trasferimento, `termina-sessione` → pagina 10 → avviso di chiusura alla camera («La regia ha chiuso la sessione…»), `home` e `scegli-regia` funzionanti, `apri-cartella` segnaposto. Warning rilevati: **anteprima: ICE fallito** (candidati solo locali, nessuno remoto, TURN 1 configurato) → l'anteprima live iPad↔iPhone non si è collegata in quell'istante; un trasferimento interrotto e ripreso (tentativo 1/6); wake lock negato su iPhone (previsto). Azioni locali di Grafica (`logo`, `apri-il-mio-spazio`, `cambia-vista`, `modifica-titolo-apri`, azioni di 05…) non generano più il warning «sconosciuta»; `apri-sessione` (Home) apre «Le mie sessioni». Test 144/144.
+
+**File consegnati/modificati:** docs/ui/ponte.js, tests/cases/40, dashboard/camera.html (r144)
+
+---
+
 
 ### [2026-12-14 20:00] r143: logo → Home, Accesso riordinato, testi Home
 
