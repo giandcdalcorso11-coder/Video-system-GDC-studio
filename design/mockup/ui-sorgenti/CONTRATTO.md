@@ -169,9 +169,18 @@ Layout: pc, wide, ipad, tel. Il dettaglio di una sessione è la riga che si apre
 - Bind: `messaggio` (conferma mostrata in fondo).
 - «Esempio: …» solo in modo prova.
 
+## Personalizzazione dei tre colori (tutte le schermate + Impostazioni)
+Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate ricolora tutta l'app da tre ruoli; REC, ok, avvisi, errori e i neutri dei temi chiaro/scuro non cambiano mai.
+- Ruoli: **principale** (pulsanti, selezioni, link, interruttori; sempre scurito se serve per tenere il testo bianco leggibile, contrasto ≥ 4,5), **secondario** (sfondi morbidi e sfere colorate), **terziario** (etichette, bordi e riflessi del vetro). Predefiniti: blu `#2B5F9E`, sabbia `#C8A96E`, bianco `#FFFFFF` (con i predefiniti non cambia nulla).
+- **Binds validi su OGNI schermata** (l'app li manda come tutti gli altri): `personalizzazione` (`si`|`no`: `no` = funzione bloccata, i colori tornano quelli originali), `colore-principale`, `colore-secondario`, `colore-terziario` (esadecimali `#RRGGBB`). Se `personalizzazione` è `si` e manca un colore vale il predefinito.
+- Azioni (Impostazioni › Personalizzazione, parte a ogni scelta; già applicata subito in locale): `colori {principale, secondario, terziario}` (sempre tutti e tre; il selettore libero la manda a scelta fatta, non mentre si trascina), `colori-ripristina` (torna ai predefiniti: l'app deve salvare i tre predefiniti o cancellare i valori). Senza Pro il pannello mostra la spiegazione e `vedi-piani`.
+- Salvataggio: lo fa l'app (account). In modo prova i colori restano nel browser (`localStorage`), così si vedono su tutte le pagine.
+- Limite attuale: restano fissi i colori dei disegni dentro le anteprime (cielo, colline, ciak) e il verde/rosso di stato.
+
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
 - Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Sezione «Personalizzazione»: vedi il capitolo dei tre colori.
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.
