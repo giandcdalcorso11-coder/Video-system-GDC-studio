@@ -119,6 +119,14 @@ Layout: pc, wide, ipad, tel (su telefono la finestra sale dal basso). Il fondo s
 - Lista `in-attesa`: `[{id, nome}]`. Vuota = «Nessuna camera in attesa…» (nessun dato d'esempio). Slot `qr` per il QR vero.
 - Il comando «Esempio: arriva una camera» esiste solo in modo prova.
 
+## 08 · Dettagli camera (finestra sopra la regia)
+Layout: pc, wide, ipad, tel. Si apre dalla Regia con l'azione `dettagli {id}`. Tutte le azioni portano `{id}` = bind `camera-id`.
+- Azioni: `chiudi`; `rec` / `stop` (il pulsante cambia con `registrando`); `modo` `{id, modo: video|timelapse}`; `intervallo-timelapse` `{id, secondi: 1|2|5|10|30}` (solo se modo time-lapse); `qualita-camera` `{id, qualita: standard|alta}` (Alta = Pro); `zoom-camera` `{id, valore}` (1,0–5,0 a passi di 0,5, bottoni − e +); `comandi-telefono` `{id, on}`; `postazione-fissa` `{id, on}`; `standby` `{id, on}`; `rinomina-camera` `{id, nome}` (il campo del nome è locale, parte solo al salvataggio); `apri-trasferimenti {id}` («Vedi i file»); `rimuovi {id}` (solo al secondo tocco, dopo «Rimuovi dalla sessione»); `vedi-pass` (solo se si è scelta una funzione Pro e non c'è `pro-attivo`).
+- Binds di stato (letti dalla logica): `camera-id`, `nome-camera`, `registrando` (si/no), `modo` (video|timelapse), `intervallo` (secondi), `qualita` (standard|alta), `zoom` (numero), `comandi-telefono`, `postazione-fissa`, `standby` (si/no), `rimossa` (si/no), `pro-attivo` (si/no).
+- Binds (testi): `numero`, `batteria`, `spazio`, `collegamento`, `stato`, `file-titolo`, `file-nota`.
+- Slot `anteprima` (data-id = camera-id) per il video vivo.
+- Senza i bind i testi restano vuoti in app (nessun dato d'esempio).
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
