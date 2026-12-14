@@ -59,10 +59,10 @@
     var lay = tpls.map(function (d) { var c = d.content, h = c.querySelector('helmet'); if (h) { if (!document.__hm) { document.__hm = 1; while (h.firstChild) document.head.appendChild(h.firstChild); } h.remove(); } var n = d.getAttribute('data-layout') || ''; var o = { name: n, tmpl: c, dw: +d.getAttribute('data-dw') || 1440, dh: +d.getAttribute('data-dh') || 1000 }; d.remove(); return o; });
     var pick = function () { var C = window.CIAK || {}, vw = window.innerWidth, vh = window.innerHeight, v = C.vista || 'auto';
       var by = function (n) { return lay.filter(function (x) { return x.name === n; })[0]; };
-      var score = function (x) { var s = Math.min(vw / x.dw, vh / x.dh, x.name === 'pc' ? 1 : x.name === 'wide' ? 1.4 : 1.25); return s * Math.min(1, x.dw * s / vw); };
+      var score = function (x) { if (x.name === 'pc' || x.name === 'wide') return Math.min(vw / x.dw, vh / x.dh, x.name === 'pc' ? 1.6 : 1.8); var s = Math.min(vw / x.dw, vh / x.dh, 1.25); return s * Math.min(1, x.dw * s / vw); };
       var n;
       if (vw < 700 || vh < 480) n = 'tel';
-      else if (v === 'pc') n = 'pc';
+      else if (v === 'pc') { var p0 = by('pc'), w0 = by('wide'); n = (p0 && w0 && score(w0) >= 1.5 * score(p0)) ? 'wide' : 'pc'; }
       else { var pc = by('pc'), wd = by('wide'), ip = by('ipad'); var best = null, bs = -1;
         [ip, wd].forEach(function (x) { if (x && score(x) > bs) { bs = score(x); best = x; } });
         n = best ? best.name : 'pc'; if (v !== 'disp' && pc && (!best || score(pc) >= bs * 0.9)) n = 'pc'; }
