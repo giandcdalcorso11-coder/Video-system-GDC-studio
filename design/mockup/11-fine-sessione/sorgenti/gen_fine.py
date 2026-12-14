@@ -22,7 +22,7 @@ EXTRA=BACK_CSS+ACC_CSS+COD_CSS+'''
 '''
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
     right='''<div class="bn"><h2>Cosa succede</h2>
-<ol class="nr pl gl"><li><div><b>Il codice smette di funzionare</b><span>Il QR e il codice 7F3K-92QD non fanno più entrare nessuno. Una nuova sessione ha un QR nuovo.</span></div></li>
+<ol class="nr pl gl"><li><div><b>Il codice smette di funzionare</b><span>Il QR e il codice non fanno più entrare nessuno. Una nuova sessione ha un QR nuovo.</span></div></li>
 <li><div><b>Le camere escono</b><span>Le camere tornano alla pagina iniziale. I loro file restano sulla camera finché non arrivano alla regia e vengono controllati.</span></div></li>
 <li><div><b>La sessione si salva</b><span>Con un account gratuito resta nello storico, con i suoi dati. Senza account resta solo la cartella sulla regia.</span></div></li></ol>
 <small>Puoi sempre riaprire la pagina File e trasferimenti per scaricare ciò che manca.</small></div>'''
@@ -50,16 +50,16 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <div class="stt"><div><b>1 h 05</b><span>Durata</span></div><div><b>4</b><span>Camere</span></div><div><b>5</b><span>Clip registrate</span></div><div><b>3</b><span>Punti segnati</span></div></div>
 <sc-if value="{{isAsk}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{recNow}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert"><strong>Una camera sta ancora registrando.</strong> Terminando, tutte le camere si fermano e la clip in corso viene chiusa e salvata.</p><button class="btn p w" onClick="{{endNow}}">Ferma tutto e termina</button></sc-if>
-<sc-if value="{{pendNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status"><strong>2 clip sono ancora sulle camere</strong> (1,1 GB). Se aspetti, arrivano e vengono controllate prima di chiudere.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti, poi termina</button><button class="btn s w" style="color:var(--rec)" onClick="{{askSure}}">Termina comunque (non consigliato)</button></sc-if>
+<sc-if value="{{pendNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status"><strong>Ci sono clip ancora sulle camere</strong> (<span class="sus">2 clip · 1,1 GB</span>). Se aspetti, arrivano e vengono controllate prima di chiudere.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti, poi termina</button><button class="btn s w" style="color:var(--rec)" onClick="{{askSure}}">Termina comunque (non consigliato)</button></sc-if>
 <sc-if value="{{cleanNow}}" hint-placeholder-val="{{ false }}"><p class="warn nt" role="status">Tutte le clip sono già arrivate e controllate sulla regia.</p><button class="btn p w" onClick="{{endNow}}">Termina la sessione</button></sc-if>
 <div class="row2" style="justify-content:center"><button class="lk" onClick="{{noop}}">Torna alla regia</button></div>
 <p class="mock">Mockup: <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{cycleCase}}">Esempio: {{caseText}}</button> · <button class="lk" style="padding:0;min-height:44px;display:inline" onClick="{{toggleAcc}}">{{accText}}</button></p>
 </sc-if>
-<sc-if value="{{isSure}}" hint-placeholder-val="{{ false }}"><div class="wait"><p class="warn" role="alert"><strong>Non è una buona idea.</strong> Se termini adesso, 2 clip (1,1 GB) restano solo sulle camere. Se una camera si spegne, si blocca o libera la memoria, quelle clip si possono perdere. Dopo la fine il codice non è più valido: per scaricarle dovrai farlo dalla pagina File e trasferimenti, con le camere accese e vicine.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti</button><button class="btn s w" style="color:var(--rec)" onClick="{{endLeft}}">Sì, termina comunque</button></div></sc-if>
+<sc-if value="{{isSure}}" hint-placeholder-val="{{ false }}"><div class="wait"><p class="warn" role="alert"><strong>Non è una buona idea.</strong> Se termini adesso, le clip ancora sulle camere (<span class="sus">2 clip · 1,1 GB</span>) restano solo lì. Se una camera si spegne, si blocca o libera la memoria, quelle clip si possono perdere. Dopo la fine il codice non è più valido: per scaricarle dovrai farlo dalla pagina File e trasferimenti, con le camere accese e vicine.</p><button class="btn p w" onClick="{{waitEnd}}">Aspetta i trasferimenti</button><button class="btn s w" style="color:var(--rec)" onClick="{{endLeft}}">Sì, termina comunque</button></div></sc-if>
 <sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="bar3" role="progressbar" aria-label="Trasferimenti in corso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width:{{pct}}%%"></i></div><p class="big">Trasferimento {{pct}}%</p><p class="mut" style="font-size:18px">Tieni aperta la pagina. Quando tutto è arrivato e controllato, la sessione si chiude da sola.</p><button class="lk" onClick="{{endNow}}">Termina adesso senza aspettare</button></div></sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div>
 <span class="pth">Documenti › Ciak › 9 dicembre</span>
-<sc-if value="{{leftover}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert"><strong>Attenzione:</strong> 2 clip (1,1 GB) sono solo sulle camere. Tieni le camere accese e scaricale appena puoi dalla pagina File e trasferimenti.</p></sc-if>
+<sc-if value="{{leftover}}" hint-placeholder-val="{{ false }}"><p class="warn" role="alert"><strong>Attenzione:</strong> alcune clip (<span class="sus">2 clip · 1,1 GB</span>) sono solo sulle camere. Tieni le camere accese e scaricale appena puoi dalla pagina File e trasferimenti.</p></sc-if>
 <sc-if value="{{hasAcc}}" hint-placeholder-val="{{ true }}"><p class="mut" style="font-size:18px;margin:0">Salvata nel tuo storico.</p><button class="btn s w" onClick="{{noop}}">Salva queste impostazioni come preset</button></sc-if>
 <sc-if value="{{noAcc}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">Senza account resta solo la cartella sulla regia. <a href="#" style="color:var(--acl)">Crea un account gratuito</a> per tenere lo storico delle sessioni.</p></sc-if>
 <button class="btn s w" onClick="{{noop}}">Apri la cartella</button>
@@ -100,7 +100,7 @@ return o;
     for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':EXTRA,'@W@':str(W),'@H@':str(H),'@PX@':str(px),'@HM@':str(hm),'@MT@':str(mt),'@CP@':str(cp),'@H1@':str(h1),'@BACK@':BACK_HTML,'@HELP@':('<a class="fl" href="#">Aiuto</a>' if hdr_help else ''),'@DIR@':('row' if cols else 'column'),'@RIGHT@':right,'@THEME@':theme,'@FCW@':str(fcw),'@TICK@':'<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'}.items():
         page=page.replace(k,v)
     return page
-LAY=[('PC',1440,1000,48,24,72,36,52,True,True),('iPad',820,1200,24,20,44,28,44,True,True,424),('Telefono',390,1700,16,14,28,24,34,False,False)]
+LAY=[('PC',1440,1000,48,24,72,36,52,True,True),('Wide',1180,688,36,22,40,26,40,True,True,460),('iPad',820,1200,24,20,44,28,44,True,True,424),('Telefono',390,1700,16,14,28,24,34,False,False)]
 boards={}
 for th,row in (('dark',0),('light',1)):
     x=0
@@ -108,6 +108,7 @@ for th,row in (('dark',0),('light',1)):
         thn='Scuro' if th=='dark' else 'Chiaro'
         fn=f'Fine-{lay}-{thn}.dc.html'
         open(os.path.join(PROJ,fn),'w').write(build(f'Fine sessione · {lay} · {thn.lower()}',W,H,th,px,hm,mt,cp,h1,cols,help_,*(fc or [520])))
+        if lay=='Wide': continue
         boards[fn]={"page":"fine","x":x,"y":row*(1700+120),"w":W,"h":H,"title":f'Fine sessione · {lay} · {thn.lower()}',"is_interactive":True}
         x+=W+80
 json.dump(boards,open(os.path.join(HERE,'boards.json'),'w'),ensure_ascii=False,indent=1)

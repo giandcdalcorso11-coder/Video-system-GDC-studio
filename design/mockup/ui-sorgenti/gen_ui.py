@@ -57,6 +57,8 @@ def build_all():
     open(os.path.join(OUT,'08-dettagli-camera.html'),'w',encoding='utf-8').write(gen_dettagli_ui.build(page))
     import gen_file_ui
     open(os.path.join(OUT,'09-file-trasferimenti.html'),'w',encoding='utf-8').write(gen_file_ui.build(page))
+    import gen_fine_ui
+    open(os.path.join(OUT,'10-fine-sessione.html'),'w',encoding='utf-8').write(gen_fine_ui.build(page))
     import gen_nuova_ui
     open(os.path.join(OUT,'05-nuova-sessione.html'),'w',encoding='utf-8').write(gen_nuova_ui.build(page))
     open(os.path.join(OUT,'06-regia.html'),'w',encoding='utf-8').write(gen_regia_ui.build(page,RESP,BACK_HTML))
