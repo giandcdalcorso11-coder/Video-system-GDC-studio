@@ -127,6 +127,14 @@ Layout: pc, wide, ipad, tel. Si apre dalla Regia con l'azione `dettagli {id}`. T
 - Slot `anteprima` (data-id = camera-id) per il video vivo.
 - Senza i bind i testi restano vuoti in app (nessun dato d'esempio).
 
+## 09 · File e trasferimenti
+Layout: pc, wide, ipad, tel. Pagina intera (non una finestra); si apre da `apri-trasferimenti {id}` (Regia/Dettagli) o dalla fine sessione.
+- Azioni: `indietro`; `pausa-trasferimenti` / `riprendi-trasferimenti` (il pulsante cambia con `in-pausa`); `trasferisci-tutto` (solo in modo manuale); `invia-ora {id}` (id della clip); `riprova-cartella`; `destinazione {dest: cartella|memoria}`; `cambia-cartella`; `salva-file` (solo destinazione «memoria»); `modo-trasferimento {modo: automatico|manuale|sulle-camere}`; `elimina-dopo-controllo {on}`; `anteprima-durante {on}`; `percorso-file {percorso: automatico|diretto|relay}`; `esporta-csv`.
+- Binds di stato: `destinazione`, `modo-trasferimento`, `percorso`, `in-pausa` (si/no), `cartella-problema` (si/no: mostra l'avviso «La cartella non risponde»), `elimina-dopo-controllo`, `anteprima-durante`.
+- Binds (testi): `titolo-sessione`, `riepilogo-clip` («2 di 5 clip trasferite»), `riepilogo-gb`, `riepilogo-eta`, `cartella-percorso`, `cartella-stato`, `memoria-stato`, `percorso-ora`, `segnali-testo`. Se mancano `riepilogo-*` il riepilogo si calcola dalla lista.
+- Lista `clip`: `id`, `camera` (numero), `nome`, `dimensione` (testo), `stato` (`fatto`|`in-corso`|`in-coda`|`in-pausa`|`sulla-camera`|`errore`), `pct` (solo in corso). Raggruppata per camera. Vuota = «Nessun file ancora…».
+- «Esempio: disco pieno» e l'avanzamento finto esistono solo in modo prova.
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
