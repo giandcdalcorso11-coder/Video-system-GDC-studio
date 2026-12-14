@@ -56,13 +56,13 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
     right='''<div class="bn"><h2>Cosa ottieni</h2>
 <div class="gp"><div class="gh"><b>Gratis</b><span class="tg ok">Sempre</span></div><div class="pl gl">
 <div><b>Senza account</b><span>Regia e camere funzionano subito. I file restano sul tuo dispositivo.</span></div>
-<div><b>Con un account</b><span>Tutto questo, più lo <strong>storico delle sessioni</strong>.</span></div>
+<div><b>Con un account</b><span>Tutto questo, più i <strong>preset salvati</strong> e lo <strong>storico delle sessioni</strong>.</span></div>
 </div></div>
 <div class="gp"><div class="gh"><b>Funzioni Pro</b><span class="tg pro coin" role="img" aria-label="A pagamento" title="A pagamento"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" font-weight="700" fill="currentColor">€</text></svg></span></div><div class="pl gl">
 <div><b>Pro mensile</b><span>9–12 € al mese. Serve un account.</span></div>
 <div><b>Pass a ore</b><span>Pagamento singolo, da 4,99 €: il primo è gratis. Anche senza account. Acquistabile in ogni momento.</span></div>
 <div><button class="lk mr" aria-expanded="{{expanded}}" aria-controls="pro" data-ciak-action="cosa-include-pro" data-ciak-locale onClick="{{toggleMore}}">{{moreText}}<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Preset salvati, per ripartire con le tue impostazioni</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
+<div class="dr {{openCls}}" id="pro"><div class="dri"><h3>Le funzioni Pro</h3><ul><li>Più di 4 camere nella stessa sessione</li><li>Qualità di registrazione alta fino a 4K</li><li>Modalità rallentatore 2× (in sviluppo), time-lapse e scatto perpetuo utilizzabili</li><li data-soon="cloud">Cloud online per 7 giorni di tutti i tuoi video <span class="soon">in arrivo</span></li></ul></div></div>
 </div></div></div>
 <small>Prezzi indicativi, ancora da definire.</small></div>'''
     gsvg='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
@@ -94,7 +94,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <div class="fld"><label for="em">Email</label><input id="em" class="inp" type="email" autocomplete="email" placeholder="nome@esempio.it" value="{{email}}" onInput="{{inEmail}}" data-ciak-bind="email"></div>
 <sc-if value="{{isPwd}}" hint-placeholder-val="{{ false }}"><div class="fld"><label for="pw">Password</label><input id="pw" class="inp" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri" value="{{pw}}" onInput="{{inPw}}"></div></sc-if>
-<sc-if value="{{isReg}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
+
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p class="cm er" role="alert" data-ciak-bind="errore">{{errTxt}}</p></sc-if>
 <button class="btn p w" data-ciak-action="{{ctaAct}}" data-ciak-payload="{{ctaPay}}" onClick="{{send}}">{{cta}}</button>
 <button class="btn s w" data-ciak-action="manda-link" data-ciak-payload="{{linkPay}}" onClick="{{sendLink}}">Mandami il link</button>
@@ -105,6 +105,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520,hd2=False,wd=False
 <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}"><div class="sent"><div class="mk" aria-hidden="true"><i></i><i></i></div><p class="big">Abbiamo mandato un link a <span data-ciak-bind="email">{{emailShown}}</span></p><p class="mut" style="font-size:18px">Aprilo da questo dispositivo. Vale 15 minuti. Se non lo trovi, guarda anche tra la posta indesiderata.</p><div class="row2"><button class="btn s" data-ciak-action="reinvia-link" data-ciak-payload="{{emailPay}}">Reinvia tra 30 s</button><button class="lk" data-ciak-action="cambia-email" data-ciak-locale onClick="{{back}}">Cambia email</button></div></div></sc-if>
 <div class="cinv"><button class="lk mr" aria-expanded="{{cexp}}" aria-controls="cod" data-ciak-action="apri-codice" data-ciak-locale onClick="{{toggleCode}}">Hai un codice invito?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dr {{codeCls}}" id="cod"><div class="dri"><div class="fld"><label for="inv">Codice invito</label><div class="cr2"><input id="inv" class="inp" type="text" autocomplete="off" placeholder="GDC-XXXX-XXXX" value="{{inv}}" onInput="{{inInv}}"><button class="btn p" data-ciak-action="usa-codice-invito" data-ciak-payload="{{codePay}}" onClick="{{useCode}}">Usa il codice</button></div></div><p class="cm {{tone}}" role="status" aria-live="polite">{{cmsg}}</p><p class="cs2">{{csub}}</p><p class="mock">Solo per il mockup: ogni tocco su Usa il codice mostra lo stato successivo.</p></div></div></div>
 <div class="free"><a href="#" data-ciak-action="continua-senza-account">Continua senza account →</a></div>
+<sc-if value="{{showCons}}" hint-placeholder-val="{{ false }}"><label class="ck" for="cons"><input id="cons" type="checkbox" onClick="{{tCons}}"><span>Ho letto la privacy e i termini. Raccogliamo solo conteggi ed eventi tecnici per l’assistenza clienti, mai il contenuto dei tuoi video.</span></label></sc-if>
 </section>
 @RIGHT@
 </div></main>
@@ -123,8 +124,8 @@ cycleTheme: () => this.setState({ theme: th === 'dark' ? 'light' : th === 'light
 onIn: reg ? '' : 'on', onReg: reg ? 'on' : '',
 goIn: () => this.setState({ tab: 'in', sent: false }), goReg: () => this.setState({ tab: 'reg', sent: false }),
 title: s.sent ? 'Controlla la posta' : reg ? 'Crea il tuo account' : 'Accedi',
-sub: s.sent ? 'Manca un solo passo.' : reg ? 'È gratis. Ti dà lo storico delle sessioni. Per girare non serve.' : 'Ritrovi il tuo storico delle sessioni.',
-isForm: !s.sent, isSent: s.sent, isPwd: true, isReg: reg, showForgot: !reg,
+sub: s.sent ? 'Manca un solo passo.' : reg ? 'È gratis. Ti dà i preset salvati e lo storico delle sessioni. Per girare non serve.' : 'Ritrovi i tuoi preset e il tuo storico delle sessioni.',
+showCons: reg && !s.sent, isForm: !s.sent, isSent: s.sent, isPwd: true, isReg: reg, showForgot: !reg,
 cta: reg ? 'Crea account' : 'Accedi',
 sendLink: () => this.setState({ sent: true }), linkPay: JSON.stringify({ email: s.email, modo: reg ? 'crea' : 'accedi', consenso: reg ? s.cons : undefined }),
 send: () => this.setState({ sent: false }), inEmail: (e) => this.setState({ email: e.target.value }), inPw: (e) => this.setState({ pw: e.target.value }), inInv: (e) => this.setState({ inv: e.target.value }), tCons: () => this.setState({ cons: !s.cons }), hasErr: !!s.err, errTxt: s.err, email: s.email, pw: s.pw, inv: s.inv, emailShown: s.email || 'nome@esempio.it', emailPay: JSON.stringify({ email: s.email }), codePay: JSON.stringify({ codice: s.inv }), ctaAct: reg ? 'crea-account' : 'accedi', ctaPay: JSON.stringify(reg ? { email: s.email, password: s.pw, consenso: s.cons, modo: 'crea' } : { email: s.email, password: s.pw, modo: 'accedi' }),
