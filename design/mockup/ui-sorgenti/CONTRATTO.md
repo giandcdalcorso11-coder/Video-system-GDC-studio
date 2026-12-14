@@ -29,6 +29,9 @@ Dall'app alla schermata:
 
 **Due modi.** Finché non arriva il primo `stato`, la schermata è in *prova*: tutto funziona da solo con dati d'esempio (come i mockup). Dal primo `stato` è in *app*: le azioni «di servizio» (REC, termina, aggiungi…) non fanno più nulla in locale, mandano solo il messaggio e l'aspetto cambia solo con `stato`. Le azioni «solo aspetto» (cambio tema, aprire un pannello, scegliere la vista) restano locali e vengono comunque segnalate.
 
+## Logo al centro dell'header (tutte le pagine interne)
+In ogni pagina interna il logo diventa la freccia «indietro» a sinistra e dopo l'animazione ricompare al centro dell'header: azione `home` (porta alla Home). Sta in tutti i layout, anche nell'header con «?» (iPad e wide).
+
 ## 01 · Home
 
 Tre layout (PC, iPad, telefono) nello stesso file, scelti dalla larghezza, con la stessa logica. La pagina si adatta alla larghezza con un ingrandimento proporzionale.
@@ -49,20 +52,20 @@ Dati d'esempio che compaiono finché l'app non manda lo stato: «Chiara M.», tr
 
 ## 02 · Accesso e registrazione
 
-File `02-accesso.html`. Quattro layout (PC, wide per iPad orizzontale, iPad, telefono). Due schede («Accedi» e «Crea account»), accesso con Google, Apple, link via email o password, campo «Hai un codice invito?» con i sei esiti e «Continua senza account».
+File `02-accesso.html`. Quattro layout (PC, wide per iPad orizzontale, iPad, telefono). Due schede («Accedi» e «Crea account»), email e password nello stesso modulo, «Mandami il link» (accesso senza password), poi accesso con Google e Apple, campo «Hai un codice invito?» con i sei esiti e «Continua senza account».
 
 Azioni di servizio (l'app le gestisce)
-- `accedi` `{email, password, modo:'accedi'}`: con la password. `crea-account` `{email, password, consenso, modo:'crea'}`: con la password, `consenso` = spunta di privacy e termini (obbligatoria per creare).
-- `manda-link` `{email, password:null, modo:'accedi'|'crea', consenso}`: link via email (senza password). Nella scheda «Crea account» il `consenso` va controllato.
+- `accedi` `{email, password, modo:'accedi'}`: con email e password (i due campi sono sempre visibili). `crea-account` `{email, password, consenso, modo:'crea'}`: con la password, `consenso` = spunta di privacy e termini (obbligatoria per creare).
+- `manda-link` `{email, modo:'accedi'|'crea', consenso}`: link via email (senza password); è il pulsante «Mandami il link» sotto «Accedi»/«Crea account». Nella scheda «Crea account» il `consenso` va controllato.
 - `accedi-google`, `accedi-apple`.
 - `password-dimenticata` `{email}`, `reinvia-link` `{email}`.
 - `usa-codice-invito` `{codice}`.
 - `continua-senza-account`, `aiuto` (anche il pallino «?» dell'header iPad), `indietro`.
 
-Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `usa-password`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
+Solo aspetto (locali, segnalate): `scheda` `{scheda:'accedi'|'crea'}`, `cambia-email`, `apri-codice`, `cosa-include-pro`, `cambia-tema` (solo PC e telefono).
 
 Bind (l'app guida la schermata, tutti facoltativi): `fase` (`form` o `link-inviato`), `scheda` (`accedi` o `crea`: vale come scheda iniziale e ogni volta che l'app cambia valore; se l'app lo manda uguale a ogni stato, la scelta dell'utente non viene sovrascritta), `errore` (testo rosso sopra il pulsante: password sbagliata, email non valida…), `codice-esito` (`valido`, `non-valido`, `scaduto`, `gia-usato`, `troppi-tentativi`; apre il campo del codice e mostra il messaggio e la riga di spiegazione standard), `email` (valore del campo e testo di «Abbiamo mandato un link a…»).
-Stati: modulo con link, modulo con password, «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
+Stati: modulo (email + password + link), «Crea account» (con la spunta del consenso), link inviato, errore, i sei esiti del codice invito.
 
 ## 05 · Nuova sessione
 
