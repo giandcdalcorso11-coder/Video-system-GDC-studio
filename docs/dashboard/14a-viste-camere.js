@@ -4,8 +4,8 @@
    così anteprime, pulsanti e stato continuano a funzionare. */
 const Views = {
   cur: store.get("gdc.view", null), sel: store.get("gdc.viewSel", null), dir: store.get("gdc.scrollDir", "h") === "v" ? "v" : "h", layout: store.get("gdc.layout", {}) || {}, drag: null, quiet: 0, magnet: store.get("gdc.magnet", false) === true, addOpen: (() => { const o = store.get("gdc.addOpenNext", false); if (o) store.set("gdc.addOpenNext", false); return !!o; })(), z: 10,
-  // Pro in prova: in Avanzata c'è tutto; in Base serve l'interruttore. Nessun pagamento, nessun profilo.
-  pro() { return (window.GDC_DEV && GDC_DEV.mode === "adv") || store.get("gdc.pro", false) === true; },
+  // Pro in prova: in Avanzata c è tutto; in Preview serve un account Pro o l interruttore. Nessun pagamento, nessun profilo.
+  pro() { return (window.GDC_DEV && GDC_DEV.mode === "adv") || store.get("gdc.pro", false) === true || (window.GDC_ACCT && GDC_ACCT.piano === "pro"); },
   def() { return window.matchMedia && matchMedia("(max-width:600px) and (orientation:portrait)").matches ? "scroll" : "auto"; },
   mode() { const m = this.cur || this.def(); return m === "free" && !this.pro() ? this.def() : m; },
   set(m) { if (m === "free" && !this.pro()) return; this.cur = m; store.set("gdc.view", m); dbg("info", "ui", `vista delle camere: ${m}`); this.apply(); },

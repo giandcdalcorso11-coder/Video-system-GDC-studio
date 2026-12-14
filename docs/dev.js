@@ -1,5 +1,5 @@
 /* Modalità Base / Avanzata / Preview (già "Pubblica") + invio dei log a Supabase (tabella gdc_dev_logs, sola scrittura).
-   Base: solo i comandi utili a tutti. Avanzata: impostazioni complete, test e registri (la usiamo noi per lo sviluppo).
+   Avanzata: impostazioni complete, test e registri (la usiamo noi per lo sviluppo).
    Pubblica (test): il percorso che vedrebbe un cliente (home, creazione della sessione, ingresso delle camere), senza strumenti da sviluppatore.
    In questa fase di prove i log tecnici sono accesi di default in tutte le modalità; chi vuole li spegne con l'interruttore (visibile in Avanzata). */
 (function () {

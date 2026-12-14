@@ -1,5 +1,5 @@
 import { withEnv, sleep } from "../lib.mjs";
-export const name = "Benvenuto della camera, nomi dei file, orologio, camere vecchie, Base e Avanzata";
+export const name = "Benvenuto della camera, nomi dei file, orologio, camere vecchie, Avanzata e Preview";
 export async function run() {
   await withEnv({ welcomed: false }, async (t) => {
     const dash = await t.dash();
@@ -26,13 +26,14 @@ export async function run() {
     t.check("avviso per la camera non collegata da giorni", await t.until(() => dash.evaluate(() => { const b = document.querySelector("#staleRm"); return !!b && /Camera 2/.test(b.parentNode.textContent); })));
     await dash.evaluate(() => document.querySelector("#staleRm").click());
     t.check("'Rimuovi dall'elenco' la toglie", await t.until(() => dash.evaluate(() => cameras.length === 1)), await dash.evaluate(() => cameras.length));
-    // Base: strumenti di precauzione nascosti
+    // senza Avanzata (come in Preview): strumenti di precauzione nascosti
+    await cam.evaluate(() => document.body.classList.remove("adv")); await dash.evaluate(() => document.body.classList.remove("adv"));
     const base = await cam.evaluate(() => document.body.innerText);
-    t.check("camera in Base: niente dettagli tecnici", !/ID camera|Archivio|Spazio usato dal buffer|Bitrate|Dispositivo/.test(base), base.match(/ID camera|Archivio|Spazio usato dal buffer|Bitrate|Dispositivo/g)?.join());
-    t.check("camera in Base: informazioni utili presenti", /Regia/.test(base) && /Registrazione/.test(base) && /Spazio per registrare/.test(base) && /Batteria/.test(base));
+    t.check("camera senza Avanzata: niente dettagli tecnici", !/ID camera|Archivio|Spazio usato dal buffer|Bitrate|Dispositivo/.test(base), base.match(/ID camera|Archivio|Spazio usato dal buffer|Bitrate|Dispositivo/g)?.join());
+    t.check("camera senza Avanzata: informazioni utili presenti", /Regia/.test(base) && /Registrazione/.test(base) && /Spazio per registrare/.test(base) && /Batteria/.test(base));
     await dash.evaluate(() => { location.hash = "#/cam/camA"; }); await sleep(1500);
     const dtxt = await dash.evaluate(() => document.body.innerText);
-    t.check("dashboard in Base: niente strumenti di precauzione", !/Orientamento|Schermo del telefono|Camera reale|Prova velocità rete|Misura memoria|Pan \/ Tilt|Registro/.test(dtxt), dtxt.match(/Orientamento|Schermo del telefono|Camera reale|Prova velocità rete|Misura memoria|Pan \/ Tilt|Registro/g)?.join());
+    t.check("dashboard senza Avanzata: niente strumenti di precauzione", !/Orientamento|Schermo del telefono|Camera reale|Prova velocità rete|Misura memoria|Pan \/ Tilt|Registro/.test(dtxt), dtxt.match(/Orientamento|Schermo del telefono|Camera reale|Prova velocità rete|Misura memoria|Pan \/ Tilt|Registro/g)?.join());
     await dash.evaluate(() => { document.body.classList.add("adv"); });
     t.check("in Avanzata gli strumenti compaiono", await dash.evaluate(() => /Prova velocità rete/.test(document.body.innerText)));
   });

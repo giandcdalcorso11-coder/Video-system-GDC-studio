@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 165
-**Ultimo aggiornamento:** 2026-12-14 18:30
+**Versione:** 166
+**Ultimo aggiornamento:** 2026-12-14 19:30
 
 ## Vision
 
@@ -213,6 +213,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 19:30] r142: giro completo di navigazione dopo la rimozione della Base
+
+**Riepilogo:** Controllo sistematico (prova automatica degli overlay in Avanzata e Preview + suite completa) dei problemi lasciati dalla rimozione della modalità Base; corretti il Pro in Preview, «Nuova sessione» da Come funziona e 13 test obsoleti; suite completa 592/593.
+
+**Cosa è stato fatto:**
+- Prova in Chromium su regia, in Preview e Avanzata: Impostazioni, Le mie sessioni, Aiuto, Privacy, Come funziona e Accesso si aprono e si chiudono con «indietro»; File e Aggiungi camera richiedono una sessione (attesi).
+- `pro()` (viste) ora riconosce anche l'account Pro (`GDC_ACCT.piano`), non solo Avanzata/interruttore.
+- «Nuova sessione» dalla pagina Come funziona/Le mie sessioni apre il modulo Nuova sessione (prima ricaricava la Home).
+- Test: 07, 16, 37 adattati (senza Avanzata = Preview senza Pro); 32 e 33-camera riscritti sulla Preview di Grafica (prima testavano la vecchia UI Pubblica, già sostituita, non la Base); `npm install` dei test con playwright 1.63 per jsqr.
+- Residuo: il test 30 («camera già in elenco rientra con la sessione piena») fallisce ora anche sul commit di base (r128): non è causato dalla Base, probabile effetto ambiente/tempi; da indagare.
+- Ancora segnaposto: continua-senza-audio, tieni-schermo-acceso (camera), vedi-piani, elimina-account, scarica-file-mancanti, Entra con codice (04, serve codice breve lato server), Google/Apple, apri-sessione.
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/dashboard/14a-viste-camere.js, docs/dev.js (commenti), tests/cases/07, 16, 32, 33-camera, 37, dashboard/camera.html (r142)
+
+---
+
 
 ### [2026-12-14 18:30] r141: collegamento camera ⇄ regia in Avanzata
 

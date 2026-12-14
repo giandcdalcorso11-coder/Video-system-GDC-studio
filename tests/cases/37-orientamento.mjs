@@ -7,8 +7,9 @@ export async function run() {
     t.check("la camera è aperta", await t.until(() => cam.evaluate(() => !!stream), 15000));
     const setDim = (w, h) => cam.evaluate(([w, h]) => { const v = document.getElementById("vid"); Object.defineProperty(v, "videoWidth", { get: () => w, configurable: true }); Object.defineProperty(v, "videoHeight", { get: () => h, configurable: true }); publish(); }, [w, h]);
     const ratio = () => dash.evaluate(() => { const r = document.querySelector('.view[data-cam="camA"]').getBoundingClientRect(); return r.width / r.height; });
+    await dash.evaluate(() => { document.body.classList.remove("adv"); Object.defineProperty(GDC_DEV, "mode", { get: () => "pub", configurable: true }); }); // le proporzioni della scheda si misurano senza gli strumenti di Avanzata
     await setDim(360, 640);
-    t.check("camera in verticale: la scheda è 9:16 e non ha la classe 'land'", await t.until(() => dash.evaluate(() => !document.querySelector('.view[data-cam="camA"]').classList.contains("land") && /Verticale/.test(state.camA.orient)), 15000) && Math.abs((await ratio()) - 9 / 16) < 0.02);
+    t.check("camera in verticale: la scheda è 9:16 e non ha la classe 'land'", await t.until(() => dash.evaluate(() => !document.querySelector('.view[data-cam="camA"]').classList.contains("land") && /Verticale/.test(state.camA.orient)), 15000) && Math.abs((await ratio()) - 9 / 16) < 0.02, "ratio " + (await ratio()) + " " + (await dash.evaluate(() => document.querySelector('.view[data-cam="camA"]').className + "|" + (state.camA && state.camA.orient))));
     await setDim(640, 360);
     t.check("camera ruotata in orizzontale: la scheda diventa 16:9", await t.until(() => dash.evaluate(() => document.querySelector('.view[data-cam="camA"]').classList.contains("land") && /Orizzontale/.test(state.camA.orient)), 15000) && Math.abs((await ratio()) - 16 / 9) < 0.03, "ratio " + (await ratio()));
     await setDim(360, 640);

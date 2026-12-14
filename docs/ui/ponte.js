@@ -77,7 +77,7 @@ const CiakBridge = (() => {
     "salva-come-preset": () => dbg("info", "ui", "salva-come-preset: da collegare ai preset dell'account"),
     "apri-cartella": () => dbg("info", "ui", "apri-cartella: il browser non può aprire una cartella"),
     "esporta-segnali": () => T(() => Marks.exportAll(), 0),
-    "nuova-sessione": () => { closeTesto(); closeSes(); closeFine(); fineHome(true); },
+    "nuova-sessione": () => { if (txtBox || sesBox) { closeTesto(); closeSes(); if (typeof PubUI !== "undefined" && !PubUI.live()) PubUI.openForm(); return; } closeFine(); fineHome(true); },
     // File e trasferimenti (09)
     "pausa-trasferimenti": () => { Xfer.paused = true; Xfer.pauseAuto = Xfer.auto; Xfer.auto = false; Xfer.active().forEach((j) => Xfer.cancel(j.id)); },
     "riprendi-trasferimenti": () => { Xfer.paused = false; if (Xfer.pauseAuto !== undefined) Xfer.auto = Xfer.pauseAuto; [...Xfer.jobs.values()].filter((j) => j.state === "errore" && !j.test).forEach((j) => Xfer.resume(j.id)); Xfer.autoAll(); },

@@ -10,6 +10,8 @@ export async function run() {
     const shot = async (n) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await dash.screenshot({ path: `${SHOTS}/${n}.png`, fullPage: true }); } };
     await t.cam("camA"); await t.cam("camB"); await t.cam("camC");
     t.check("tre camere in elenco", await t.until(async () => (await ev(() => cameras.length)) === 3));
+    // simula Preview senza account Pro: niente Avanzata, Pro non attivo
+    await ev(() => { document.body.classList.remove("adv"); Object.defineProperty(GDC_DEV, "mode", { get: () => "pub", configurable: true }); });
     await ev(() => { location.hash = "#/"; route(); });
     const cls = () => ev(() => document.querySelector("#homeGrid").className);
     t.check("su schermo largo parte Automatico", /v-auto/.test(await cls()), await cls());
@@ -27,7 +29,8 @@ export async function run() {
     await dash.click('[data-vd="h"]');
     t.check("la scelta della vista è ricordata dopo il ricaricamento", await (async () => { await dash.reload(); await t.until(() => ev(() => typeof Views !== "undefined" && !!document.querySelector("#homeGrid"))); await sleep(500); return /v-scroll/.test(await cls()); })(), await cls());
     // Pro in prova
-    t.check("l'interruttore Pro compare in Base", await ev(() => getComputedStyle(document.querySelector("#proChk").closest("label")).display !== "none"));
+    await ev(() => document.body.classList.remove("adv"));
+    t.check("l'interruttore Pro compare in Preview", await ev(() => getComputedStyle(document.querySelector("#proChk").closest("label")).display !== "none"), await ev(() => document.body.className + "|" + getComputedStyle(document.querySelector("#proChk").closest("label")).display));
     await dash.check("#proChk");
     t.check("con Pro acceso Personalizzato si può usare", await ev(() => document.querySelector("#vwFree").disabled === false));
     await dash.click("#vwFree");
@@ -67,12 +70,12 @@ export async function run() {
     t.check("le nuove posizioni di tutte le schede sono salvate", await ev(() => Object.keys(Views.layout).length >= 3));
     await dash.click("#vwMagnet"); await ev(() => store.set("gdc.magnet", false));
     // spegnendo Pro la vista Personalizzata torna a una vista normale
+    await ev(() => document.body.classList.remove("adv"));
     await dash.uncheck("#proChk");
     t.check("spento Pro, si torna a una vista normale", !/v-free/.test(await cls()), await cls());
     // Avanzata: tutto attivo senza interruttore
-    await dash.click('#gdcMode [data-mode="adv"]'); await sleep(300);
-    t.check("in Avanzata Personalizzato è disponibile e l'interruttore Pro è nascosto", await ev(() => document.querySelector("#vwFree").disabled === false && getComputedStyle(document.querySelector("#proChk").closest("label")).display === "none"));
-    await dash.click('#gdcMode [data-mode="base"]'); await sleep(300);
+    await ev(() => { Object.defineProperty(GDC_DEV, "mode", { get: () => "adv", configurable: true }); document.body.classList.add("adv"); location.hash = "#/"; route(); }); await dash.click('#gdcMode [data-mode="adv"]'); await sleep(300);
+    t.check("in Avanzata Personalizzato è disponibile e l'interruttore Pro è nascosto", await ev(() => document.querySelector("#vwFree").disabled === false && getComputedStyle(document.querySelector("#proChk").closest("label")).display === "none"), await ev(() => document.body.className + "|" + document.querySelector("#vwFree").disabled + "|" + getComputedStyle(document.querySelector("#proChk").closest("label")).display + "|" + GDC_DEV.mode));
     // finestra Aggiungi
     await dash.click("#addCam2");
     t.check("Aggiungi camera apre la finestra con il QR", await ev(() => !document.querySelector("#addModal").hidden && document.querySelector("#qrImg").innerHTML.length > 100));
