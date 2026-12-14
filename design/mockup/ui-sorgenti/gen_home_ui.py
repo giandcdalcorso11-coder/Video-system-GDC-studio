@@ -83,8 +83,8 @@ def logic(s):
         assert s.count(a)==n,(a[:60],s.count(a)); s=s.replace(a,b)
     rep("state = this.mkState({ pro: false, tmenu: false, go: true,","state = this.mkState({ pro: false, tmenu: false, go: this.introTodo(),")
     rep("theme: 'dark', sys: 'dark', t: 0,","theme: this.savedTheme() || ({ scuro: 'dark', chiaro: 'light', auto: 'auto', dark: 'dark', light: 'light' })[window.CIAK.tema] || 'auto', sys: 'dark', t: 0,")
-    rep("tick() { const t = this.state.t + 1, N = 8; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({ st: o.st, age: o.age + 1 }));","tick() { const t = this.state.t + 1, N = ({ pc: 8, tel: 2 })[window.CIAK.layout] || 6; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o, i) => (i >= N ? { st: 0, age: 0 } : { st: o.st, age: o.age + 1 }));")
-    rep("rules() { return { every: 6, minLive: 2, keep0: true, pAdd: 0.85 }; }","rules() { return ({ tel: { every: 6, minLive: 1, keep0: false, pAdd: 1 } })[window.CIAK.layout] || { every: 6, minLive: 2, keep0: true, pAdd: 0.85 }; }")
+    rep("tick() { const t = this.state.t + 1, N = 8; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o) => ({ st: o.st, age: o.age + 1 }));","tick() { const t = this.state.t + 1, N = ({ pc: 8, xl: 8, tel: 2 })[window.CIAK.layout] || 6; const pos = this.state.pos.slice(); const slots = this.state.slots.map((o, i) => (i >= N ? { st: 0, age: 0 } : { st: o.st, age: o.age + 1 }));")
+    rep("rules() { return { every: 6, minLive: 2, keep0: true, pAdd: 0.85 }; }","rules() { return ({ tel: { every: 6, minLive: 1, keep0: false, pAdd: 1 }, xl: { every: 6, minLive: 3, keep0: true, pAdd: 0.9 } })[window.CIAK.layout] || { every: 6, minLive: 2, keep0: true, pAdd: 0.85 }; }")
     rep("layKey() { return 'pc'; }","layKey() { return window.CIAK.layout || 'pc'; }")
     rep("componentDidMount() { this.timer = setInterval(() => this.tick(), 500);","introTodo() { try { const q = new URLSearchParams(location.search).get('intro'); if (q === 'no') return false; if (q === 'si') { sessionStorage.setItem('ciak-intro', '1'); return true; } if (sessionStorage.getItem('ciak-intro')) return false; sessionStorage.setItem('ciak-intro', '1'); return true; } catch (e) { return true; } }\ndopo() { this.paint(); const lk = this.layKey(); if (this.state.posKey !== lk) this.setState({ posKey: lk, pos: this.initPos(this.state.slots) }); const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }\ncomponentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); this.timer = setInterval(() => this.tick(), 500);")
     rep("P = s.presets || this.PRESETS0,","P = this.hostPresets() || (window.CIAK.modo === 'app' ? [] : (s.presets || this.PRESETS0)),")
@@ -95,7 +95,7 @@ def logic(s):
     return s
 def build(page,BACKCSS=None):
     xs={}
-    for name,f in (('pc','Main.dc.html'),('wide','Home-Wide-Scuro.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
+    for name,f in (('pc','Main.dc.html'),('wide','Home-Wide-Scuro.dc.html'),('xl','Home-XL-Scuro.dc.html'),('ipad','Home-iPad-Scuro.dc.html'),('tel','Home-Telefono-Scuro.dc.html')):
         x,s,sty=parts(f); xs[name]=transform(x,tel=(name=='tel'))
         if name=='pc': S=s; STY=sty
     css='\n'.join(C9[24:])+'\n'+STY[1]
@@ -103,8 +103,8 @@ def build(page,BACKCSS=None):
     tpl=''.join('<template data-x data-layout="%s">%s</template>\n'%(n,xs[n]) for n in ('pc','ipad','tel'))
     DH={n:int(re.search(r'min-height:(\d+)px',xs[n]).group(1)) for n in xs}
     xs={n:re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*?)min-height:\d+px',lambda m:m.group(1)+'min-height:0',x,1) for n,x in xs.items()}
-    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':700})
-    DW={'pc':1440,'wide':1180,'ipad':820,'tel':390}
-    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','ipad','tel'))
+    DHF=dict(DH); DHF.update({'pc':1268,'ipad':1243,'wide':700,'xl':900})
+    DW={'pc':1440,'wide':1180,'xl':1920,'ipad':820,'tel':390}
+    tpl=''.join('<template data-x data-layout="%s" data-dw="%d" data-dh="%d">%s</template>\n'%(n,DW[n],DHF[n],xs[n]) for n in ('pc','wide','xl','ipad','tel'))
     L=logic(S).replace('@SCALE@',M.SCALE_LOGIC); L='const DH = %s, DHF = %s;\n'%(json.dumps(DH),json.dumps(DHF))+L
     return page('01-home','Home',css,tpl,L,inline_tpl=True)
