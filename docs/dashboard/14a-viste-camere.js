@@ -21,7 +21,7 @@ const Views = {
     </div><div id="vwChips" class="vwchips" hidden></div>`;
   },
   modal() { return REAL ? `<div class="modal" id="addModal" ${this.addOpen ? "" : "hidden"}><div class="modal-card"><div class="row" style="margin-bottom:8px"><b>Aggiungi un dispositivo</b><button id="addClose" class="ghost">Chiudi</button></div><div id="joinModalBar"></div>${Join.panel()}</div></div>` : ""; },
-  openAdd() { this.addOpen = true; const m = $("#addModal"); if (!m) return; m.hidden = false; Join.qrOpen = true; store.set("gdc.qrOpen", true); const bx = $("#qrBox"); if (bx) bx.hidden = false; const b = $("#qrBtn"); if (b) b.textContent = "Nascondi QR"; Join.draw(); Join.render(); dbg("info", "ui", "finestra Aggiungi dispositivo aperta"); },
+  openAdd() { if (document.body.classList.contains("pub")) return; /* in Preview il QR è nella schermata di Grafica, niente popup */ this.addOpen = true; const m = $("#addModal"); if (!m) return; m.hidden = false; Join.qrOpen = true; store.set("gdc.qrOpen", true); const bx = $("#qrBox"); if (bx) bx.hidden = false; const b = $("#qrBtn"); if (b) b.textContent = "Nascondi QR"; Join.draw(); Join.render(); dbg("info", "ui", "finestra Aggiungi dispositivo aperta"); },
   closeAdd() { this.addOpen = false; const m = $("#addModal"); if (m) m.hidden = true; },
   apply() {
     const g = $("#homeGrid"); if (!g) return; const m = this.mode(), n = cameras.length;

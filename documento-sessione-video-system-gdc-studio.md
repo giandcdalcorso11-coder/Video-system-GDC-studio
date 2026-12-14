@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 173
-**Ultimo aggiornamento:** 2026-12-14 23:00
+**Versione:** 174
+**Ultimo aggiornamento:** 2026-12-14 23:30
 
 ## Vision
 
@@ -213,6 +213,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 23:30] r150: niente popup QR in Preview, QR senza sfarfallio
+
+**Riepilogo:** Tolto il popup «Aggiungi un dispositivo» in modalità Preview e sistemato lo sfarfallio del QR nella schermata di Grafica.
+
+**Bug: QR con sfarfallio (torna il segnaposto)**
+**Sintomo:** nella schermata (06/05) il QR lampeggiava col segnaposto precedente.
+**Causa:** la schermata ridisegna il segnaposto a ogni aggiornamento di stato (ogni secondo); l'app rimetteva il QR solo al giro successivo (ogni 700 ms). Non verificato su dispositivo.
+**Fix applicato:** `MutationObserver` sullo slot `qr`: se il segnaposto sostituisce il QR lo si rimette nello stesso istante (prima del disegno).
+
+**Popup:** `body.pub #addModal{display:none}` e `Views.openAdd()` non fa nulla in Preview (il QR è nella schermata). Resta in Avanzata.
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/dashboard/14a-viste-camere.js, docs/dashboard.html, dashboard/camera.html (r150)
+
+---
+
 
 ### [2026-12-14 23:00] r149: pulsante Profilo nelle pagine interne, colori Pro
 

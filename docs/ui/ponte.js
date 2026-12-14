@@ -347,7 +347,14 @@ const CiakBridge = (() => {
   function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(), ...(s.bind || {}) } }, "*"); }
   function qr(m) {
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
-    d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => { const k = T(() => Join.link(), ""); if (!k || sl.dataset.ciakQr === k) return; try { const q = qrcode(0, "L"); q.addData(k); q.make(); sl.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); const sv = sl.querySelector("svg"); if (sv) { sv.style.width = "100%"; sv.style.height = "100%"; } sl.dataset.ciakQr = k; } catch { /* ok */ } });
+    d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => {
+      const k = T(() => Join.link(), ""); if (!k) return;
+      const mk = () => { const q = qrcode(0, "L"); q.addData(k); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
+      const put = () => { sl.innerHTML = sl._qrHtml; const sv = sl.querySelector("svg"); if (sv) { sv.style.width = "100%"; sv.style.height = "100%"; } };
+      if (sl.dataset.ciakQr !== k || !sl.querySelector("svg")) { try { sl._qrHtml = mk(); put(); sl.dataset.ciakQr = k; } catch { return; } }
+      /* la schermata ridisegna il segnaposto a ogni aggiornamento: rimetto il QR nello stesso istante (prima che venga disegnato), così non sfarfalla */
+      if (!sl._qrMO) { sl._qrMO = new MutationObserver(() => { if (sl._qrHtml && !sl.querySelector("svg")) { sl._qrMO.disconnect(); put(); sl._qrMO.observe(sl, { childList: true }); } }); sl._qrMO.observe(sl, { childList: true }); }
+    });
   }
   function slots(m) {
     if (Date.now() - (m.qrT || 0) > 700) { m.qrT = Date.now(); qr(m); } // mette i <video> dell'app nei segnaposto della schermata
