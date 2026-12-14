@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 159
-**Ultimo aggiornamento:** 2026-12-14 15:30
+**Versione:** 160
+**Ultimo aggiornamento:** 2026-12-14 16:00
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 16:00] r136: pagina 14 Le mie sessioni collegata
+
+**Riepilogo:** Collegata la pagina 14 (storico completo) alla tabella `ciak_sessioni`; aperta da «Vedi tutte le sessioni» della Home.
+
+**Cosa è stato fatto:** overlay `#pvSes`, lista `sessioni` da `GDC_ACCT.sessioniLista` (titolo, quando, codice, stato; camere/durata/clip vuoti: non salvati nel DB), `elimina-sessione` (DELETE con conferma), `nuova-da-sessione`, `indietro`; `scarica-file-mancanti`, `apri-cartella`, `salva-come-preset` ancora segnaposto. Test 142/142.
+
+**File consegnati/modificati:** docs/account.js, docs/ui/ponte.js, docs/ui/14-le-mie-sessioni.html (generato), tests/cases/40-ponte-schermate.mjs, dashboard/camera.html (r136)
+
+---
+
 
 ### [2026-12-14 15:30] r135: pagina 17 Nuova password collegata
 

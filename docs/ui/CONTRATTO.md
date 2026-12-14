@@ -85,7 +85,7 @@ Stati: modulo semplice, modulo personalizzato, sessione pronta senza camere, con
 ## Apertura della Home (animazione del logo)
 Per non rifare l'apertura quando si torna indietro, la Home riproduce l'animazione solo la prima volta per scheda del browser (sessionStorage `ciak-intro`). `?intro=no` la salta sempre, `?intro=si` la forza; il clic sul logo la fa rivedere.
 
-## 05 · Entra con codice (la camera entra in una sessione)
+## 04 · Entra con codice (la camera entra in una sessione)
 Layout: pc, wide, ipad, tel. Non è la pagina del codice invito/pass a ore (quella sta in Accesso, `usa-codice-invito`).
 - Passi guidati dal bind `fase` (vale quando cambia): `codice` · `scansione` · `nome` (regia trovata, nome facoltativo) · `attesa` (aspetta la regia) · `collegato` · `rifiutata`.
 - Azioni: `scansiona-qr` (locale: apre la scansione; l'app avvia la fotocamera nello slot `scanner`); `entra-con-codice {codice}`; `entra-con-nome {codice}`; `collegati {codice, nome}` (anche «Riprova»); `cambia-codice` (locale); `annulla-attesa` (locale); `aiuto`, `indietro`; locale `cambia-tema`.
@@ -151,6 +151,13 @@ Layout: pc, wide, ipad, tel. Pagina intera con 4 passi guidati dal bind `passo`.
 - Altri binds di stato: `account` (si/no), `trasferimento-pct` (0–100, in attesa), `rimaste-sulle-camere` (si/no, in fatto: avviso).
 - Binds (testi): `titolo-sessione`, `codice-sessione`, `durata`, `camere-n`, `clip-n`, `segni-n`, `clip-sospese` («2 clip · 1,1 GB»), `cartella-percorso`.
 - «Esempio: …» e l'avanzamento finto esistono solo in modo prova.
+
+## 14 · Le mie sessioni (storico completo e dettaglio)
+Layout: pc, wide, ipad, tel. Il dettaglio di una sessione è la riga che si apre (fisarmonica, locale); ricerca per nome o codice e filtro «Da scaricare» sono locali.
+- Lista `sessioni` (ogni elemento): `id`, `titolo`, `quando`, `camere` (testo «3 camere»), `durata`, `clip`, `stato` (`in-corso`|`ok`|`da-scaricare`), `stato-testo`, `codice`; facoltativi `mese` (intestazione, solo sulla prima sessione del mese), `segni`. Lista vuota = «Non hai ancora sessioni».
+- Azioni (payload `{id}`): `torna-alla-regia` (in corso), `scarica-file-mancanti` (da scaricare), `apri-cartella` (ok), `nuova-da-sessione` (riparte con le stesse impostazioni), `salva-come-preset`, `elimina-sessione` (dopo la conferma nella pagina). Globali: `nuova-sessione` (dallo stato vuoto), `indietro`; locale `cambia-tema`.
+- Bind: `messaggio` (conferma mostrata in fondo).
+- «Esempio: …» solo in modo prova.
 
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).

@@ -70,6 +70,9 @@
     const t = await token(); if (!t) return ko("Link scaduto: chiedine uno nuovo.");
     try { await call("/auth/v1/user", { method: "PUT", token: t, body: { password: String(password || "") } }); return ok({}); } catch (e) { return ko(e); }
   }
+  async function eliminaSessione(id) {
+    try { await rest("ciak_sessioni?id=eq." + encodeURIComponent(id), { method: "DELETE" }); sessioni = sessioni.filter((x) => x.id !== id); emit(); return ok({}); } catch (e) { return ko(e); }
+  }
   async function setNome(nome) {
     if (!ses) return ko("Non sei dentro.");
     const n = String(nome || "").trim().slice(0, 60); if (!n) return ko("Scrivi un nome.");
@@ -147,7 +150,8 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    get sessioniLista() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: "", stato: x.stato === "attiva" ? "in-corso" : "ok", "stato-testo": x.stato === "attiva" ? "In corso" : "Conclusa", codice: x.codice || "" })); },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),
