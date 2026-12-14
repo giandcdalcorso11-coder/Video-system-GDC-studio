@@ -59,4 +59,4 @@ o.camL = camL; o.nCol = camL.filter((c) => c.ok).length; o.noCam = camL.length =
 o.back = () => st({ live: false });"""),
 ]
 def build(page):
-    return M.build(page,'05-nuova-sessione','Nuova sessione','Nuova',RULES,REPL,LREPL)
+    return M.build(page,'05-nuova-sessione','Nuova sessione','Nuova',RULES,REPL,LREPL,extra_css='.r[style*="width:390px"]{min-height:844px!important}')
