@@ -135,6 +135,15 @@ Layout: pc, wide, ipad, tel. Pagina intera (non una finestra); si apre da `apri-
 - Lista `clip`: `id`, `camera` (numero), `nome`, `dimensione` (testo), `stato` (`fatto`|`in-corso`|`in-coda`|`in-pausa`|`sulla-camera`|`errore`), `pct` (solo in corso). Raggruppata per camera. Vuota = «Nessun file ancora…».
 - «Esempio: disco pieno» e l'avanzamento finto esistono solo in modo prova.
 
+## 10 · Fine sessione
+Layout: pc, wide, ipad, tel. Pagina intera con 4 passi guidati dal bind `passo`.
+- `passo`: `chiedi` (Terminare la sessione?) · `attesa` (aspetto i file, barra) · `sicuro` (conferma «Terminare adesso?») · `fatto` (Sessione conclusa).
+- In `chiedi` il bind `situazione` sceglie il riquadro: `registrando` (una camera registra ancora), `in-sospeso` (clip ancora sulle camere), `pulito` (tutto già arrivato).
+- Azioni: `termina-sessione` (ferma tutto e termina / termina adesso / termina la sessione); `aspetta-trasferimenti`; `termina-comunque` (l'app risponde con `passo: sicuro`); `conferma-termina-comunque`; `torna-alla-regia`; `salva-come-preset` (solo con account); `crea-account` (solo senza account); `apri-cartella`; `esporta-segnali`; `nuova-sessione`; `aiuto`, `indietro`; locale `cambia-tema`.
+- Altri binds di stato: `account` (si/no), `trasferimento-pct` (0–100, in attesa), `rimaste-sulle-camere` (si/no, in fatto: avviso).
+- Binds (testi): `titolo-sessione`, `codice-sessione`, `durata`, `camere-n`, `clip-n`, `segni-n`, `clip-sospese` («2 clip · 1,1 GB»), `cartella-percorso`.
+- «Esempio: …» e l'avanzamento finto esistono solo in modo prova.
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
