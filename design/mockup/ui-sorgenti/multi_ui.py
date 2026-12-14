@@ -26,10 +26,10 @@ def rep(s,a,b,n=1,opt=False):
     if opt and c==0: return s
     assert c>=1 and (n is None or c==n),(a[:70],c); return s.replace(a,b)
 def scale_root(x):
-    x=re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*)"',lambda m:m.group(1)+';position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0"',x,1)
+    x=re.sub(r'(<div class="r \{\{cls\}\}[^"]*" style="[^"]*)"',lambda m:m.group(1)+';position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px"',x,1)
     return '<div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px">'+x+'</div>'
-SCALE_FIT="const dw = 390, dh = 844, zm = Math.min(window.innerWidth / dw, window.innerHeight / dh), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = Math.max(window.innerHeight, dh * zm);"
-SCALE_LOGIC="const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1 : L === 'wide' ? 1.4 : 1.25)), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm;"
+SCALE_FIT="const dw = 390, rw = 390, dh = 844, zm = Math.min(window.innerWidth / dw, window.innerHeight / dh), zl = Math.max(0, (window.innerWidth - dw * zm) / 2), zh = Math.max(window.innerHeight, dh * zm);"
+SCALE_LOGIC="const L = window.CIAK.layout, dw = { pc: 1440, wide: 1180, ipad: 820, tel: 390 }[L] || 1440, dhf = DHF[L] || DH[L] || 1000, fl = L === 'pc' || L === 'wide', zm = L === 'tel' ? Math.max(0.6, Math.min(window.innerWidth / dw, 1.6)) : fl ? Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, L === 'pc' ? 1.6 : 1.8)) : Math.max(0.3, Math.min(window.innerWidth / dw, window.innerHeight / dhf, 1.25)), rw = fl ? Math.max(dw, Math.min(window.innerWidth / zm, dw * 1.7)) : dw, zl = Math.max(0, (window.innerWidth - rw * zm) / 2), zh = (this.state.rh || DH[window.CIAK.layout] || 1000) * zm;"
 def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=None,fit=False,override=None,fith=None):
     """prefix: es. 'Nuova' -> Nuova-PC-Scuro / iPad / Telefono. rules: [(needle, attrs, opt)]. repl: sostituzioni nel modello. lrepl: sostituzioni nella logica."""
     xs={};S=None;STY=None;DH={}
@@ -47,7 +47,7 @@ def build(page,sid,title,prefix,rules,repl,lrepl,extra_css='',first='PC',only=No
     s=S
     s=re.sub(r"theme: '(?:dark|light)', sys: 'dark'","theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark'",s,1)
     s=rep(s,"componentDidMount() {","componentDidMount() { window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' });",1)
-    s=rep(s,"const o = { cls: 'th-' + res,","document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; @SCALE@ const o = { zm, zl, zh, noop: () => {}, cls: 'th-' + res,",1)
+    s=rep(s,"const o = { cls: 'th-' + res,","document.body.className = 'th-' + res; const hs = window.CIAK.host, hb = (hs && hs.bind) || {}, hli = (hs && hs.liste) || {}; @SCALE@ const o = { zm, zl, zh, rw, noop: () => {}, cls: 'th-' + res,",1)
     s=s.replace('@SCALE@',SCALE_FIT if fit else SCALE_LOGIC)
     s=rep(s,'componentDidMount() {',"dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }\ncomponentDidMount() {",1)
     DHF=dict(DH); DHF.update(fith or {})
