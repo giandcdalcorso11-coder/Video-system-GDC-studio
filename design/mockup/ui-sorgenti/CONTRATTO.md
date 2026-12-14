@@ -112,6 +112,13 @@ Stati: pronto, in registrazione, camera senza collegamento (`online:false`), nes
 
 Anteprime video: in ogni scheda camera c'è `<div data-ciak-slot="anteprima" data-id="{id}">`. L'app ci mette il suo `<video>`; se non lo fa resta l'immagine d'esempio.
 
+## 07 · Aggiungi camera (finestra sopra la regia)
+Layout: pc, wide, ipad, tel (su telefono la finestra sale dal basso). Il fondo sfocato è solo decorazione: l'app mostra la regia vera dietro.
+- Azioni: `chiudi`; `copia-codice` `{codice}`; `copia-link`; `conferma-nuove-camere` `{on:boolean}` (chiedi conferma alle nuove camere); `accetta-camera` / `rifiuta-camera` `{id}`; `accetta-tutte`; `vedi-pass` (compare solo se il limite è raggiunto).
+- Binds: `codice-sessione`, `nome-sessione`, `camere-n`, `camere-max`, `conferma` (`si`/`no`), `limite-raggiunto` (`si`/`no`).
+- Lista `in-attesa`: `[{id, nome}]`. Vuota = «Nessuna camera in attesa…» (nessun dato d'esempio). Slot `qr` per il QR vero.
+- Il comando «Esempio: arriva una camera» esiste solo in modo prova.
+
 ## 11 · Collegamento e permessi (telefono)
 
 Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
