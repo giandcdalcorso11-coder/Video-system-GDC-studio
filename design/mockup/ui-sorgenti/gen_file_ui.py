@@ -1,0 +1,51 @@
+# Schermata 09 · File e trasferimenti in formato "codice vivo": PC, wide, iPad, telefono.
+import multi_ui as M
+def J(**k):
+    import json
+    return "data-ciak-payload='%s'"%json.dumps(k,separators=(',',':'))
+RULES=[
+ ('class="bk"','data-ciak-action="indietro"',True),
+ ('onClick="{{cycleTheme}}"','data-ciak-action="cambia-tema" data-ciak-locale',True),
+ ('onClick="{{toggleRun}}"','data-ciak-action="{{runAct}}"'),
+ ('>Trasferisci tutto<','data-ciak-action="trasferisci-tutto"'),
+ ('onClick="{{breakDisk}}"','data-ciak-action="esempio-disco" data-ciak-locale'),
+ ('onClick="{{fixDisk}}"','data-ciak-action="riprova-cartella"'),
+ ('onClick="{{r.go}}"','data-ciak-action="invia-ora" data-ciak-payload=\'{{r.pa}}\''),
+ ('onClick="{{setF}}"','data-ciak-action="destinazione" '+J(dest='cartella')),
+ ('onClick="{{setM}}"','data-ciak-action="destinazione" '+J(dest='memoria')),
+ ('>Cambia cartella<','data-ciak-action="cambia-cartella"'),
+ ('>Salva i file<','data-ciak-action="salva-file"'),
+ ('onClick="{{setA}}"','data-ciak-action="modo-trasferimento" '+J(modo='automatico')),
+ ('onClick="{{setMn}}"','data-ciak-action="modo-trasferimento" '+J(modo='manuale')),
+ ('onClick="{{setT}}"','data-ciak-action="modo-trasferimento" '+J(modo='sulle-camere')),
+ ('onClick="{{tDel}}"','data-ciak-action="elimina-dopo-controllo" data-ciak-payload=\'{{pDel}}\''),
+ ('onClick="{{tPrev}}"','data-ciak-action="anteprima-durante" data-ciak-payload=\'{{pPrev}}\''),
+ ('onClick="{{setRA}}"','data-ciak-action="percorso-file" '+J(percorso='automatico')),
+ ('onClick="{{setRD}}"','data-ciak-action="percorso-file" '+J(percorso='diretto')),
+ ('onClick="{{setRR}}"','data-ciak-action="percorso-file" '+J(percorso='relay')),
+ ('>Esporta CSV<','data-ciak-action="esporta-csv"'),
+]
+REPL=[
+ ('<p class="sb2">Sessione del 9 dicembre</p>','<p class="sb2" data-ciak-bind="titolo-sessione" data-ciak-demo>Sessione del 9 dicembre</p>'),
+ ('<span class="pth">Documenti › Ciak › 9 dicembre</span>','<span class="pth" data-ciak-bind="cartella-percorso" data-ciak-demo>Documenti › Ciak › 9 dicembre</span>'),
+ ('<i></i>Cartella pronta · prova riuscita</span>','<i></i><span data-ciak-bind="cartella-stato" data-ciak-demo>Cartella pronta · prova riuscita</span></span>'),
+ ('<span class="pth">In attesa di Salva · 0,8 di 1,5 GB</span>','<span class="pth" data-ciak-bind="memoria-stato" data-ciak-demo>In attesa di Salva · 0,8 di 1,5 GB</span>'),
+ ('<span class="chp"><i></i>{{routeNow}}</span>','<span class="chp"><i></i><span data-ciak-bind="percorso-ora" data-ciak-demo>{{routeNow}}</span></span>'),
+ ('<p class="sb2" style="font-size:16px">3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p>','<p class="sb2" style="font-size:16px" data-ciak-bind="segnali-testo" data-ciak-demo>3 punti segnati con “Segna”. Restano dentro la clip di ogni camera che registrava.</p>'),
+]
+OVERRIDE="{ dest: B.destinazione ? (B.destinazione === 'memoria' ? 'M' : 'F') : this.state.dest, mode: B['modo-trasferimento'] ? ({ automatico: 'A', manuale: 'M', 'sulle-camere': 'T' })[B['modo-trasferimento']] || 'A' : this.state.mode, route: B.percorso ? ({ automatico: 'A', diretto: 'D', relay: 'R' })[B.percorso] || 'A' : this.state.route, run: B['in-pausa'] ? B['in-pausa'] !== 'si' : this.state.run, disk: B['cartella-problema'] ? B['cartella-problema'] === 'si' : this.state.disk, del: B['elimina-dopo-controllo'] ? B['elimina-dopo-controllo'] === 'si' : this.state.del, prev: B['anteprima-durante'] ? B['anteprima-durante'] === 'si' : this.state.prev }"
+APP="""if (window.CIAK.modo === 'app' || hli.clip) {
+const L = hli.clip || [], ST = { fatto: 'Trasferita e controllata ✓', 'in-corso': 'In trasferimento', 'in-coda': 'In coda', 'in-pausa': 'In pausa', 'sulla-camera': 'Sulla camera', errore: 'Non riuscita' }, dn = L.filter((c) => c.stato === 'fatto').length;
+o.rows = L.map((c, i) => ({ id: c.id, h: i === 0 || L[i - 1].camera !== c.camera, ct: 'Camera ' + c.camera, fn: c.nome, sz: c.dimensione || '', ss: (ST[c.stato] || '') + (c.stato === 'in-corso' && c.pct != null ? ' · ' + c.pct + '%' : ''), sc: c.stato === 'fatto' ? 'ok' : '', r: c.stato === 'in-corso', w: c.pct || 0, b: c.stato === 'in-coda' || c.stato === 'sulla-camera' || c.stato === 'errore', pa: JSON.stringify({ id: c.id }), go: () => {} }));
+o.noRows = L.length === 0; o.pct = L.length ? Math.round(L.reduce((a, c) => a + (c.stato === 'fatto' ? 100 : c.pct || 0), 0) / L.length) : 0; o.allOk = L.length && dn === L.length ? 'ok' : '';
+o.doneT = hb['riepilogo-clip'] || (L.length ? dn + ' di ' + L.length + ' clip trasferite' : ''); o.gbT = hb['riepilogo-gb'] || ''; o.etaT = hb['riepilogo-eta'] || (L.length && dn === L.length ? 'Tutto arrivato e controllato.' : '');
+}
+o.runAct = s.run ? 'pausa-trasferimenti' : 'riprendi-trasferimenti'; o.pDel = JSON.stringify({ on: !s.del }); o.pPrev = JSON.stringify({ on: !s.prev });
+o.rA = s.route"""
+LREPL=[
+ ("tick() { const s = this.state;","tick() { if (window.CIAK.modo === 'app') return; const s = this.state;"),
+ ("o.rA = s.route",APP),
+]
+CSSX='.r[style*="width:1180px"] .side{width:400px}'
+def build(page):
+    return M.build(page,'09-file-trasferimenti','File e trasferimenti','File',RULES,REPL,LREPL,extra_css=CSSX,override=OVERRIDE,fith={'wide':688})
