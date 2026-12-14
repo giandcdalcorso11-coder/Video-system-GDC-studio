@@ -137,6 +137,11 @@ const Preview = {
       if (inb) { const dt = e.prevT ? (inb.timestamp - e.prevT) / 1000 : 0; Object.assign(o, { larg: inb.frameWidth, alt: inb.frameHeight, fps: inb.framesPerSecond, decodificati: inb.framesDecoded, persi: inb.framesDropped, pacchettiPersi: inb.packetsLost, jitter_ms: inb.jitter != null ? Math.round(inb.jitter * 1000) : null, kbps: dt ? Math.round(((inb.bytesReceived - e.prevB) * 8) / dt / 1000) : null }); e.prevB = inb.bytesReceived; e.prevT = inb.timestamp; }
       if (pair) Object.assign(o, { coppia: `${c[pair.localCandidateId] || "?"}→${c[pair.remoteCandidateId] || "?"}`, rtt_ms: pair.currentRoundTripTime != null ? Math.round(pair.currentRoundTripTime * 1000) : null });
       dbg("info", "anteprima", "statistiche", o);
+      /* guardiano: se l'immagine resta ferma (frame decodificati identici) o il collegamento è caduto per ~15 s, rifaccio l'anteprima da capo */
+      const fermo = inb ? inb.framesDecoded === e.lastDec : false, caduto = !!e.pc && /^(failed|closed)$/.test(e.pc.connectionState);
+      if (inb && !fermo) e.lastDec = inb.framesDecoded;
+      e.still = fermo || caduto ? (e.still || 0) + 1 : 0;
+      if (e.still >= 3 && this.active[id]) { dbg("warn", "anteprima", `immagine ferma da ~15 s (${caduto ? "collegamento caduto" : "nessun frame nuovo"}): rifaccio l'anteprima di ${id}`); e.still = 0; e.lastDec = null; this.stop(id); setTimeout(() => this.ensure(id), 800); }
     } catch (x) { dbg("warn", "anteprima", `statistiche: ${x.message}`); }
   },
   async onSignal(m) {

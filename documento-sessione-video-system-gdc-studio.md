@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 175
-**Ultimo aggiornamento:** 2026-12-15 00:00
+**Versione:** 176
+**Ultimo aggiornamento:** 2026-12-15 00:30
 
 ## Vision
 
@@ -213,6 +213,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 00:30] r152: guardiano dell'anteprima live
+
+**Riepilogo:** Rendere robusta la live: se l'immagine di una camera resta ferma la regia rifà l'anteprima da sola.
+
+**Bug: live ferma (anche tornando in Avanzata)**
+**Sintomo:** con un dispositivo in Preview la live si blocca nella regia e non riparte.
+**Causa (probabile, non provata):** l'anteprima WebRTC prende le tracce della camera una sola volta alla creazione; se la camera viene riaperta/fermata (la Preview avvia e rilancia l'apertura camera dalle schermate permessi/ripresa) o il video viene messo in pausa, la traccia inviata è morta e la regia non se ne accorge (stato «connected», 0 kbps, frame decodificati fermi: visto nei log della camera iPad `cam-l88szo`).
+**Fix applicato:** guardiano in `Preview.stats` (regia): se i frame decodificati non aumentano, o il collegamento è `failed/closed`, per 3 controlli (~15 s) fermo e rifaccio l'anteprima della camera (la camera crea un nuovo collegamento con la traccia attuale). Più, da r151, ripartenza del `<video>` dopo lo spostamento dello stage e log «diagnosi camera». Da verificare sui dispositivi.
+
+**File consegnati/modificati:** docs/dashboard/05-trasporto.js, dashboard/camera.html (r152)
+
+---
+
 
 ### [2026-12-15 00:00] r151: segnalazioni da prova a 3 dispositivi (camera da Home, live in Preview)
 
