@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 156
-**Ultimo aggiornamento:** 2026-12-14 13:15
+**Versione:** 157
+**Ultimo aggiornamento:** 2026-12-14 14:00
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-14 14:00] r133: pagina 10 «Fine sessione» collegata (priorità 1 completa)
+
+**Riepilogo:** Unita la pagina 10 di Grafica: «Termina sessione» nella regia (Preview) ora apre la pagina Fine sessione con i 4 passi (chiedi, attesa, sicuro, fatto) al posto delle finestre di conferma; con la pagina 07, 08 e 09 la priorità 1 delle pagine è completa.
+
+**Cosa è stato fatto:** `ponte.js`: `openFine/closeFine`, `statoFine` (passo, situazione registrando|in-sospeso|pulito, durata, camere, clip, segnali, clip sospese, % trasferimento, account), azioni `aspetta-trasferimenti` (avvia i trasferimenti e passa a «sicuro» quando tutto è arrivato), `termina-comunque`, `conferma-termina-comunque`, `termina-sessione` (ferma le camere che registrano e termina), `torna-alla-regia`, `esporta-segnali`, `nuova-sessione` (torna alla Home), `crea-account` (apre la schermata di registrazione). `PubUI.finish()` (nuovo): termina la sessione senza ricaricare e senza chiedere conferma (la pagina mostra poi «Sessione conclusa»); `leave()` la usa. Test 40: 139/139; schermata verificata in Chromium con dati finti. Non provata con camere vere.
+Da fare: `salva-come-preset` (segnaposto), `apri-cartella` (il browser non può aprire cartelle); la prova completa «registro → termino → file» con iPad e iPhone.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/dashboard/18-pubblica.js`, `docs/ui/*`, `tests/cases/40-ponte-schermate.mjs`, `docs/dashboard.html`, `docs/camera.html`, `design/`.
+
+---
+
 
 ### [2026-12-14 13:15] r132: pagina 09 «File e trasferimenti» collegata
 
