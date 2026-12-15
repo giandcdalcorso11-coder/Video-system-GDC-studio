@@ -389,7 +389,9 @@ const CiakBridge = (() => {
   function statoFine() {
     const reg = cameras.filter((c) => state[c.id] && (state[c.id].rec || state[c.id].tl)).length, sosp = FIN.snap ? FIN.snap.sospese : clipsSospese(), snap = FIN.snap;
     const att = T(() => Xfer.active().length, 0);
-    if (FIN.passo === "attesa" && !att && !clipsSospese().n) FIN.passo = "sicuro";
+    /* finiti i trasferimenti e niente più sulle camere: chiudo da solo (niente «Terminare adesso?» a lavoro finito) */
+    if (FIN.passo === "attesa" && !att && !clipsSospese().n && !FIN.chiudo) { FIN.chiudo = true; setTimeout(() => { fineEsegui(true).finally(() => { FIN.chiudo = false; }); }, 400); }
+    else if (FIN.passo === "attesa" && !att && clipsSospese().n && !FIN.chiudo) { FIN.fermoDa = FIN.fermoDa || Date.now(); if (Date.now() - FIN.fermoDa > 8000) FIN.passo = "sicuro"; } else FIN.fermoDa = 0; /* tra un file e l'altro i trasferimenti si fermano un attimo: aspetto 8 s prima di dire che sono fermi */
     const pct = (() => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && (j.state === "in corso" || j.state === "attesa")); const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.round((g / sz) * 100) : 0; })();
     return { bind: {
       passo: FIN.passo, situazione: reg ? "registrando" : sosp.n ? "in-sospeso" : "pulito", account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), "trasferimento-pct": String(pct), "rimaste-sulle-camere": sosp.n ? "si" : "no",

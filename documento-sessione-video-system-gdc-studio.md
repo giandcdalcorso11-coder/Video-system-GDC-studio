@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 195
-**Ultimo aggiornamento:** 2026-12-16 00:10
+**Versione:** 196
+**Ultimo aggiornamento:** 2026-12-16 00:40
 
 ## Vision
 
@@ -228,6 +228,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 00:40] r171: fine sessione dopo l'attesa dei trasferimenti
+
+**Riepilogo:** Dopo «Aspetta i trasferimenti» la schermata restava su «Terminare adesso? I trasferimenti non sono finiti» anche a file arrivati.
+
+**Cosa è stato fatto:**
+**Bug: avviso sbagliato a trasferimenti finiti**
+**Sintomo:** attesa finita (0 clip rimaste, log delle 19:35) ma la schermata chiedeva ancora conferma; l'utente ha premuto «termina comunque».
+**Causa:** a fine attesa il passo passava a «sicuro», che mostra «Terminare adesso?» (pensato per i trasferimenti interrotti).
+**Fix applicato:** se non resta nulla sulle camere la sessione si chiude da sola; «sicuro» solo se restano clip e i trasferimenti sono fermi da più di 8 s. Non provato su dispositivo.
+
+**Da chiarire:** il messaggio «il pass si spegne alla fine della sessione» non è nel codice né nelle schermate trovate: il pass dipende solo dall'orologio (ore dall'attivazione). Chiesto all'utente dove l'ha letto.
+
+**File consegnati/modificati:** docs/ui/ponte.js
+
+---
 
 ### [2026-12-16 00:10] r170: pulsante «Attiva pass» nella Home
 
