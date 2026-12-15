@@ -51,6 +51,8 @@ Azioni di servizio (l'app le gestisce)
 
 Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema` `{tema:auto|light|dark}` (selettore a tre posizioni con icone), `rivedi-apertura`, `esempio-account`.
 
+Nel pannello «Il tuo spazio», sotto la riga del piano (`account-piano`), con il bind `pass-stato` = `da-attivare` compaiono il pulsante «Attiva pass» (azione `attiva-pass`, senza payload, non locale) e l'avviso che il tempo non si può fermare; con `attivo` o `nessuno` non compare nulla (il tempo che manca lo scrivi tu in `account-piano`).
+
 Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`, decide se la schermata mostra l'account o «Accedi»), `colori-modificabili` (`si` se ha account e Pro/pass: nell'editor dei preset si può scegliere il colore, altrimenti è quello dell'app).
 Liste: `storico` (`id`, `titolo`, `quando`, `dettaglio`; senza `titolo` la riga mostra `quando` e `dettaglio`); `preset` (`id`, `nome`, `info` (testo facoltativo), `valori`: oggetto con gli altri campi dell'editor: `loc`, `cam`, `col` (indice del colore), `main` (`Video`|`Foto`|`Time-lapse`|`Rallentatore 2×`: il pulsante di avvio in primo piano, gli altri modi restano disponibili), `res` (`720p`|`1080p`|`4K`), `rec`, `conf`, `stat`, `pc`, `del` (spunte vere/false), `view` (`Automatico`|`Singola`|`Scorrimento`|`Personalizzato`)).
 Stati: apertura animata, senza account, con account, pannello «Il tuo spazio», editor del preset, nessun dispositivo scelto, regia scelta, camera scelta.
