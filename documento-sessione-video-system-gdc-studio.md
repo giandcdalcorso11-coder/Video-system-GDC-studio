@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 192
-**Ultimo aggiornamento:** 2026-12-15 23:15
+**Versione:** 193
+**Ultimo aggiornamento:** 2026-12-15 23:40
 
 ## Vision
 
@@ -228,6 +228,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-15 23:40] r168: pass a ore da attivare
+
+**Riepilogo:** Il codice a ore ora si riscatta e il pass parte solo quando l'utente lo attiva; aggiunti stato e conto alla rovescia.
+
+**Cosa è stato fatto:** migrazione 0016: ciak_riscatti con ore / utilizzabile_fino / attivato_il; `ciak_attiva_pass()` (un pass alla volta); `ciak_pass_attivo()` con stato da-attivare | attivo. Pro solo a pass attivo. App: azione `attiva-pass`, bind `pass-stato`, `pass-testo`, `pass-ore`, `pass-mancano`, `codice-attivo`, `account-piano` («Pass attivo · mancano …»). Prova SQL con l'account 4: riscatto → da-attivare → attiva → attivo → seconda attivazione «gia-attivo». Pulsante «Attiva pass» e riquadro: chiesti a Grafica (finché non arrivano, lo stato appare solo come testo).
+
+**Decisione:** i codici con 0 ore danno i permessi subito, senza attivazione.
+
+**File consegnati/modificati:** supabase/migrations/0016_ciak_pass_da_attivare.sql, docs/account.js, docs/ui/ponte.js
+
+---
 
 ### [2026-12-15 23:15] r167: codice invito anche dalle Impostazioni
 

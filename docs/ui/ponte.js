@@ -124,7 +124,7 @@ const CiakBridge = (() => {
     "manda-link": (p) => { if (p.modo === "crea" && !p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("link", p); },
     "password-dimenticata": (p) => accEsegui("recupero", p), "reinvia-link": (p) => accEsegui("link", p),
     "accedi-google": () => { ACC.errore = "L'accesso con Google non è ancora attivo."; }, "accedi-apple": () => { ACC.errore = "L'accesso con Apple non è ancora attivo."; },
-    "usa-codice-invito": (p) => usaCodiceInvito(p && p.codice),
+    "usa-codice-invito": (p) => usaCodiceInvito(p && p.codice), "attiva-pass": () => attivaPassAz(),
     "continua-senza-account": () => closeAcc(),
     // preset dell'account (Home e 05)
     "salva-preset": async (p) => { const r = await GDC_ACCT.savePreset(p.preset || p); dbg(r.ok ? "info" : "warn", "account", `salva-preset: ${r.ok ? "ok" : r.errore}`); },
@@ -172,10 +172,21 @@ const CiakBridge = (() => {
     const k = store.get("gdc.codicePend", ""); if (!k || !window.GDC_ACCT || !GDC_ACCT.logged) return null;
     const r = await GDC_ACCT.usaCodice(k); dbg("info", "account", `codice invito: ${r.esito}`);
     store.set("gdc.codicePend", ""); ACC.esito = ESITI[r.esito] || "";
-    if (r.esito === "valido") { ACC.esito = ""; closeAcc(); setTimeout(() => alert("Codice applicato: il tuo account ora ha i permessi del codice." + fraseFino(r)), 300); return true; }
+    if (r.esito === "valido") { ACC.esito = ""; closeAcc(); setTimeout(() => alert(r.ore > 0 ? `Codice riscattato: pass di ${r.ore} ore. Lo attivi quando vuoi dalle Impostazioni${r.utilizzabile_fino ? ", entro il " + quando(r.utilizzabile_fino) : ""}.` : "Codice applicato: il tuo account ora ha i permessi del codice."), 300); return true; }
     if (!ESITI[r.esito]) ACC.errore = "Non riesco a controllare il codice adesso. Riprova.";
     return false;
   }
+  /* stato del pass a ore: nessuno | da-attivare | attivo */
+  const quando = (iso) => new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const resto = (iso) => { const m = Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`; };
+  function passBind() {
+    const q = T(() => GDC_ACCT.pass, null);
+    if (!q) return { "pass-stato": "nessuno", "pass-testo": "", "pass-ore": "", "pass-mancano": "", "codice-attivo": "" };
+    if (q.stato === "attivo") { const t = q.ore > 0 ? `Pass attivo per ${q.ore} ore · mancano ${resto(q.fino)}` : "Pass attivo"; return { "pass-stato": "attivo", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": q.ore > 0 ? resto(q.fino) : "", "codice-attivo": t }; }
+    const t = `Pass di ${q.ore} ore da attivare${q.utilizzabile_fino ? " · utilizzabile fino al " + quando(q.utilizzabile_fino) : ""}`;
+    return { "pass-stato": "da-attivare", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": "", "codice-attivo": t };
+  }
+  async function attivaPassAz() { if (!window.GDC_ACCT) return; const r = await GDC_ACCT.attivaPass(); dbg("info", "account", `attiva-pass: ${r.esito}`); if (r.esito === "attivato") setTimeout(() => alert(`Pass attivo per ${r.ore} ore.`), 200); else if (r.esito === "gia-attivo") alert("Hai già un pass attivo."); else if (r.esito === "nessun-pass") alert("Non c'è nessun pass da attivare."); }
   async function usaCodiceInvito(codice) {
     const k = String(codice || "").trim(); ACC.errore = ""; ACC.esito = ""; if (!k) return;
     store.set("gdc.codicePend", k);
@@ -201,7 +212,7 @@ const CiakBridge = (() => {
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
   const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
-  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? (A.pass && A.pass.stato === "attivo" && A.pass.ore > 0 ? `Pass attivo · mancano ${resto(A.pass.fino)}` : "Account Pro") : A && A.pass && A.pass.stato === "da-attivare" ? "Pass da attivare" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   /* ---- Aggiungi camera (schermata 07) sopra la regia ---- */
   let addBox = null;
@@ -345,7 +356,7 @@ const CiakBridge = (() => {
     const nt = (k) => (store.get("gdc.notif." + k, true) ? "si" : "no");
     return { bind: { account: lg ? "si" : "no", piano: pi === "pro" ? "pro" : "gratuito", "sessione-in-corso": T(() => GDC_PUB.active() && PubUI.live(), false) ? "si" : "no",
       "notifica-trasferimenti": nt("trasferimenti"), "notifica-camera": nt("camera"), "notifica-fine": nt("fine"),
-      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), "codice-attivo": T(() => { const q = GDC_ACCT.pass; return q ? (q.fino ? "Pass attivo fino al " + new Date(q.fino).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "Pass attivo") : ""; }, "") }, liste: {} };
+      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...passBind() }, liste: {} };
   }
   /* ---- Fine sessione (schermata 10) ---- */
   const FIN = { passo: "chiedi", snap: null };

@@ -125,7 +125,12 @@
   }
   /* profilo: lo legge; se manca lo crea (piano gratis) con la funzione ciak_crea_profilo */
   let pass = null; /* pass attivo da codice invito: {fino, permessi} */
-  const passOk = () => !!pass && (!pass.fino || new Date(pass.fino).getTime() > Date.now());
+  const passOk = () => !!pass && pass.stato === "attivo" && (!pass.fino || new Date(pass.fino).getTime() > Date.now());
+  const passVisibile = () => (passOk() || (!!pass && pass.stato === "da-attivare" && (!pass.utilizzabile_fino || new Date(pass.utilizzabile_fino).getTime() > Date.now()))) ? pass : null;
+  async function attivaPass() {
+    const t = await token(); if (!t) return { esito: "accesso" };
+    try { const r = await call("/rest/v1/rpc/ciak_attiva_pass", { token: t, body: {} }); await profile(true); emit(); return r || { esito: "errore" }; } catch (e) { return { esito: "errore", msg: String((e && e.message) || e) }; }
+  }
   async function usaCodice(codice) {
     const t = await token(); if (!t) return { esito: "accesso" };
     try { const r = await call("/rest/v1/rpc/ciak_usa_codice", { token: t, body: { p_codice: String(codice || "") } }); if (r && r.esito === "valido") { await profile(true); emit(); } return r || { esito: "non-valido" }; } catch (e) { return { esito: "errore", msg: String((e && e.message) || e) }; }
@@ -200,7 +205,7 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? (prof.piano === "pro" || passOk() ? "pro" : prof.piano) : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, usaCodice, get pass() { return passOk() ? pass : null; }, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, usaCodice, get pass() { return passVisibile(); }, attivaPass, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
