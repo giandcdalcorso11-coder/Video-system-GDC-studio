@@ -14,6 +14,7 @@ RULES=[
  ('>Apri la cartella<','data-ciak-action="apri-cartella"'),
  ('>Esporta i segnali (CSV)<','data-ciak-action="esporta-segnali"'),
  ('onClick="{{again}}"','data-ciak-action="nuova-sessione"'),
+ ('>Apri i trasferimenti<','data-ciak-action="apri-trasferimenti"'),
  ('>Torna alla Home<','data-ciak-action="torna-alla-home"'),
  ('onClick="{{cycleCase}}"','data-ciak-action="esempio-situazione" data-ciak-locale'),
  ('onClick="{{toggleAcc}}"','data-ciak-action="esempio-account" data-ciak-locale'),

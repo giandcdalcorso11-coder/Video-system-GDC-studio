@@ -7,7 +7,7 @@ def chips(lst,fn):
 BARRA_HTML='''<div class="bar gl bar2" role="group" aria-label="Comandi per tutte le camere" style="--orec:{{oRec}};--osc:{{oSc}}">
 <section class="bs bs1" aria-label="Sessione"><div class="tcw"><small>Tutte le camere · {{tcLabel}}</small><span class="tc" data-ciak-bind="tempo-sessione">{{tc}}</span></div>@FOLDER@</section>
 <span class="bsep sp1" aria-hidden="true"></span>
-<section class="bs bsr" aria-label="Registrazione"><div class="mini" role="group" aria-label="Modo di ripresa, tutte le camere"><button class="{{mgV}}" aria-pressed="{{agV}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"video"}' onClick="{{gmV}}">Video</button><button class="{{mgS}}" aria-pressed="{{agS}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"rallentatore"}' onClick="{{gmS}}">Slow motion (0,5×) <i class="prb" title="Funzione Pro, in sviluppo">Pro</i></button><button class="{{mgT}}" aria-pressed="{{agT}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"timelapse"}' onClick="{{gmT}}">Time-lapse</button></div>
+<section class="bs bsr" aria-label="Registrazione"><div class="mini {{modeLockC}}" aria-disabled="{{modeLockA}}" role="group" aria-label="Modo di ripresa, tutte le camere"><button class="{{mgV}}" aria-pressed="{{agV}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"video"}' onClick="{{gmV}}">Video</button><button class="{{mgS}}" aria-pressed="{{agS}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"rallentatore"}' onClick="{{gmS}}">Slow motion (0,5×) <i class="prb" title="Funzione Pro, in sviluppo">Pro</i></button><button class="{{mgT}}" aria-pressed="{{agT}}" data-ciak-action="modo-tutte" data-ciak-payload='{"modo":"timelapse"}' onClick="{{gmT}}">Time-lapse</button></div>
 <div class="brow"><button class="bigb {{bigCls}}" data-ciak-action="{{recAct}}" onClick="{{recAll}}" aria-label="{{recText}} su tutte le camere"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg>{{recText}}</button>
 <div class="zr" role="slider" tabindex="0" aria-label="Zoom di tutte le camere" aria-valuemin="1" aria-valuemax="5" aria-valuenow="{{zv}}" aria-valuetext="{{zoomT}}" style="--zv:{{zv}}"><span class="zrb" aria-hidden="true"></span><span class="zrn" aria-hidden="true"><i style="--n:1">1</i><i style="--n:2">2</i><i style="--n:3">3</i><i style="--n:4">4</i><i style="--n:5">5</i></span><b class="zrw">{{zoomT}}</b></div></div></section>
 <span class="bsep sp2" aria-hidden="true"></span>
@@ -44,6 +44,7 @@ BARRA_CSS='''
 '''
 BARRA_STATE="zoom: 1, infoOpen: false, perpOpen: false, perpOgni: 5, perpPer: 600, "
 BARRA_LOGIC=r'''const HB = (typeof hb !== 'undefined' && hb) || {}, APPM = typeof window !== 'undefined' && window.CIAK && window.CIAK.modo === 'app';
+const LK = typeof anyRec !== 'undefined' ? anyRec : any; o.modeLockC = LK ? 'lock' : ''; o.modeLockA = String(!!LK);
 o.noop = o.noop || (() => {});
 const MAIN = String(HB['modo-principale'] || 'video').toLowerCase(), FOTO1 = MAIN === 'foto';
 o.oRec = FOTO1 ? 5 : 3; o.oSc = FOTO1 ? 3 : 5;

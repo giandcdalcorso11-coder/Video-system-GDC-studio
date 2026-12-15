@@ -93,6 +93,8 @@
   function post(m) { m.v = 1; try { if (window.parent && window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} document.dispatchEvent(new CustomEvent('ciak', { detail: m })); }
   C.post = post;
   C.payload = function (el) { var p = el.getAttribute('data-ciak-payload'); if (!p) return {}; try { return JSON.parse(p); } catch (e) { return {}; } };
+  // controlli disattivati (aria-disabled="true", anche sul contenitore): il tocco non fa niente e non parte nessuna azione
+  document.addEventListener('click', function (e) { var t = e.target; if (t && t.closest && t.closest('[aria-disabled="true"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   // tocchi: mandano l'azione; in modo app le azioni di servizio non fanno nulla in locale
   document.addEventListener('click', function (e) {
     var el = e.target.closest ? e.target.closest('[data-ciak-action]') : null; if (!el) return;
