@@ -24,7 +24,7 @@ Legenda: ✅ già presente nei mockup · 🧩 nel prototipo ma non ancora nei mo
 | Camera: posteriore / frontale | 🧩 (`facing`) | |
 | Time-lapse: intervallo, fps, qualità, automatico/manuale 💰 | 🧩 | Nel mockup «restano ricordate per camera». |
 | Scatto perpetuo: ogni quanto, per quanto tempo (anche senza limite) 💰 | ✅ nella Regia | |
-| Rallentatore 2× 💰 (in sviluppo) | ✅ nella Regia | |
+| Slow motion (0,5×) 💰 (in sviluppo; valore interno «Rallentatore 2×») | ✅ nella Regia | |
 | Zoom, torcia, fuoco ed esposizione di partenza | 💡 | Solo dove il telefono li offre. |
 
 ## C. Le camere (la parte che dà più valore a un preset)
