@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 189
-**Ultimo aggiornamento:** 2026-12-15 22:10
+**Versione:** 190
+**Ultimo aggiornamento:** 2026-12-15 22:25
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-15 22:25] r165: ✓ del titolo in regia
+
+**Riepilogo:** Rilasciata la correzione di Grafica: il ✓ «Salva il titolo» e le scelte del popup scatto perpetuo ora funzionano in modo app.
+
+**Cosa è stato fatto:** merge di bbcdcd1 (data-ciak-locale su quei pulsanti), rigenerate le schermate, versione r165. Non provato su dispositivo.
+
+**File consegnati/modificati:** docs/ui/06-regia.html, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-15 22:10] r164: zoom più rapido, nome sessione nello storico
 
