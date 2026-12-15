@@ -211,10 +211,19 @@ Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate 
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
 - Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Con `admin:'si'` compare «Strumenti del titolare» con `apri-dashboard` (vedi 21).
 - Scheda «Aspetto»: tema chiaro/scuro + «Personalizzazione app» (vedi il capitolo dei tre colori).
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
 - Gli «Esempio: …» esistono solo in modo prova.
+
+## 21 · Dashboard riservata al titolare
+File `21-dashboard-titolare.html`; layout pc, wide, ipad, tel. **Accesso:** solo con il bind `admin` = `si` (in modo app senza `admin:'si'` la pagina mostra «Pagina riservata al titolare»); si apre da Impostazioni › «Strumenti del titolare» › «Apri la dashboard» (azione `apri-dashboard`, la riga compare solo con `admin:'si'`).
+Schede e modo sono locali (`dash-scheda {scheda: panoramica|codici|utenti}`, `dash-modo {modo: base|avanzata}`): «Utenti e sessioni» e «Ultimo accesso» solo in Avanzata.
+- **Panoramica (Base):** binds di testo `iscritti-totale`, `iscritti-nuovi`, `sessioni-oggi`, `camere-medie`, `minuti-registrati`, `ultimo-accesso` (solo Avanzata); liste `sessioni-giorno` `[{giorno, n}]` (ultimi 14 giorni, barre) e `errori` `[{messaggio, n}]`. Senza dati: «—», «Ancora nessun dato.», «Nessun errore registrato.».
+- **Utenti e sessioni (Avanzata):** tipo di ricerca locale (`dash-tipo {tipo: utente|sessione|codice}`); azione `cerca {testo, tipo}` → lista `risultati` `[{id, titolo, dettaglio, quando}]`; azione `apri-risultato {id}` → binds `browser`, `versione-app`, `stato-collegamenti`, `stato-trasferimenti` e lista `eventi` `[{quando, ruolo, livello: info|avviso|errore, messaggio}]`; filtro `filtra-eventi {livello: tutti|errore|avviso|info}` (locale e segnalato).
+- **Codici invito:** form locale; azione `crea-codice {per, ore, scadenza, 'usi-max', permessi: {camere, 'qualita-alta', 'slow-motion-time-lapse', 'trasferimento-file', 'copia-online'}}`; il codice appena creato arriva dal bind `codice-creato` (si vede una sola volta: l'app lo toglie dopo); lista `codici-invito` `[{id, per, ore, scadenza, usi, usi-max, permessi (testo o elenco), stato: attivo|esaurito|scaduto|revocato}]`; azione `revoca-codice {id}` (dopo la conferma nella riga, `Revoca` → `Sì, revoca`); locale `copia-codice-creato`.
+- Anche `indietro`, `home`, `profilo`. Nessun dato d'esempio in modo app.
 
 ## 17 · Nuova password
 Layout: pc, wide, ipad, tel. Si apre dal link «Password dimenticata» ricevuto per email.
