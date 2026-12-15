@@ -110,6 +110,7 @@ const CiakBridge = (() => {
     "esporta-csv": () => { const righe = [["camera", "file", "tipo", "MB", "stato"]]; cameras.forEach((c, i) => ((state[c.id] && state[c.id].clips) || []).forEach((k) => righe.push([c.num || i + 1, k.file, k.kind || "video", k.mb || "", k.status]))); const csv = righe.map((r) => r.map((x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"').join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "clip.csv"; a.click(); },
     // Dettagli camera (08)
     "intervallo-timelapse": (p) => Mode.saveTl(p.id, { mode: "man", int: Number(p.secondi) || 5 }),
+    "qualita-tutte": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; if (cameras.some((c) => { const st = state[c.id]; return st && (st.rec || st.tl); })) { dbg("info", "ui", "qualita-tutte: ignorata, una camera sta registrando"); return; } store.set("gdc.qualAll", p.qualita === "alta" ? "alta" : "standard"); cameras.forEach((c) => command(c.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 })); },
     "qualita-camera": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; command(p.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 }); },
     "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
     "postazione-fissa": (p) => command(p.id, { cmd: "station_cfg", on: !!p.on }),
@@ -439,7 +440,7 @@ const CiakBridge = (() => {
   }
   function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(),
       account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), admin: T(() => (GDC_ACCT.admin ? "si" : "no"), "no"), piano: T(() => (GDC_ACCT.logged && GDC_ACCT.piano === "pro" ? "pro" : "gratuito"), "gratuito"),
-      "modo-principale": store.get("gdc.mainMode", "video"), "preset-nome": store.get("gdc.presetNome", "") || "", zoom: Number(store.get("gdc.zoomAll", 1)) || 1, "scatto-ogni": T(() => Mode.ser.int, 5), "scatto-per": T(() => Mode.ser.total, 0),
+      "modo-principale": store.get("gdc.mainMode", "video"), "qualita-tutte": (() => { const l = cameras.map((c) => /4K|2160/i.test((state[c.id] && state[c.id].res) || "") ? "alta" : "standard"); return !l.length ? "standard" : l.every((x) => x === l[0]) ? l[0] : "misto"; })(), "preset-nome": store.get("gdc.presetNome", "") || "", zoom: Number(store.get("gdc.zoomAll", 1)) || 1, "scatto-ogni": T(() => Mode.ser.int, 5), "scatto-per": T(() => Mode.ser.total, 0),
       destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""), "cartella-stato": T(() => { const h = Dest.handle ? Dest.health : null; return h ? h.msg || "" : ""; }, ""),
       ...(s.bind || {}) } }, "*"); }
   function qr(m) {

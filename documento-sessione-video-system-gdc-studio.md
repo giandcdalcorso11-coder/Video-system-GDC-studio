@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 197
-**Ultimo aggiornamento:** 2026-12-16 01:10
+**Versione:** 198
+**Ultimo aggiornamento:** 2026-12-16 01:40
 
 ## Vision
 
@@ -228,6 +228,25 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 01:40] r173: verifica live r172, richieste a Grafica, qualità per tutte le camere
+
+**Riepilogo:** La live ora arriva (log: immagine 202x360, ~16 fps, dopo la correzione r172). Restano tre problemi di schermata (anteprima nella pagina permessi della camera, scheda tagliata in Scorrimento su telefono, selettore di qualità nella barra), chiesti a Grafica.
+
+**Cosa è stato fatto:**
+**Bug: camera «placeholder» prima della ripresa**
+**Sintomo:** sulla camera in Preview si vede l'immagine finta, non quello che inquadra.
+**Causa:** la schermata 11 «Sei pronto a riprendere» ha un disegno finto senza `data-ciak-slot="video"`; l'app sovrappone il video solo dove lo slot esiste (12). Verificato con screenshot in Chromium.
+**Fix applicato:** richiesto lo slot a Grafica.
+
+**Bug: Scorrimento tagliato su telefono**
+**Causa (screenshot Chromium 430x775):** la zona sopra la scheda è alta e la barra di ripresa copre la scheda; non è il video. Richiesto layout compatto a Grafica.
+
+**App:** azione `qualita-tutte` e bind globale `qualita-tutte` (4K solo Pro, ignorata durante REC).
+
+**File consegnati/modificati:** docs/ui/ponte.js
+
+---
 
 ### [2026-12-16 01:10] r172: live assente dopo il cambio risoluzione; badge Titolare
 
