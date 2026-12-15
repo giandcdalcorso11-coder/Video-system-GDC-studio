@@ -125,7 +125,7 @@ const CiakCam = (() => {
     m = { nome, frame: f, ready: false }; dbg("info", "ui", `camera: schermata ${nome}`);
   }
   function video() { // la <div id="stage"> della camera sta sopra lo slot "video"
-    const st = document.getElementById("stage"); if (!m || m.nome !== "camera" || !st) return;
+    const st = document.getElementById("stage"); if (!m || (m.nome !== "camera" && m.nome !== "permessi") || !st) return;
     const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="video"]'); if (!sl) return;
     if (!st.dataset.ciakCam) { st.dataset.ciakCam = "1"; st.dataset.ciakOrig = st.style.cssText; if (typeof PubCam !== "undefined" && !PubCam.stageHome) PubCam.stageHome = { p: st.parentNode, n: st.nextSibling }; document.body.appendChild(st); }
     const f = m.frame.getBoundingClientRect(), r = sl.getBoundingClientRect();

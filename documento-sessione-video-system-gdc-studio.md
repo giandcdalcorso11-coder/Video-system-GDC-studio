@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 198
-**Ultimo aggiornamento:** 2026-12-16 01:40
+**Versione:** 199
+**Ultimo aggiornamento:** 2026-12-16 02:00
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 02:00] r174: schermate Grafica (anteprima permessi, Regia compatta, qualità nella barra)
+
+**Riepilogo:** Rilasciate le tre schermate richieste: slot video nella pagina permessi della camera (l'app ora ci mette sopra il video), Regia compatta su telefono (con «Sessione e comandi ▾») e correzione della scheda schiacciata nello scorrimento, selettore «Standard 1080p / Alta 4K» nella barra.
+
+**Note:** Grafica ha trovato la causa vera dello scorrimento tagliato: la scheda veniva schiacciata a ~13–26 px nel contenitore a scorrimento (più del solo ingombro della barra: la mia diagnosi era incompleta). Un test della corsa (33) è fallito una volta e poi passato (temporizzazione). Non provato su dispositivi; il lucchetto Pro non è disegnato (l'app ignora `alta` senza Pro).
+
+**File consegnati/modificati:** docs/ui/06-regia.html, docs/ui/11-collegamento-permessi.html, docs/ui/ponte-camera.js, docs/ui/ponte.js
+
+---
 
 ### [2026-12-16 01:40] r173: verifica live r172, richieste a Grafica, qualità per tutte le camere
 
