@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 187
-**Ultimo aggiornamento:** 2026-12-15 21:00
+**Versione:** 188
+**Ultimo aggiornamento:** 2026-12-15 17:38
 
 ## Vision
 
@@ -213,6 +213,49 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 17:38] Grafica: tutte le pagine in formato vivo, schermi grandi, personalizzazione a 3 colori, nuova barra della regia, dashboard del titolare
+
+*(Nota sugli orari: la sessione Grafica lavora con un orologio diverso da quello delle voci di Sistema qui sotto; per l'ordine fa fede il numero di versione.)*
+
+**Riepilogo:** Dal 13 al 15 dicembre la sessione Grafica ha portato nel formato «codice vivo» tutte le pagine mancanti (07–10, Impostazioni/Profilo, Nuova password, Entra con codice, Le mie sessioni, Aiuto, Come funziona, Privacy e termini, Dashboard del titolare), ha sistemato gli schermi grandi con un layout XL della Home, ha costruito la personalizzazione a 3 colori, ridisegnato la barra «Tutte le camere» della regia su bozza di Gianluca e applicato una lunga serie di richieste dalle prove di Gianluca.
+
+**Cosa è stato fatto:**
+- **Pagine in formato vivo** (4 layout PC/wide/iPad/telefono, contratto in `CONTRATTO.md`, nessun dato d'esempio in modo app): 07 Aggiungi camera, 08 Dettagli camera (standby, rimuovi, zoom a passi), 09 File e trasferimenti (lista `clip`), 10 Fine sessione (passi `chiedi/attesa/sicuro/fatto`, «Torna alla Home», «Apri i trasferimenti»), 15 Impostazioni con la sezione Account/Profilo (nome modificabile, badge piano), 17 Nuova password, 05 Entra con codice (camera), 14 Le mie sessioni (lista `sessioni`, dettaglio = riga che si apre), 18 Aiuto, 19 Come funziona, 20 Privacy e termini (testo provvisorio dichiarato), 21 Dashboard riservata al titolare (bind `admin`, Base/Avanzata, `cerca`, `apri-risultato`, `filtra-eventi`, codici invito con `crea-codice`/`revoca-codice`; accesso da Impostazioni › Strumenti del titolare).
+- **Header di tutte le pagine interne:** il logo ricompare al centro dopo la freccia e porta alla Home (azione `home`); il pallino del tema è sostituito dal pulsante profilo (azione `profilo`, bind `account-iniziale`; non su Accesso e Nuova password); il tema si cambia solo da Impostazioni › Aspetto.
+- **Finestre** (`role="dialog"`): si chiudono anche toccando o cliccando fuori (non l'editor dei preset, per non perdere la bozza).
+- **Accesso (02):** email e password sempre visibili, «Mandami il link» al posto di «Scegli password», poi Google/Apple con loghi ufficiali, codice invito, continua senza account; stesso ordine in «Crea account» con l'informativa in fondo. Azione locale `usa-password` rimossa. I preset restano nel piano gratuito (Gianluca li aveva confusi con i 3 colori).
+- **Schermi grandi:** primo tentativo a zoom (scartato: «tutto enorme»), poi layout Home XL (1920, da 1700×720) e PC/wide a larghezza fluida a scala 1:1.
+- **Home:** due righe di spiegazione sotto «Tocca un dispositivo: regia o camera» e tolta la riga «collegate ora».
+- **Personalizzazione a 3 colori** (principale/secondario/terziario) nella scheda Aspetto delle Impostazioni, sotto il tema; motore in `ciak-ui.js` (bind `personalizzazione`, `colore-*`, azioni `colori` e `colori-ripristina`); sblocco da `piano:'pro'` se manca `personalizzazione`; testo bloccato che spiega che è del Pro.
+- **Nuova sessione (05):** `piano:'pro'` toglie avvisi e €, «Dove arrivano i file?» con «Scegli cartella» e percorso accanto, secondo «Crea sessione» in fondo, modulo ricordato in `sessionStorage` (`ciak-nuova`), nome vuoto con la data come segnaposto, «posizione fissa» attiva di default.
+- **Regia (06):** nuova barra «Tutte le camere» su bozza di Gianluca (4 sezioni separate: tempo + cartella · modi + REC + zoom · Foto + Scatto perpetuo · Segna + info + preset); zoom a ghiera d'obiettivo orizzontale in vetro; scatto perpetuo ▶ + «ogni … per …» in un'unica capsula; Segna a pallino con bandierina e «i» (mouse sopra su PC, finestrella al tocco); ordine REC/scatti dal preset (`modo-principale`); chip «Cartella: …»; modi bloccati mentre si registra (`aria-disabled` generico nel motore).
+- **Rinomina** «Rallentatore 2×» → «Slow motion (0,5×)» in tutte le etichette; i nomi interni (azione/bind `rallentatore`, valore preset `main:'Rallentatore 2×'`) non cambiano.
+
+**Bug: finestra Aggiungi camera fuori schermo e pagine con altezza sbagliata**
+**Sintomo:** su wide e iPad la finestra stava in fondo, fuori dallo schermo; la dashboard su telefono mostrava la barra laterale.
+**Causa:** la classe `.bg` collideva con la classe dei fondali del tema (diventava `position:relative`); il CSS di layout era quello del solo primo layout (valori fissati dal generatore PC).
+**Fix applicato:** classe rinominata `.fnd`; per ogni pagina CSS specifico per layout con selettori sulla larghezza della radice. Verificato in Chromium.
+
+**Bug: modulo di Nuova sessione non ripristinato dopo il ricaricamento**
+**Sintomo:** salvataggio in `sessionStorage` presente ma i valori tornavano ai predefiniti.
+**Causa:** il primo render salvava i valori di partenza prima del ripristino.
+**Fix applicato:** il salvataggio parte solo dopo il ripristino. Verificato con ricarica in Chromium.
+
+**Decisioni prese:**
+- Contesto: richiesta «adattamento, non zoom» per i monitor grandi. Decisione: layout dedicato XL per la Home, niente ingrandimento oltre 1:1. Alternative scartate: zoom fino a 1,6/1,8 (rendeva tutto enorme). Da rivedere se: servono più camere o altro sui monitor molto larghi.
+- Contesto: nomi interni di «Rallentatore 2×». Decisione: cambiare solo le etichette visibili, non i dati (preset già salvati). Da rivedere se: Sistema vuole rinominare anche azioni e valori.
+- Contesto: l'ordine di REC e scatti nella barra. Decisione: lo decide il modo principale del preset (`modo-principale`).
+- Preset: Gianluca aveva detto che sono del Pro, poi ha corretto: restano nel piano gratuito (la personalizzazione a 3 colori è la funzione Pro).
+
+**File consegnati/modificati:** `design/mockup/ui-sorgenti/` (`ciak-ui.js`, `multi_ui.py`, `gen_ui.py`, `gen_*_ui.py` per ogni pagina, `CONTRATTO.md`), `design/mockup/07-regia-in-sessione/sorgenti/` (`gen_regia.py`, `barra.py`, `applica_barra.py`, `patch_zr.py`), `design/mockup/01-home/sorgenti/gen9.py` (+ layout XL), `design/mockup/02-accesso/sorgenti/` (`gen_accesso.py`, `backbtn.py`), sorgenti delle pagine 03, 05, 06, 10, 11, 15–18, `design/BRAND.md`, `design/PRESET.md`.
+
+**Ancora da fare / non verificato:** nulla è stato visto su Safari, iPad e iPhone veri (solo Chromium); il canvas pubblicato (artifact «Grafica e mockup») non è stato riesportato dopo le pagine nuove; nei layout iPad e wide di Nuova sessione e Accesso a destra c'è il «?» e non il pulsante profilo; la personalizzazione colora l'app ma non i disegni dentro le anteprime; l'animazione di apertura della Home su XL ha il tracciato intermedio stimato, non tarato.
+
+**Impatto su Vision/Pipeline:** nessuno.
+
+---
+
 
 ### [2026-12-15 21:00] r163: «Entra con codice» collegato; titolare = account 3; nuovo account 4
 
