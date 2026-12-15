@@ -16,6 +16,7 @@ const PubUI = {
   },
   /* termina la sessione (senza chiedere conferma e senza ricaricare la pagina): la schermata «Fine sessione» mostra poi il riepilogo */
   async finish(riep) {
+    try { const pr = pairing, cod = Session.code().replace(/[^A-Z0-9]/g, ""); if (pr && cod.length === 8) await fetch(GDC_PUB.CFG.u + "/rest/v1/rpc/ciak_chiudi_canale", { method: "POST", keepalive: true, headers: { apikey: GDC_PUB.CFG.k, Authorization: "Bearer " + GDC_PUB.CFG.k, "Content-Type": "application/json" }, body: JSON.stringify({ p_codice: cod, p_collegamento: GDC_RT.Pair.encode({ u: pr.u, k: pr.k, c: pr.c, ...(pr.p ? { p: pr.p } : {}) }, false) }) }); } catch { /* ok */ }
     try { if (window.GDC_ACCT && GDC_ACCT.logged) await GDC_ACCT.concludiSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase(), riep); } catch { /* ok */ }
     await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1");
     try { GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); } catch { /* ok */ }

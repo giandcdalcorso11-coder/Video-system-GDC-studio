@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 186
-**Ultimo aggiornamento:** 2026-12-15 19:30
+**Versione:** 187
+**Ultimo aggiornamento:** 2026-12-15 21:00
 
 ## Vision
 
@@ -213,6 +213,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 21:00] r163: «Entra con codice» collegato; titolare = account 3; nuovo account 4
+
+**Riepilogo:** La camera entra in una sessione con codice breve, QR o collegamento incollato, dalla schermata di Grafica (05-entra-con-codice); account titolare spostato sul 3 (Pro); creato l'account 4 per provare i codici.
+
+**Account (dati, non in repo):** `gdciateam.ciak3` ora piano **pro** e unico titolare (`ciak_admin`; tolto il 2); creato `gdciateam.ciak4@gmail.com` («Prova 4», piano gratis, stessa password di prova degli altri, email confermata) per le prove dei codici invito.
+
+**Entra con codice:**
+- DB (migrazione 0014, applicata): `ciak_canali` (codice breve → collegamento di abbinamento, solo parte pubblica), `ciak_tentativi`; funzioni `ciak_pubblica_canale`, `ciak_chiudi_canale`, `ciak_risolvi_codice` (anon; max 20 codici sbagliati al minuto in tutto il sistema → esito `troppi-tentativi`). Il codice breve è lo stesso mostrato nelle schermate (`Session.code()`, 8 caratteri).
+- Regia: pubblica il codice ogni 10 min mentre la sessione è aperta; alla fine sessione lo chiude (esito «conclusa»).
+- Camera (ponte-camera.js): senza abbinamento, in Preview, mostra la 05-entra-con-codice al posto della vecchia pagina; azioni `entra-con-codice` (entra subito), `entra-con-nome` (passo nome), `collegati {codice, nome}`, `cambia-codice`, `annulla-attesa`, `scansiona-qr` (fotocamera nello slot `scanner`; BarcodeDetector o jsQR incluso in docs/jsqr.js), `indietro`/`home` (Home). Accetta anche un collegamento gdc1… o un indirizzo con #gdc1…. Esiti: non-trovato, conclusa, troppi-tentativi. «al-completo»: non distinguibile prima dell'ingresso (la regia rifiuta dopo).
+- Test nuovo 35 (rete finta) + 32/33 aggiornati; DB provato via SQL (pubblica → risolvi → chiudi).
+- Non provato su dispositivi reale: scansione del QR con la fotocamera.
+
+**File consegnati/modificati:** supabase/migrations/0014_ciak_canali_codice_breve.sql, docs/ui/ponte-camera.js, docs/ui/ponte.js, docs/dashboard/18-pubblica.js, docs/camera/17-pubblica.js, docs/camera.html, docs/jsqr.js (nuovo), tests/cases/32, 33, 35, dashboard/camera.html (r163)
+
+---
+
 
 ### [2026-12-15 19:30] r162: dashboard riservata al titolare (pagina 21) collegata
 

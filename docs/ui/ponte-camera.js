@@ -29,7 +29,52 @@ const CiakCam = (() => {
     const app = String(PAGE_VERSION).split(" ").pop(), sc = T(() => { const s = mm && mm.frame.contentDocument.querySelector('script[src*="ciak-ui"]'); return s ? (/v=(r\d+)/.exec(s.src) || [])[1] || "?" : ""; }, "");
     const bad = sc && sc !== app; b.textContent = sc ? `app ${app} · schermata ${sc}${bad ? " ⚠ vecchia: ricarica" : ""}` : `app ${app}`; b.style.background = bad ? "rgba(180,30,30,.85)" : "rgba(0,0,0,.55)";
   }
-  const BUILD = { permessi: stato11, camera: stato12 };
+  /* ---- Entra con codice (schermata 04/05-entra-con-codice): la camera entra in una sessione con codice, QR o link ---- */
+  const ENT = { fase: "codice", esito: "", nomeSess: "", coll: null, timer: 0 };
+  const SB = { u: "https://mjcnvpwjvwrucwjptgiu.supabase.co", k: "sb_publishable_yrBSyHO-zale430dzkr1qA_dhssgD5g" };
+  const stato05 = () => ({ bind: { fase: ENT.fase, esito: ENT.esito, "nome-sessione": ENT.nomeSess, "nome-camera": cfg.name || "" }, liste: {} });
+  /* il testo può essere un collegamento completo (gdc1…, anche dentro un indirizzo) o il codice breve della regia */
+  async function risolvi(testo) {
+    const t = String(testo || "").trim(); if (!t) return { esito: "non-trovato" };
+    const p = GDC_RT.Pair.decode(t); if (p) return { esito: "ok", collegamento: "gdc1." + (t.match(/gdc1\.([A-Za-z0-9_-]+)/) || [])[1] + (p.linkId ? "~" + p.linkId : ""), nome: "" };
+    try {
+      const r = await fetch(SB.u + "/rest/v1/rpc/ciak_risolvi_codice", { method: "POST", headers: { apikey: SB.k, Authorization: "Bearer " + SB.k, "Content-Type": "application/json" }, body: JSON.stringify({ p_codice: t }) });
+      if (!r.ok) return { esito: "non-trovato" }; return await r.json();
+    } catch { return { esito: "non-trovato" }; }
+  }
+  function entra(coll, nome) {
+    const p = GDC_RT.Pair.decode(coll); if (!p) { ENT.esito = "non-trovato"; ENT.fase = "codice"; return; }
+    if (nome && nome.trim()) { cfg.name = nome.trim().slice(0, 30); store.set("gdc.camCfg", cfg); }
+    ENT.fase = "attesa"; ENT.esito = ""; dbg("info", "ui", "entra con codice: collegamento alla sessione");
+    clearTimeout(ENT.timer); ENT.timer = setTimeout(() => { GDC_RT.Pair.save(p); ENT.fase = "collegato"; setTimeout(() => location.reload(), 700); }, 600);
+  }
+  /* scanner del QR: la fotocamera del telefono nello slot «scanner» */
+  const SCAN = { v: null, st: null, c: null, t: 0 };
+  async function scanAvvia() {
+    scanFerma();
+    try {
+      SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; v.id = "entScan"; v.style.cssText = "position:fixed;z-index:80;object-fit:cover;pointer-events:none;background:#000;border-radius:14px"; document.body.appendChild(v); SCAN.v = v; await v.play().catch(() => {});
+      SCAN.c = document.createElement("canvas"); const bd = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+      SCAN.t = setInterval(async () => {
+        if (!SCAN.v || SCAN.v.readyState < 2) return; let txt = "";
+        try {
+          if (bd) { const r = await bd.detect(SCAN.v); txt = r[0] ? r[0].rawValue : ""; }
+          else if (window.jsQR) { const w = SCAN.v.videoWidth, h = SCAN.v.videoHeight, k = Math.min(1, 480 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(SCAN.v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height); const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
+        } catch { /* ok */ }
+        if (!txt) return; scanFerma(); const r = await risolvi(txt.includes("#") ? txt.split("#").pop() : txt);
+        if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; }
+      }, 250);
+    } catch (e) { dbg("warn", "ui", `scanner QR: ${e.name}`); ENT.fase = "codice"; ENT.esito = "non-trovato"; }
+  }
+  function scanFerma() { clearInterval(SCAN.t); try { SCAN.st && SCAN.st.getTracks().forEach((t) => t.stop()); } catch { /* ok */ } SCAN.st = null; if (SCAN.v) { SCAN.v.remove(); SCAN.v = null; } }
+  function scanPosiziona() {
+    if (!SCAN.v) return; if (!m || m.nome !== "entra" || ENT.fase !== "scansione") { SCAN.v.style.display = "none"; return; }
+    const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="scanner"]'); if (!sl) { SCAN.v.style.display = "none"; return; }
+    let best = null; d.querySelectorAll('[data-ciak-slot="scanner"]').forEach((x) => { const r = x.getBoundingClientRect(); if (r.width > 20 && r.height > 20) best = r; }); if (!best) { SCAN.v.style.display = "none"; return; }
+    const f = m.frame.getBoundingClientRect(); SCAN.v.style.display = ""; SCAN.v.style.left = f.left + best.left + "px"; SCAN.v.style.top = f.top + best.top + "px"; SCAN.v.style.width = best.width + "px"; SCAN.v.style.height = best.height + "px";
+  }
+  const BUILD = { permessi: stato11, camera: stato12, entra: stato05 };
   const exitSession = async () => {
     if (recording && !confirm("C'è una registrazione in corso: se esci, si ferma e la clip resta sul telefono. Esco?")) return;
     if (!recording && !confirm("Esci dalla sessione? La camera si scollega dalla regia. Le clip già registrate restano su questo telefono.")) return;
@@ -53,15 +98,21 @@ const CiakCam = (() => {
     const a = d.action; if (a === "indietro") closeHelp(); else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
   });
   const AZ = {
+    "scansiona-qr": () => { ENT.fase = "scansione"; ENT.esito = ""; scanAvvia(); },
+    "cambia-codice": () => { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; },
+    "annulla-attesa": () => { clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; },
+    "entra-con-codice": async (p) => { ENT.esito = ""; const r = await risolvi(p.codice); if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; } },
+    "entra-con-nome": async (p) => { ENT.esito = ""; const r = await risolvi(p.codice); if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; ENT.fase = "nome"; } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; } },
+    collegati: async (p) => { let c = ENT.coll; if (!c) { const r = await risolvi(p.codice); if (r.esito !== "ok") { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; return; } c = r.collegamento; } entra(c, p.nome); },
     "richiedi-permessi": ask, "riprova-permessi": ask, "riprova-microfono": ask,
     "vai-alla-camera": () => { store.set("gdc.camGo", pairing.c); if (typeof PubCam !== "undefined") PubCam.tick(true); },
-    home: () => { if (helpBox) closeHelp(); exitSession(); },
+    home: () => { if (helpBox) closeHelp(); if (m && m.nome === "entra") { location.href = "dashboard.html"; return; } exitSession(); },
     "lascia-sessione": exitSession, "esci-sessione": exitSession,
     rec: () => { if (cfg.localRec && !recording) startRec(); }, stop: () => { if (cfg.localRec && recording) stopRec(true); },
     foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
-    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => openHelp("19-come-funziona"), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
+    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => openHelp("19-come-funziona"), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };
   function show(el, nome) { // monta la schermata a tutta finestra dentro `el`
@@ -69,7 +120,7 @@ const CiakCam = (() => {
     if (typeof PubCam !== "undefined") PubCam.stageBack();
     el.innerHTML = ""; el.style.padding = "0"; el.style.overflow = "hidden";
     const f = document.createElement("iframe"), th = T(() => store.get("gdc.pvTheme", "auto"), "auto");
-    f.src = `ui/${nome === "camera" ? "12-camera-in-ripresa" : "11-collegamento-permessi"}.html?v=${String(PAGE_VERSION).split(" ").pop()}&tema=${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto"}`; f.title = nome;
+    f.src = `ui/${nome === "camera" ? "12-camera-in-ripresa" : nome === "entra" ? "05-entra-con-codice" : "11-collegamento-permessi"}.html?v=${String(PAGE_VERSION).split(" ").pop()}&tema=${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto"}`; f.title = nome;
     f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;background:#1C1713"; el.appendChild(f);
     m = { nome, frame: f, ready: false }; dbg("info", "ui", `camera: schermata ${nome}`);
   }
@@ -91,6 +142,6 @@ const CiakCam = (() => {
     if (d.ciak === "pronto") { m.ready = true; dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}`); push(); return; }
     if (d.ciak === "azione") { dbg("info", "ui", `azione ${d.action} ${JSON.stringify(d.payload || {}).replace(/("(?:password|pass|token)[A-Za-z_]*":)"[^"]*"/gi, '$1"***"')}`); const fn = AZ[d.action]; if (fn) { try { fn(d.payload || {}); } catch (er) { dbg("error", "ui", `azione ${d.action}: ${er.message}`); } } else if (!/^(esempio|cambia-tema|menu)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); }
   });
-  setInterval(push, 700); setInterval(() => verBadge(m), 1000); const tick = () => { T(video, 0); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  setInterval(push, 700); setInterval(() => verBadge(m), 1000); const tick = () => { T(video, 0); T(scanPosiziona, 0); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { show, go, push, AZ, BUILD, hms, stato11, stato12, get m() { return m; }, release() { m = null; } };
 })();

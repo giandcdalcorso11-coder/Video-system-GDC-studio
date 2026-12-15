@@ -24,9 +24,7 @@ export async function run() {
     await p.evaluate(() => localStorage.removeItem("gdc.pair")); // regia e camera condividono il browser: la camera deve partire senza abbinamento
     { const c = await t.ctx.newPage(); c.on("pageerror", (e) => t.errs.push("preview camera: " + e.message));
       await c.goto(`${t.base}/camera.html?mock=1`); await t.until(() => c.evaluate(() => typeof PubCam !== "undefined" && typeof pairing !== "undefined"));
-      t.check("la camera senza abbinamento resta in Preview e mostra 'Entra in una sessione' con il ritorno ad Avanzata", await t.until(() => c.evaluate(() => document.body.classList.contains("pub") && !!document.getElementById("pubHome") && /Entra in una sessione/.test(document.getElementById("pubHome").textContent) && !!document.getElementById("gdcBack")), 8000));
-      await c.click("#pubCode");
-      t.check("'Non riesco a inquadrare il QR' mostra il campo per incollare il codice", await c.evaluate(() => !document.getElementById("pubHome") && !document.getElementById("pairBox").hidden));
+      t.check("la camera senza abbinamento resta in Preview e mostra «Entra con codice» (schermata di Grafica) con il ritorno ad Avanzata", await t.until(() => c.evaluate(() => document.body.classList.contains("pub") && !!document.querySelector("#pubHome iframe") && /05-entra-con-codice/.test(document.querySelector("#pubHome iframe").src) && !!document.getElementById("gdcBack")), 8000));
       await c.close(); }
   });
 }

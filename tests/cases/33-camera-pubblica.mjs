@@ -9,7 +9,7 @@ export async function run() {
     t.check("c'è sempre il pulsante in basso a sinistra per tornare ad Avanzata", await cam.evaluate(() => !!document.getElementById("gdcBack")));
     t.check("la freccia 'indietro' è collegata (non è più un segnaposto)", await cam.evaluate(() => typeof CiakCam.AZ.indietro === "function" && !/non ancora disponibile/.test(String(CiakCam.AZ.indietro))));
     await Promise.all([cam.waitForEvent("load", { timeout: 20000 }).catch(() => {}), cam.evaluate(() => CiakCam.AZ.indietro())]);
-    t.check("'indietro' lascia la sessione e riporta alla pagina d'ingresso della camera", await t.until(() => cam.evaluate(() => typeof pairing !== "undefined" && !pairing && !!document.getElementById("pubHome") && /Entra in una sessione/.test(document.getElementById("pubHome").textContent)), 20000));
-    t.check("dall'ingresso si può andare alla regia ('Sono la regia') e tornare ad Avanzata", await cam.evaluate(() => !!document.getElementById("pubRegiaLink") && !!document.getElementById("gdcBack")));
+    t.check("'indietro' lascia la sessione e riporta alla pagina d'ingresso della camera", await t.until(() => cam.evaluate(() => typeof pairing !== "undefined" && !pairing && !!document.querySelector("#pubHome iframe") && /05-entra-con-codice/.test(document.querySelector("#pubHome iframe").src)), 20000));
+    t.check("dall'ingresso si può tornare alla Home e ad Avanzata", await cam.evaluate(() => typeof CiakCam.AZ.home === "function" && !!document.getElementById("gdcBack")));
   });
 }

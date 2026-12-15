@@ -14,7 +14,7 @@ const PubCam = {
     const on = !!window.GDC_PUB && GDC_PUB.active(); if (on) GDC_PUB.ensureCss(); const el = document.getElementById("pubHome");
     const paired = on && pairing && !CAM_DUP;
     if (!on || CAM_DUP) { this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") CiakCam.release(); if (el) el.remove(); return; }
-    if (!pairing) { if (this.skip) { if (el) el.remove(); return; } this.stageBack(); this.screen = ""; this.entra(this.el()); return; }
+    if (!pairing) { if (this.skip) { if (el) el.remove(); return; } this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") CiakCam.show(this.el(), "entra"); else this.entra(this.el()); return; }
     if (paired) this.tick(true);
   },
   entra(el) {

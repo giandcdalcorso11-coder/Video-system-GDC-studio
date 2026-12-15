@@ -250,6 +250,17 @@ const CiakBridge = (() => {
   function closePw() { if (!pwBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "nuovapw")); pwBox.remove(); pwBox = null; }
   const statoNuovaPw = () => ({ bind: { fase: PW.fase, "in-corso": PW.inCorso ? "si" : "no", errore: PW.errore }, liste: {} });
   setInterval(() => { const r = T(() => GDC_ACCT.recupero, ""); if (r && !pwBox) openPw(r); }, 800);
+  /* codice breve della sessione: la regia lo pubblica, così le camere possono entrare scrivendolo (Entra con codice) */
+  let pubCanale = "", pubT = 0;
+  const SBR = { u: "https://mjcnvpwjvwrucwjptgiu.supabase.co", k: "sb_publishable_yrBSyHO-zale430dzkr1qA_dhssgD5g" };
+  async function pubblicaCanale() {
+    if (!T(() => GDC_PUB.active() && PubUI.live(), false)) return;
+    const cod = T(() => Session.code(), "").replace(/[^A-Z0-9]/g, ""), pr = T(() => pairing, null); if (cod.length !== 8 || !pr) return;
+    const coll = GDC_RT.Pair.encode({ u: pr.u, k: pr.k, c: pr.c, ...(pr.p ? { p: pr.p } : {}) }, false), chiave = cod + coll.length; if (pubCanale === chiave && Date.now() - pubT < 600000) return;
+    pubCanale = chiave; pubT = Date.now();
+    try { await fetch(SBR.u + "/rest/v1/rpc/ciak_pubblica_canale", { method: "POST", keepalive: true, headers: { apikey: SBR.k, Authorization: "Bearer " + SBR.k, "Content-Type": "application/json" }, body: JSON.stringify({ p_codice: cod, p_collegamento: coll, p_nome: T(() => Session.label(), ""), p_ore: 24 }) }); dbg("info", "ui", `codice breve ${cod} pubblicato`); } catch { pubCanale = ""; }
+  }
+  setInterval(pubblicaCanale, 15000); setTimeout(pubblicaCanale, 3000);
   /* impostazioni scelte alla creazione (qualità, postazione fissa): applicate a ogni camera appena è pronta */
   const cfgOk = new Set();
   setInterval(() => {
