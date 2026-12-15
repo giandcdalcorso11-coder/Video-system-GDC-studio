@@ -51,6 +51,8 @@ Azioni di servizio (l'app le gestisce)
 
 Azioni solo aspetto (restano locali, segnalate): `apri-il-mio-spazio`, `chiudi-il-mio-spazio`, `apri-preset` `{id}`, `nuovo-preset`, `indietro-preset`, `preset-campo`, `cambia-tema` `{tema:auto|light|dark}` (selettore a tre posizioni con icone), `rivedi-apertura`, `esempio-account`.
 
+Con il bind globale `admin` = `si` compare un secondo badge «Titolare» accanto al piano (Home › «Il tuo spazio»; Impostazioni › Account, riga «Piano»); con `no` o assente sparisce. Nessun indicatore sull'avatar.
+
 Nel pannello «Il tuo spazio», sotto la riga del piano (`account-piano`), con il bind `pass-stato` = `da-attivare` compaiono il pulsante «Attiva pass» (azione `attiva-pass`, senza payload, non locale) e l'avviso che il tempo non si può fermare; con `attivo` o `nessuno` non compare nulla (il tempo che manca lo scrivi tu in `account-piano`).
 
 Bind: `account-nome`, `account-iniziale`, `account-piano`, `account` (`si` o `no`, decide se la schermata mostra l'account o «Accedi»), `colori-modificabili` (`si` se ha account e Pro/pass: nell'editor dei preset si può scegliere il colore, altrimenti è quello dell'app).
