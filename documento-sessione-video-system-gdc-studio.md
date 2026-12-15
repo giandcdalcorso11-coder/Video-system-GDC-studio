@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 178
-**Ultimo aggiornamento:** 2026-12-15 13:30
+**Versione:** 179
+**Ultimo aggiornamento:** 2026-12-15 14:00
 
 ## Vision
 
@@ -213,6 +213,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 14:00] r155: QR senza sfarfallio (seconda correzione)
+
+**Bug: QR che sfarfalla (persisteva dopo r150)**
+**Sintomo:** il QR nella schermata alterna col segnaposto.
+**Causa (provata in Chromium sulla pagina 05 vera):** la schermata non svuota lo slot ma ci mette un suo QR finto (un `<svg>`) a ogni aggiornamento; il controllo dell'app («c'è un svg?») lo riteneva il QR vero e non lo sostituiva, oppure lo faceva solo al giro successivo (700 ms) → lampeggio.
+**Fix applicato:** il QR vero è marcato (`svg[data-ciak-qr]`); un MutationObserver (con sottoalbero) lo rimette subito se manca. Misura con la 05: frame senza QR vero 37/37 prima, 0/78 con il fix.
+
+**File consegnati/modificati:** docs/ui/ponte.js, dashboard/camera.html (r155)
+
+---
+
 
 ### [2026-12-15 13:30] r154: schermate di Grafica per Pro, cartella e Crea sessione
 
