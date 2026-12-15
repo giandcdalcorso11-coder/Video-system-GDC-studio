@@ -215,6 +215,7 @@ Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): As
 - Scheda «Aspetto»: tema chiaro/scuro + «Personalizzazione app» (vedi il capitolo dei tre colori).
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
 - Binds (testi): `email`, `nome-account` (campo), `codice-assistenza`, `codice-assistenza-etichetta`.
+- **Codice invito (sezione Account, sotto il piano, solo con account):** campo «Hai un codice invito?» + pulsante «Usa codice» → azione `usa-codice-invito {codice}` (il pulsante non è locale: la risposta la decide l'app). Bind `codice-esito` (`valido`|`non-valido`|`scaduto`|`gia-usato`|`troppi-tentativi`, vuoto = nessun esito) con le stesse frasi standard di Accesso (la frase «già usato» dice che il pass è già nel tuo account). Bind `codice-attivo` (testo, es. «Pass attivo fino al 16 dicembre alle 19:47»): se non vuoto compare sotto il piano, se vuoto la riga sparisce.
 - Gli «Esempio: …» esistono solo in modo prova.
 
 ## 21 · Dashboard riservata al titolare
