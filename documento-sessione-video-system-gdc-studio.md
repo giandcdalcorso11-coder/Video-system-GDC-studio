@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 194
-**Ultimo aggiornamento:** 2026-12-15 23:55
+**Versione:** 195
+**Ultimo aggiornamento:** 2026-12-16 00:10
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 00:10] r170: pulsante «Attiva pass» nella Home
+
+**Riepilogo:** Rilasciato il pulsante «Attiva pass» nella Home («Il tuo spazio»), visibile solo con pass da attivare.
+
+**File consegnati/modificati:** docs/ui/01-home.html, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-15 23:55] r169: riquadro Pass nelle Impostazioni
 
