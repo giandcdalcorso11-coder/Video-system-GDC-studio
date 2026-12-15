@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 199
-**Ultimo aggiornamento:** 2026-12-16 02:00
+**Versione:** 200
+**Ultimo aggiornamento:** 2026-12-16 02:25
 
 ## Vision
 
@@ -228,6 +228,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 02:25] r175: video della camera coperto dalla schermata
+
+**Riepilogo:** Sulla camera in Preview il video veniva nascosto dalla schermata di Grafica; ora sta sopra.
+
+**Cosa è stato fatto:**
+**Bug: camera in Preview mostra il segnaposto invece dell'immagine**
+**Sintomo:** screenshot dell'utente (r174): «Camera 2 · Pronta» e «Sei pronto a riprendere» con il disegno finto, mai l'immagine reale; i log mostrano la camera aperta (2160×3840, traccia live).
+**Causa:** il contenitore `#pubHome` (schermata) ha z-index 40, il video (`#stage`) 36: la schermata lo copriva. In più lo stage non riempiva lo slot (max-height 64vh e aspect-ratio 9/16 della vecchia pagina). Riprodotto in Chromium (elementFromPoint, screenshot).
+**Fix applicato:** z-index 41, max-height e aspect-ratio azzerati, e lo stage ora segue lo slot anche nella schermata «permessi». Verificato in Chromium con camera finta; non su iPhone.
+
+**Tasto «Camera» dalla Home:** nei log l'iPhone 15 riprendeva l'abbinamento memorizzato (canale …9d3c) e saltava l'ingresso col codice: è il comportamento di riconnessione. Per cambiare sessione serve la freccia ‹ nella pagina «Sei pronto a riprendere» (lascia la sessione). Aperto: se serve un modo più evidente (richiesta a Grafica).
+
+**File consegnati/modificati:** docs/ui/ponte-camera.js
+
+---
 
 ### [2026-12-16 02:00] r174: schermate Grafica (anteprima permessi, Regia compatta, qualità nella barra)
 

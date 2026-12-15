@@ -135,7 +135,7 @@ const CiakCam = (() => {
       if (vd.paused && Date.now() - (vd.ciakPlayT || 0) > 1000) { vd.ciakPlayT = Date.now(); vd.play().then(() => dbg("info", "ui", "camera: video ripartito dopo lo spostamento")).catch((e) => dbg("warn", "ui", `camera: play() ${e.name}`)); }
       if (Date.now() - (vd.ciakDiagT || 0) > 15000) { vd.ciakDiagT = Date.now(); const tr = vd.srcObject.getVideoTracks()[0]; dbg("info", "ui", `diagnosi camera: video in pausa ${vd.paused}, stato ${vd.readyState}, ${vd.videoWidth}x${vd.videoHeight}, traccia ${tr ? tr.readyState + (tr.muted ? " muta" : "") : "assente"}, pagina ${document.visibilityState}`); }
     }
-    st.style.cssText = `position:fixed;left:${f.left + r.left}px;top:${f.top + r.top}px;width:${r.width}px;height:${r.height}px;z-index:36;pointer-events:none;margin:0;max-width:none;border-radius:0;background:#000`;
+    st.style.cssText = `position:fixed;left:${f.left + r.left}px;top:${f.top + r.top}px;width:${r.width}px;height:${r.height}px;z-index:41;pointer-events:none;margin:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;background:#000`;
   }
   window.addEventListener("message", (e) => {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak || !m || e.source !== m.frame.contentWindow) return;
