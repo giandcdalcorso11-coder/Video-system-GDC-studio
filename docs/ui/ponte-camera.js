@@ -89,7 +89,7 @@ const CiakCam = (() => {
   window.addEventListener("message", (e) => {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak || !m || e.source !== m.frame.contentWindow) return;
     if (d.ciak === "pronto") { m.ready = true; dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}`); push(); return; }
-    if (d.ciak === "azione") { dbg("info", "ui", `azione ${d.action} ${JSON.stringify(d.payload || {})}`); const fn = AZ[d.action]; if (fn) { try { fn(d.payload || {}); } catch (er) { dbg("error", "ui", `azione ${d.action}: ${er.message}`); } } else if (!/^(esempio|cambia-tema|menu)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); }
+    if (d.ciak === "azione") { dbg("info", "ui", `azione ${d.action} ${JSON.stringify(d.payload || {}).replace(/("(?:password|pass|token)[A-Za-z_]*":)"[^"]*"/gi, '$1"***"')}`); const fn = AZ[d.action]; if (fn) { try { fn(d.payload || {}); } catch (er) { dbg("error", "ui", `azione ${d.action}: ${er.message}`); } } else if (!/^(esempio|cambia-tema|menu)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); }
   });
   setInterval(push, 700); setInterval(() => verBadge(m), 1000); const tick = () => { T(video, 0); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { show, go, push, AZ, BUILD, hms, stato11, stato12, get m() { return m; }, release() { m = null; } };

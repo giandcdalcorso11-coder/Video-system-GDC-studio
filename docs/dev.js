@@ -10,7 +10,8 @@
   const hide = (s) => String(s)
     .replace(/gdc1\.[A-Za-z0-9_~-]{10,}/g, "gdc1.…")
     .replace(/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g, "jwt…")
-    .replace(/sb_(publishable|secret)_[A-Za-z0-9_-]+/g, "chiave…");
+    .replace(/sb_(publishable|secret)_[A-Za-z0-9_-]+/g, "chiave…")
+    .replace(/("(?:password|pass|token|secret)[A-Za-z_]*"\s*:\s*)"[^"]*"/gi, '$1"***"');
   const pad = (n) => String(n).padStart(2, "0");
   const d0 = new Date();
   const SESS = `${String(d0.getFullYear()).slice(2)}${pad(d0.getMonth() + 1)}${pad(d0.getDate())}-${pad(d0.getHours())}${pad(d0.getMinutes())}-${Math.random().toString(36).slice(2, 6)}`;
