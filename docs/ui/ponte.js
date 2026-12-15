@@ -15,7 +15,7 @@ const CiakBridge = (() => {
     "rec": (p) => Mode.start(p.id),
     "stop": (p) => Mode.stop(p.id),
     "standby": (p) => command(p.id, { cmd: "standby", on: !(state[p.id] && state[p.id].standby) }),
-    "modo": (p) => Mode.setMode(p.id, p.modo),
+    "modo": (p) => { if (T(() => state[p.id].slow, false)) command(p.id, { cmd: "slow_cfg", on: false }); Mode.setMode(p.id, p.modo); }, // scegliendo Video o Time-lapse il rallentatore si spegne
     "foto": (p) => command(p.id, { cmd: "photo" }),
     "scatto-perpetuo": (p) => { const s0 = state[p.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(p.id); },
     "comandi-telefono": (p) => Perm.setCam(p.id, !!p.on),
@@ -28,7 +28,7 @@ const CiakBridge = (() => {
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
     "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
     "scatto-perpetuo-tutte": (p) => cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }),
-    "modo-tutte": (p) => Mode.setAll(p.modo),
+    "modo-tutte": (p) => { const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
@@ -344,7 +344,10 @@ const CiakBridge = (() => {
     const pro = T(() => GDC_ACCT.logged && GDC_ACCT.piano === "pro", false), c = pro ? T(() => GDC_ACCT.colori, null) || store.get("gdc.colori", null) || COL0 : COL0;
     return { personalizzazione: pro ? "si" : "no", "colore-principale": c.principale || COL0.principale, "colore-secondario": c.secondario || COL0.secondario, "colore-terziario": c.terziario || COL0.terziario };
   }
-  function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(), ...(s.bind || {}) } }, "*"); }
+  function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(),
+      account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), piano: T(() => (GDC_ACCT.logged && GDC_ACCT.piano === "pro" ? "pro" : "gratuito"), "gratuito"),
+      destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""), "cartella-stato": T(() => { const h = Dest.handle ? Dest.health : null; return h ? h.msg || "" : ""; }, ""),
+      ...(s.bind || {}) } }, "*"); }
   function qr(m) {
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
     d.querySelectorAll('[data-ciak-slot="qr"]').forEach((sl) => {
@@ -366,7 +369,7 @@ const CiakBridge = (() => {
     if (detBox && m.nome !== "dettagli") return; // dietro la finestra dei Dettagli i video della regia non si vedono
     d.querySelectorAll('[data-ciak-slot="anteprima"]').forEach((sl) => {
       const id = sl.dataset.id; if (!id) return;
-      const v = document.querySelector(`video[data-vid="${id}"]`); if (!v) return;
+      const v = lay.querySelector(`video[data-vid="${id}"]`) || document.querySelector(`video[data-vid="${id}"]`); if (!v) return; // quello già nello strato (è lui che riceve il flusso)
       if (v.parentNode !== lay) lay.appendChild(v);
       /* spostare un <video> nel documento lo mette in pausa (Safari/iPad in particolare): lo faccio ripartire */
       if (v.srcObject && v.paused && !v.hidden && Date.now() - (v.ciakPlayT || 0) > 1000) { v.ciakPlayT = Date.now(); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.play().then(() => dbg("info", "ui", `anteprima ${id}: video ripartito dopo lo spostamento`)).catch((e) => dbg("warn", "ui", `anteprima ${id}: play() ${e.name}`)); }

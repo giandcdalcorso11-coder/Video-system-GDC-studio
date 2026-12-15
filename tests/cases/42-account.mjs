@@ -38,6 +38,7 @@ export async function run() {
   ok("registrazione: dentro, profilo creato con nome e piano gratis", r.ok && A.logged && A.piano === "gratis" && A.nome === "Gian" && reqs.some((q) => q[0].includes("ciak_crea_profilo") && q[2].p_nome === "Gian"), JSON.stringify(r));
   ok("la sessione è salvata", !!mem["gdc.acct"]);
   await A.signOut();
+  ok("uscita: solo da questo dispositivo (scope=local), le altre sessioni dello stesso account restano", reqs.some((q) => q[0] === "/auth/v1/logout?scope=local"));
   ok("uscita: sessione cancellata", !A.logged && !mem["gdc.acct"] && A.piano === "nessuno");
   r = await A.signIn({ email: "a@b.it", password: "giusta" });
   ok("accesso con password giusta", r.ok && A.logged && A.email === "a@b.it", JSON.stringify(r));

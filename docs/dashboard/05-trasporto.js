@@ -107,6 +107,8 @@ class RealtimeTransport {
   }
 }
 const plainDesc = (d) => ({ type: d.type, sdp: d.sdp });
+/* il <video> di una camera: in Preview la schermata lo sposta nello strato #pvVideo (lì sta quello che si vede); se la scheda viene ridisegnata ne nasce un altro nella griglia, che non va usato */
+const vidOf = (id) => document.querySelector(`#pvVideo [data-vid="${id}"]`) || document.querySelector(`[data-vid="${id}"]`);
 const Preview = {
   pcs: {}, active: {},
   want(id) { if (!REAL) return null; if (typeof Xfer !== "undefined" && Xfer.active().length && !Xfer.keepPrev) return null; if (curDetail) return curDetail === id ? "full" : null; return store.get("gdc.homePrev", true) ? "mini" : null; },
@@ -121,9 +123,9 @@ const Preview = {
     if (this.active[id] === w) return; if (this.active[id]) this.stop(id); this.start(id, w);
   },
   ensureAll() { cameras.forEach((c) => this.ensure(c.id)); },
-  detach(id) { const vid = $(`[data-vid="${id}"]`), can = $(`[data-prev="${id}"]`), tag = $(`[data-tag="${id}"]`); if (vid && vid.dataset.live) { vid.srcObject = null; vid.hidden = true; delete vid.dataset.live; if (can) can.hidden = false; if (tag) tag.textContent = REAL ? "ANTEPRIMA NON ATTIVA" : "SIMULATA"; } },
+  detach(id) { const vid = vidOf(id), can = $(`[data-prev="${id}"]`), tag = $(`[data-tag="${id}"]`); if (vid && vid.dataset.live) { vid.srcObject = null; vid.hidden = true; delete vid.dataset.live; if (can) can.hidden = false; if (tag) tag.textContent = REAL ? "ANTEPRIMA NON ATTIVA" : "SIMULATA"; } },
   attach(id, stream) {
-    const vid = $(`[data-vid="${id}"]`), can = $(`[data-prev="${id}"]`), tag = $(`[data-tag="${id}"]`);
+    const vid = vidOf(id), can = $(`[data-prev="${id}"]`), tag = $(`[data-tag="${id}"]`);
     dbg("info", "anteprima", `flusso video ricevuto da ${id}`, { tracce: stream.getTracks().map((t) => `${t.kind}:${t.readyState}`), elementoVideo: !!vid });
     if (!vid) return; vid.srcObject = stream; vid.dataset.live = "1"; vid.onloadedmetadata = () => dbg("info", "anteprima", `video ${id}: ${vid.videoWidth}x${vid.videoHeight}`);
     vid.play().catch((e) => dbg("warn", "anteprima", `play(): ${e.name}`)); vid.hidden = false; if (can) can.hidden = true; if (tag) tag.textContent = "LIVE";

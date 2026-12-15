@@ -39,13 +39,26 @@
     ses = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 - 30000, id: (j.user || {}).id || (ses && ses.id), email: (j.user || {}).email || (ses && ses.email) };
     save(ses); prof = null; return true;
   }
-  /* token valido (lo rinnova se scaduto) */
+  /* token valido (lo rinnova se scaduto). Un solo rinnovo alla volta; prima di rinnovare si rilegge la sessione salvata
+     (un'altra scheda può averla già rinnovata: il refresh token si può usare una volta sola) */
+  let rinnovo = null;
   async function token() {
     if (!ses) return null;
     if (Date.now() < ses.exp) return ses.access;
-    try { const j = await call("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: ses.refresh } }); if (takeSession(j)) return ses.access; } catch (e) { if (e.code !== undefined || /invalid|expired|not found/i.test(e.message)) { ses = null; save(null); emit(); } }
-    return ses ? ses.access : null;
+    if (!rinnovo) rinnovo = (async () => {
+      const st = load();
+      if (st && st.access && Date.now() < st.exp && st.refresh !== ses.refresh) { ses = st; return ses.access; }
+      try { const j = await call("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: ses.refresh } }); if (takeSession(j)) return ses.access; }
+      catch (e) {
+        const st2 = load(); // un'altra scheda può aver vinto la corsa: uso la sua sessione
+        if (st2 && st2.refresh && st2.refresh !== ses.refresh && st2.access) { ses = st2; return ses.access; }
+        if (e.code !== undefined || /invalid|expired|not found/i.test(e.message)) { dbg0("sessione scaduta o revocata: esco dall'account (" + (e.code || e.message) + ")"); ses = null; prof = null; save(null); emit(); }
+      }
+      return ses ? ses.access : null;
+    })().finally(() => { rinnovo = null; });
+    return rinnovo;
   }
+  const dbg0 = (m) => { try { if (typeof dbg === "function") dbg("warn", "account", m); } catch { /* ok */ } };
 
   async function signUp({ email, password, nome }) {
     try {
@@ -87,7 +100,7 @@
   }
   async function signOut() {
     const t = ses && ses.access; ses = null; prof = null; save(null);
-    if (t) { try { await call("/auth/v1/logout", { token: t }); } catch { /* ok */ } }
+    if (t) { try { await call("/auth/v1/logout?scope=local", { token: t }); } catch { /* ok */ } }
     emit(); return ok({});
   }
   /* se si torna dal link della email, l'indirizzo contiene i token nel frammento (#access_token=...) */

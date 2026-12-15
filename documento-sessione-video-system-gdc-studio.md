@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 176
-**Ultimo aggiornamento:** 2026-12-15 00:30
+**Versione:** 177
+**Ultimo aggiornamento:** 2026-12-15 13:00
 
 ## Vision
 
@@ -213,6 +213,32 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 13:00] r153: live in Preview trovata e corretta, logout, modo/rallentatore
+
+**Riepilogo:** Dalla prova del 15/12 (PC regia in Preview + iPad e iPhone) trovate e corrette tre cause reali; il resto è lavoro di UI da chiedere a Grafica.
+
+**Bug: live non visibile nella regia in Preview**
+**Sintomo:** nella Preview le camere non mostravano l'immagine (in Avanzata sì).
+**Causa (riprodotta in Chromium con camere finte):** per ogni camera esistevano DUE `<video data-vid>` nello strato della schermata: quando la scheda della griglia viene ridisegnata ne nasce uno nuovo che finisce nello strato; il flusso WebRTC veniva attaccato a quello sbagliato (il primo nel documento) mentre quello mostrato era vuoto.
+**Fix applicato:** `vidOf(id)` (05-trasporto.js) preferisce il video nello strato `#pvVideo`; `slots()` (ponte.js) usa quello già nello strato. Test nuovo 34-preview-live. Il guardiano r152 resta.
+
+**Bug: account scollegato senza accorgersene (piano Pro non riconosciuto, «Hai scelto funzioni Pro…»)**
+**Sintomo:** nel PC l'account 2 (Pro) risultava senza account: il pulsante profilo apriva l'Accesso e il 4K era segnalato come bloccato.
+**Causa:** nei log di Supabase alle 11:10Z `refresh_token_not_found` al caricamento; l'uscita da un altro dispositivo (`/logout` globale) revoca le sessioni di tutti i dispositivi dello stesso account (ci sono più logout di ciak2 e ciak1 sulle prove con iPad/iPhone).
+**Fix applicato:** uscita con `scope=local` (solo il dispositivo corrente); rinnovo del token a una volta sola e con rilettura della sessione salvata prima di arrendersi; log «sessione scaduta o revocata». Su ogni schermata ora partono anche i bind `account` e `piano` (pro|gratuito) per i messaggi «funzioni Pro» della 05 (da usare lato Grafica).
+
+**Bug: dalla barra di ripresa non si esce dal Rallentatore**
+**Sintomo:** scelto Video (singola camera o tutte) restava Rallentatore.
+**Causa:** `modo` imposta solo video/timelapse, ma il rallentatore è un altro interruttore (`slow_cfg`) che restava acceso; la 06 mostra il rallentatore se acceso.
+**Fix applicato:** `modo` spegne il rallentatore; `modo-tutte` con «rallentatore» lo accende su tutte (modo video) e con le altre voci lo spegne.
+
+**Altro:** nome sessione perso tornando dal profilo: non riprodotto (la 05 non si rimonta; non era loggato e il profilo apriva l'Accesso). Richieste di UI inviate a Grafica: cartella di destinazione nella 05 e nella regia (azioni `cambia-cartella`, `destinazione` già pronte, binds `destinazione`, `cartella-percorso`, `cartella-stato` ora su ogni schermata), secondo pulsante «Crea sessione» in fondo alla 05, messaggio Pro della 05 da legare a `piano`.
+
+**File consegnati/modificati:** docs/account.js, docs/dashboard/05-trasporto.js, docs/ui/ponte.js, tests/cases/34-preview-live.mjs (nuovo), 42, dashboard/camera.html (r153)
+
+---
+
 
 ### [2026-12-15 00:30] r152: guardiano dell'anteprima live
 
