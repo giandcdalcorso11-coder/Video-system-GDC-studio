@@ -60,6 +60,8 @@ const PubUI = {
   closeForm() { store.set("gdc.pvForm", false); this.step = "home"; this.sync(); },
   createFrom(p) {
     const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "studio";
+    { const im = p.impostazioni || {}, mp = { "Video": "video", "Foto": "foto", "Time-lapse": "timelapse", "Rallentatore 2×": "slowmotion" }[im.main]; store.set("gdc.mainMode", mp || "video"); // dal preset: ordine delle sezioni della barra «Tutte le camere»
+      const pn = (p.preset && (((((window.GDC_PUB || {}).PRESETS || []).find((x) => x.id === p.preset)) || {}).name || (window.GDC_ACCT && (GDC_ACCT.presets.find((x) => x.id === p.preset) || {}).nome))) || ""; store.set("gdc.presetNome", pn); }
     store.set("gdc.camsExpected", Plan.max); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
     this.create();
   },

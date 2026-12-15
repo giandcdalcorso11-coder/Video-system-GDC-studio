@@ -118,6 +118,16 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 - Secondo pulsante «Crea sessione» in fondo alla personalizzazione (stessa azione `crea-sessione`).
 - Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
 
+## 06 · Regia: nuova barra «Tutte le camere» (15/12)
+Quattro sezioni separate da linee verticali: **1** tempo + chip cartella · **2** modi (Video | Slow motion (0,5×) Pro | Time-lapse) + REC grande + **ghiera dello zoom** · **3** Foto e Scatto perpetuo (con «ogni … per …») · **4** Segna, info e preset. Su telefono la barra scorre di lato.
+- **Ordine di 2 e 3 dal preset:** bind `modo-principale` (`video`|`foto`|`timelapse`|`slowmotion`; anche il vecchio `rallentatore`): con `foto` la sezione Foto/Scatto perpetuo passa prima di REC, altrimenti REC è primo. Senza bind: REC primo.
+- REC: stesse azioni `rec-tutte` / `stop-tutte` (il pulsante dice solo «REC» o «STOP»).
+- Zoom (ghiera con valore al centro, 1,0×–5,0× a passi di 0,5, trascinabile, rotella, frecce): azione `zoom-tutte {valore}` a gesto finito; bind `zoom` (numero) per mostrarlo.
+- Foto: `foto-tutte`. Scatto perpetuo (pulsante ▶, interruttore): `scatto-perpetuo-tutte {on, ogni, per}` (secondi; `per:0` = finché non fermo). Pulsante ingranaggio «ogni … per …»: finestrella con Ogni 1/2/5/10/30 s e Per 1/5/10 min/finché non fermo; ogni scelta manda `scatto-perpetuo-impostazioni {ogni, per}`; bind `scatto-ogni`, `scatto-per`. Il time-lapse resta solo REC (intervallo nella scheda della camera).
+- Segna: pallino con bandierina, azione `segna`, contatore `segni-n`. Pulsante «i»: su PC testo al passaggio del mouse, su iPad/telefono finestrella al tocco (si chiude toccando fuori).
+- Preset: testo «Preset: NOME» o «Nessun preset» (bind `preset-nome`, vuoto = nessuno); pulsanti `apri-preset` («Modifica» o «Scegli preset») e `azzera-preset` (✕, solo se c'è un preset).
+- **Rinomina «Rallentatore 2×» → «Slow motion (0,5×)»** in tutte le etichette visibili. Nomi interni invariati: azioni/payload `rallentatore`, valore preset `main:'Rallentatore 2×'`, bind `rallentatore`.
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)

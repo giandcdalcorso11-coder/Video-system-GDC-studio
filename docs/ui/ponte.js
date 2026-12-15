@@ -27,7 +27,11 @@ const CiakBridge = (() => {
     "rec-tutte": () => cameras.forEach((c) => Mode.start(c.id)),
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
     "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
-    "scatto-perpetuo-tutte": (p) => cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }),
+    "scatto-perpetuo-impostazioni": (p) => { const o = Mode.ser; if (p.ogni != null) o.int = Math.max(1, Number(p.ogni) || 5); if (p.per != null) o.total = Math.max(0, Number(p.per) || 0); store.set("gdc.serie", { int: o.int, total: o.total }); },
+    "zoom-tutte": (p) => { const z = Math.max(1, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
+    "apri-preset": () => dbg("info", "ui", "apri-preset: la modifica del preset in sessione non è ancora disponibile"),
+    "azzera-preset": () => store.set("gdc.presetNome", ""),
+    "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
     "modo-tutte": (p) => { const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
@@ -346,6 +350,7 @@ const CiakBridge = (() => {
   }
   function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(),
       account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), piano: T(() => (GDC_ACCT.logged && GDC_ACCT.piano === "pro" ? "pro" : "gratuito"), "gratuito"),
+      "modo-principale": store.get("gdc.mainMode", "video"), "preset-nome": store.get("gdc.presetNome", "") || "", zoom: Number(store.get("gdc.zoomAll", 1)) || 1, "scatto-ogni": T(() => Mode.ser.int, 5), "scatto-per": T(() => Mode.ser.total, 0),
       destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""), "cartella-stato": T(() => { const h = Dest.handle ? Dest.health : null; return h ? h.msg || "" : ""; }, ""),
       ...(s.bind || {}) } }, "*"); }
   function qr(m) {
