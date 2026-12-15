@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 190
-**Ultimo aggiornamento:** 2026-12-15 22:25
+**Versione:** 191
+**Ultimo aggiornamento:** 2026-12-15 22:50
 
 ## Vision
 
@@ -228,6 +228,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-15 22:50] r166: riscatto dei codici invito
+
+**Riepilogo:** Collegato il riscatto dei codici invito (schermata Accesso) con funzioni nel database; provato in SQL con l'account 4.
+
+**Cosa è stato fatto:** migrazione 0015 (tabelle `ciak_riscatti`, `ciak_codice_tentativi`; funzioni `ciak_usa_codice`, `ciak_pass_attivo`). Un codice vale una volta per account, rispetta scadenza, usi massimi e revoca, limite 8 errori al minuto per utente. I permessi valgono `ore` ore dal riscatto (0 = senza scadenza propria). Un pass attivo rende l'account «pro» nell'app. Se l'utente non è dentro, il codice resta da parte e viene riscattato dopo l'accesso. Prova SQL: codice errato → non-valido; giusto (anche in minuscolo) → valido; secondo uso → gia-usato; usi=1 (prova poi annullata).
+
+**Limiti noti:** i permessi del codice (camere, qualità…) per ora si traducono solo in «Pro»; non provato nel browser con Supabase reale.
+
+**File consegnati/modificati:** supabase/migrations/0015_ciak_riscatto_codici.sql, docs/account.js, docs/ui/ponte.js
+
+---
 
 ### [2026-12-15 22:25] r165: ✓ del titolo in regia
 

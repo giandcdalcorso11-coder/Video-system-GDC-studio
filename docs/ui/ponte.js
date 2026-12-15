@@ -124,7 +124,7 @@ const CiakBridge = (() => {
     "manda-link": (p) => { if (p.modo === "crea" && !p.consenso) { ACC.errore = "Per creare l'account devi accettare privacy e termini."; return; } return accEsegui("link", p); },
     "password-dimenticata": (p) => accEsegui("recupero", p), "reinvia-link": (p) => accEsegui("link", p),
     "accedi-google": () => { ACC.errore = "L'accesso con Google non è ancora attivo."; }, "accedi-apple": () => { ACC.errore = "L'accesso con Apple non è ancora attivo."; },
-    "usa-codice-invito": () => { ACC.errore = "I codici invito non sono ancora attivi."; },
+    "usa-codice-invito": (p) => usaCodiceInvito(p && p.codice),
     "continua-senza-account": () => closeAcc(),
     // preset dell'account (Home e 05)
     "salva-preset": async (p) => { const r = await GDC_ACCT.savePreset(p.preset || p); dbg(r.ok ? "info" : "warn", "account", `salva-preset: ${r.ok ? "ok" : r.errore}`); },
@@ -164,7 +164,24 @@ const CiakBridge = (() => {
     };
   }
   /* ---- Accesso (schermata 02) a tutto schermo sopra la pagina ---- */
-  const ACC = { fase: "form", scheda: "accedi", errore: "", email: "" };
+  const ACC = { fase: "form", scheda: "accedi", errore: "", email: "", esito: "" };
+  /* codice invito: se l'utente è dentro lo riscatto subito; altrimenti lo tengo da parte e lo riscatto appena entra */
+  const ESITI = { valido: "valido", "non-valido": "non-valido", scaduto: "scaduto", "gia-usato": "gia-usato", "troppi-tentativi": "troppi-tentativi" };
+  const fraseFino = (r) => (r && r.fino ? ` Vale fino al ${new Date(r.fino).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.` : "");
+  async function riscattaPendente() {
+    const k = store.get("gdc.codicePend", ""); if (!k || !window.GDC_ACCT || !GDC_ACCT.logged) return null;
+    const r = await GDC_ACCT.usaCodice(k); dbg("info", "account", `codice invito: ${r.esito}`);
+    store.set("gdc.codicePend", ""); ACC.esito = ESITI[r.esito] || "";
+    if (r.esito === "valido") { ACC.esito = ""; closeAcc(); setTimeout(() => alert("Codice applicato: il tuo account ora ha i permessi del codice." + fraseFino(r)), 300); return true; }
+    if (!ESITI[r.esito]) ACC.errore = "Non riesco a controllare il codice adesso. Riprova.";
+    return false;
+  }
+  async function usaCodiceInvito(codice) {
+    const k = String(codice || "").trim(); ACC.errore = ""; ACC.esito = ""; if (!k) return;
+    store.set("gdc.codicePend", k);
+    if (!(window.GDC_ACCT && GDC_ACCT.logged)) { ACC.errore = "Accedi o crea l'account: il codice sarà applicato appena entri."; return; }
+    await riscattaPendente();
+  }
   let accBox = null;
   const temaFiltro = () => { const t = store.get("gdc.pvTheme", "auto"); return t === "light" ? "chiaro" : t === "dark" ? "scuro" : "auto"; };
   function openAcc(scheda) {
@@ -180,12 +197,12 @@ const CiakBridge = (() => {
     const A = GDC_ACCT, r = cosa === "accedi" ? await A.signIn(p) : cosa === "crea" ? await A.signUp(p) : cosa === "link" ? await A.magic({ email: p.email, crea: p.modo === "crea" }) : await A.recover(p);
     dbg(r.ok ? "info" : "warn", "account", `${cosa}: ${r.ok ? r.fase : r.errore}`);
     if (!r.ok) { ACC.errore = r.errore; return; }
-    if (r.fase === "dentro") closeAcc(); else ACC.fase = "link-inviato";
+    if (r.fase === "dentro") { if ((await riscattaPendente()) === null) closeAcc(); } else ACC.fase = "link-inviato";
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
   const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
   const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? "Account Pro" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no" }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
-  const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
+  const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   /* ---- Aggiungi camera (schermata 07) sopra la regia ---- */
   let addBox = null;
   function openAdd() {
