@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 187
-**Ultimo aggiornamento:** 2026-12-15 21:00
+**Versione:** 188
+**Ultimo aggiornamento:** 2026-12-15 21:30
 
 ## Vision
 
@@ -150,7 +150,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-18] Test Android (Pixel 8 Pro, Chrome 157): `navigator.getBattery` presente, livello 77% in carica letto dal browser e mostrato sulla dashboard senza Comandi.
 - [2026-11-17] Sonda camera r20 sull'iPhone 15 (Safari 27.2, iOS 18.7): `navigator.getBattery` assente (log 15:21). Test da fare più avanti: aprire la camera da Chrome su un telefono Android (dove l'API dovrebbe esistere e dare la batteria senza Comandi); su iPhone tutti i browser usano WebKit, quindi Chrome iOS non cambia (da verificare solo se in UE esistesse un motore diverso).
 
-### Step 10 — Modalità Base/Avanzata e log inviati a Claude
+### Step 10 — Modalità Avanzata/Preview e log inviati a Claude
 
 **Stato:** in corso (implementato, da verificare sui dispositivi veri)
 
@@ -162,6 +162,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 **Note (cronologia dello step):**
 - [2026-11-15] Creata la tabella con verifica dei permessi (insert anonimo ok, lettura anonima negata). Camera r8 e dashboard r6 con il nuovo interruttore. Provato in un browser di prova con rete simulata; la scrittura vera verso Supabase non è provabile dalla sandbox (proxy).
+- [2026-12-15] **Aggiornamento di stato:** la modalità Base è stata RIMOSSA (r129): restano **Avanzata** (strumenti da sviluppatore, di partenza) e **Preview** (l'app com'è per gli utenti, schermate di Grafica); la scelta resta tra regia/camera e c'è sempre il pulsante «‹ Avanzata» in basso a sinistra. I log tecnici (`gdc_dev_logs`, ~34.000 righe) non sono legati agli account; la password nei payload è ora mascherata (r161). Dashboard riservata al titolare (pagina 21): vedi Step 13.
 
 ### Step 11 — Uso pubblico: sessioni con QR e codice
 
@@ -183,6 +184,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-18] Nome della sessione e "Nuova sessione" (dashboard r32). Pricing: abbonamento Pro + one shot a ore (pass a blocchi, attivazione esplicita, mai perdere materiale alla scadenza, scadenza come dato della sessione); prezzi e primo pagante da decidere dopo test e clienti.
 
 - [2026-11-26] Modalità **Pubblica (test)** (pulsante accanto a Base e Avanzata, nelle stesse pagine; nome del prodotto "Video System GDC Studio"; senza profili, cloud e pagamenti; log tecnici accesi di default con avviso fisso). Prima versione con stile semplice, poi rifatta fedele al mockup su richiesta dell'utente (home, "Che cosa riprendi?" con anteprima, "Nuova sessione" con 4/12/24 ore e approvazione, regia con schede e zoom, accettazione, QR, File, camera Entra / Prepara / Ripresa). Dashboard r49, camera r50.
+- [2026-12-15] **Aggiornamento di stato (r163):** il percorso per terzi è ora costruito con le schermate di Grafica (docs/ui) collegate al ponte: Home, Accesso/profili (Supabase «GDC project 2», tabelle `ciak_*`), Nuova sessione (preset, impostazioni applicate), Regia (barra «Tutte le camere»), Aggiungi camera, Dettagli, File/Trasferimenti, Fine sessione, Le mie sessioni (con riepilogo), Impostazioni (tema, colori Pro), Aiuto/Come funziona/Privacy, Nuova password, **Entra con codice** (codice breve, QR, collegamento). Account: gratis/pro (piano cambiato dal titolare via SQL), titolare = account 3, account 4 per le prove dei codici. **Ancora aperto:** riscatto dei codici invito/pass a ore (pagina 02 «Usa codice invito»), pagamenti, SMTP/dominio per le email reali, Google/Apple, limiti dei piani da decidere (`ciak_diritti`), prova su dispositivi della live in Preview, della barra e della fine sessione sicura (r159–r163).
 
 ### Step 9 — Hardware opzionale
 
@@ -212,7 +214,33 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-24] Bozza 1 del documento: concorrente più vicino Shot.video (web + QR, ma i file vanno al servizio); Blackmagic Camera gratis, iOS e Android, fino a 9 camere, dalla 3.0 scarica i clip sul controller; Final Cut Camera + Live Multicam (4 camere, serve Final Cut Pro per iPad a pagamento); Unison (master con abbonamento Plus). Note distintive: zero installazione, qualsiasi dispositivo, file in cartella del PC con verifica, 9:16 per Resolve. Pagine di shot.video e camerama.us non raggiungibili dalla sessione.
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
+### Step 13 — Dashboard riservata al titolare e codici invito
+
+**Stato:** in corso (dashboard collegata, r162; riscatto dei codici da fare)
+
+**Obiettivo:** pagina 21 per il titolare (panoramica iscritti/sessioni/errori, ricerca utenti-sessioni-codici con cronologia eventi, creazione e revoca dei codici invito) e riscatto dei codici da parte degli utenti.
+
+**Decisioni progettuali:** accesso con ruolo `ciak_admin` controllato sul server (funzioni `ciak_admin_*`, tabelle senza accesso diretto); ogni consultazione scritta in `ciak_audit`; eventi di una sessione = log tecnici nella finestra di tempo della sessione (i log non portano l'id account). Titolare: account 3 (`gdciateam.ciak3`, Pro).
+
+**Criterio di completamento:** il titolare vede dati veri, crea un codice con l'account 3 e l'account 4 lo riscatta ottenendo i permessi del codice.
+
+**Note (cronologia dello step):**
+- [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
+
 ## Storico sessioni
+
+### [2026-12-15 21:30] Aggiornamento del documento: stato della pipeline
+
+**Riepilogo:** Allineata la Pipeline allo stato reale (Base rimossa, Preview, account, dashboard titolare, Entra con codice) e aperto lo Step 13.
+
+**Cosa è stato fatto:** nota di stato negli Step 10 (ora «Avanzata/Preview») e 11 (percorso per terzi costruito con le schermate di Grafica, elenco di ciò che resta aperto); nuovo Step 13 «Dashboard riservata al titolare e codici invito». Nessuna voce storica riscritta.
+
+**Impatto su Vision/Pipeline:** Pipeline aggiornata (Step 10, 11, nuovo 13); Vision invariata.
+
+**File consegnati/modificati:** documento-sessione-video-system-gdc-studio.md
+
+---
+
 
 ### [2026-12-15 21:00] r163: «Entra con codice» collegato; titolare = account 3; nuovo account 4
 
