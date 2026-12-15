@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 183
-**Ultimo aggiornamento:** 2026-12-15 17:00
+**Versione:** 184
+**Ultimo aggiornamento:** 2026-12-15 17:20
 
 ## Vision
 
@@ -213,6 +213,15 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 17:20] r160: schermate di Grafica (default, cartella, trasferimenti)
+
+**Riepilogo:** Uniti i cambi di Grafica: spunta «posizione fissa» attiva di default (05), nome cartella accanto a «Scegli cartella», pulsanti Video/Slow motion/Time-lapse disattivati durante la registrazione (06), «Apri i trasferimenti» nella Fine sessione (10), testo chiaro per le clip da scaricare (14).
+
+**File consegnati/modificati:** docs/ui (generati), dashboard/camera.html (r160)
+
+---
+
 
 ### [2026-12-15 17:00] r159: barra bloccata, fine sessione sicura, impostazioni di sessione reali, riepilogo
 

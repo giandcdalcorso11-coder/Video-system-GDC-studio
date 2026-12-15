@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le mie sessioni · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r159"><link rel="stylesheet" href="componenti.css?v=r159">
+<link rel="stylesheet" href="tokens.css?v=r160"><link rel="stylesheet" href="componenti.css?v=r160">
 <style>
 .msc{padding:18px var(--px) 60px;display:flex;flex-direction:column;gap:16px;max-width:980px;width:100%;box-sizing:border-box;margin:0 auto}
 .msc h1{font-size:var(--h1);font-weight:600;line-height:1.1;margin:0}.msc .sub{margin:0}
@@ -26,7 +26,7 @@
 .hd0{display:none!important}.msg{font:600 16px Jost,sans-serif;min-height:24px;color:var(--mu)}
 .th-dark{--rec:#E5484D}.th-light{--rec:#C62A2F}
 </style>
-<script src="ciak-ui.js?v=r159"></script>
+<script src="ciak-ui.js?v=r160"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1100"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1100px;--px:48px;--hm:24px;--h1:40px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
@@ -117,7 +117,7 @@ const qq = s.q.trim().toLowerCase(); const items = []; let lastG = '';
 D.forEach((d, i) => { if (EMP || s.gone.indexOf(d.id) >= 0 || (qq && (d.t + ' ' + d.code).toLowerCase().indexOf(qq) < 0) || (s.f === 'pend' && d.cs !== 'wr')) return;
  const gh = !!d.g && d.g !== lastG; if (d.g) lastG = d.g; const op = s.open === d.id;
  items.push({ id: d.id, gh, g: d.g, t: d.t, w: d.w, m: d.m, cs: d.cs, stt: d.stt, code: d.code, dur: d.dur, clip: d.clip, seg: d.seg, x: String(op), v: op ? 'up' : '', open: op, live: d.cs === 'lv', wr: d.cs === 'wr', ok: d.cs === 'ok', past: d.cs !== 'lv', asking: s.ask === d.id,
-  note: d.cs === 'lv' ? 'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.' : d.cs === 'wr' ? 'Una clip è ancora sulla camera. Tieni la camera accesa e scaricala dalla pagina File e trasferimenti.' : '',
+  note: d.cs === 'lv' ? 'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.' : d.cs === 'wr' ? 'Alcune clip sono ancora sulle camere. Per scaricarle riapri una sessione con gli stessi dispositivi, accesi e vicini, e usa File e trasferimenti.' : '',
   tg: () => st({ open: op ? -1 : d.id, ask: -1, msg: '' }), go: () => {}, same: () => {}, ask: () => st({ ask: d.id }), no: () => st({ ask: -1 }),
   yes: () => st({ gone: s.gone.concat([d.id]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sulla regia sono rimasti dove sono.' }), pr: () => st({ msg: 'Preset creato da «' + d.t + '». Lo trovi in Il tuo spazio, nella Home.' }), pa: JSON.stringify({ id: d.id }) }); });
 o.items = items; const shown = items.length;
