@@ -242,7 +242,7 @@ const qq = s.q.trim().toLowerCase(); const items = []; let lastG = '';
 D.forEach((d, i) => { if (EMP || s.gone.indexOf(d.id) >= 0 || (qq && (d.t + ' ' + d.code).toLowerCase().indexOf(qq) < 0) || (s.f === 'pend' && d.cs !== 'wr')) return;
  const gh = !!d.g && d.g !== lastG; if (d.g) lastG = d.g; const op = s.open === d.id;
  items.push({ id: d.id, gh, g: d.g, t: d.t, w: d.w, m: d.m, cs: d.cs, stt: d.stt, code: d.code, dur: d.dur, clip: d.clip, seg: d.seg, x: String(op), v: op ? 'up' : '', open: op, live: d.cs === 'lv', wr: d.cs === 'wr', ok: d.cs === 'ok', past: d.cs !== 'lv', asking: s.ask === d.id,
-  note: d.cs === 'lv' ? 'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.' : d.cs === 'wr' ? 'Una clip è ancora sulla camera. Tieni la camera accesa e scaricala dalla pagina File e trasferimenti.' : '',
+  note: d.cs === 'lv' ? 'La sessione è ancora aperta: i file e le altre azioni arrivano dopo la fine.' : d.cs === 'wr' ? 'Alcune clip sono ancora sulle camere. Per scaricarle riapri una sessione con gli stessi dispositivi, accesi e vicini, e usa File e trasferimenti.' : '',
   tg: () => st({ open: op ? -1 : d.id, ask: -1, msg: '' }), go: () => {}, same: () => {}, ask: () => st({ ask: d.id }), no: () => st({ ask: -1 }),
   yes: () => st({ gone: s.gone.concat([d.id]), open: -1, ask: -1, msg: 'Sessione tolta dallo storico. I file sulla regia sono rimasti dove sono.' }), pr: () => st({ msg: 'Preset creato da «' + d.t + '». Lo trovi in Il tuo spazio, nella Home.' }), pa: JSON.stringify({ id: d.id }) }); });
 o.items = items; const shown = items.length;

@@ -113,12 +113,14 @@ Pagine di testo, layout pc, wide, ipad, tel; i testi sono nella pagina (provviso
 Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <data di oggi>» è solo il segnaposto. `crea-sessione` manda `nome:""` se l'utente non scrive nulla (l'app mette la data di oggi).
 
 ## 05 · Nuova sessione: novità del 15/12
+- La spunta «La camera è in una posizione fissa… riprende da sola» (`stat`) è attiva di default (anche nei preset base). Il percorso della cartella (`cartella-percorso`) sta accanto al pulsante «Scegli cartella»; senza bind dice «Nessuna cartella scelta».
 - Bind `piano` (`pro`|`gratuito`): con `pro` niente avviso «Hai scelto funzioni Pro…», niente simbolo € sulle voci Pro e nota «Con il tuo piano puoi collegare fino a 8 camere». Con `gratuito` come prima.
 - Nuova scelta «Dove arrivano i file?» nella sezione «I file»: due voci (`destinazione {dest:'cartella'|'memoria'}`, locale e segnalata) e, con la cartella, il pulsante «Scegli cartella» (`cambia-cartella`). Binds: `destinazione`, `cartella-percorso`, `cartella-stato` (testi mostrati sotto le voci).
 - Secondo pulsante «Crea sessione» in fondo alla personalizzazione (stessa azione `crea-sessione`).
 - Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
+- **Modi bloccati in registrazione:** se una qualunque camera registra (`rec:true` o `stato:'rec'`; anche `stato-registrazione:'registrazione'`) i pulsanti Video | Slow motion | Time-lapse della barra sono grigi e non cliccabili; nelle schede lo stesso, per la sola camera che registra. Regola generale del motore: un contenitore con `aria-disabled="true"` non reagisce al tocco e non manda azioni.
 Quattro sezioni separate da linee verticali: **1** tempo + chip cartella · **2** modi (Video | Slow motion (0,5×) Pro | Time-lapse) + REC grande + **ghiera dello zoom** · **3** Foto e Scatto perpetuo (con «ogni … per …») · **4** Segna, info e preset. Su telefono la barra scorre di lato.
 - **Ordine di 2 e 3 dal preset:** bind `modo-principale` (`video`|`foto`|`timelapse`|`slowmotion`; anche il vecchio `rallentatore`): con `foto` la sezione Foto/Scatto perpetuo passa prima di REC, altrimenti REC è primo. Senza bind: REC primo.
 - REC: stesse azioni `rec-tutte` / `stop-tutte` (il pulsante dice solo «REC» o «STOP»).
@@ -185,6 +187,7 @@ Layout: pc, wide, ipad, tel. Pagina intera con 4 passi guidati dal bind `passo`.
 - `passo`: `chiedi` (Terminare la sessione?) · `attesa` (aspetto i file, barra) · `sicuro` (conferma «Terminare adesso?») · `fatto` (Sessione conclusa).
 - In `chiedi` il bind `situazione` sceglie il riquadro: `registrando` (una camera registra ancora), `in-sospeso` (clip ancora sulle camere), `pulito` (tutto già arrivato).
 - Azioni: `termina-sessione` (ferma tutto e termina / termina adesso / termina la sessione); `aspetta-trasferimenti`; `termina-comunque` (l'app risponde con `passo: sicuro`); `conferma-termina-comunque`; `torna-alla-regia`; `salva-come-preset` (solo con account); `crea-account` (solo senza account); `apri-cartella`; `esporta-segnali`; `nuova-sessione`; `torna-alla-home` (stato «Sessione conclusa»: porta alla Home, come `home`); `aiuto`, `indietro`; locale `cambia-tema`.
+- Pulsante «Apri i trasferimenti» (azione `apri-trasferimenti`) nel riquadro «in-sospeso», in quello «registrando» e nell'avviso `rimaste-sulle-camere`.
 - Altri binds di stato: `account` (si/no), `trasferimento-pct` (0–100, in attesa), `rimaste-sulle-camere` (si/no, in fatto: avviso).
 - Binds (testi): `titolo-sessione`, `codice-sessione`, `durata`, `camere-n`, `clip-n`, `segni-n`, `clip-sospese` («2 clip · 1,1 GB»), `cartella-percorso`.
 - «Esempio: …» e l'avanzamento finto esistono solo in modo prova.
