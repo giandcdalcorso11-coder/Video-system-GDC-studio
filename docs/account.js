@@ -8,7 +8,7 @@
   const KEY = "gdc.acct";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
   const save = (s) => { try { s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); } catch { /* ok */ } };
-  let ses = load(), prof = null, profAt = 0;
+  let ses = load(), prof = null, profAt = 0, admin = false;
   const listeners = [];
   const emit = () => listeners.forEach((f) => { try { f(); } catch { /* ok */ } });
 
@@ -52,7 +52,7 @@
       catch (e) {
         const st2 = load(); // un'altra scheda può aver vinto la corsa: uso la sua sessione
         if (st2 && st2.refresh && st2.refresh !== ses.refresh && st2.access) { ses = st2; return ses.access; }
-        if (e.code !== undefined || /invalid|expired|not found/i.test(e.message)) { dbg0("sessione scaduta o revocata: esco dall'account (" + (e.code || e.message) + ")"); ses = null; prof = null; save(null); emit(); }
+        if (e.code !== undefined || /invalid|expired|not found/i.test(e.message)) { dbg0("sessione scaduta o revocata: esco dall'account (" + (e.code || e.message) + ")"); ses = null; prof = null; admin = false; admin = false; save(null); emit(); }
       }
       return ses ? ses.access : null;
     })().finally(() => { rinnovo = null; });
@@ -93,13 +93,21 @@
     const v = c && hex(c.principale) && hex(c.secondario) && hex(c.terziario) ? { principale: hex(c.principale), secondario: hex(c.secondario), terziario: hex(c.terziario) } : null;
     try { await rest("ciak_profili?user_id=eq." + encodeURIComponent(ses.id), { method: "PATCH", body: { colori: v } }); if (prof) prof.colori = v; emit(); return ok({}); } catch (e) { return ko(e); }
   }
+  /* dashboard del titolare: funzioni sul server che controllano il ruolo admin e registrano ogni consultazione */
+  const rpc = async (nome, body) => { const t = await token(); if (!t) throw new Error("non autenticato"); return call("/rest/v1/rpc/" + nome, { token: t, body: body || {} }); };
+  const adm = {
+    riepilogo: () => rpc("ciak_admin_riepilogo"), cerca: (testo, tipo) => rpc("ciak_admin_cerca", { p_testo: testo || "", p_tipo: tipo || "sessione" }),
+    dettaglio: (id) => rpc("ciak_admin_dettaglio", { p_id: id }), codici: () => rpc("ciak_admin_codici"),
+    creaCodice: (o) => rpc("ciak_admin_crea_codice", { p_per: o.per || "", p_ore: Number(o.ore) || 0, p_scade: o.scadenza || null, p_usi_max: Number(o.usiMax) || 1, p_permessi: o.permessi || {} }),
+    revocaCodice: (id) => rpc("ciak_admin_revoca_codice", { p_id: id }),
+  };
   async function setNome(nome) {
     if (!ses) return ko("Non sei dentro.");
     const n = String(nome || "").trim().slice(0, 60); if (!n) return ko("Scrivi un nome.");
     try { await rest("ciak_profili?user_id=eq." + encodeURIComponent(ses.id), { method: "PATCH", body: { nome: n } }); if (prof) prof.nome = n; emit(); return ok({}); } catch (e) { return ko(e); }
   }
   async function signOut() {
-    const t = ses && ses.access; ses = null; prof = null; save(null);
+    const t = ses && ses.access; ses = null; prof = null; admin = false; save(null);
     if (t) { try { await call("/auth/v1/logout?scope=local", { token: t }); } catch { /* ok */ } }
     emit(); return ok({});
   }
@@ -124,6 +132,7 @@
       let rows = await call("/rest/v1/ciak_profili?select=*", { method: "GET", token: t });
       if (!rows || !rows.length) { const r = await call("/rest/v1/rpc/ciak_crea_profilo", { token: t, body: { p_nome: String(nome || (ses.email || "").split("@")[0] || "") } }); rows = [r]; }
       prof = rows[0]; profAt = Date.now();
+      try { admin = (await call("/rest/v1/rpc/ciak_is_admin", { token: t, body: {} })) === true; } catch { admin = false; }
       if (!ses.id && prof && prof.user_id) { ses.id = prof.user_id; save(ses); }
     } catch { /* offline o tabelle non pronte: resta senza profilo */ }
     return prof;
@@ -182,6 +191,7 @@
     get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
+    get admin() { return admin; }, adm,
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),
   };

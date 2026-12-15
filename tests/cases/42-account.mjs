@@ -15,6 +15,8 @@ export async function run() {
     if (u.startsWith("/auth/v1/token?grant_type=password")) return b.password === "giusta" ? r(200, { access_token: "A2", refresh_token: "R2", expires_in: 3600, user: { id: "u1", email: b.email } }) : r(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
     if (u.startsWith("/auth/v1/otp") || u.startsWith("/auth/v1/recover") || u.startsWith("/auth/v1/logout")) return r(200, {});
     if (u.startsWith("/rest/v1/ciak_preset")) { if (o.method === "POST") { db.push({ id: "p" + (db.length + 1), nome: b.nome, info: b.info, valori: b.valori }); return r(201, {}); } if (o.method === "PATCH") { const x = db.find((q) => u.includes(q.id)); Object.assign(x, { nome: b.nome, info: b.info, valori: b.valori }); return r(204, {}); } if (o.method === "DELETE") { db.splice(db.findIndex((q) => u.includes(q.id)), 1); return r(204, {}); } return r(200, db); }
+    if (u.startsWith("/rest/v1/rpc/ciak_is_admin")) return r(200, profilo.piano === "pro");
+    if (u.startsWith("/rest/v1/rpc/ciak_admin_cerca")) return r(200, [{ id: "s:1", titolo: b.p_testo + b.p_tipo }]);
     if (u.startsWith("/rest/v1/ciak_sessioni")) return r(200, []);
     if (u.startsWith("/rest/v1/ciak_profili")) return r(200, haProfilo ? [profilo] : []);
     if (u.startsWith("/rest/v1/rpc/ciak_crea_profilo")) { haProfilo = true; return r(200, { ...profilo, nome: b.p_nome }); }
@@ -44,6 +46,8 @@ export async function run() {
   ok("accesso con password giusta", r.ok && A.logged && A.email === "a@b.it", JSON.stringify(r));
   profilo.piano = "pro"; await A.profile(true);
   ok("piano pro letto dal profilo", A.piano === "pro");
+  await A.profile(true);
+  ok("il ruolo admin viene letto dal server (ciak_is_admin) e la ricerca passa dalle funzioni riservate", A.admin === true && (await A.adm.cerca("x", "utente"))[0].titolo === "xutente");
   r = await A.magic({ email: "a@b.it", crea: true });
   ok("link via email: richiesta con create_user", r.ok && reqs.some((q) => q[0].startsWith("/auth/v1/otp") && q[2].create_user === true));
   r = await A.recover({ email: "a@b.it" });

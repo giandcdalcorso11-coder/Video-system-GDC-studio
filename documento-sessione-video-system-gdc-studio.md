@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 185
-**Ultimo aggiornamento:** 2026-12-15 18:00
+**Versione:** 186
+**Ultimo aggiornamento:** 2026-12-15 19:30
 
 ## Vision
 
@@ -213,6 +213,17 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 19:30] r162: dashboard riservata al titolare (pagina 21) collegata
+
+**Riepilogo:** Grafica ha portato la Dashboard del titolare in formato vivo (21); collegata con dati veri tramite funzioni riservate su Supabase.
+
+**Cosa è stato fatto:** migrazione 0013 (applicata su GDC project 2): tabelle `ciak_admin`, `ciak_audit`, `ciak_codici` (senza accesso diretto: RLS attiva e nessun permesso), funzioni `ciak_is_admin`, `ciak_admin_riepilogo`, `ciak_admin_cerca`, `ciak_admin_dettaglio`, `ciak_admin_codici`, `ciak_admin_crea_codice`, `ciak_admin_revoca_codice`; ogni chiamata controlla il ruolo e scrive in `ciak_audit` («ogni consultazione è registrata»: vero). Titolare provvisorio: `gdciateam.ciak2@gmail.com` (da sostituire: `insert into ciak_admin …`). App: `GDC_ACCT.admin` e `adm.*`; bind `admin` su ogni schermata; overlay 21 aperto da `apri-dashboard` (Impostazioni › Strumenti del titolare); azioni `cerca`, `apri-risultato`, `crea-codice`, `revoca-codice`; il codice creato si vede ~8 s. Limiti: i log non portano l'id dell'account, quindi gli eventi di una sessione/utente sono quelli nella finestra di tempo della sessione; «minuti registrati» = durata delle sessioni; l'uso dei codici (riscatto da «Usa codice invito») non è ancora collegato. Funzioni provate via SQL (simulando l'admin): riepilogo, cerca, dettaglio, crea codice. Test 153/153.
+
+**File consegnati/modificati:** supabase/migrations/0013_ciak_admin.sql, docs/account.js, docs/ui/ponte.js, docs/ui/21-dashboard-titolare.html (generato), tests/cases/40, 42, dashboard/camera.html (r162)
+
+---
+
 
 ### [2026-12-15 18:00] r161: password nei log mascherata; chiarimenti sulla «dashboard sviluppatore»
 

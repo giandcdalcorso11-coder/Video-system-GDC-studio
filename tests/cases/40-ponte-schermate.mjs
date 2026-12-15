@@ -39,6 +39,7 @@ export async function run() {
   ok("azioni di Le mie sessioni (14) registrate", ["vedi-tutte-le-sessioni", "elimina-sessione", "nuova-da-sessione", "scarica-file-mancanti", "torna-alla-regia", "nuova-sessione", "indietro"].every((k) => typeof B.AZ[k] === "function"));
   ok("azioni delle pagine di testo (18-20) registrate", ["apri-aiuto", "apri-come-funziona", "apri-privacy", "apri-impostazioni", "aiuto", "privacy", "termini", "come-funziona"].every((k) => typeof B.AZ[k] === "function"));
   ok("azione home (logo) registrata", typeof B.AZ.home === "function");
+  ok("azioni della dashboard del titolare registrate", ["apri-dashboard", "cerca", "apri-risultato", "crea-codice", "revoca-codice"].every((k) => typeof B.AZ[k] === "function"));
   ok("azioni dei colori (Pro) registrate", typeof B.AZ.colori === "function" && typeof B.AZ["colori-ripristina"] === "function");
   ok("torna-alla-home registrata", typeof B.AZ["torna-alla-home"] === "function");
   ok("azione profilo registrata", typeof B.AZ.profilo === "function");

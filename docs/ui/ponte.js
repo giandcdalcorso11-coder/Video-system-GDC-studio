@@ -39,12 +39,17 @@ const CiakBridge = (() => {
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     impostazioni: () => openImp(),
+    "apri-dashboard": () => { if (T(() => GDC_ACCT.admin, false)) openDash(); },
+    cerca: async (p) => { DASH.tipo = p.tipo || "sessione"; DASH.risultati = []; try { DASH.risultati = await GDC_ACCT.adm.cerca(p.testo, DASH.tipo); } catch (e) { dbg("warn", "ui", "dashboard: " + e.message); } },
+    "apri-risultato": async (p) => { try { DASH.dett = await GDC_ACCT.adm.dettaglio(p.id); } catch (e) { dbg("warn", "ui", "dashboard: " + e.message); } },
+    "crea-codice": async (p) => { try { DASH.codiceCreato = await GDC_ACCT.adm.creaCodice({ per: p.per, ore: p.ore, scadenza: p.scadenza || null, usiMax: p["usi-max"], permessi: p.permessi }); DASH.codici = await GDC_ACCT.adm.codici(); } catch (e) { dbg("warn", "ui", "dashboard: " + e.message); } },
+    "revoca-codice": async (p) => { try { await GDC_ACCT.adm.revocaCodice(p.id); DASH.codici = await GDC_ACCT.adm.codici(); } catch (e) { dbg("warn", "ui", "dashboard: " + e.message); } },
     profilo: () => { if (T(() => GDC_ACCT.logged, false)) openImp(); else openAcc("accedi"); },
     colori: (p) => { if (!T(() => GDC_ACCT.piano === "pro", false)) return; const c = { principale: p.principale, secondario: p.secondario, terziario: p.terziario }; store.set("gdc.colori", c); T(() => GDC_ACCT.salvaColori(c), 0); },
     "colori-ripristina": () => { store.set("gdc.colori", null); T(() => GDC_ACCT.salvaColori(null), 0); },
     "apri-sessione": () => openSes(),
     "torna-alla-home": () => AZ.home(),
-    home: () => { closePw(); closeAcc(); closeTesto(); closeSes(); closeImp(); closeFile(); closeDet(); closeAdd(); if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    home: () => { closeDash(); closePw(); closeAcc(); closeTesto(); closeSes(); closeImp(); closeFile(); closeDet(); closeAdd(); if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "vedi-tutte-le-sessioni": () => openSes(),
     "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
     "nuova-da-sessione": () => { closeSes(); fineHome(true); },
@@ -76,7 +81,7 @@ const CiakBridge = (() => {
     "apri-regia": () => { store.set("gdc.pvPronta", false); syncRegia(); },
     "copia-link": () => { try { navigator.clipboard.writeText(Join.link()); } catch { /* ok */ } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); }, // la schermata lo applica da sola; qui lo ricordiamo per le prossime
-    "indietro": () => { if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); return; } if (accBox) { closeAcc(); return; } if (txtBox) { closeTesto(); return; } if (sesBox) { closeSes(); return; } if (impBox) { closeImp(); return; } if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (detBox) { closeDet(); return; } if (addBox) { closeAdd(); return; } if (fileBox) { closeFile(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
+    "indietro": () => { if (dashBox) { closeDash(); return; } if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); return; } if (accBox) { closeAcc(); return; } if (txtBox) { closeTesto(); return; } if (sesBox) { closeSes(); return; } if (impBox) { closeImp(); return; } if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (detBox) { closeDet(); return; } if (addBox) { closeAdd(); return; } if (fileBox) { closeFile(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "inizia-sessione": () => { if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = false; syncRegia(); } else PubUI.openForm(); },
     // segnaposto: dipendono da account e Supabase dedicato (nell'app non esistono ancora); si registrano senza errore
     ...Object.fromEntries(["accedi", "usa-preset", "entra-con-codice"].map((k) => [k, (p) => dbg("info", "ui", `azione ${k}: non ancora disponibile (serve account/Supabase)`, p)])),
@@ -275,6 +280,29 @@ const CiakBridge = (() => {
   }
   function closeSes() { if (!sesBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "sessioni")); sesBox.remove(); sesBox = null; }
   const statoSessioni = () => ({ bind: { messaggio: SES.messaggio }, liste: { sessioni: T(() => GDC_ACCT.sessioniLista, []) } });
+  /* ---- Dashboard riservata al titolare (schermata 21) ---- */
+  const DASH = { riep: null, codici: [], risultati: [], dett: null, tipo: "sessione", codiceCreato: "" };
+  let dashBox = null;
+  async function caricaDash() {
+    try { DASH.riep = await GDC_ACCT.adm.riepilogo(); } catch (e) { dbg("warn", "ui", "dashboard: " + e.message); }
+    try { DASH.codici = await GDC_ACCT.adm.codici(); } catch { /* ok */ }
+  }
+  function openDash() {
+    if (dashBox) return; DASH.codiceCreato = ""; DASH.dett = null;
+    dashBox = document.createElement("div"); dashBox.id = "pvDash"; dashBox.style.cssText = "position:fixed;inset:0;z-index:49;background:#1C1713";
+    document.body.appendChild(dashBox); mount(dashBox, "dashboard", "ui/21-dashboard-titolare.html", { tema: temaFiltro() }); caricaDash();
+  }
+  function closeDash() { if (!dashBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "dashboard")); dashBox.remove(); dashBox = null; }
+  const num = (x) => (x == null ? "—" : String(x));
+  function statoDash() {
+    const r = DASH.riep || {}, d = DASH.dett || {}, q = (iso) => { try { return iso ? new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"; } catch { return "—"; } };
+    const bind = { "iscritti-totale": num(r.iscritti_totale), "iscritti-nuovi": num(r.iscritti_nuovi), "sessioni-oggi": num(r.sessioni_oggi), "camere-medie": num(r.camere_medie), "minuti-registrati": num(r.minuti_registrati), "ultimo-accesso": q(r.ultimo_accesso),
+      browser: d.browser || "", "versione-app": d.versione_app || "", "stato-collegamenti": d.stato_collegamenti || "", "stato-trasferimenti": d.stato_trasferimenti || "" };
+    if (DASH.codiceCreato) { DASH.codiceT = DASH.codiceT || Date.now(); if (Date.now() - DASH.codiceT > 8000) { DASH.codiceCreato = ""; DASH.codiceT = 0; } } else DASH.codiceT = 0; // il codice si vede una sola volta
+    bind["codice-creato"] = DASH.codiceCreato;
+    return { bind, liste: { "sessioni-giorno": r.sessioni_giorno || [], errori: r.errori || [], risultati: DASH.risultati, eventi: d.eventi || [],
+      "codici-invito": (DASH.codici || []).map((c) => ({ id: c.id, per: c.per, ore: c.ore, scadenza: c.scadenza, usi: c.usi, "usi-max": c.usi_max, permessi: c.permessi && typeof c.permessi === "object" ? Object.keys(c.permessi).filter((k) => c.permessi[k]).join(", ") : String(c.permessi || ""), stato: c.stato })) } };
+  }
   /* ---- Impostazioni / Profilo (schermata 15) ---- */
   let impBox = null;
   function openImp() {
@@ -315,7 +343,7 @@ const CiakBridge = (() => {
     const sosp = clipsSospese();
     FIN.snap = { durata: fmtDur(Date.now() - (T(() => Session.cur.start, Date.now()))), camere: cameras.length, clip: cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0), segni: T(() => (Marks.list ? Marks.list.length : 0), 0), sospese: sosp };
     dbg("info", "ui", "fine sessione: termino la sessione", FIN.snap);
-    try { await PubUI.finish({ camere: FIN.snap.camere, durata: FIN.snap.durata, clip: FIN.snap.clip, segni: FIN.snap.segni, sospese: sosp.n, sospeseMb: Math.round(sosp.mb) }); } catch (e) { dbg("error", "ui", `fine sessione: ${e.message}`); }
+    try { await PubUI.finish({ camere: FIN.snap.camere, durata: FIN.snap.durata, durata_min: Math.max(0, Math.round((Date.now() - T(() => Session.cur.start, Date.now())) / 60000)), clip: FIN.snap.clip, segni: FIN.snap.segni, sospese: sosp.n, sospeseMb: Math.round(sosp.mb) }); } catch (e) { dbg("error", "ui", `fine sessione: ${e.message}`); }
     FIN.passo = "fatto";
   }
   function fineHome(nuova) { try { if (nuova) store.set("gdc.pvForm", false); } catch { /* ok */ } location.reload(); }
@@ -330,7 +358,7 @@ const CiakBridge = (() => {
       "camere-n": String(snap ? snap.camere : cameras.length), "clip-n": String(snap ? snap.clip : cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0)),
       "segni-n": String(snap ? snap.segni : T(() => (Marks.list ? Marks.list.length : 0), 0)), "clip-sospese": sosp.n ? `${sosp.n} clip · ${sosp.mb >= 1024 ? (sosp.mb / 1024).toFixed(1) + " GB" : Math.round(sosp.mb) + " MB"}` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), "") }, liste: {} };
   }
-  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine, impostazioni: statoImpostazioni, nuovapw: statoNuovaPw, sessioni: statoSessioni, testo: () => ({ bind: {}, liste: {} }) };
+  const BUILD = { regia: statoRegia, nuova: statoNuova, home: statoHome, accesso: statoAccesso, aggiungi: statoAggiungi, dettagli: statoDettagli, file: statoFile, fine: statoFine, impostazioni: statoImpostazioni, dashboard: statoDash, nuovapw: statoNuovaPw, sessioni: statoSessioni, testo: () => ({ bind: {}, liste: {} }) };
   /* Preview: con una sessione aperta la regia è la schermata 06 di Grafica, a tutto schermo sopra la regia di sempre (che resta sotto, nascosta, e fa da motore) */
   function syncRegia() {
     const on = window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && (location.hash === "" || location.hash === "#/");
@@ -369,7 +397,7 @@ const CiakBridge = (() => {
     return { personalizzazione: pro ? "si" : "no", "colore-principale": c.principale || COL0.principale, "colore-secondario": c.secondario || COL0.secondario, "colore-terziario": c.terziario || COL0.terziario };
   }
   function push(m) { const fn = BUILD[m.nome]; if (!fn || !m.frame.contentWindow) return; const s = fn(); m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...s, bind: { ...bindColori(), "account-iniziale": ((nomeAcc()[0] || "")).toUpperCase(),
-      account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), piano: T(() => (GDC_ACCT.logged && GDC_ACCT.piano === "pro" ? "pro" : "gratuito"), "gratuito"),
+      account: T(() => (GDC_ACCT.logged ? "si" : "no"), "no"), admin: T(() => (GDC_ACCT.admin ? "si" : "no"), "no"), piano: T(() => (GDC_ACCT.logged && GDC_ACCT.piano === "pro" ? "pro" : "gratuito"), "gratuito"),
       "modo-principale": store.get("gdc.mainMode", "video"), "preset-nome": store.get("gdc.presetNome", "") || "", zoom: Number(store.get("gdc.zoomAll", 1)) || 1, "scatto-ogni": T(() => Mode.ser.int, 5), "scatto-per": T(() => Mode.ser.total, 0),
       destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""), "cartella-stato": T(() => { const h = Dest.handle ? Dest.health : null; return h ? h.msg || "" : ""; }, ""),
       ...(s.bind || {}) } }, "*"); }
