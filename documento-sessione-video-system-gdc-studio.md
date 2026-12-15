@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 193
-**Ultimo aggiornamento:** 2026-12-15 23:40
+**Versione:** 194
+**Ultimo aggiornamento:** 2026-12-15 23:55
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-15 23:55] r169: riquadro Pass nelle Impostazioni
+
+**Riepilogo:** Rilasciato il riquadro «Pass» di Grafica (stato, tempo che manca, pulsante «Attiva pass»); l'app non manda più la riga `codice-attivo`.
+
+**File consegnati/modificati:** docs/ui/15-impostazioni.html, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html. Pulsante «Attiva pass» in Home: non richiesto, da decidere.
+
+---
 
 ### [2026-12-15 23:40] r168: pass a ore da attivare
 

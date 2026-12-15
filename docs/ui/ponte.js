@@ -181,10 +181,10 @@ const CiakBridge = (() => {
   const resto = (iso) => { const m = Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`; };
   function passBind() {
     const q = T(() => GDC_ACCT.pass, null);
-    if (!q) return { "pass-stato": "nessuno", "pass-testo": "", "pass-ore": "", "pass-mancano": "", "codice-attivo": "" };
-    if (q.stato === "attivo") { const t = q.ore > 0 ? `Pass attivo per ${q.ore} ore · mancano ${resto(q.fino)}` : "Pass attivo"; return { "pass-stato": "attivo", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": q.ore > 0 ? resto(q.fino) : "", "codice-attivo": t }; }
+    if (!q) return { "pass-stato": "nessuno", "pass-testo": "", "pass-ore": "", "pass-mancano": "" };
+    if (q.stato === "attivo") { const t = q.ore > 0 ? `Pass attivo per ${q.ore} ore · mancano ${resto(q.fino)}` : "Pass attivo"; return { "pass-stato": "attivo", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": q.ore > 0 ? resto(q.fino) : "" }; }
     const t = `Pass di ${q.ore} ore da attivare${q.utilizzabile_fino ? " · utilizzabile fino al " + quando(q.utilizzabile_fino) : ""}`;
-    return { "pass-stato": "da-attivare", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": "", "codice-attivo": t };
+    return { "pass-stato": "da-attivare", "pass-testo": t, "pass-ore": String(q.ore || ""), "pass-mancano": "" };
   }
   async function attivaPassAz() { if (!window.GDC_ACCT) return; const r = await GDC_ACCT.attivaPass(); dbg("info", "account", `attiva-pass: ${r.esito}`); if (r.esito === "attivato") setTimeout(() => alert(`Pass attivo per ${r.ore} ore.`), 200); else if (r.esito === "gia-attivo") alert("Hai già un pass attivo."); else if (r.esito === "nessun-pass") alert("Non c'è nessun pass da attivare."); }
   async function usaCodiceInvito(codice) {
