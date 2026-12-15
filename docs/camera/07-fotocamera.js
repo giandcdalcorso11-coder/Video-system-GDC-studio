@@ -31,6 +31,7 @@ async function openCam() {
   dbg("info", `camera aperta in ${Math.round(performance.now() - t0)} ms`, { video: vt && vt.getSettings(), audio: at ? at.getSettings() : "assente", etichetta: vt && vt.label });
   if (zoomWanted !== 1 && zoomInfo().native) { try { await vt.applyConstraints({ advanced: [{ zoom: zoomWanted }] }); dbg("info", `zoom ripristinato a ${zoomWanted}×`); } catch (e) { dbg("warn", `zoom non ripristinato: ${e.name}`); } }
   if (Object.keys(pro).length) setTimeout(() => reapplyPro().catch(() => {}), 600);
+  if (typeof rebindPreviews === "function") rebindPreviews().catch(() => {});
   lastErr = lastErr.startsWith("Camera") ? "" : lastErr; $("camStop").disabled = false; $("recBtn").disabled = false; publish();
   wakeOn();
   if (!capsLogged) { capsLogged = true; mediaProbe(vt, at).catch((e) => dbg("warn", `sonda media: ${e.name}: ${e.message}`)); }

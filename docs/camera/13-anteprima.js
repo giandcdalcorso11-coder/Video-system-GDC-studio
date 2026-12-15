@@ -22,6 +22,16 @@ async function applyPreviewParams(pc, q) {
     }
   }
 }
+/* la camera è stata riaperta (nuova risoluzione, cambio fotocamera…): le anteprime già avviate passano alla nuova traccia, altrimenti restano agganciate a quella vecchia e inviano 0 byte */
+async function rebindPreviews() {
+  const vt = stream && stream.getVideoTracks()[0]; if (!vt) return;
+  for (const k in pcs) {
+    const e = pcs[k]; try {
+      const snd = e.pc.getSenders().find((x) => x.track ? x.track.kind === "video" : true); if (!snd || snd.track === vt) continue;
+      await snd.replaceTrack(vt); await applyPreviewParams(e.pc, e.q); dbg("info", `anteprima verso ${k}: agganciata alla nuova traccia video`);
+    } catch (x) { dbg("warn", `anteprima verso ${k}: cambio traccia non riuscito: ${x.name}`); }
+  }
+}
 async function startPreview(dashId, q) {
   if (!stream || !rt) { lastErr = "Anteprima: avvia prima la camera"; dbg("warn", "preview_start senza camera"); publish(); return; }
   try { clearInterval(pcs[dashId]?.statT); pcs[dashId]?.pc.close(); } catch { /* ok */ }
