@@ -15,8 +15,8 @@ const PubUI = {
     this.finish().then(() => location.reload());
   },
   /* termina la sessione (senza chiedere conferma e senza ricaricare la pagina): la schermata «Fine sessione» mostra poi il riepilogo */
-  async finish() {
-    try { if (window.GDC_ACCT && GDC_ACCT.logged) await GDC_ACCT.concludiSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase()); } catch { /* ok */ }
+  async finish(riep) {
+    try { if (window.GDC_ACCT && GDC_ACCT.logged) await GDC_ACCT.concludiSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase(), riep); } catch { /* ok */ }
     await Session.notifyEnd(); store.set("gdc.pubNote", ""); store.set("gdc.pvPronta", false); store.set("gdc.session", null); localStorage.setItem("gdc.pubHome", "1");
     try { GDC_RT.Pair.save({ u: GDC_PUB.CFG.u, k: GDC_PUB.CFG.k, c: GDC_RT.Pair.newChannel() }); } catch { /* ok */ }
   },
@@ -62,6 +62,10 @@ const PubUI = {
     const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "studio";
     { const im = p.impostazioni || {}, mp = { "Video": "video", "Foto": "foto", "Time-lapse": "timelapse", "Rallentatore 2×": "slowmotion" }[im.main]; store.set("gdc.mainMode", mp || "video"); // dal preset: ordine delle sezioni della barra «Tutte le camere»
       const pn = (p.preset && (((((window.GDC_PUB || {}).PRESETS || []).find((x) => x.id === p.preset)) || {}).name || (window.GDC_ACCT && (GDC_ACCT.presets.find((x) => x.id === p.preset) || {}).nome))) || ""; store.set("gdc.presetNome", pn); }
+    { const im = p.impostazioni || {}; /* le scelte del modulo diventano impostazioni reali della sessione */
+      store.set("gdc.dest", im.pc ? "folder" : "device"); store.set("gdc.xdel", !!im.del);
+      const vm = { "Automatico": null, "Singola": "single", "Scorrimento": "scroll", "Personalizzato": "free" }[im.view]; if (vm !== undefined) store.set("gdc.view", vm);
+      store.set("gdc.sessCfg", { res: im.res || "1080p", stat: !!im.stat }); }
     store.set("gdc.camsExpected", Plan.max); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);
     this.create();
   },

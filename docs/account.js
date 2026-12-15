@@ -159,7 +159,7 @@
   }
   async function loadSessioni() {
     if (!ses) { sessioni = []; return sessioni; }
-    try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
+    try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il,riepilogo&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
     return sessioni;
   }
   /* registra una sessione nello storico (keepalive: la pagina può ricaricarsi subito dopo) */
@@ -168,10 +168,10 @@
     try { await fetch(CFG.u + "/rest/v1/ciak_sessioni", { method: "POST", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ user_id: ses.id, nome: String(nome || "").slice(0, 60), codice: String(codice || "") }) }); } catch { /* ok */ }
   }
   /* la sessione finisce: la segno conclusa (la riconosco dal codice del canale, scritto alla creazione) */
-  async function concludiSessione(codice) {
+  async function concludiSessione(codice, riep) {
     if (!ses || !codice) return; const t = await token(); if (!t) return;
-    try { await fetch(CFG.u + "/rest/v1/ciak_sessioni?user_id=eq." + encodeURIComponent(ses.id) + "&codice=eq." + encodeURIComponent(codice) + "&stato=eq.attiva", { method: "PATCH", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ stato: "conclusa", conclusa_il: new Date().toISOString() }) }); } catch { /* ok */ }
-    sessioni = sessioni.map((x) => (x.codice === codice && x.stato === "attiva" ? { ...x, stato: "conclusa" } : x)); emit();
+    try { await fetch(CFG.u + "/rest/v1/ciak_sessioni?user_id=eq." + encodeURIComponent(ses.id) + "&codice=eq." + encodeURIComponent(codice) + "&stato=eq.attiva", { method: "PATCH", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ stato: "conclusa", conclusa_il: new Date().toISOString(), ...(riep ? { riepilogo: riep } : {}) }) }); } catch { /* ok */ }
+    sessioni = sessioni.map((x) => (x.codice === codice && x.stato === "attiva" ? { ...x, stato: "conclusa", riepilogo: riep || x.riepilogo } : x)); emit();
   }
   const codiceCorrente = () => { try { return String((JSON.parse(localStorage.getItem("gdc.pair") || "null") || {}).c || "").slice(0, 8).toUpperCase(); } catch { return ""; } };
   const inCorso = (x) => x.stato === "attiva" && !!x.codice && x.codice === codiceCorrente() && (() => { try { return !!JSON.parse(localStorage.getItem("gdc.session") || "null"); } catch { return false; } })();
@@ -179,7 +179,7 @@
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
     signUp, signIn, magic, recover, signOut, setNome, concludiSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
-    get sessioniLista() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: "", stato: inCorso(x) ? "in-corso" : "ok", "stato-testo": inCorso(x) ? "In corso" : "Conclusa", codice: x.codice || "" })); },
+    get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },

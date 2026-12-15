@@ -10,19 +10,20 @@ const CiakBridge = (() => {
   let overHome = false; // con la sessione aperta, "Indietro" mostra la Home sopra la regia; "Regia" ci torna
   const T = (f, d) => { try { return f(); } catch { return d; } };
   /* azione -> funzione dell'app. Ogni voce riceve il payload della schermata. Le funzioni non presenti (app non ancora pronta) vengono saltate e registrate. */
+  const inRec = (id) => !!T(() => state[id].rec || state[id].tl, false);
   const AZ = {
     // regia, per camera
     "rec": (p) => Mode.start(p.id),
     "stop": (p) => Mode.stop(p.id),
     "standby": (p) => command(p.id, { cmd: "standby", on: !(state[p.id] && state[p.id].standby) }),
-    "modo": (p) => { if (T(() => state[p.id].slow, false)) command(p.id, { cmd: "slow_cfg", on: false }); Mode.setMode(p.id, p.modo); }, // scegliendo Video o Time-lapse il rallentatore si spegne
+    "modo": (p) => { if (inRec(p.id)) return dbg("info", "ui", "modo: non si cambia durante la registrazione"); if (T(() => state[p.id].slow, false)) command(p.id, { cmd: "slow_cfg", on: false }); Mode.setMode(p.id, p.modo); }, // scegliendo Video o Time-lapse il rallentatore si spegne
     "foto": (p) => command(p.id, { cmd: "photo" }),
     "scatto-perpetuo": (p) => { const s0 = state[p.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(p.id); },
     "comandi-telefono": (p) => Perm.setCam(p.id, !!p.on),
-    "apri-trasferimenti": (p) => { if (window.GDC_PUB && GDC_PUB.active() && document.getElementById("pvRegia")) { closeDet(); openFile(); } else location.hash = "#/cam/" + (p.id || (cameras[0] && cameras[0].id)); },
+    "apri-trasferimenti": (p) => { if (fineBox) { openFile(); return; } if (window.GDC_PUB && GDC_PUB.active() && document.getElementById("pvRegia")) { closeDet(); openFile(); } else location.hash = "#/cam/" + (p.id || (cameras[0] && cameras[0].id)); },
     "dettagli": (p) => { if (window.GDC_PUB && GDC_PUB.active() && document.getElementById("pvRegia")) openDet(p.id); else location.hash = "#/cam/" + p.id; },
     "rimuovi": (p) => { transport.remove(p.id); delete state[p.id]; cameras = cameras.filter((x) => x.id !== p.id); saveCams(); closeDet(); },
-    "rallentatore": (p) => command(p.id, { cmd: "slow_cfg", on: !!p.on }),
+    "rallentatore": (p) => { if (inRec(p.id)) return dbg("info", "ui", "slow motion: non si cambia durante la registrazione"); command(p.id, { cmd: "slow_cfg", on: !!p.on }); },
     // regia, globali
     "rec-tutte": () => cameras.forEach((c) => Mode.start(c.id)),
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
@@ -32,7 +33,7 @@ const CiakBridge = (() => {
     "apri-preset": () => dbg("info", "ui", "apri-preset: la modifica del preset in sessione non è ancora disponibile"),
     "azzera-preset": () => store.set("gdc.presetNome", ""),
     "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
-    "modo-tutte": (p) => { const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
+    "modo-tutte": (p) => { if (cameras.some((c) => inRec(c.id))) return dbg("info", "ui", "modo: non si cambia durante la registrazione"); const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
     "modifica-titolo": (p) => Session.rename(p.titolo),
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
@@ -46,7 +47,7 @@ const CiakBridge = (() => {
     "vedi-tutte-le-sessioni": () => openSes(),
     "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
     "nuova-da-sessione": () => { closeSes(); fineHome(true); },
-    "scarica-file-mancanti": () => dbg("info", "ui", "scarica-file-mancanti: non ancora disponibile"),
+    "scarica-file-mancanti": () => { dbg("info", "ui", "scarica-file-mancanti: i file sono sui telefoni"); alert("Le clip rimaste sono ancora sui telefoni. Per scaricarle: crea una nuova sessione, collega gli stessi telefoni e apri «Trasferimenti»: le vedrai in elenco."); },
     "cambia-password": async (p) => { PW.inCorso = true; PW.errore = ""; const r = await GDC_ACCT.cambiaPassword(p && p.password); PW.inCorso = false; if (r.ok) { PW.fase = "fatto"; } else { PW.errore = r.errore; if (/Link scaduto/.test(r.errore)) PW.fase = "scaduto"; } },
     continua: () => { if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); } },
     "chiedi-nuovo-link": () => { closePw(); GDC_ACCT.chiudiRecupero(); openAcc("accedi"); },
@@ -59,7 +60,7 @@ const CiakBridge = (() => {
     "apri-aiuto": () => openTesto("aiuto"), aiuto: () => openTesto("aiuto"),
     "apri-come-funziona": () => openTesto("comefunziona"), "come-funziona": () => openTesto("comefunziona"),
     "apri-impostazioni": () => { closeTesto(); openImp(); },
-    "termina-sessione": () => { if (fineBox) return fineEsegui(); if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) openFine(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
+    "termina-sessione": () => { if (fineBox) return fineEsegui(FIN.passo === "sicuro" || FIN.passo === "attesa"); if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) openFine(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
     "vista-successiva": () => Views.step(1), "vista-precedente": () => Views.step(-1),
     "comandi-telefoni": (p) => Perm.setAll(!!p.on),
     "vista": (p) => Views.set({ singola: "single", scorrimento: "scroll", libera: "free", auto: "auto" }[p.vista || p.value] || "auto"),
@@ -82,10 +83,10 @@ const CiakBridge = (() => {
     "chiudi": () => { if (detBox) closeDet(); else closeAdd(); },
     // Fine sessione (10)
     "aspetta-trasferimenti": () => { FIN.passo = "attesa"; T(() => Xfer.allCams(), 0); },
-    "termina-comunque": () => { FIN.passo = "sicuro"; }, "conferma-termina-comunque": () => fineEsegui(),
+    "termina-comunque": () => { FIN.passo = "sicuro"; }, "conferma-termina-comunque": () => fineEsegui(true),
     "torna-alla-regia": () => { closeSes(); closeFine(); },
     "salva-come-preset": () => dbg("info", "ui", "salva-come-preset: da collegare ai preset dell'account"),
-    "apri-cartella": () => dbg("info", "ui", "apri-cartella: il browser non può aprire una cartella"),
+    "apri-cartella": () => { const n = T(() => (Dest.handle ? Dest.handle.name : ""), ""); dbg("info", "ui", "apri-cartella: il browser non può aprire una cartella"); alert(n ? `Il browser non può aprire la cartella da qui. I file sono nella cartella «${n}» del tuo computer.` : "Nessuna cartella scelta: i file sono nella memoria del dispositivo (usa Salva dalla pagina Trasferimenti)."); },
     "esporta-segnali": () => T(() => Marks.exportAll(), 0),
     "nuova-sessione": () => { if (txtBox || sesBox) { closeTesto(); closeSes(); if (typeof PubUI !== "undefined" && !PubUI.live()) PubUI.openForm(); return; } closeFine(); fineHome(true); },
     // File e trasferimenti (09)
@@ -139,7 +140,7 @@ const CiakBridge = (() => {
           const s = st[c.id] || {};
           return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
             tempo: s.rec ? fmt(Date.now() - (s.recStart || Date.now())) : "", batteria: s.battery == null ? null : Math.round(s.battery * (s.battery <= 1 ? 100 : 1)), carica: !!s.charging,
-            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec ? "rec" : "pronta") : "offline" };
+            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec || s.tl ? "rec" : "pronta") : "offline" };
         }),
       },
     };
@@ -149,7 +150,7 @@ const CiakBridge = (() => {
   function statoNuova() {
     const cams = cameras, pend = T(() => Object.keys(Join.pending), []);
     return {
-      bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", "nome-sessione": T(() => Session.cur.name || "", ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
+      bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", ...(T(() => Session.cur.name, "") ? { "nome-sessione": Session.cur.name } : {}), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
       liste: {
         preset: presetListe(), /* i preset base (Studio, Sport, Esperienze, Eventi) sono nella schermata; qui solo quelli dell account */
         camere: cams.map((c, i) => ({ id: c.id, nome: T(() => camTitle(c), c.name || c.id), stato: "collegata" })).concat(pend.map((id) => ({ id, nome: T(() => Join.pending[id].m.name || id, id), stato: "in-attesa" }))),
@@ -243,6 +244,16 @@ const CiakBridge = (() => {
   function closePw() { if (!pwBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "nuovapw")); pwBox.remove(); pwBox = null; }
   const statoNuovaPw = () => ({ bind: { fase: PW.fase, "in-corso": PW.inCorso ? "si" : "no", errore: PW.errore }, liste: {} });
   setInterval(() => { const r = T(() => GDC_ACCT.recupero, ""); if (r && !pwBox) openPw(r); }, 800);
+  /* impostazioni scelte alla creazione (qualità, postazione fissa): applicate a ogni camera appena è pronta */
+  const cfgOk = new Set();
+  setInterval(() => {
+    const c0 = store.get("gdc.sessCfg", null); if (!c0 || !T(() => GDC_PUB.active() && PubUI.live(), false)) return;
+    const pro = T(() => GDC_ACCT.logged && GDC_ACCT.piano === "pro", false), res = c0.res === "4K" && !pro ? "1080p" : c0.res, bps = { "720p": 4e6, "1080p": 8e6, "4K": 20e6 }[res] || 8e6;
+    cameras.forEach((c) => { const st = state[c.id]; if (!st || !st.online || !st.camReady || cfgOk.has(c.id)) return; cfgOk.add(c.id);
+      if (!st.res || !String(st.res).startsWith(res)) command(c.id, { cmd: "config", res, bps });
+      if (c0.stat && !st.station) command(c.id, { cmd: "station_cfg", on: true });
+      dbg("info", "ui", `impostazioni di sessione applicate a ${c.id}: ${res}${c0.stat ? ", postazione fissa" : ""}`); });
+  }, 2500);
   /* ---- Pagine di testo: Aiuto (18), Come funziona (19), Privacy e Termini (20) ---- */
   const TXT = { aiuto: "ui/18-aiuto.html", comefunziona: "ui/19-come-funziona.html", privacy: "ui/20-privacy-termini.html" };
   let txtBox = null;
@@ -291,11 +302,19 @@ const CiakBridge = (() => {
   }
   function closeFine() { if (!fineBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "fine")); fineBox.remove(); fineBox = null; }
   /* ferma le camere che registrano e termina la sessione (poi la schermata mostra «Sessione conclusa») */
-  async function fineEsegui() {
-    FIN.snap = { durata: fmtDur(Date.now() - (T(() => Session.cur.start, Date.now()))), camere: cameras.length, clip: cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0), segni: T(() => (Marks.list ? Marks.list.length : 0), 0), sospese: clipsSospese() };
+  async function fineEsegui(forza) {
+    const prima = FIN.passo;
+    const staRegistrando = cameras.some((c) => { const st = state[c.id]; return st && (st.rec || st.tl); });
     cameras.forEach((c) => { const st = state[c.id]; if (st && (st.rec || st.tl)) T(() => Mode.stop(c.id), 0); });
+    /* con file ancora sulle camere (anche appena registrati) non termino subito: aspetto i trasferimenti, poi si conferma */
+    if (!forza && prima === "chiedi") {
+      if (staRegistrando) await new Promise((r) => setTimeout(r, 2500));
+      if (clipsSospese().n > 0) { dbg("info", "ui", "fine sessione: file ancora sulle camere, aspetto i trasferimenti", clipsSospese()); FIN.passo = "attesa"; T(() => Xfer.allCams(), 0); return; }
+    }
+    const sosp = clipsSospese();
+    FIN.snap = { durata: fmtDur(Date.now() - (T(() => Session.cur.start, Date.now()))), camere: cameras.length, clip: cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).length, 0), segni: T(() => (Marks.list ? Marks.list.length : 0), 0), sospese: sosp };
     dbg("info", "ui", "fine sessione: termino la sessione", FIN.snap);
-    try { await PubUI.finish(); } catch (e) { dbg("error", "ui", `fine sessione: ${e.message}`); }
+    try { await PubUI.finish({ camere: FIN.snap.camere, durata: FIN.snap.durata, clip: FIN.snap.clip, segni: FIN.snap.segni, sospese: sosp.n, sospeseMb: Math.round(sosp.mb) }); } catch (e) { dbg("error", "ui", `fine sessione: ${e.message}`); }
     FIN.passo = "fatto";
   }
   function fineHome(nuova) { try { if (nuova) store.set("gdc.pvForm", false); } catch { /* ok */ } location.reload(); }

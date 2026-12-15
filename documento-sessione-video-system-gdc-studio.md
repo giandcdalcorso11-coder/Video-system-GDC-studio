@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 182
-**Ultimo aggiornamento:** 2026-12-15 15:15
+**Versione:** 183
+**Ultimo aggiornamento:** 2026-12-15 17:00
 
 ## Vision
 
@@ -213,6 +213,29 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-11-25] Bozza 2: lette dagli screenshot dell'utente le pagine ufficiali. Shot.video consegna un solo video montato dall'IA (16:9 o 9:16) da cloud privato, funziona anche tra reti diverse, piani 19/39/79 $ al mese a crediti, gratis i primi 2 video; non risulta l'esportazione delle clip originali. Posizionamento: loro "per chi odia montare", noi "per chi monta in Resolve". Camerama include anche fotocamere Canon/Sony. Blackmagic Camera: iPhone, iPad, Android e Mac come controller, stessa rete, multiview, comando da Apple Watch e WearOS, API REST, registrazione anche su Blackmagic Cloud fino a 8K.
 
 ## Storico sessioni
+
+### [2026-12-15 17:00] r159: barra bloccata, fine sessione sicura, impostazioni di sessione reali, riepilogo
+
+**Riepilogo:** Dalla prova del 15/12 (3 camere) corretti: barra che non permette di fermare il time-lapse, fine sessione che lasciava file sui telefoni, impostazioni scelte alla creazione che non venivano applicate, storico senza dati.
+
+**Bug: barra «bloccata», REC non riparte**
+**Sintomo:** dopo un po' la barra non permetteva di cambiare né far ripartire REC.
+**Causa (log 15:57-15:59):** scelto Time-lapse e premuto REC, le camere erano in time-lapse ma lo stato inviato alla schermata era `pronta` (solo `s.rec` contava, non `s.tl`): la barra mostrava ancora «REC», che non fa nulla con il time-lapse in corso; lo scatto perpetuo falliva («Time-lapse in corso: fermalo prima…»).
+**Fix applicato:** `stato: rec` anche con time-lapse in corso. Inoltre non si cambia modo/slow motion durante la registrazione (azioni `modo`, `modo-tutte`, `rallentatore` ignorate se una camera registra/fa time-lapse; da chiedere a Grafica di disattivare i pulsanti con stato rec).
+
+**Bug: fine sessione lascia i file sui telefoni**
+**Sintomo:** «Termina» con camere in registrazione: sessione chiusa subito, 6 clip (60 MB) rimaste sui telefoni, avviso di scaricarle da una pagina non raggiungibile.
+**Causa:** `termina-sessione` dal riquadro «registrando» finalizzava subito, dopo aver fermato le camere.
+**Fix applicato:** `fineEsegui(forza)`: ferma le camere, aspetta, e se ci sono clip rimaste passa a «attesa» e avvia i trasferimenti; si conclude con conferma (`sicuro`) o «Termina comunque». Da «attesa/chiedi» `apri-trasferimenti` apre la pagina File.
+
+**Impostazioni scelte alla creazione non applicate (scoperto nel log):** `crea-sessione` portava res, stat, pc, del, view ma l'app le ignorava. Ora: `pc`→destinazione (`gdc.dest`), `del`→elimina dopo controllo, `view`→vista, `res` (4K solo con account Pro, altrimenti 1080p) e `stat` (postazione fissa) inviati a ogni camera appena pronta; `cmd` già applicato.
+
+**Storico:** alla chiusura si salva `riepilogo` {camere, durata, clip, segni, sospese} (colonna `ciak_sessioni.riepilogo`, migrazione 0012 applicata) e lo storico mostra durata, camere, clip e «N clip rimaste sui telefoni». `apri-cartella` e `scarica-file-mancanti` ora spiegano (il browser non può aprire cartelle; le clip rimaste si scaricano riaprendo una sessione con gli stessi telefoni). Il bind `nome-sessione` non viene più inviato vuoto (poteva azzerare il campo).
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/account.js, docs/dashboard/18-pubblica.js, supabase/migrations/0012_ciak_sessioni_riepilogo.sql, tests/cases/40, dashboard/camera.html (r159)
+
+---
+
 
 ### [2026-12-15 15:15] r158: capsula scatto perpetuo (solo aspetto)
 
