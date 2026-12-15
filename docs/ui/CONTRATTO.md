@@ -112,6 +112,12 @@ Pagine di testo, layout pc, wide, ipad, tel; i testi sono nella pagina (provviso
 ## 05 · nota sul nome
 Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <data di oggi>» è solo il segnaposto. `crea-sessione` manda `nome:""` se l'utente non scrive nulla (l'app mette la data di oggi).
 
+## 05 · Nuova sessione: novità del 15/12
+- Bind `piano` (`pro`|`gratuito`): con `pro` niente avviso «Hai scelto funzioni Pro…», niente simbolo € sulle voci Pro e nota «Con il tuo piano puoi collegare fino a 8 camere». Con `gratuito` come prima.
+- Nuova scelta «Dove arrivano i file?» nella sezione «I file»: due voci (`destinazione {dest:'cartella'|'memoria'}`, locale e segnalata) e, con la cartella, il pulsante «Scegli cartella» (`cambia-cartella`). Binds: `destinazione`, `cartella-percorso`, `cartella-stato` (testi mostrati sotto le voci).
+- Secondo pulsante «Crea sessione» in fondo alla personalizzazione (stessa azione `crea-sessione`).
+- Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
+
 ## 06 · Regia in sessione
 
 Azioni per camera (payload `{id}` più quanto indicato)
@@ -132,6 +138,8 @@ Azioni globali
 - Solo aspetto: `cambia-tema`, `modifica-titolo-apri`, `vista-camera` `{id}`, `vista-precedente`, `vista-successiva`, `sposta-camera`, `ridimensiona-camera`, `ripristina-disposizione`, `indietro`.
 
 Bind (testi): `titolo-sessione`, `codice-sessione`, `camere-n`, `camere-max`, `tempo-sessione`, `segni-n`, `messaggio`.
+Cartella dei file nella barra «Tutte le camere»: chip con l'azione `cambia-cartella`; testo da `destinazione` (`memoria` → «Memoria del dispositivo») e `cartella-percorso` («Cartella: …», «da scegliere» se manca).
+Barra «Video | Rallentatore 2× | Time-lapse»: la voce si evidenzia solo se TUTTE le camere sono in quel modo (da `modo` e `rallentatore` di ogni camera); se sono miste nessuna voce è evidenziata.
 Bind letto dalla logica e non mostrato: `stato-registrazione` (`pronto` o `registrazione`). Se manca, si deduce da `rec` delle camere.
 
 Lista `camere` (ogni elemento): `id`, `num`, `nome`, `online`, `rec`, `tempo`, `batteria`, `carica`, `spazio-min`, `qualita`, `trasferimento-pct`, `comandi-telefono`. Facoltativi: `modo` (`video`|`timelapse`), `rallentatore` (si/no), `foto` (numero di foto), `scatto-perpetuo` (si/no), `trasferimento-testo`, `stato`.
