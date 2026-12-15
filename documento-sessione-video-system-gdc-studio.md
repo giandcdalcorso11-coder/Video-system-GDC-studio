@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 191
-**Ultimo aggiornamento:** 2026-12-15 22:50
+**Versione:** 192
+**Ultimo aggiornamento:** 2026-12-15 23:15
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-15 23:15] r167: codice invito anche dalle Impostazioni
+
+**Riepilogo:** Con la schermata di Grafica (414ebf4) il codice invito si può usare anche dopo l'accesso, da Impostazioni › Account.
+
+**Cosa è stato fatto:** merge schermate; l'app risponde a `usa-codice-invito` con riscatto immediato e bind `codice-esito` / `codice-attivo`. Non provato in modo app reale.
+
+**File consegnati/modificati:** docs/ui/15-impostazioni.html, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-15 22:50] r166: riscatto dei codici invito
 
