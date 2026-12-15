@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 196
-**Ultimo aggiornamento:** 2026-12-16 00:40
+**Versione:** 197
+**Ultimo aggiornamento:** 2026-12-16 01:10
 
 ## Vision
 
@@ -228,6 +228,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 01:10] r172: live assente dopo il cambio risoluzione; badge Titolare
+
+**Riepilogo:** Con telefono come regia e iPad/iPhone come camera la live non arrivava; corretto l'aggancio dell'anteprima alla nuova traccia. Aggiunto il badge «Titolare» di Grafica.
+
+**Cosa è stato fatto:**
+**Bug: live vuota (0 byte inviati)**
+**Sintomo:** la regia riceveva il flusso ma l'immagine restava 0×0, in tutte le viste; la camera loggava «inviati 0, bytes 0».
+**Causa:** subito dopo l'ingresso la regia applica le impostazioni di sessione (1080p): la camera riapre il flusso (`openCam`, che ferma le vecchie tracce) ma l'anteprima WebRTC già creata restava sulla traccia vecchia.
+**Fix applicato:** `rebindPreviews()` (replaceTrack) chiamata a fine `openCam`. Test automatici 283/283; non provato su dispositivo.
+
+**Ancora aperto (non chiaro dai log):** tasto «Camera» dalla Home e «pagina preview della camera»: chiesti dettagli all'utente.
+
+**File consegnati/modificati:** docs/camera/13-anteprima.js, docs/camera/07-fotocamera.js, docs/ui/01-home.html, docs/ui/15-impostazioni.html
+
+---
 
 ### [2026-12-16 00:40] r171: fine sessione dopo l'attesa dei trasferimenti
 
