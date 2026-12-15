@@ -345,7 +345,7 @@ const CiakBridge = (() => {
     const nt = (k) => (store.get("gdc.notif." + k, true) ? "si" : "no");
     return { bind: { account: lg ? "si" : "no", piano: pi === "pro" ? "pro" : "gratuito", "sessione-in-corso": T(() => GDC_PUB.active() && PubUI.live(), false) ? "si" : "no",
       "notifica-trasferimenti": nt("trasferimenti"), "notifica-camera": nt("camera"), "notifica-fine": nt("fine"),
-      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza" }, liste: {} };
+      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), "codice-attivo": T(() => { const q = GDC_ACCT.pass; return q ? (q.fino ? "Pass attivo fino al " + new Date(q.fino).toLocaleString("it-IT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "Pass attivo") : ""; }, "") }, liste: {} };
   }
   /* ---- Fine sessione (schermata 10) ---- */
   const FIN = { passo: "chiedi", snap: null };
