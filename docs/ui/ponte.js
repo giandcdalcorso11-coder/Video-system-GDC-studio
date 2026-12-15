@@ -35,7 +35,7 @@ const CiakBridge = (() => {
     "azzera-preset": () => store.set("gdc.presetNome", ""),
     "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
     "modo-tutte": (p) => { if (cameras.some((c) => inRec(c.id))) return dbg("info", "ui", "modo: non si cambia durante la registrazione"); const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
-    "modifica-titolo": (p) => Session.rename(p.titolo),
+    "modifica-titolo": (p) => { Session.rename(p.titolo); try { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.rinominaSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase(), Session.cur.name); } catch { /* ok */ } },
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
     "aggiungi-camera": () => { if (window.GDC_PUB && GDC_PUB.active() && typeof PubUI !== "undefined" && PubUI.live() && document.getElementById("pvRegia")) openAdd(); else Views.openAdd(); },
     impostazioni: () => openImp(),

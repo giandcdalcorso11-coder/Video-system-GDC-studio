@@ -34,7 +34,7 @@ function zoomInfo() {
 }
 /* Lo zoom si avvicina al valore richiesto con un movimento morbido (in scala logaritmica, velocità massima limitata),
    invece di saltare ai valori che arrivano a scatti dalla dashboard. */
-const ZOOM_MAX_RATE = 1.3, ZOOM_TAU = 260; // 1,3 = ln(zoom) al secondo (da 1× a 5× in circa 1,3 s); 260 ms = costante di tempo
+const ZOOM_MAX_RATE = 5, ZOOM_TAU = 90; // 5 = ln(zoom) al secondo (da 1× a 5× in circa 0,4 s); 90 ms = costante di tempo
 let zoomTarget = null, zoomRunning = false;
 async function zoomRun() {
   if (zoomRunning) return; zoomRunning = true;

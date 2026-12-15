@@ -176,6 +176,12 @@
     if (!ses) return; const t = await token(); if (!t) return;
     try { await fetch(CFG.u + "/rest/v1/ciak_sessioni", { method: "POST", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ user_id: ses.id, nome: String(nome || "").slice(0, 60), codice: String(codice || "") }) }); } catch { /* ok */ }
   }
+  /* il titolo cambiato in regia vale anche nello storico */
+  async function rinominaSessione(codice, nome) {
+    if (!ses || !codice) return; const t = await token(); if (!t) return; const n = String(nome || "").slice(0, 60);
+    try { await fetch(CFG.u + "/rest/v1/ciak_sessioni?user_id=eq." + encodeURIComponent(ses.id) + "&codice=eq." + encodeURIComponent(codice) + "&stato=eq.attiva", { method: "PATCH", keepalive: true, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ nome: n }) }); } catch { /* ok */ }
+    sessioni = sessioni.map((x) => (x.codice === codice && x.stato === "attiva" ? { ...x, nome: n } : x)); emit();
+  }
   /* la sessione finisce: la segno conclusa (la riconosco dal codice del canale, scritto alla creazione) */
   async function concludiSessione(codice, riep) {
     if (!ses || !codice) return; const t = await token(); if (!t) return;
@@ -187,7 +193,7 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? prof.piano : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, concludiSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
