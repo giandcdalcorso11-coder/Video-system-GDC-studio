@@ -262,13 +262,18 @@ const CiakBridge = (() => {
   }
   function closeFile() { if (!fileBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "file")); fileBox.remove(); fileBox = null; }
   /* elenco clip con stato di trasferimento (pagina File e pannello della regia) */
+  /* «già salvato»: in galleria o in cartella (anche da un salvataggio fatto a metà sessione) */
+  function salvatoCampi(camId, sid) {
+    const r = T(() => Xfer.salvatoDi(camId, sid), null); if (!r) return { salvato: "no", "salvato-dove": "", "salvato-testo": "" };
+    return { salvato: "si", "salvato-dove": r.dove, "salvato-testo": r.dove === "galleria" ? "Già salvato in galleria" : r.cartella ? `Già salvato nella cartella “${r.cartella}”` : "Già salvato nella cartella" };
+  }
   function clipTrasf() {
     const jobs = [...Xfer.jobs.values()].filter((j) => !j.test), clip = [];
     cameras.forEach((c, i) => ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).forEach((k) => {
       const j = jobs.filter((x) => x.camId === c.id && x.sid === k.id).pop();
       const stato = j ? ({ ok: "fatto", "in corso": "in-corso", attesa: "in-coda", interrotto: "in-pausa", errore: "errore" }[j.state] || "in-coda") : k.status === "inviata" ? "fatto" : "sulla-camera";
       const pct = j && j.state === "in corso" && j.size ? Math.min(100, Math.round(((j.got || 0) / j.size) * 100)) : null;
-      clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si" });
+      clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si", ...salvatoCampi(c.id, k.id) });
     }));
     return clip;
   }
@@ -280,7 +285,7 @@ const CiakBridge = (() => {
       "titolo-sessione": T(() => Session.label(), ""), destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "modo-trasferimento": mode,
       percorso: ({ auto: "automatico", direct: "diretto", relay: "relay" }[T(() => Xfer.route, "auto")] || "automatico"), "in-pausa": Xfer.paused ? "si" : "no", "cartella-problema": h && !h.ok ? "si" : "no",
       "elimina-dopo-controllo": T(() => (Xfer.delAfter ? "si" : "no"), "no"), "anteprima-durante": T(() => (Xfer.keepPrev ? "si" : "no"), "si"),
-      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
+      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvati-n": String(clip.filter((x) => x.salvato === "si").length), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
       "cartella-stato": h ? h.msg || "" : "", "memoria-stato": T(() => Xfer.memState || "", "") }, liste: { clip } };
   }
   /* ---- Nuova password (schermata 17): si apre tornando dal link di recupero ---- */

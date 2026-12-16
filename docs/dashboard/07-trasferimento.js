@@ -94,7 +94,7 @@ const Xfer = {
       onProgress: (x) => { job.state = "in corso"; job.got = x.got; if (x.size) job.size = Math.max(job.size, x.got); job.speed = x.speed; this.refresh(); },
       onInfo: (i) => { if (i.path) job.path = i.path; if (i.name && !job.test) job.fname = i.name; this.refresh(); } };
     job.opts = o;
-    const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
+    const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); if (r.where === "cartella") this.segnaSalvato(job, "cartella"); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
     command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb, route: this.route } : { cmd: "xfer_start", xid, route: this.route, sid: job.sid, del: !!(this.delAfter && !this.hold) });
     return p;
   },
@@ -136,11 +136,19 @@ const Xfer = {
   async save(id) {
     const j = this.jobs.get(id); if (!j || !j.blob) return;
     const f = new File([j.blob], j.fname || j.name, { type: j.blob.type });
-    try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(j.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); } j.saved = true; j.blob = null; }
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(j.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); } j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); }
     catch (e) { if (e.name !== "AbortError") log(j.camId, "Salvataggio non riuscito: " + e.message); }
     this.refresh();
   },
   /* salvataggio in galleria di più file con un solo gesto: un'unica finestra di condivisione con tutti i file scelti (su iPhone/iPad «Salva N elementi») */
+  /* registro persistente di cosa è già stato salvato (galleria o cartella): resta anche se la pagina si ricarica e a fine sessione non va riscaricato */
+  salvatiReg() { try { return JSON.parse(localStorage.getItem("gdc.salvati") || "{}") || {}; } catch { return {}; } },
+  segnaSalvato(j, dove) {
+    if (!j || j.test || !j.sid) return; const r = this.salvatiReg(); r[j.camId + ":" + j.sid] = { dove, nome: j.fname || j.name || "", cartella: dove === "cartella" && Dest.handle ? Dest.handle.name : "", t: Date.now() };
+    const k = Object.keys(r); if (k.length > 600) k.sort((a, b) => (r[a].t || 0) - (r[b].t || 0)).slice(0, k.length - 600).forEach((x) => delete r[x]);
+    try { localStorage.setItem("gdc.salvati", JSON.stringify(r)); } catch { /* ok */ }
+  },
+  salvatoDi(camId, sid) { return this.salvatiReg()[camId + ":" + sid] || null; },
   salvabili() { return [...this.jobs.values()].filter((j) => !j.test && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob); },
   selezionati() { return this.salvabili().filter((j) => j.sel !== false); },
   async saveMany(jobs) {
@@ -150,7 +158,7 @@ const Xfer = {
       if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); }
       else if (files.length === 1 || !(navigator.canShare)) { for (const [i, f] of files.entries()) { const a = document.createElement("a"); a.href = URL.createObjectURL(jobs[i].blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise((r) => setTimeout(r, 400)); } }
       else throw new Error("il dispositivo non può condividere tutti questi file insieme");
-      jobs.forEach((j) => { j.saved = true; j.blob = null; }); dbg("info", "trasferimento", `salvati ${jobs.length} file in un colpo solo`);
+      jobs.forEach((j) => { j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); }); dbg("info", "trasferimento", `salvati ${jobs.length} file in un colpo solo`);
       this.refresh(); return { n: jobs.length };
     } catch (e) { if (e.name !== "AbortError") { dbg("warn", "trasferimento", `salvataggio multiplo non riuscito: ${e.name}: ${e.message}`); jobs.forEach((j) => log(j.camId, "Salvataggio non riuscito: " + e.message)); } this.refresh(); return { n: 0, errore: e.name === "AbortError" ? "annullato" : e.message }; }
   },
