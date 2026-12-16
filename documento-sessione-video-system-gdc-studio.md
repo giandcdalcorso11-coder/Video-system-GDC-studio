@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 205
-**Ultimo aggiornamento:** 2026-12-17 00:40
+**Versione:** 206
+**Ultimo aggiornamento:** 2026-12-17 01:00
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 01:00] r180: menu ⋯ per file e destinazioni distinte
+
+**Riepilogo:** Rilasciate le schermate: menu «⋯» per ogni clip (salva in galleria / nella cartella della sessione / in un'altra cartella), frasi con destinazione («in galleria», «nella cartella “X”», entrambe), stato «Arrivato ma non salvato», segno di «già salvato» anche nel pannello Trasferimenti della regia.
+
+**File consegnati/modificati:** docs/ui/09-file-trasferimenti.html, docs/ui/06-regia.html, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html. Non provato su dispositivi; l'azione `scarica-di-nuovo` non ha test automatici dedicati.
+
+---
 
 ### [2026-12-17 00:40] Rischio di perdere file in memoria, scarica di nuovo altrove (lato app)
 
