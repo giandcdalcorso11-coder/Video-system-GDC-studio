@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 204
-**Ultimo aggiornamento:** 2026-12-17 00:10
+**Versione:** 205
+**Ultimo aggiornamento:** 2026-12-17 00:40
 
 ## Vision
 
@@ -228,6 +228,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 00:40] Rischio di perdere file in memoria, scarica di nuovo altrove (lato app)
+
+**Riepilogo:** Ridotto il rischio di perdere i file arrivati in memoria (telefono/iPad) e preparato il «scarica di nuovo» in galleria, nella cartella della sessione o in un'altra cartella.
+
+**Cosa è stato fatto:**
+**Rischio: file in memoria persi se la pagina si ricarica**
+**Sintomo (rischio):** su un dispositivo senza cartella il file arriva nella memoria della pagina; se la pagina si ricarica prima del salvataggio, la copia sulla regia si perde. Il pulsante «Salva in galleria» e l'avviso alla chiusura (`beforeunload`) riducono il rischio, ma non coprono ricariche del sistema.
+**Causa:** i blob restano solo in RAM; inoltre «Elimina dal telefono dopo il trasferimento» cancellava la clip dal telefono anche con destinazione memoria.
+**Fix applicato:** (1) con destinazione memoria o con «scarica di nuovo» la clip non viene mai eliminata dal telefono (`noDel`); (2) a pagina ricaricata un file arrivato e non salvato risulta `stato`=«da-riscaricare» (la camera conserva la clip) e si può riscaricare; (3) registro dei salvati ora con più destinazioni per clip («in galleria e nella cartella “X”»). Non risolto del tutto: salvare i blob su IndexedDB/OPFS per sopravvivere ai ricaricamenti — da valutare.
+
+**Nuovo:** azione `scarica-di-nuovo` {id, dove: galleria|cartella|altra-cartella} (destinazione per singolo file: opzioni `dest`/`handle` in `Xfer.start`), bind `cartelle-disponibili`, `non-salvati-n`. Schermata (menu ⋯, frasi con destinazione, pannello regia) chiesta a Grafica. Test 254/254; non provato su dispositivi.
+
+**File consegnati/modificati:** docs/dashboard/07-trasferimento.js, docs/ui/ponte.js
+
+---
 
 ### [2026-12-17 00:10] r179: file già salvati e correzione della pagina File su telefono
 

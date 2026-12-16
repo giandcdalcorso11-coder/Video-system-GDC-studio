@@ -74,16 +74,23 @@ const Xfer = {
   byX: new Map(), MAXTRY: 6, MEMMAX: window.__memMax || 1.5 * 1073741824,
   // sull'iPad (e senza cartella) i file arrivano in memoria finché non tocchi Salva: la memoria della pagina è limitata, quindi si tiene un tetto
   pendingMem() { return [...this.jobs.values()].filter((j) => !j.test && j.where !== "cartella" && !j.saved && (j.state === "ok" ? j.blob : (j.state === "in corso" || j.state === "interrotto" || j.state === "attesa") && j.dest === "device")).reduce((a, j) => a + (j.state === "ok" ? j.blob.size : j.got || 0), 0); },
+  /* permesso di scrittura su una cartella scelta (anche diversa da quella della sessione) */
+  async permCartella(h) {
+    try { let p = await withTimeout(h.queryPermission({ mode: "readwrite" }), 6000, "permesso"); if (p !== "granted") p = await withTimeout(h.requestPermission({ mode: "readwrite" }), 60000, "richiesta di permesso"); return p === "granted"; } catch (e) { log("", `Cartella “${h.name}” non utilizzabile (${e.name}).`); return false; }
+  },
   async start(camId, clip, opt = {}) {
-    if (!opt.test && !(await this.ensureDest())) return null;
-    if (!opt.test && Dest.mode === "device" && clip) {
+    /* opt.dest = "device" | "folder" e opt.handle: destinazione di questo file soltanto (scarica di nuovo altrove) */
+    if (opt.dest === "folder" && !opt.test) { if (!opt.handle) opt.handle = Dest.handle || null; if (!opt.handle) { if (!(await this.ensureDest())) return null; opt.handle = Dest.handle; } else if (!(await this.permCartella(opt.handle))) return null; }
+    else if (!opt.test && !opt.dest && !(await this.ensureDest())) return null;
+    const effMode = opt.test ? "folder" : (opt.dest || Dest.mode);
+    if (!opt.test && effMode === "device" && clip) {
       const pend = this.pendingMem(), need = Math.max(clip.mb || 0, 1) * 1048576;
       if (pend > 0 && pend + need > this.MEMMAX) { log(camId, `Memoria di questo dispositivo quasi piena (${fmtMB(pend)} da salvare): tocca Salva sui file arrivati, poi riprova. I file restano sul telefono.`); dbg("warn", "file", `memoria piena: in attesa ${pend} byte, richiesti ${need}`); return null; }
       if (need > this.MEMMAX) log(camId, `Il file è grande (${fmtMB(need)}): in memoria potrebbe non starci. Meglio una cartella di un computer.`);
     }
     if (!opt.test && clip) { const dup = [...this.jobs.values()].find((j) => !j.test && j.camId === camId && j.sid === clip.id && (j.state === "attesa" || j.state === "in corso" || j.state === "interrotto")); if (dup) { dbg("info", "file", `richiesta doppia ignorata: ${clip.file} è già in trasferimento`); return dup; } }
     const id = "j" + rid() + rid(); if (!opt.auto && clip) delete this.autoTry[clip.id];
-    const job = { id, xid: "", camId, sid: clip ? clip.id : null, name: clip ? clip.file : "prova-rete.bin", size: opt.test ? opt.mb * 1048576 : (clip ? clip.mb * 1048576 : 0), got: 0, speed: 0, state: "attesa", at: Date.now(), saved: false, test: !!opt.test, path: "", error: "", note: "", attempt: 0, userCancel: false, st: { sink: null, got: 0, crc: 0 }, dest: Dest.mode, handle: Dest.handle, clip, opt };
+    const job = { id, xid: "", camId, sid: clip ? clip.id : null, name: clip ? clip.file : "prova-rete.bin", size: opt.test ? opt.mb * 1048576 : (clip ? clip.mb * 1048576 : 0), got: 0, speed: 0, state: "attesa", at: Date.now(), saved: false, test: !!opt.test, path: "", error: "", note: "", attempt: 0, userCancel: false, st: { sink: null, got: 0, crc: 0 }, dest: effMode, handle: opt.handle || Dest.handle, clip, opt, noDel: !!opt.again || effMode === "device" };
     this.jobs.set(id, job); Preview.ensureAll(); job.promise = this.runJob(job); this.refresh(); return job;
   },
   // un tentativo: nuova connessione, stesso stato ricevuto fin qui (si riprende dal byte in cui ci si era fermati)
@@ -95,7 +102,7 @@ const Xfer = {
       onInfo: (i) => { if (i.path) job.path = i.path; if (i.name && !job.test) job.fname = i.name; this.refresh(); } };
     job.opts = o;
     const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); if (r.where === "cartella") this.segnaSalvato(job, "cartella"); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
-    command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb, route: this.route } : { cmd: "xfer_start", xid, route: this.route, sid: job.sid, del: !!(this.delAfter && !this.hold) });
+    command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb, route: this.route } : { cmd: "xfer_start", xid, route: this.route, sid: job.sid, del: !!(this.delAfter && !this.hold && !job.noDel) });
     return p;
   },
   async runJob(job) {
@@ -144,11 +151,12 @@ const Xfer = {
   /* registro persistente di cosa è già stato salvato (galleria o cartella): resta anche se la pagina si ricarica e a fine sessione non va riscaricato */
   salvatiReg() { try { return JSON.parse(localStorage.getItem("gdc.salvati") || "{}") || {}; } catch { return {}; } },
   segnaSalvato(j, dove) {
-    if (!j || j.test || !j.sid) return; const r = this.salvatiReg(); r[j.camId + ":" + j.sid] = { dove, nome: j.fname || j.name || "", cartella: dove === "cartella" && Dest.handle ? Dest.handle.name : "", t: Date.now() };
-    const k = Object.keys(r); if (k.length > 600) k.sort((a, b) => (r[a].t || 0) - (r[b].t || 0)).slice(0, k.length - 600).forEach((x) => delete r[x]);
+    if (!j || j.test || !j.sid) return; const r = this.salvatiReg(), k = j.camId + ":" + j.sid, cart = dove === "cartella" ? ((j.handle && j.handle.name) || (Dest.handle && Dest.handle.name) || "") : "";
+    let a = r[k]; a = Array.isArray(a) ? a : a ? [a] : []; if (!a.some((x) => x.dove === dove && (x.cartella || "") === cart)) a.push({ dove, nome: j.fname || j.name || "", cartella: cart, t: Date.now() }); r[k] = a;
+    const ks = Object.keys(r); if (ks.length > 600) ks.sort((x, y) => ((r[x][0] || {}).t || 0) - ((r[y][0] || {}).t || 0)).slice(0, ks.length - 600).forEach((x) => delete r[x]);
     try { localStorage.setItem("gdc.salvati", JSON.stringify(r)); } catch { /* ok */ }
   },
-  salvatoDi(camId, sid) { return this.salvatiReg()[camId + ":" + sid] || null; },
+  salvatoDi(camId, sid) { const a = this.salvatiReg()[camId + ":" + sid]; return Array.isArray(a) ? a : a ? [a] : []; },
   salvabili() { return [...this.jobs.values()].filter((j) => !j.test && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob); },
   selezionati() { return this.salvabili().filter((j) => j.sel !== false); },
   async saveMany(jobs) {

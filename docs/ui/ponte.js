@@ -104,6 +104,15 @@ const CiakBridge = (() => {
     "cambia-cartella": () => { Xfer.pick().then(() => Dest.check()); },
     "destinazione": (p) => { Dest.mode = p.dest === "memoria" ? "device" : "folder"; store.set("gdc.dest", Dest.mode); Xfer.refresh(); },
     "salva-file": () => { const sel = Xfer.selezionati(); if (!sel.length) { alert(Xfer.salvabili().length ? "Nessun file selezionato: metti la spunta sui file da salvare." : "Non ci sono file da salvare."); return; } return Xfer.saveMany(sel); },
+    /* scarica di nuovo un file (già salvato o no) in galleria, nella cartella della sessione o in un'altra cartella */
+    "scarica-di-nuovo": async (p) => {
+      const c = cameras.find((x) => ((state[x.id] && state[x.id].clips) || []).some((k) => k.id === p.id)), k = c && state[c.id].clips.find((x) => x.id === p.id); if (!k) { alert("Questo file non è più sul telefono."); return; }
+      try {
+        if (p.dove === "galleria") await Xfer.start(c.id, k, { dest: "device", again: true });
+        else if (p.dove === "altra-cartella") { if (!window.showDirectoryPicker) { alert("Questo dispositivo non può scegliere una cartella."); return; } const h = await window.showDirectoryPicker({ mode: "readwrite" }); await Xfer.start(c.id, k, { dest: "folder", handle: h, again: true }); }
+        else await Xfer.start(c.id, k, { dest: "folder", again: true });
+      } catch (e) { if (e.name !== "AbortError") dbg("warn", "ui", `scarica-di-nuovo: ${e.name}: ${e.message}`); }
+    },
     "seleziona-file": (p) => { const j = [...Xfer.jobs.values()].filter((x) => !x.test && x.sid === p.id).pop(); if (j) { j.sel = p.selezionato === undefined ? j.sel === false : !!p.selezionato; Xfer.refresh(); } },
     "seleziona-tutti": (p) => { const on = p && p.selezionato !== undefined ? !!p.selezionato : true; Xfer.salvabili().forEach((j) => { j.sel = on; }); Xfer.refresh(); },
     "modo-trasferimento": (p) => { Xfer.hold = p.modo === "sulle-camere"; Xfer.auto = p.modo === "automatico"; store.set("gdc.xhold", Xfer.hold); store.set("gdc.xauto", Xfer.auto); Xfer.refresh(); if (!Xfer.hold) Xfer.autoAll(); },
@@ -264,14 +273,17 @@ const CiakBridge = (() => {
   /* elenco clip con stato di trasferimento (pagina File e pannello della regia) */
   /* «già salvato»: in galleria o in cartella (anche da un salvataggio fatto a metà sessione) */
   function salvatoCampi(camId, sid) {
-    const r = T(() => Xfer.salvatoDi(camId, sid), null); if (!r) return { salvato: "no", "salvato-dove": "", "salvato-testo": "" };
-    return { salvato: "si", "salvato-dove": r.dove, "salvato-testo": r.dove === "galleria" ? "Già salvato in galleria" : r.cartella ? `Già salvato nella cartella “${r.cartella}”` : "Già salvato nella cartella" };
+    const r = T(() => Xfer.salvatoDi(camId, sid), []); if (!r.length) return { salvato: "no", "salvato-dove": "", "salvato-testo": "" };
+    const gal = r.some((x) => x.dove === "galleria"), cart = [...new Set(r.filter((x) => x.dove === "cartella").map((x) => x.cartella || ""))];
+    const pezzi = []; if (gal) pezzi.push("in galleria"); cart.forEach((c) => pezzi.push(c ? `nella cartella “${c}”` : "in una cartella"));
+    return { salvato: "si", "salvato-dove": gal && cart.length ? "entrambi" : gal ? "galleria" : "cartella", "salvato-testo": "Già salvato " + pezzi.join(" e ") };
   }
   function clipTrasf() {
     const jobs = [...Xfer.jobs.values()].filter((j) => !j.test), clip = [];
     cameras.forEach((c, i) => ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).forEach((k) => {
       const j = jobs.filter((x) => x.camId === c.id && x.sid === k.id).pop();
-      const stato = j ? ({ ok: "fatto", "in corso": "in-corso", attesa: "in-coda", interrotto: "in-pausa", errore: "errore" }[j.state] || "in-coda") : k.status === "inviata" ? "fatto" : "sulla-camera";
+      const giaSalvato = T(() => Xfer.salvatoDi(c.id, k.id).length > 0, false);
+      const stato = j ? ({ ok: "fatto", "in corso": "in-corso", attesa: "in-coda", interrotto: "in-pausa", errore: "errore" }[j.state] || "in-coda") : k.status === "inviata" ? (!giaSalvato && T(() => Dest.mode === "device", false) ? "da-riscaricare" : "fatto") : "sulla-camera";
       const pct = j && j.state === "in corso" && j.size ? Math.min(100, Math.round(((j.got || 0) / j.size) * 100)) : null;
       clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si", ...salvatoCampi(c.id, k.id) });
     }));
@@ -285,7 +297,7 @@ const CiakBridge = (() => {
       "titolo-sessione": T(() => Session.label(), ""), destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "modo-trasferimento": mode,
       percorso: ({ auto: "automatico", direct: "diretto", relay: "relay" }[T(() => Xfer.route, "auto")] || "automatico"), "in-pausa": Xfer.paused ? "si" : "no", "cartella-problema": h && !h.ok ? "si" : "no",
       "elimina-dopo-controllo": T(() => (Xfer.delAfter ? "si" : "no"), "no"), "anteprima-durante": T(() => (Xfer.keepPrev ? "si" : "no"), "si"),
-      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvati-n": String(clip.filter((x) => x.salvato === "si").length), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
+      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvati-n": String(clip.filter((x) => x.salvato === "si").length), "cartelle-disponibili": T(() => (typeof FS !== "undefined" && FS ? "si" : "no"), "no"), "non-salvati-n": String(clip.filter((x) => x.stato === "da-riscaricare").length), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
       "cartella-stato": h ? h.msg || "" : "", "memoria-stato": T(() => Xfer.memState || "", "") }, liste: { clip } };
   }
   /* ---- Nuova password (schermata 17): si apre tornando dal link di recupero ---- */
