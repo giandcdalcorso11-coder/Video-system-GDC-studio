@@ -14,7 +14,9 @@ RULES=[
  ('onClick="{{setF}}"','data-ciak-action="destinazione" '+J(dest='cartella')),
  ('onClick="{{setM}}"','data-ciak-action="destinazione" '+J(dest='memoria')),
  ('>Cambia cartella<','data-ciak-action="cambia-cartella"'),
- ('>Salva i file<','data-ciak-action="salva-file"'),
+ ('onClick="{{saveGo}}"','data-ciak-action="salva-file"'),
+ ('onClick="{{selAll}}"','data-ciak-action="seleziona-tutti" data-ciak-payload=\'{{selPay}}\''),
+ ('onClick="{{r.tk}}"','data-ciak-action="seleziona-file" data-ciak-payload=\'{{r.pa}}\''),
  ('onClick="{{setA}}"','data-ciak-action="modo-trasferimento" '+J(modo='automatico')),
  ('onClick="{{setMn}}"','data-ciak-action="modo-trasferimento" '+J(modo='manuale')),
  ('onClick="{{setT}}"','data-ciak-action="modo-trasferimento" '+J(modo='sulle-camere')),
@@ -36,7 +38,8 @@ REPL=[
 OVERRIDE="{ dest: B.destinazione ? (B.destinazione === 'memoria' ? 'M' : 'F') : this.state.dest, mode: B['modo-trasferimento'] ? ({ automatico: 'A', manuale: 'M', 'sulle-camere': 'T' })[B['modo-trasferimento']] || 'A' : this.state.mode, route: B.percorso ? ({ automatico: 'A', diretto: 'D', relay: 'R' })[B.percorso] || 'A' : this.state.route, run: B['in-pausa'] ? B['in-pausa'] !== 'si' : this.state.run, disk: B['cartella-problema'] ? B['cartella-problema'] === 'si' : this.state.disk, del: B['elimina-dopo-controllo'] ? B['elimina-dopo-controllo'] === 'si' : this.state.del, prev: B['anteprima-durante'] ? B['anteprima-durante'] === 'si' : this.state.prev }"
 APP="""if (window.CIAK.modo === 'app' || hli.clip) {
 const L = hli.clip || [], ST = { fatto: 'Trasferita e controllata ✓', 'in-corso': 'In trasferimento', 'in-coda': 'In coda', 'in-pausa': 'In pausa', 'sulla-camera': 'Sulla camera', errore: 'Non riuscita' }, dn = L.filter((c) => c.stato === 'fatto').length;
-o.rows = L.map((c, i) => ({ id: c.id, h: i === 0 || L[i - 1].camera !== c.camera, ct: 'Camera ' + c.camera, fn: c.nome, sz: c.dimensione || '', ss: (ST[c.stato] || '') + (c.stato === 'in-corso' && c.pct != null ? ' · ' + c.pct + '%' : ''), sc: c.stato === 'fatto' ? 'ok' : '', r: c.stato === 'in-corso', w: c.pct || 0, b: c.stato === 'in-coda' || c.stato === 'sulla-camera' || c.stato === 'errore', pa: JSON.stringify({ id: c.id }), go: () => {} }));
+o.rows = L.map((c, i) => ({ id: c.id, h: i === 0 || L[i - 1].camera !== c.camera, ct: 'Camera ' + c.camera, fn: c.nome, sz: c.dimensione || '', ss: (ST[c.stato] || '') + (c.stato === 'in-corso' && c.pct != null ? ' · ' + c.pct + '%' : ''), sc: c.stato === 'fatto' ? 'ok' : '', r: c.stato === 'in-corso', w: c.pct || 0, b: c.stato === 'in-coda' || c.stato === 'sulla-camera' || c.stato === 'errore', pa: JSON.stringify({ id: c.id }), sv: c.salvabile === 'si' && c.stato === 'fatto', ck: c.selezionato === 'si' ? 'on' : '', ac: String(c.selezionato === 'si'), tk: () => {}, go: () => {} }));
+const nSv = Number(hb['salvabili-n'] || 0), nSel = Number(hb['selezionati-n'] || 0); o.svBlk = nSv > 0 ? '' : 'hd0'; o.selLabel = nSel >= nSv ? 'Deseleziona tutti' : 'Seleziona tutti'; o.selPay = JSON.stringify({ selezionato: nSel < nSv }); o.saveT = 'Salva in galleria (' + nSel + ')'; o.saveDis = String(nSel === 0); o.saveCls = nSel === 0 ? 'dis' : ''; o.shareT = 'Si apre una sola finestra di condivisione: scegli “Salva ' + nSel + (nSel === 1 ? ' elemento' : ' elementi') + '” per ' + (nSel === 1 ? 'metterlo' : 'metterli tutti') + ' in galleria.';
 o.noRows = L.length === 0; o.pct = L.length ? Math.round(L.reduce((a, c) => a + (c.stato === 'fatto' ? 100 : c.pct || 0), 0) / L.length) : 0; o.allOk = L.length && dn === L.length ? 'ok' : '';
 o.doneT = hb['riepilogo-clip'] || (L.length ? dn + ' di ' + L.length + ' clip trasferite' : ''); o.gbT = hb['riepilogo-gb'] || ''; o.etaT = hb['riepilogo-eta'] || (L.length && dn === L.length ? 'Tutto arrivato e controllato.' : '');
 }
