@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 201
-**Ultimo aggiornamento:** 2026-12-16 09:30
+**Versione:** 202
+**Ultimo aggiornamento:** 2026-12-16 23:15
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 23:15] r177: schermata di salvataggio in galleria
+
+**Riepilogo:** Rilasciata la schermata di Grafica per i file in memoria: spunta per clip, «Seleziona/Deseleziona tutti», «Salva in galleria (N)».
+
+**File consegnati/modificati:** docs/ui/09-file-trasferimenti.html, docs/dashboard.html, docs/camera.html. Non provato su iPad/iPhone.
+
+---
 
 ### [2026-12-16 09:30] r176: salvataggio in galleria con selezione (lato app)
 
