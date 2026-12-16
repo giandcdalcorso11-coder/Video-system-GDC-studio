@@ -156,7 +156,7 @@
   // Finestre (role="dialog"): si chiudono anche toccando o cliccando fuori. Se la finestra ha un «Chiudi» si usa quello
   // (nell'editor dei preset non c'è: così una bozza non si perde per sbaglio); altrimenti si tocca il pulsante che l'ha aperta.
   document.addEventListener('click', function (e) {
-    var ds = document.querySelectorAll('[role="dialog"]'); if (!ds.length) return;
+    var ds = document.querySelectorAll('[role="dialog"],[role="menu"]'); if (!ds.length) return;
     var t = e.target; if (!t || !t.closest) return;
     for (var i = 0; i < ds.length; i++) { if (ds[i].contains(t)) return; }
     if (t.closest('[aria-expanded]') || t.closest('[aria-controls]')) return;
