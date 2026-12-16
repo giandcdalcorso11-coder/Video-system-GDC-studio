@@ -135,6 +135,12 @@ const CiakBridge = (() => {
     "duplica-preset": (p) => GDC_ACCT.duplicatePreset(p.id),
   };
   /* dati dell'app -> "stato" per la schermata regia */
+  /* riepilogo dei trasferimenti per il pannello a destra della regia */
+  function trasfBind() {
+    const c = T(() => clipTrasf(), []), n = (k) => c.filter((x) => x.stato === k).length, att = T(() => Xfer.active().length, 0), regis = cameras.filter((x) => state[x.id] && (state[x.id].rec || state[x.id].tl)).length;
+    const js = T(() => [...Xfer.jobs.values()].filter((j) => !j.test && (j.state === "in corso" || j.state === "attesa")), []), sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0);
+    return { "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis) };
+  }
   function statoRegia() {
     const cams = (typeof cameras !== "undefined" ? cameras : []), st = (typeof state !== "undefined" ? state : {});
     const rec = cams.filter((c) => st[c.id] && st[c.id].rec);
@@ -143,8 +149,10 @@ const CiakBridge = (() => {
         "titolo-sessione": T(() => Session.label(), ""), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length),
         account: "no", "camere-max": String(T(() => Plan.max, 8)), "tempo-sessione": rec.length ? fmt(Math.max(...rec.map((c) => Date.now() - (st[c.id].recStart || Date.now())))) : "00:00:00",
         "segni-n": String(T(() => (Marks.list ? Marks.list.length : 0), 0)),
+        ...trasfBind(),
       },
       liste: {
+        trasferimenti: T(() => clipTrasf().slice(-12).reverse(), []),
         camere: cams.map((c, i) => {
           const s = st[c.id] || {};
           return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
@@ -253,7 +261,8 @@ const CiakBridge = (() => {
     document.body.appendChild(fileBox); mount(fileBox, "file", "ui/09-file-trasferimenti.html", { tema: temaFiltro() });
   }
   function closeFile() { if (!fileBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "file")); fileBox.remove(); fileBox = null; }
-  function statoFile() {
+  /* elenco clip con stato di trasferimento (pagina File e pannello della regia) */
+  function clipTrasf() {
     const jobs = [...Xfer.jobs.values()].filter((j) => !j.test), clip = [];
     cameras.forEach((c, i) => ((state[c.id] && state[c.id].clips) || []).filter((k) => k.id).forEach((k) => {
       const j = jobs.filter((x) => x.camId === c.id && x.sid === k.id).pop();
@@ -261,6 +270,10 @@ const CiakBridge = (() => {
       const pct = j && j.state === "in corso" && j.size ? Math.min(100, Math.round(((j.got || 0) / j.size) * 100)) : null;
       clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si" });
     }));
+    return clip;
+  }
+  function statoFile() {
+    const clip = clipTrasf();
     const fatte = clip.filter((x) => x.stato === "fatto").length, mbDaFare = cameras.reduce((a, c) => a + ((state[c.id] && state[c.id].clips) || []).filter((k) => k.status === "pronta").reduce((b, k) => b + (Number(k.mb) || 0), 0), 0);
     const mode = T(() => (Xfer.hold ? "sulle-camere" : Xfer.auto ? "automatico" : "manuale"), "automatico"), h = T(() => Dest.health, null);
     return { bind: {
