@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 200
-**Ultimo aggiornamento:** 2026-12-16 02:25
+**Versione:** 201
+**Ultimo aggiornamento:** 2026-12-16 09:30
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 09:30] r176: salvataggio in galleria con selezione (lato app)
+
+**Riepilogo:** Per i dispositivi senza cartella (telefoni, iPad) i file in memoria si salvano ora con un'unica finestra di condivisione, scegliendo quali con una spunta (di default tutti).
+
+**Cosa è stato fatto:** prima il pulsante «Salva i file» apriva una finestra di condivisione per file (su iOS solo la prima ha il gesto dell'utente). Ora `Xfer.saveMany` condivide tutti i file selezionati in una sola `navigator.share({files})` (su iOS «Salva N elementi»; senza supporto, scarica uno a uno). Azioni `seleziona-file`, `seleziona-tutti`, `salva-file` (solo i selezionati); campi lista `salvabile`/`selezionato`; bind `selezionati-n`, `salvabili-n`. Chiesta a Grafica la schermata (spunte, «Salva in galleria (N)»). Non provato su iPad/iPhone.
+
+**File consegnati/modificati:** docs/dashboard/07-trasferimento.js, docs/ui/ponte.js
+
+---
 
 ### [2026-12-16 02:25] r175: video della camera coperto dalla schermata
 

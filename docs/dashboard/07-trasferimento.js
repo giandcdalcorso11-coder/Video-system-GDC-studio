@@ -140,6 +140,20 @@ const Xfer = {
     catch (e) { if (e.name !== "AbortError") log(j.camId, "Salvataggio non riuscito: " + e.message); }
     this.refresh();
   },
+  /* salvataggio in galleria di più file con un solo gesto: un'unica finestra di condivisione con tutti i file scelti (su iPhone/iPad «Salva N elementi») */
+  salvabili() { return [...this.jobs.values()].filter((j) => !j.test && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob); },
+  selezionati() { return this.salvabili().filter((j) => j.sel !== false); },
+  async saveMany(jobs) {
+    jobs = (jobs || []).filter((j) => j && j.blob && !j.saved); if (!jobs.length) return { n: 0 };
+    const files = jobs.map((j) => new File([j.blob], j.fname || j.name, { type: j.blob.type }));
+    try {
+      if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); }
+      else if (files.length === 1 || !(navigator.canShare)) { for (const [i, f] of files.entries()) { const a = document.createElement("a"); a.href = URL.createObjectURL(jobs[i].blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise((r) => setTimeout(r, 400)); } }
+      else throw new Error("il dispositivo non può condividere tutti questi file insieme");
+      jobs.forEach((j) => { j.saved = true; j.blob = null; }); dbg("info", "trasferimento", `salvati ${jobs.length} file in un colpo solo`);
+      this.refresh(); return { n: jobs.length };
+    } catch (e) { if (e.name !== "AbortError") { dbg("warn", "trasferimento", `salvataggio multiplo non riuscito: ${e.name}: ${e.message}`); jobs.forEach((j) => log(j.camId, "Salvataggio non riuscito: " + e.message)); } this.refresh(); return { n: 0, errore: e.name === "AbortError" ? "annullato" : e.message }; }
+  },
   cancel(id) { const j = this.jobs.get(id); if (!j) return; j.userCancel = true; if (j.opts && j.opts.cancel) j.opts.cancel(); },
   settings(id) {
     return `        <div class="muted" style="margin-bottom:6px">Destinazione dei file</div>
