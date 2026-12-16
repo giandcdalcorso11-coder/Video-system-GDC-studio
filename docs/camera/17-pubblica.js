@@ -14,7 +14,7 @@ const PubCam = {
     const on = !!window.GDC_PUB && GDC_PUB.active(); if (on) GDC_PUB.ensureCss(); const el = document.getElementById("pubHome");
     const paired = on && pairing && !CAM_DUP;
     if (!on || CAM_DUP) { this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") CiakCam.release(); if (el) el.remove(); return; }
-    if (!pairing) { if (this.skip) { if (el) el.remove(); return; } this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") CiakCam.show(this.el(), "entra"); else this.entra(this.el()); return; }
+    if (!pairing) { if (this.skip) { if (el) el.remove(); return; } this.stageBack(); this.screen = ""; if (typeof CiakCam !== "undefined") { this.retry = 0; CiakCam.show(this.el(), "entra"); } else if ((this.retry = (this.retry || 0) + 1) < 40) setTimeout(() => this.sync(), 150); /* le schermate di Grafica si caricano dopo questo file: riprovo invece di mostrare la vecchia pagina */ else this.entra(this.el()); return; }
     if (paired) this.tick(true);
   },
   entra(el) {

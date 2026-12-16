@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 208
-**Ultimo aggiornamento:** 2026-12-17 02:05
+**Versione:** 209
+**Ultimo aggiornamento:** 2026-12-17 02:30
 
 ## Vision
 
@@ -228,6 +228,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 02:30] r182: pagina d'ingresso della camera (vecchia pagina al posto di «Entra con codice»)
+
+**Riepilogo:** Trovata la causa del test 33 instabile e, con ogni probabilità, del tasto «Camera» dalla Home che non apriva la scansione del QR.
+
+**Cosa è stato fatto:**
+**Bug: la camera senza sessione mostrava la vecchia pagina d'ingresso**
+**Sintomo:** test 33 fallito a volte (iframe di «Entra con codice» assente per 20 s); sul telefono: «non apre la fotocamera e non posso scansionare il QR».
+**Causa:** `PubCam.sync()` gira al caricamento di `17-pubblica.js`, prima che `ponte-camera.js` (che definisce `CiakCam`) sia caricato (script `defer` in ordine). Senza `CiakCam` disegnava la vecchia pagina «Entra in una sessione» (senza scansione) e non riprovava finché non arrivava un altro evento di modalità: dipende dai tempi, quindi a volte sì a volte no. Riprodotto: 1 caso su ~12 prove in parallelo.
+**Fix applicato:** se `CiakCam` non c'è ancora riprova ogni 150 ms (fino a 6 s) invece di disegnare la vecchia pagina. Verificato: 36 prove in parallelo senza errori (prima ~1/12). Non provato su iPhone.
+
+**File consegnati/modificati:** docs/camera/17-pubblica.js
+
+---
 
 ### [2026-12-17 02:05] r181: pannello File sulle camere
 
