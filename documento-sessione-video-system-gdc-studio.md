@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 203
-**Ultimo aggiornamento:** 2026-12-16 23:45
+**Versione:** 204
+**Ultimo aggiornamento:** 2026-12-17 00:10
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 00:10] r179: file già salvati e correzione della pagina File su telefono
+
+**Riepilogo:** I file già salvati (in galleria o cartella, anche a metà sessione) non si riproppongono: registro persistente, icona con spunta e «Già salvato in …» al posto della spunta, contatore «N già salvati».
+
+**Cosa è stato fatto:** registro `gdc.salvati` (camera:clip → galleria|cartella); campi `salvato`, `salvato-dove`, `salvato-testo`, bind `salvati-n`. Grafica ha anche corretto la 09 su telefono, che era rotta (colonna sinistra larga 0 e carte sovrapposte per il CSS del layout PC rimasto nei layout piccoli): errore delle schermate precedenti, non visto prima. Non provato in modo app reale. Il pannello Trasferimenti della regia non mostra «già salvato» (da decidere).
+
+**File consegnati/modificati:** docs/ui/09-file-trasferimenti.html, docs/ui/ponte.js, docs/dashboard/07-trasferimento.js
+
+---
 
 ### [2026-12-16 23:45] r178: pannello Trasferimenti nella regia
 
