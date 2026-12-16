@@ -39,7 +39,7 @@ C_REPL=[
  ('REC {{tc}}</span>','REC <span data-ciak-bind="tempo">{{tc}}</span></span>'),
  ('<span class="pil">Batteria 64%</span>','<span class="pil" data-ciak-bind="batteria">Batteria 64%</span>'),
  ('<span class="pil">Diretto · 88 ms</span>','<span class="pil" data-ciak-bind="collegamento">Diretto · 88 ms</span>'),
- ('<span>{{modeText}}</span><span>Spazio 2 h 10 min</span><span>{{clips}} clip</span>','<span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><span><span data-ciak-bind="clip-n">{{clips}}</span> clip</span>'),
+ ('<span>{{modeText}}</span><span>Spazio 2 h 10 min</span><button class="pil fbt" aria-label="Apri i file: {{clips}} clip">File · {{clips}}</button>','<span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><button class="pil fbt" data-ciak-action="apri-file" aria-label="Apri i file">File · <span data-ciak-bind="clip-n">{{clips}}</span></button>'),
  ('<div class="orbs" aria-hidden="true">','<div data-ciak-slot="video" style="position:absolute;inset:0;z-index:0"></div><div class="orbs" aria-hidden="true">',True),
 ]
 C_LREPL=[("o.stpCls = s.rec ? 'stp' : '';","o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : '';")]
@@ -47,7 +47,7 @@ C_OVERRIDE="Object.assign({}, B.comandi ? { perm: B.comandi === 'si' } : {}, B.r
 def build_camera(page):
     return M.build(page,'12-camera-in-ripresa','Camera in ripresa','Camera',C_RULES,C_REPL,C_LREPL,only='tel',fit=True,override=C_OVERRIDE)
 # ---------- 13 · Invio file
-CL_ITEM='<div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n">{{h.n}}</span><div class="s {{h.sc}}"><span>{{h.s}}</span><span>{{h.z}}</span></div><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div>'
+CL_ITEM='<div class="cl2 gl" data-ciak-list="clip"><sc-for list="{{clips}}" as="h"><div><span class="n"><svg class="fic {{h.ic}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="ck" d="M9 14l2.2 2.2L15.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{h.n}}</span><div class="s {{h.sc}}"><span class="lb {{h.lc}}">{{h.lt}}</span><span>{{h.z}}</span></div><p class="sf {{h.sc}}">{{h.s}}</p><sc-if value="{{h.r}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{h.w}}%"></i></div></sc-if></div></sc-for></div>'
 I_RULES=COMMON+[
  ('onClick="{{resume}}"','data-ciak-action="riprendi-invio"'),
  ('onClick="{{cut}}"','data-ciak-action="esempio-interruzione" data-ciak-locale'),
@@ -67,7 +67,8 @@ I_REPL=[
  ('<p class="step">{{stepText}}</p>','<p class="step">{{stepText}}</p>'),
 ]
 I_LREPL=[("o.endIt = () => st({ step: 'end' });","""const hlc = hli.clip, CLS = { consegnata: 'ok' };
-o.clips = hlc ? hlc.map((c) => ({ n: c.nome, z: c.dimensione || '', s: c.testo || ({ consegnata: 'Consegnata e controllata ✓', 'in-invio': 'Invio · ' + (c.percentuale || 0) + '%', 'in-coda': 'In coda', 'in-pausa': 'In pausa · ' + (c.percentuale || 0) + '%', 'sul-telefono': 'Resta sul dispositivo' })[c.stato] || '', sc: c.stato === 'consegnata' ? 'ok' : '', r: c.stato === 'in-invio' || c.stato === 'in-pausa', w: c.percentuale || 0 })) : [0, 1, 2].map((i) => ({ n: o['fn' + i], z: o['sz' + i], s: o['ss' + i], sc: o['sc' + i], r: o['r' + i], w: o['w' + i] }));
+const STL = { 'sul-telefono': ['st-tel', 'Non ancora partito'], 'in-coda': ['st-coda', 'In registrazione'], 'in-invio': ['st-invio', 'In invio'], 'in-pausa': ['st-pausa', 'In pausa'], consegnata: ['st-ric', 'Ricevuto dalla regia'], salvata: ['st-sal', 'Salvato dalla regia'] }, STT = { 'sul-telefono': 'Non ancora partito: è sul telefono', 'in-coda': 'In registrazione', consegnata: 'Ricevuto dalla regia · non ancora salvato', salvata: 'Ricevuto e salvato dalla regia' };
+o.clips = hlc ? hlc.map((c) => ({ n: c.nome, z: c.dimensione || '', lc: (STL[c.stato] || ['', ''])[0], lt: (STL[c.stato] || ['', ''])[1], ic: c.stato === 'salvata' ? 'ok' : '', s: c.testo || (c.stato === 'in-invio' ? 'Invio · ' + (c.percentuale || 0) + '%' : c.stato === 'in-pausa' ? 'In pausa · ' + (c.percentuale || 0) + '%' : STT[c.stato] || ''), sc: c.stato === 'salvata' ? 'ok' : '', r: c.stato === 'in-invio' || c.stato === 'in-pausa', w: c.percentuale || 0 })) : [0, 1, 2].map((i) => ({ n: o['fn' + i], z: o['sz' + i], lc: o['lc' + i], lt: o['lt' + i], ic: o['ic' + i], s: o['ss' + i], sc: o['sc' + i], r: o['r' + i], w: o['w' + i] }));
 if (hb['avanzamento-pct'] != null) o.pct = +hb['avanzamento-pct']; if (hb['clip-rimaste-n'] != null) { o.left = +hb['clip-rimaste-n'] > 0; o.noLeft = !o.left; }
 o.paused = hb.fase === 'interrotto' ? true : o.paused;
 o.endIt = () => st({ step: 'end' });""")]
