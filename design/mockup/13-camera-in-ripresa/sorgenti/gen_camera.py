@@ -13,7 +13,7 @@ EXTRA='''
 @media (prefers-reduced-motion:reduce){.fl3.go{animation:none;opacity:.5}}
 .tp{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;z-index:2}
 .pil{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:18px;background:rgba(10,12,16,.62);color:#fff;font:600 15px Jost,sans-serif;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pil i{width:10px;height:10px;border-radius:50%;background:#E5484D}.pil.pilrec{background:rgba(180,30,35,.82)}
+.fbt{min-height:44px;border:0;cursor:pointer;padding:0 14px}.pil i{width:10px;height:10px;border-radius:50%;background:#E5484D}.pil.pilrec{background:rgba(180,30,35,.82)}
 @media (prefers-reduced-motion:no-preference){.pil.pilrec i{animation:bk3 1.2s steps(2) infinite}}@keyframes bk3{50%{opacity:.25}}
 .col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.col2{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .dots{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -60,7 +60,7 @@ def build(name,W,H,theme,cw,ch,cr,zb,side):
 <div class="ctl2">
 <sc-if value="{{canCmd}}" hint-placeholder-val="{{ true }}"><div class="row3"><button class="sh" aria-label="Scatta una foto" onClick="{{shot}}"></button><button class="rb2 {{stpCls}}" aria-label="{{recLabel}}" onClick="{{toggleRec}}"></button><span style="width:56px"></span></div><div class="row3" style="gap:0;justify-content:space-around;margin-top:-4px"><span class="lab">Foto</span><span class="lab">{{recLabel}}</span><span style="width:56px"></span></div></sc-if>
 <sc-if value="{{noCmd}}" hint-placeholder-val="{{ false }}"><div class="wait2"><b>{{waitTitle}}</b>{{waitSub}}</div></sc-if>
-<div class="stt2"><span>{{modeText}}</span><span>Spazio 2 h 10 min</span><span>{{clips}} clip</span></div>
+<div class="stt2"><span>{{modeText}}</span><span>Spazio 2 h 10 min</span><button class="pil fbt" aria-label="Apri i file: {{clips}} clip">File · {{clips}}</button></div>
 </div>
 </section>@SIDE@@MOCK@</div>
 </div>

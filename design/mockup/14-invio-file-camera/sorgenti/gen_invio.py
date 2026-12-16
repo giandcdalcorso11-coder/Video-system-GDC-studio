@@ -13,6 +13,7 @@ COD_CSS=re.search(r"EXTRA=BACK_CSS\+ACC_CSS\+'''(.*?)'''",_cod,re.S).group(1)
 EXTRA=BACK_CSS+ACC_CSS+COD_CSS+'''
 .bar4{height:10px;border-radius:5px;background:var(--ln2);overflow:hidden}.bar4 i{display:block;height:100%;border-radius:5px;background:var(--acl);transition:width .5s}.bar4.ok i{background:var(--ok)}
 @media (prefers-reduced-motion:reduce){.bar4 i{transition:none}}
+.fic{flex:none;vertical-align:-4px;margin-right:8px;color:var(--mu)}.fic .ck{display:none}.fic.ok{color:var(--ok)}.fic.ok .ck{display:inline}.lb{display:inline-block;font:600 13px Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;white-space:nowrap}.lb.st-tel{color:var(--mu)}.lb.st-coda,.lb.st-pausa{color:#B7791F}.lb.st-invio{color:var(--acl)}.lb.st-ric{color:var(--tx)}.lb.st-sal{color:var(--ok)}.cl2 .sf{margin:0;font-size:16px;color:var(--mu)}.cl2 .sf.ok{color:var(--ok)}
 .cl2{display:flex;flex-direction:column;border-radius:22px;overflow:hidden}.cl2>div{padding:12px 16px;display:flex;flex-direction:column;gap:6px}.cl2>div+div{border-top:1px solid var(--ln)}.cl2 .n{font:600 16px Jost,sans-serif;word-break:break-all}.cl2 .s{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:var(--mu)}.cl2 .s.ok{color:var(--ok)}
 .sum2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 18px Jost,sans-serif}.sum2 span:last-child{color:var(--mu);font-weight:500}
 .ban2{border:1px solid var(--rec);border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
@@ -20,10 +21,11 @@ EXTRA=BACK_CSS+ACC_CSS+COD_CSS+'''
 .th-dark{--ok:#8FD0A5;--rec:#E5484D}.th-light{--ok:#2F6B45;--rec:#C62A2F}
 '''
 TICK='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14.5l5.5 5.5L22 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+IC='<svg class="fic {{ic%d}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="ck" d="M9 14l2.2 2.2L15.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def rows():
     o=''
     for i in range(3):
-        o+=('<div><span class="n">{{fn%d}}</span><div class="s {{sc%d}}"><span>{{ss%d}}</span><span>{{sz%d}}</span></div><sc-if value="{{r%d}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{w%d}}%%"></i></div></sc-if></div>')%((i,)*6)
+        o+=('<div><span class="n">@IC@{{fn%d}}</span><div class="s {{sc%d}}"><span class="lb {{lc%d}}">{{lt%d}}</span><span>{{sz%d}}</span></div><p class="sf {{sc%d}}">{{ss%d}}</p><sc-if value="{{r%d}}" hint-placeholder-val="{{ false }}"><div class="bar4"><i style="width:{{w%d}}%%"></i></div></sc-if></div>').replace('@IC@',IC)%(i,i,i,i,i,i,i,i,i,i)
     return o
 ROWS=rows()
 def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
@@ -91,7 +93,7 @@ o.doneT = done + ' di ' + CL.length + ' clip consegnate'; o.gbT = f(gb) + ' GB d
 o.paused = s.paused; o.tries = s.tries; o.resume = () => st({ paused: false }); o.cut = () => st({ paused: true, tries: Math.min(6, s.tries + 1), step: 'send' });
 o.keepMode = s.keep; o.keepText = s.keep ? 'Esempio: la regia riattiva l’invio' : 'Esempio: la regia tiene i file sulle camere'; o.keep = () => st({ keep: !s.keep });
 o.net = s.paused ? 'Collegamento perso' : 'Diretto · 88 ms';
-for (let i = 0; i < 3; i++) { const v = s.p[i], act = s.p.findIndex((x) => x < 100) === i; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB'; o['ss' + i] = v >= 100 ? 'Consegnata e controllata ✓' : s.keep ? 'Resta sul dispositivo' : s.paused && act ? 'In pausa · ' + v + '%' : act ? 'Invio · ' + v + '%' : 'In coda'; o['sc' + i] = v >= 100 ? 'ok' : ''; o['r' + i] = v > 0 && v < 100; o['w' + i] = v; }
+for (let i = 0; i < 3; i++) { const v = s.p[i], act = s.p.findIndex((x) => x < 100) === i; o['fn' + i] = CL[i].n; o['sz' + i] = f(CL[i].g) + ' GB'; const sv = v >= 100 && i % 2 === 0, stt = v >= 100 ? (sv ? 'st-sal' : 'st-ric') : s.keep ? 'st-tel' : s.paused && act ? 'st-pausa' : act ? 'st-invio' : 'st-coda'; o['lc' + i] = stt; o['lt' + i] = ({ 'st-sal': 'Salvato dalla regia', 'st-ric': 'Ricevuto dalla regia', 'st-tel': 'Non ancora partito', 'st-pausa': 'In pausa', 'st-invio': 'In invio', 'st-coda': 'In registrazione' })[stt]; o['ic' + i] = sv ? 'ok' : ''; o['ss' + i] = v >= 100 ? (sv ? 'Ricevuto e salvato dalla regia in galleria' : 'Ricevuto dalla regia · non ancora salvato') : s.keep ? 'Non ancora partito: è sul telefono' : s.paused && act ? 'In pausa · ' + v + '%' : act ? 'Invio · ' + v + '%' : 'In registrazione'; o['sc' + i] = v >= 100 && sv ? 'ok' : ''; o['r' + i] = v > 0 && v < 100; o['w' + i] = v; }
 o.delNote = 'La regia ha scelto di tenere i file anche sul dispositivo: puoi cancellarli quando vuoi.';
 o.endIt = () => st({ step: 'end' }); o.left = s.p.some((v) => v < 100); o.noLeft = !o.left; o.restart = () => st({ step: 'send', p: [100, 62, 0], paused: false, tries: 1, keep: false });
 return o;
