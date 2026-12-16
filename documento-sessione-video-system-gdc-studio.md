@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 207
-**Ultimo aggiornamento:** 2026-12-17 01:40
+**Versione:** 208
+**Ultimo aggiornamento:** 2026-12-17 02:05
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 02:05] r181: pannello File sulle camere
+
+**Riepilogo:** Rilasciato il pannello File delle camere: pillola «File · N» nella schermata della camera in ripresa, pagina «Invio file» con 5 stati (non partito, in registrazione, in invio con percentuale, ricevuto dalla regia, salvato dalla regia) e frase completa della destinazione. Non provato su dispositivi.
+
+**File consegnati/modificati:** docs/ui/12-camera-in-ripresa.html, docs/ui/13-invio-file.html, docs/ui/ponte-camera.js, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-17 01:40] File: copia di sicurezza nel browser e stato dei file sulle camere (lato app)
 

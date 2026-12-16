@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camera in ripresa · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r180"><link rel="stylesheet" href="componenti.css?v=r180">
+<link rel="stylesheet" href="tokens.css?v=r181"><link rel="stylesheet" href="componenti.css?v=r181">
 <style>
 .stg0{position:relative;display:flex;justify-content:center;align-items:center;min-height:844px}
 .cam{position:relative;width:390px;height:844px;border-radius:0;overflow:hidden;background:radial-gradient(circle at 72% 26%,#fff 0 5%,transparent 5.5%),radial-gradient(ellipse 100% 45% at 20% 108%,#355C41 0 60%,transparent 61%),linear-gradient(#4A7C59,#BFD9C6);box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid var(--ln2)}
@@ -13,7 +13,7 @@
 @media (prefers-reduced-motion:reduce){.fl3.go{animation:none;opacity:.5}}
 .tp{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;z-index:2}
 .pil{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:18px;background:rgba(10,12,16,.62);color:#fff;font:600 15px Jost,sans-serif;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pil i{width:10px;height:10px;border-radius:50%;background:#E5484D}.pil.pilrec{background:rgba(180,30,35,.82)}
+.fbt{min-height:44px;border:0;cursor:pointer;padding:0 14px}.pil i{width:10px;height:10px;border-radius:50%;background:#E5484D}.pil.pilrec{background:rgba(180,30,35,.82)}
 @media (prefers-reduced-motion:no-preference){.pil.pilrec i{animation:bk3 1.2s steps(2) infinite}}@keyframes bk3{50%{opacity:.25}}
 .col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.col2{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .dots{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -32,7 +32,7 @@
 .mockb{display:flex;flex-direction:column;gap:2px;margin-top:6px}.mockb button{background:none;border:0;padding:0;min-height:44px;text-align:left;color:var(--acl);font:600 16px Jost,sans-serif;cursor:pointer}
 .th-dark{--ok:#8FD0A5}.th-light{--ok:#2F6B45}
 .mi{min-height:48px;border:0;background:none;color:var(--tx);font:600 17px Jost,sans-serif;text-align:left;padding:0 14px;border-radius:12px;cursor:pointer}.mi.dg{color:#E5484D}</style>
-<script src="ciak-ui.js?v=r180"></script>
+<script src="ciak-ui.js?v=r181"></script>
 </head>
 <body>
 <template data-x data-layout="tel" data-dw="390" data-dh="844"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:390px;min-height:844px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
@@ -46,7 +46,7 @@
 <div class="ctl2">
 <sc-if value="{{canCmd}}" hint-placeholder-val="{{ true }}"><div class="row3"><button class="sh" aria-label="Scatta una foto" onClick="{{shot}}" data-ciak-action="foto"></button><button class="rb2 {{stpCls}}" aria-label="{{recLabel}}" onClick="{{toggleRec}}" data-ciak-action="{{recAct}}"></button><span style="width:56px"></span></div><div class="row3" style="gap:0;justify-content:space-around;margin-top:-4px"><span class="lab">Foto</span><span class="lab">{{recLabel}}</span><span style="width:56px"></span></div></sc-if>
 <sc-if value="{{noCmd}}" hint-placeholder-val="{{ false }}"><div class="wait2"><b>{{waitTitle}}</b>{{waitSub}}</div></sc-if>
-<div class="stt2"><span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><span><span data-ciak-bind="clip-n">{{clips}}</span> clip</span></div>
+<div class="stt2"><span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><button class="pil fbt" data-ciak-action="apri-file" aria-label="Apri i file">File · <span data-ciak-bind="clip-n">{{clips}}</span></button></div>
 </div>
 </section><div class="mockb" style="position:absolute;left:16px;top:112px;z-index:3;background:rgba(10,12,16,.55);border-radius:12px;padding:4px 10px"><button style="color:#fff" onClick="{{togglePerm}}" data-ciak-action="esempio-comandi" data-ciak-locale>{{permText}}</button></div></div>
 </div></div></template>

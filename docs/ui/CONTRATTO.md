@@ -261,12 +261,13 @@ Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
 Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
 Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
 Stati: pronta, in ripresa, senza comandi (in attesa della regia), con comandi.
+Pillola «File · N» (bind `clip-n`) nella riga sotto il pulsante REC: azione `apri-file` (senza payload). Non c'è nella 11.
 
 ## 13 · Invio file e fine sessione (telefono)
 
 Azioni di servizio: `riprendi-invio`, `torna-alla-home`, `aiuto`, `indietro`. Solo aspetto: `cambia-tema` e gli «esempio-*».
 Bind: `fase` (`invio`, `interrotto`, `consegnati`, `terminata`), `clip-testo` («2 di 3 clip consegnate»), `gb-testo`, `collegamento`, `tentativo`, `nota-file`, `clip-rimaste` («2 clip (1,1 GB)»); letti ma non mostrati: `avanzamento-pct` (0-100), `clip-rimaste-n`.
-Lista `clip`: `nome`, `dimensione`, `stato` (`consegnata`, `in-invio`, `in-coda`, `in-pausa`, `sul-telefono`), `percentuale`, `testo` (facoltativo: sostituisce la frase di stato).
+Lista `clip`: `nome`, `dimensione`, `stato`, `percentuale`, `testo` (la frase completa, sempre mostrata per intero). Stati e etichetta colorata: `sul-telefono` «Non ancora partito» (grigio), `in-coda` «In registrazione» (ambra), `in-invio` «In invio» (blu, con barra e `percentuale`), `in-pausa` «In pausa» (ambra), `consegnata` «Ricevuto dalla regia» (neutro, icona file senza spunta: ricevuta ma non salvata), `salvata` «Salvato dalla regia» (verde, icona file con spunta). Se manca `testo` c'è una frase di riserva per ogni stato. La pagina è anche il pannello «File» aperto dalla camera (azione `apri-file` nella 12; `indietro` la chiude).
 Stati: invio in corso, collegamento interrotto con ripresa (fino a 6 tentativi), file tenuti sul telefono, consegnati, sessione terminata (con o senza clip rimaste).
 
 Nota generale: gli elementi «Mockup / Esempio» spariscono in modo app.
