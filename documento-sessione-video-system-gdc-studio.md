@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 202
-**Ultimo aggiornamento:** 2026-12-16 23:15
+**Versione:** 203
+**Ultimo aggiornamento:** 2026-12-16 23:45
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-16 23:45] r178: pannello Trasferimenti nella regia
+
+**Riepilogo:** Nella regia compare un pannello «Trasferimenti» (a destra da 1000 px di larghezza, comprimibile sotto le camere altrimenti) con REC, avanzamento complessivo, conteggi e ultime 12 clip.
+
+**Cosa è stato fatto:** l'app fornisce i bind `camere-in-ripresa`, `trasferimenti-*` e la lista `trasferimenti` (stessa funzione `clipTrasf()` della pagina File). Schermata di Grafica. Nota di Grafica: su iPad orizzontale (1180×688) le anteprime partono sotto la barra di ripresa (più alta per la riga qualità) e si vedono scorrendo. Non provato su dispositivi.
+
+**File consegnati/modificati:** docs/ui/06-regia.html, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-16 23:15] r177: schermata di salvataggio in galleria
 
