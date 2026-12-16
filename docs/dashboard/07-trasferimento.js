@@ -101,7 +101,7 @@ const Xfer = {
       onProgress: (x) => { job.state = "in corso"; job.got = x.got; if (x.size) job.size = Math.max(job.size, x.got); job.speed = x.speed; this.refresh(); },
       onInfo: (i) => { if (i.path) job.path = i.path; if (i.name && !job.test) job.fname = i.name; this.refresh(); } };
     job.opts = o;
-    const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); if (r.where === "cartella") this.segnaSalvato(job, "cartella"); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
+    const p = GDC_XFER.receiveFile(o).then((r) => { Object.assign(job, { state: "ok", where: r.where, blob: r.blob, fname: r.name, got: r.bytes, size: r.bytes, mbps: r.mbps, ms: r.ms, note: "" }); if (r.where === "cartella") this.segnaSalvato(job, "cartella"); else if (!job.test && r.blob) Persist.put(job); log(job.camId, `${c ? camTitle(c) : job.camId}: ${job.test ? "prova di rete" : "file " + r.name + " arrivato e verificato"} (${fmtMB(r.bytes)}, ${r.mbps.toFixed(2)} Mbps)`); });
     command(job.camId, job.test ? { cmd: "xfer_test", xid, mb: job.opt.mb, route: this.route } : { cmd: "xfer_start", xid, route: this.route, sid: job.sid, del: !!(this.delAfter && !this.hold && !job.noDel) });
     return p;
   },
@@ -143,7 +143,7 @@ const Xfer = {
   async save(id) {
     const j = this.jobs.get(id); if (!j || !j.blob) return;
     const f = new File([j.blob], j.fname || j.name, { type: j.blob.type });
-    try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(j.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); } j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); }
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement("a"); a.href = URL.createObjectURL(j.blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); } j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); Persist.del(j); }
     catch (e) { if (e.name !== "AbortError") log(j.camId, "Salvataggio non riuscito: " + e.message); }
     this.refresh();
   },
@@ -155,6 +155,8 @@ const Xfer = {
     let a = r[k]; a = Array.isArray(a) ? a : a ? [a] : []; if (!a.some((x) => x.dove === dove && (x.cartella || "") === cart)) a.push({ dove, nome: j.fname || j.name || "", cartella: cart, t: Date.now() }); r[k] = a;
     const ks = Object.keys(r); if (ks.length > 600) ks.sort((x, y) => ((r[x][0] || {}).t || 0) - ((r[y][0] || {}).t || 0)).slice(0, ks.length - 600).forEach((x) => delete r[x]);
     try { localStorage.setItem("gdc.salvati", JSON.stringify(r)); } catch { /* ok */ }
+    /* la camera sa che la regia ha salvato il file (e dove) */
+    try { command(j.camId, { cmd: "file_saved", sid: j.sid, dove, cartella: cart }); } catch { /* ok */ }
   },
   salvatoDi(camId, sid) { const a = this.salvatiReg()[camId + ":" + sid]; return Array.isArray(a) ? a : a ? [a] : []; },
   salvabili() { return [...this.jobs.values()].filter((j) => !j.test && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob); },
@@ -166,7 +168,7 @@ const Xfer = {
       if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); }
       else if (files.length === 1 || !(navigator.canShare)) { for (const [i, f] of files.entries()) { const a = document.createElement("a"); a.href = URL.createObjectURL(jobs[i].blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise((r) => setTimeout(r, 400)); } }
       else throw new Error("il dispositivo non può condividere tutti questi file insieme");
-      jobs.forEach((j) => { j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); }); dbg("info", "trasferimento", `salvati ${jobs.length} file in un colpo solo`);
+      jobs.forEach((j) => { j.saved = true; j.blob = null; this.segnaSalvato(j, "galleria"); Persist.del(j); }); dbg("info", "trasferimento", `salvati ${jobs.length} file in un colpo solo`);
       this.refresh(); return { n: jobs.length };
     } catch (e) { if (e.name !== "AbortError") { dbg("warn", "trasferimento", `salvataggio multiplo non riuscito: ${e.name}: ${e.message}`); jobs.forEach((j) => log(j.camId, "Salvataggio non riuscito: " + e.message)); } this.refresh(); return { n: 0, errore: e.name === "AbortError" ? "annullato" : e.message }; }
   },
@@ -296,3 +298,24 @@ document.addEventListener("change", (e) => {
   if (e.target.matches('[data-xf="auto"]')) { Xfer.auto = e.target.checked; store.set("gdc.xauto", Xfer.auto); dbg("info", "file", `trasferimento automatico: ${Xfer.auto}`); Xfer.refresh(); Xfer.autoAll(); return; }
   if (e.target.matches('[data-xf="del"]')) { Xfer.delAfter = e.target.checked; store.set("gdc.xdel", Xfer.delAfter); dbg("info", "file", `elimina dal telefono dopo il trasferimento: ${Xfer.delAfter}`); Xfer.refresh(); }
 });
+/* ===== File arrivati in memoria: copia nel database del browser finché non sono salvati =====
+   Se la pagina si ricarica (rete persa, sistema che la chiude) i file non salvati si ritrovano e si possono salvare. */
+const Persist = (() => {
+  let dbp = null; const key = (j) => j.camId + ":" + j.sid;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open("gdc-regia-file", 1); r.onupgradeneeded = () => r.result.createObjectStore("file", { keyPath: "k" }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const tx = async (mode, f) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction("file", mode), st = t.objectStore("file"), q = f(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return {
+    async put(j) { if (!j || !j.sid || !j.blob) return; try { await tx("readwrite", (st) => st.put({ k: key(j), camId: j.camId, sid: j.sid, name: j.name, fname: j.fname || j.name, blob: j.blob, t: Date.now() })); dbg("info", "file", `copia di sicurezza di ${j.fname || j.name} nel browser`); } catch (e) { dbg("warn", "file", `copia di sicurezza non riuscita (${e.name || e.message}): resta solo in memoria`); } },
+    async del(j) { if (!j || !j.sid) return; try { await tx("readwrite", (st) => st.delete(key(j))); } catch { /* ok */ } },
+    async all() { try { return (await tx("readonly", (st) => st.getAll())) || []; } catch { return []; } },
+  };
+})();
+/* all'avvio: ritrova i file arrivati e non ancora salvati */
+(async () => {
+  const rows = await Persist.all(); const done = new Set();
+  for (const r of rows) {
+    if (!r.blob || done.has(r.k)) continue; done.add(r.k); const id = "j" + rid() + rid();
+    Xfer.jobs.set(id, { id, xid: "", camId: r.camId, sid: r.sid, name: r.name, fname: r.fname, size: r.blob.size, got: r.blob.size, speed: 0, state: "ok", where: "memoria", blob: r.blob, saved: false, test: false, path: "", error: "", note: "ripristinato", attempt: 0, userCancel: false, st: { sink: null, got: 0, crc: 0 }, dest: "device", at: r.t || Date.now(), restored: true, noDel: true });
+  }
+  if (rows.length) { dbg("info", "file", `ritrovati ${rows.length} file arrivati e non ancora salvati`); Xfer.refresh(); }
+})();

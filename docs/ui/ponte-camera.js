@@ -84,16 +84,30 @@ const CiakCam = (() => {
   const ask = () => { if (welcomePending) $("wGo").click(); else $("camBtn").click(); };
   const soon = (n) => () => dbg("info", "ui", `azione ${n}: non ancora disponibile (placeholder)`);
   /* Aiuto / Come funziona / Privacy sopra la schermata della camera */
-  let helpBox = null;
-  function openHelp(file) {
+  let helpBox = null, helpFn = null;
+  /* pagina 13 «Invio file»: stato di ogni clip rispetto alla regia */
+  const stato13 = () => {
+    const xs = T(() => xferBusy, null), L = T(() => sessions.filter((c) => c.kind !== "serie").slice().reverse(), []);
+    const frase = (c) => { const a = Array.isArray(c.saved) ? c.saved : [];
+      if (xs && xs.sid === c.id) return { stato: "in-invio", pct: xs.pct || 0, testo: `In trasferimento alla regia · ${xs.pct || 0}%` };
+      if (c.status === "inviata") { if (!a.length) return { stato: "consegnata", testo: "Ricevuto dalla regia · non ancora salvato" }; const gal = a.some((x) => x.dove === "galleria"), cart = [...new Set(a.filter((x) => x.dove === "cartella").map((x) => x.cartella))]; return { stato: "consegnata", testo: "Ricevuto e salvato dalla regia " + [gal ? "in galleria" : "", ...cart.map((q) => (q ? `nella cartella “${q}”` : "in una cartella"))].filter(Boolean).join(" e ") }; }
+      if (c.status === "in corso") return { stato: "in-coda", testo: "In registrazione" };
+      return { stato: "sul-telefono", testo: "Non ancora partito: è sul telefono" }; };
+    const clip = L.map((c) => ({ nome: T(() => clipFile(c, extOf(c.mime)), c.id), dimensione: `${Math.round((c.bytes || 0) / 1048576)} MB`, percentuale: xs && xs.sid === c.id ? xs.pct || 0 : 0, ...frase(c) }));
+    const cons = clip.filter((c) => c.stato === "consegnata").length, resto = L.filter((c) => c.status === "pronta"), mb = resto.reduce((a, c) => a + (c.bytes || 0), 0) / 1048576;
+    return { bind: { fase: xs ? "invio" : (clip.length && cons === clip.length ? "consegnati" : "invio"), "clip-testo": `${cons} di ${clip.length} clip consegnate`, "gb-testo": mb >= 1 ? `${(mb / 1024).toFixed(1)} GB ancora sul telefono` : "", collegamento: T(() => (rt && /^connesso/.test(rt.status) ? "Collegata alla regia" : "In attesa della regia"), ""), "nota-file": xs ? "Tieni aperta questa pagina finché il trasferimento non finisce." : (resto.length ? "I file partono quando la regia li richiede." : ""), "clip-rimaste": resto.length ? `${resto.length} clip (${(mb / 1024).toFixed(1)} GB)` : "", "avanzamento-pct": String(xs ? xs.pct || 0 : 0), "clip-rimaste-n": String(resto.length) }, liste: { clip } };
+  };
+  setInterval(() => { if (helpBox && helpFn && helpBox.firstChild.contentWindow) helpBox.firstChild.contentWindow.postMessage({ ciak: "stato", v: V, ...helpFn() }, "*"); }, 1000);
+  function openHelp(file, fn) {
+    helpFn = fn || null;
     const th = T(() => store.get("gdc.pvTheme", "auto"), "auto");
     if (!helpBox) { helpBox = document.createElement("div"); helpBox.style.cssText = "position:fixed;inset:0;z-index:70;background:#1C1713"; const f = document.createElement("iframe"); f.style.cssText = "border:0;width:100%;height:100%;display:block"; helpBox.appendChild(f); document.body.appendChild(helpBox); }
     helpBox.firstChild.src = `ui/${file}.html?v=${String(PAGE_VERSION).split(" ").pop()}&tema=${th === "light" ? "chiaro" : th === "dark" ? "scuro" : "auto"}`;
   }
-  function closeHelp() { if (helpBox) { helpBox.remove(); helpBox = null; } }
+  function closeHelp() { if (helpBox) { helpBox.remove(); helpBox = null; helpFn = null; } }
   window.addEventListener("message", (e) => {
     const d = e.data; if (!helpBox || !d || e.source !== helpBox.firstChild.contentWindow) return;
-    if (d.ciak === "pronto") { e.source.postMessage({ ciak: "stato", v: V, bind: {}, liste: {} }, "*"); return; }
+    if (d.ciak === "pronto") { e.source.postMessage({ ciak: "stato", v: V, ...(helpFn ? helpFn() : { bind: {}, liste: {} }) }, "*"); return; }
     if (d.ciak !== "azione") return;
     const a = d.action; if (a === "indietro") closeHelp(); else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
   });
@@ -112,6 +126,7 @@ const CiakCam = (() => {
     foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
+    "apri-file": () => openHelp("13-invio-file", stato13), "riprendi-invio": () => {}, "torna-alla-home": () => closeHelp(),
     aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => openHelp("19-come-funziona"), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };

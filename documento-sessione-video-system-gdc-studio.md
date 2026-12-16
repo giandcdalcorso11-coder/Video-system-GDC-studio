@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 206
-**Ultimo aggiornamento:** 2026-12-17 01:00
+**Versione:** 207
+**Ultimo aggiornamento:** 2026-12-17 01:40
 
 ## Vision
 
@@ -228,6 +228,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-17 01:40] File: copia di sicurezza nel browser e stato dei file sulle camere (lato app)
+
+**Riepilogo:** I file arrivati in memoria sulla regia (telefono/iPad) ora si copiano nel database del browser finché non sono salvati; le camere sanno cosa la regia ha ricevuto e salvato e lo mostrano con una frase chiara.
+
+**Cosa è stato fatto:**
+- **Regia:** `Persist` (IndexedDB «gdc-regia-file»): al termine del trasferimento in memoria il blob viene copiato; a salvataggio avvenuto la copia viene cancellata; all'avvio i file non salvati vengono ritrovati come «arrivati, da salvare». Se il browser rifiuta la copia (spazio) resta solo in memoria e lo logga.
+- **Regia → camera:** comando `file_saved` {sid, dove, cartella} a ogni salvataggio; la camera lo registra nella clip (`saved`).
+- **Camera:** stato di ogni clip in frase chiara (non partita / in registrazione / in trasferimento X% / ricevuta non salvata / ricevuta e salvata in galleria o cartella) sia nell'elenco della pagina Avanzata sia nella pagina 13 «Invio file» (nuova azione `apri-file`, aperta sopra la camera). Pulsante «File» nella 12 e stato `salvata` nella 13 chiesti a Grafica.
+- Limite: se la camera è offline al momento del salvataggio non riceve `file_saved` (non rinviato).
+- Test: 307/308 nella corsa lunga (il test 33 «indietro» è fallito sotto carico, passa da solo 3/3 con e senza le modifiche: temporizzazione). Non provato su dispositivi.
+
+**File consegnati/modificati:** docs/dashboard/07-trasferimento.js, docs/camera/12-stato.js, docs/camera/15-comandi.js, docs/ui/ponte-camera.js
+
+---
 
 ### [2026-12-17 01:00] r180: menu ⋯ per file e destinazioni distinte
 

@@ -151,9 +151,17 @@ function renderStat() {
   $("recBtn").textContent = s.rec ? "■ STOP (prova locale)" : "● REC (prova locale)";
   $("connPill").className = "pill " + (s.rec ? "rec" : /^connesso/.test($("connTxt").textContent) ? "ok" : "");
 }
+/* stato di una clip rispetto alla regia: non partita, in trasferimento, ricevuta, salvata (e dove) */
+function fileStato(s) {
+  if (xferBusy && xferBusy.sid === s.id) return `In trasferimento alla regia ${xferBusy.pct || 0}%`;
+  if (s.status === "inviata") { const a = Array.isArray(s.saved) ? s.saved : []; if (!a.length) return "Ricevuto dalla regia · non ancora salvato"; const gal = a.some((x) => x.dove === "galleria"), cart = [...new Set(a.filter((x) => x.dove === "cartella").map((x) => x.cartella))]; return "Ricevuto e salvato dalla regia " + [gal ? "in galleria" : "", ...cart.map((c) => (c ? `nella cartella “${c}”` : "in una cartella"))].filter(Boolean).join(" e "); }
+  if (s.status === "in corso") return "In registrazione";
+  if (s.status === "errore") return "Errore nella registrazione";
+  return "Non ancora partito (sul telefono)";
+}
 function renderClips() {
   const el = $("clips"); $("clipPanel").hidden = !sessions.length;
-  el.innerHTML = sessions.map((s) => `<li><b>${clipFile(s)}</b><br><span class="muted">${new Date(s.start).toLocaleString("it-IT")} · ${fmtT(s.dur)} · ${(s.bytes / 1048576).toFixed(0)} MB · ${s.res} · ${s.status}</span><br>${s.kind === "timelapse" ? `<span class="muted">time-lapse · ${s.frames} immagini a ${s.fps} fps</span><br>` : ""}${s.status === "video non creato" ? `<button data-redo="${s.id}">Ricrea il video</button>` : `<button data-save="${s.id}">Salva in Foto / File</button>`}<button data-del="${s.id}">Elimina</button></li>`).join("");
+  el.innerHTML = sessions.map((s) => `<li><b>${clipFile(s)}</b><br><span class="muted">${new Date(s.start).toLocaleString("it-IT")} · ${fmtT(s.dur)} · ${(s.bytes / 1048576).toFixed(0)} MB · ${s.res} · ${fileStato(s)}</span><br>${s.kind === "timelapse" ? `<span class="muted">time-lapse · ${s.frames} immagini a ${s.fps} fps</span><br>` : ""}${s.status === "video non creato" ? `<button data-redo="${s.id}">Ricrea il video</button>` : `<button data-save="${s.id}">Salva in Foto / File</button>`}<button data-del="${s.id}">Elimina</button></li>`).join("");
   $("clipNote").textContent = sessions.length ? "Le registrazioni restano qui finché non vengono trasferite o eliminate. Safari può cancellare i dati dopo 7 giorni senza uso." : "";
 }
 $("clips").onclick = async (e) => {
