@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 211
-**Ultimo aggiornamento:** 2026-12-18 19:10
+**Versione:** 212
+**Ultimo aggiornamento:** 2026-12-18 21:00
 
 ## Vision
 
@@ -228,6 +228,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-18 21:00] Controllo di sicurezza e cambio password/email nell'app (lato app)
+
+**Riepilogo:** Controllo di sicurezza in sola lettura del progetto Supabase condiviso (nessuna modifica al database); trovata la password di prova ricavabile dal repository pubblico; deciso di risolverla con la funzione «Cambia password» nell'app (più «Cambia email»), con riconferma della password attuale.
+
+**Cosa è stato fatto:**
+- Controllo incrociato su policy, permessi, funzioni, Edge Function `gdc-turn`, log, repository e storia git (vedi risposta all'utente): D2 sicuro; `gdc_dev_logs` senza tetto e con `ts`/`id` scrivibili dall'anonimo; password di prova `12345678` presente in `tests/cases/42-account.mjs` + email di prova nel documento di sessione (repository pubblico) → l'account titolare (3) è raggiungibile; permessi TRUNCATE/TRIGGER/REFERENCES inutili su `ciak_preset`/`ciak_sessioni`; `ciak_admin_guard` esposta; migrazioni di `gdc_dev_logs` solo nella cronologia Supabase.
+- `account.js`: `cambiaPasswordAccount` (verifica password attuale con nuovo accesso, minimo 8 caratteri, diversa dalla vecchia, PUT `/auth/v1/user`, poi `logout?scope=others`) e `cambiaEmailAccount` (stessa riconferma, validazione, PUT con ritorno all'app; il cambio vale solo dopo la conferma via link; l'indirizzo in attesa è letto da `/auth/v1/user`).
+- `ponte.js`: azioni `cambia-password-account`, `cambia-email-account`, `azzera-esito-account`; bind `password-esito`, `email-esito`, `*-in-corso`, `email-in-attesa`, `email-cambiata`. Le chiavi `attuale`/`nuova`/`ripeti` sono oscurate nei log.
+- Test 43 (15 controlli, rete finta). Schermata chiesta a Grafica. Nessuna modifica al database.
+
+**Decisione:** la password di prova si cambia dall'app (cambio password con la vecchia password, senza email), non da SQL. Da decidere: email reali per gli account di prova (vedi risposta all'utente).
+
+**File consegnati/modificati:** docs/account.js, docs/ui/ponte.js, tests/cases/43-account-password-email.mjs
+
+---
 
 ### [2026-12-18 19:10] r184: schede «Come funziona» integrate nella Home
 

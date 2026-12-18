@@ -1,0 +1,53 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DOCS, results } from "../lib.mjs";
+export const name = "Account: cambio password ed email (riconferma con la password attuale, altre sessioni chiuse, rete finta)";
+const ok = (n, c, d = "") => results.push({ name: n, ok: !!c, detail: c ? "" : String(d) });
+export async function run() {
+  const src = fs.readFileSync(path.join(DOCS, "account.js"), "utf8");
+  const mem = {}, reqs = []; let nuovaEmailInAttesa = "", passwordSalvata = "attuale1";
+  const fetch = async (url, o = {}) => {
+    const u = url.replace("https://mjcnvpwjvwrucwjptgiu.supabase.co", ""), b = o.body ? JSON.parse(o.body) : null; reqs.push([u, o.method || "GET", b, (o.headers || {}).Authorization]);
+    const r = (status, j) => ({ ok: status < 400, status, json: async () => j });
+    if (u.startsWith("/auth/v1/token?grant_type=password")) return b.password === passwordSalvata ? r(200, { access_token: "A" + reqs.length, refresh_token: "R", expires_in: 3600, user: { id: "u1", email: b.email } }) : r(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
+    if (u.startsWith("/auth/v1/user") && o.method === "PUT") { if (b.password) { if (b.password === passwordSalvata) return r(422, { error_code: "same_password", msg: "New password should be different from the old password." }); passwordSalvata = b.password; return r(200, { id: "u1" }); } if (b.email) { if (b.email === "gia@usata.it") return r(422, { error_code: "email_exists", msg: "exists" }); nuovaEmailInAttesa = b.email; return r(200, { id: "u1", email: "a@b.it", new_email: b.email }); } }
+    if (u.startsWith("/auth/v1/user")) return r(200, { id: "u1", email: "a@b.it", new_email: nuovaEmailInAttesa || undefined });
+    if (u.startsWith("/auth/v1/logout")) return r(204, {});
+    if (u.startsWith("/rest/v1/rpc/ciak_is_admin")) return r(200, false);
+    if (u.startsWith("/rest/v1/rpc/ciak_pass_attivo")) return r(200, null);
+    if (u.startsWith("/rest/v1/ciak_profili")) return r(200, [{ user_id: "u1", nome: "", piano: "gratis" }]);
+    return r(404, {});
+  };
+  const localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  const win = {};
+  new Function("window", "fetch", "localStorage", "location", "history", src)(win, fetch, localStorage, { hash: "", origin: "https://x.y", pathname: "/dashboard.html", search: "" }, { replaceState() {} });
+  const A = win.GDC_ACCT;
+  let r = await A.cambiaPasswordAccount({ attuale: "x", nuova: "nuovapass1" });
+  ok("senza accesso: non fa nulla", !r.ok && r.esito === "accedi", JSON.stringify(r));
+  await A.signIn({ email: "a@b.it", password: "attuale1" }); reqs.length = 0;
+  r = await A.cambiaPasswordAccount({ attuale: "attuale1", nuova: "corta" });
+  ok("password nuova troppo corta: rifiutata senza chiamare il server", !r.ok && r.esito === "corta" && reqs.length === 0, JSON.stringify(r));
+  r = await A.cambiaPasswordAccount({ attuale: "attuale1", nuova: "attuale1" });
+  ok("password nuova uguale alla vecchia: rifiutata", !r.ok && r.esito === "uguale" && reqs.length === 0, JSON.stringify(r));
+  r = await A.cambiaPasswordAccount({ attuale: "attuale1", nuova: "nuovapass1", ripeti: "nuovapass2" });
+  ok("le due password nuove non coincidono: rifiutata", !r.ok && r.esito === "non-coincidono" && reqs.length === 0, JSON.stringify(r));
+  r = await A.cambiaPasswordAccount({ attuale: "sbagliata", nuova: "nuovapass1", ripeti: "nuovapass1" });
+  ok("password attuale sbagliata: rifiutata e la password NON viene cambiata", !r.ok && r.esito === "errata" && !reqs.some((q) => q[1] === "PUT"), JSON.stringify(r));
+  reqs.length = 0; r = await A.cambiaPasswordAccount({ attuale: "attuale1", nuova: "nuovapass1", ripeti: "nuovapass1" });
+  ok("cambio riuscito: riconferma, PUT con la nuova password, uscita dagli altri dispositivi", r.ok && r.esito === "ok" && reqs[0][0].startsWith("/auth/v1/token") && reqs.some((q) => q[0] === "/auth/v1/user" && q[1] === "PUT" && q[2].password === "nuovapass1") && reqs.some((q) => q[0] === "/auth/v1/logout?scope=others"), JSON.stringify(reqs.map((q) => q[0] + " " + q[1])));
+  ok("la password nuova non viaggia in una richiesta diversa dal PUT", reqs.filter((q) => JSON.stringify(q[2] || {}).includes("nuovapass1")).length === 1);
+  ok("resta collegato su questo dispositivo", A.logged);
+  r = await A.cambiaEmailAccount({ email: "non-una-email", password: "nuovapass1" });
+  ok("email non valida: rifiutata", !r.ok && r.esito === "non-valida", JSON.stringify(r));
+  r = await A.cambiaEmailAccount({ email: "A@b.it", password: "nuovapass1" });
+  ok("stessa email (anche maiuscola): rifiutata", !r.ok && r.esito === "uguale", JSON.stringify(r));
+  reqs.length = 0; r = await A.cambiaEmailAccount({ email: "nuova@mail.it", password: "sbagliata" });
+  ok("email: password attuale sbagliata, niente richiesta di cambio", !r.ok && r.esito === "errata" && !reqs.some((q) => q[1] === "PUT"), JSON.stringify(r));
+  r = await A.cambiaEmailAccount({ email: "gia@usata.it", password: "nuovapass1" });
+  ok("email già usata da un altro account: messaggio chiaro", !r.ok && r.esito === "usata", JSON.stringify(r));
+  reqs.length = 0; r = await A.cambiaEmailAccount({ email: "nuova@mail.it", password: "nuovapass1" });
+  ok("email: richiesta inviata con ritorno all'app, in attesa di conferma", r.ok && r.esito === "inviata" && reqs.some((q) => /^\/auth\/v1\/user\?redirect_to=/.test(q[0]) && q[1] === "PUT" && q[2].email === "nuova@mail.it") && A.emailInAttesa === "nuova@mail.it", JSON.stringify([r, A.emailInAttesa]));
+  ok("finché non confermi, l'email dell'account non cambia", A.email === "a@b.it", A.email);
+  await A.signOut();
+  ok("dopo l'uscita non resta l'indirizzo in attesa", A.emailInAttesa === "");
+}

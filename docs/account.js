@@ -8,7 +8,7 @@
   const KEY = "gdc.acct";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
   const save = (s) => { try { s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); } catch { /* ok */ } };
-  let ses = load(), prof = null, profAt = 0, admin = false;
+  let ses = load(), prof = null, profAt = 0, admin = false, emailInAttesa = "", emailCambiata = false;
   const listeners = [];
   const emit = () => listeners.forEach((f) => { try { f(); } catch { /* ok */ } });
 
@@ -21,6 +21,9 @@
     if (c === "weak_password" || m.includes("password should")) return "Password troppo debole: usa almeno 8 caratteri.";
     if (c === "validation_failed" || m.includes("unable to validate email") || m.includes("invalid email")) return "Email non valida.";
     if (c === "over_email_send_rate_limit" || c === "over_request_rate_limit" || m.includes("rate limit") || m.includes("security purposes")) return "Limite di email raggiunto: riprova tra circa un'ora, oppure accedi con la password.";
+    if (c === "same_password" || m.includes("different from the old")) return "La nuova password deve essere diversa da quella attuale.";
+    if (c === "email_exists" || c === "email_address_invalid" && false) return "Questo indirizzo è già usato da un altro account.";
+    if (c === "reauthentication_needed" || c === "reauthentication_not_valid") return "Per sicurezza accedi di nuovo e riprova.";
     if (m.includes("failed to fetch") || m.includes("network")) return "Nessuna connessione: riprova.";
     return "Operazione non riuscita. Riprova.";
   }
@@ -83,6 +86,42 @@
     const t = await token(); if (!t) return ko("Link scaduto: chiedine uno nuovo.");
     try { await call("/auth/v1/user", { method: "PUT", token: t, body: { password: String(password || "") } }); return ok({}); } catch (e) { return ko(e); }
   }
+  /* ---- Password ed email dell'account: si chiede SEMPRE la password attuale (riconferma con un nuovo accesso) ---- */
+  const ESITI_PW = { errata: "La password attuale non è corretta." };
+  async function riconferma(pw) {
+    if (!ses || !ses.email) { const e = new Error("accedi"); e.code = "no_session"; throw e; }
+    try { const j = await call("/auth/v1/token?grant_type=password", { body: { email: ses.email, password: String(pw || "") } }); takeSession(j); return true; }
+    catch (e) { if (e.code === "invalid_credentials" || /invalid login/i.test(e.message)) { const x = new Error("errata"); x.code = "password_errata"; throw x; } throw e; }
+  }
+  const esitoDa = (e) => (e.code === "password_errata" ? "errata" : e.code === "no_session" ? "accedi" : e.code === "same_password" ? "uguale" : e.code === "weak_password" ? "debole" : e.code === "over_request_rate_limit" || e.code === "over_email_send_rate_limit" ? "troppi-tentativi" : e.code === "email_exists" ? "usata" : /failed to fetch|network/i.test(e.message || "") ? "rete" : "errore");
+  async function cambiaPasswordAccount({ attuale, nuova, ripeti }) {
+    nuova = String(nuova || ""); attuale = String(attuale || "");
+    if (!ses) return { ok: false, esito: "accedi", errore: "Accedi per cambiare la password." };
+    if (!attuale) return { ok: false, esito: "errata", errore: ESITI_PW.errata };
+    if (nuova.length < 8) return { ok: false, esito: "corta", errore: "La nuova password deve avere almeno 8 caratteri." };
+    if (nuova === attuale) return { ok: false, esito: "uguale", errore: "La nuova password deve essere diversa da quella attuale." };
+    if (ripeti !== undefined && String(ripeti) !== nuova) return { ok: false, esito: "non-coincidono", errore: "Le due password nuove non coincidono." };
+    try {
+      await riconferma(attuale);
+      const t = await token(); await call("/auth/v1/user", { method: "PUT", token: t, body: { password: nuova } });
+      /* esco dagli altri dispositivi: chi aveva la vecchia password resta fuori; questo dispositivo resta collegato */
+      try { await call("/auth/v1/logout?scope=others", { token: t }); } catch { /* ok */ }
+      dbg0("password cambiata: altre sessioni chiuse"); return ok({ esito: "ok" });
+    } catch (e) { return { ok: false, esito: esitoDa(e), errore: e.code === "password_errata" ? ESITI_PW.errata : msg(e) }; }
+  }
+  async function cambiaEmailAccount({ email, password }) {
+    email = String(email || "").trim(); const attuale = ses && ses.email ? ses.email.toLowerCase() : "";
+    if (!ses) return { ok: false, esito: "accedi", errore: "Accedi per cambiare l'email." };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, esito: "non-valida", errore: "Email non valida." };
+    if (email.toLowerCase() === attuale) return { ok: false, esito: "uguale", errore: "È già l'email di questo account." };
+    if (!password) return { ok: false, esito: "errata", errore: ESITI_PW.errata };
+    try {
+      await riconferma(password);
+      const t = await token(); const j = await call("/auth/v1/user" + back(), { method: "PUT", token: t, body: { email } });
+      emailInAttesa = (j && j.new_email) || email; emailCambiata = false; dbg0("cambio email richiesto: attesa di conferma"); emit();
+      return ok({ esito: "inviata", email: emailInAttesa });
+    } catch (e) { return { ok: false, esito: esitoDa(e), errore: e.code === "password_errata" ? ESITI_PW.errata : msg(e) }; }
+  }
   async function eliminaSessione(id) {
     try { await rest("ciak_sessioni?id=eq." + encodeURIComponent(id), { method: "DELETE" }); sessioni = sessioni.filter((x) => x.id !== id); emit(); return ok({}); } catch (e) { return ko(e); }
   }
@@ -107,7 +146,7 @@
     try { await rest("ciak_profili?user_id=eq." + encodeURIComponent(ses.id), { method: "PATCH", body: { nome: n } }); if (prof) prof.nome = n; emit(); return ok({}); } catch (e) { return ko(e); }
   }
   async function signOut() { pass = null;
-    const t = ses && ses.access; ses = null; prof = null; admin = false; save(null);
+    const t = ses && ses.access; ses = null; prof = null; admin = false; emailInAttesa = ""; emailCambiata = false; save(null);
     if (t) { try { await call("/auth/v1/logout?scope=local", { token: t }); } catch { /* ok */ } }
     emit(); return ok({});
   }
@@ -118,6 +157,7 @@
     if (/error_code=otp_expired|error=access_denied/.test(h)) { recupero = "scaduto"; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ok */ } return false; }
     if (!/access_token=/.test(h)) return false;
     if (/type=recovery/.test(h)) recupero = "form";
+    if (/type=email_change/.test(h)) emailCambiata = true;
     const q = new URLSearchParams(h.replace(/^#\/?/, "")); const a = q.get("access_token"); if (!a) return false;
     ses = { access: a, refresh: q.get("refresh_token"), exp: Date.now() + (Number(q.get("expires_in")) || 3600) * 1000 - 30000, id: null, email: null };
     save(ses); try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ok */ }
@@ -143,6 +183,7 @@
       let rows = await call("/rest/v1/ciak_profili?select=*", { method: "GET", token: t });
       if (!rows || !rows.length) { const r = await call("/rest/v1/rpc/ciak_crea_profilo", { token: t, body: { p_nome: String(nome || (ses.email || "").split("@")[0] || "") } }); rows = [r]; }
       prof = rows[0]; profAt = Date.now();
+      try { const u = await call("/auth/v1/user", { method: "GET", token: t }); if (u) { emailInAttesa = u.new_email || ""; if (u.email && ses && u.email !== ses.email) { ses.email = u.email; save(ses); } } } catch { /* ok */ }
       try { const pa = await call("/rest/v1/rpc/ciak_pass_attivo", { token: t, body: {} }); pass = pa && pa.permessi ? pa : null; } catch { pass = null; }
       try { admin = (await call("/rest/v1/rpc/ciak_is_admin", { token: t, body: {} })) === true; } catch { admin = false; }
       if (!ses.id && prof && prof.user_id) { ses.id = prof.user_id; save(ses); }
@@ -205,7 +246,7 @@
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? (prof.piano === "pro" || passOk() ? "pro" : prof.piano) : "gratis");
   window.GDC_ACCT = {
-    signUp, signIn, magic, recover, signOut, setNome, usaCodice, get pass() { return passVisibile(); }, attivaPass, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
+    signUp, signIn, magic, recover, signOut, setNome, usaCodice, get pass() { return passVisibile(); }, attivaPass, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, cambiaPasswordAccount, cambiaEmailAccount, get emailInAttesa() { return emailInAttesa; }, get emailCambiata() { return emailCambiata; }, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
     get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
     get colori() { return (prof && prof.colori) || null; },
     get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },

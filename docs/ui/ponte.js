@@ -10,7 +10,7 @@ const CiakBridge = (() => {
   let overHome = false; // con la sessione aperta, "Indietro" mostra la Home sopra la regia; "Regia" ci torna
   const T = (f, d) => { try { return f(); } catch { return d; } };
   /* azione -> funzione dell'app. Ogni voce riceve il payload della schermata. Le funzioni non presenti (app non ancora pronta) vengono saltate e registrate. */
-  const redatto = (p) => { try { const o = { ...p }; for (const k of Object.keys(o)) if (/pass|token|secret/i.test(k)) o[k] = "***"; return o; } catch { return {}; } };
+  const redatto = (p) => { try { const o = { ...p }; for (const k of Object.keys(o)) if (/pass|token|secret|attuale|nuova|ripeti/i.test(k)) o[k] = "***"; return o; } catch { return {}; } };
   const inRec = (id) => !!T(() => state[id].rec || state[id].tl, false);
   const AZ = {
     // regia, per camera
@@ -58,6 +58,10 @@ const CiakBridge = (() => {
     continua: () => { if (pwBox) { GDC_ACCT.chiudiRecupero(); closePw(); } },
     "chiedi-nuovo-link": () => { closePw(); GDC_ACCT.chiudiRecupero(); openAcc("accedi"); },
     "scegli-tema": (p) => { const t = p && p.tema; const m = { auto: "auto", chiaro: "light", scuro: "dark" }[t]; if (m) store.set("gdc.pvTheme", m); },
+    /* Impostazioni › Account: password ed email (riconferma con la password attuale, esito in `password-esito` / `email-esito`) */
+    "cambia-password-account": async (p) => { SIC.pw = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaPasswordAccount({ attuale: p && p.attuale, nuova: p && p.nuova, ripeti: p && p.ripeti }); SIC.pw = { esito: r.esito || (r.ok ? "ok" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-password: ${SIC.pw.esito}`); if (r.ok) setTimeout(() => { if (SIC.pw.esito === "ok") SIC.pw = { esito: "", busy: false }; }, 8000); },
+    "cambia-email-account": async (p) => { SIC.em = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaEmailAccount({ email: p && p.email, password: p && p.password }); SIC.em = { esito: r.esito || (r.ok ? "inviata" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-email: ${SIC.em.esito}`); },
+    "azzera-esito-account": () => { SIC.pw = { esito: "", busy: false }; SIC.em = { esito: "", busy: false }; },
     "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
     notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },
     "vedi-piani": () => dbg("info", "ui", "vedi-piani: non ancora disponibile"),
@@ -386,12 +390,13 @@ const CiakBridge = (() => {
     document.body.appendChild(impBox); mount(impBox, "impostazioni", "ui/15-impostazioni.html", { tema: temaFiltro() });
   }
   function closeImp() { if (!impBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "impostazioni")); impBox.remove(); impBox = null; }
+  const SIC = { pw: { esito: "", busy: false }, em: { esito: "", busy: false } }; /* esiti dei cambi password/email */
   function statoImpostazioni() {
     const lg = T(() => GDC_ACCT.logged, false), pi = T(() => GDC_ACCT.piano, "nessuno");
     const nt = (k) => (store.get("gdc.notif." + k, true) ? "si" : "no");
     return { bind: { account: lg ? "si" : "no", piano: pi === "pro" ? "pro" : "gratuito", "sessione-in-corso": T(() => GDC_PUB.active() && PubUI.live(), false) ? "si" : "no",
       "notifica-trasferimenti": nt("trasferimenti"), "notifica-camera": nt("camera"), "notifica-fine": nt("fine"),
-      email: T(() => GDC_ACCT.email, ""), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...passBind() }, liste: {} };
+      email: T(() => GDC_ACCT.email, ""), "password-esito": SIC.pw.esito, "password-in-corso": SIC.pw.busy ? "si" : "no", "email-esito": SIC.em.esito, "email-in-corso": SIC.em.busy ? "si" : "no", "email-in-attesa": T(() => GDC_ACCT.emailInAttesa, ""), "email-cambiata": T(() => (GDC_ACCT.emailCambiata ? "si" : "no"), "no"), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...passBind() }, liste: {} };
   }
   /* ---- Fine sessione (schermata 10) ---- */
   const FIN = { passo: "chiedi", snap: null };
