@@ -144,9 +144,9 @@ def scenes():
     mini=''.join(f'<span class="body" style="left:{8+k*58}px;top:34px;width:48px;height:86px;border-radius:12px;border-width:2px"><i class="rec" style="right:5px;top:5px;width:6px;height:6px"></i><span style="position:absolute;inset:3px;border-radius:8px;overflow:hidden">{scene(KIND[k],'on','--b:%s;--q:%s;--a:%s'%cam_pal(k),k)}</span></span>' for k in range(3))
     s3=f'''<div class="scene gl"><span style="left:50%;margin-left:-100px;top:0;width:200px;height:140px">{mini}</span><span class="j" style="left:0;right:0;top:158px;text-align:center;font:500 14px Jost,sans-serif;color:var(--mu)">File pronti per il montaggio</span></div>'''
     return [s1,s2,s3]
-STEPS=[('<span class="gb">Dirigi</span> · Apri la regia','Crei la sessione: compare un QR con il codice.'),
+STEPS=[('<span class="gb">Dirigi</span> · Apri la regia','Crei la sessione: compare un QR con il codice. Puoi partire da un preset oppure personalizzare al volo.'),
 ('<span class="gb">Gira</span> · Inquadra il QR','Inquadra il QR, o inserisci il codice: il dispositivo diventa una camera. Non c’è nulla da installare.'),
-('<span class="gb">Consegna</span> · Ricevi i file','Avvii e fermi tutte le camere da un solo punto. I file vengono consegnati alla regia, pronti per il montaggio.')]
+('<span class="gb">Consegna</span> · Ricevi i file','Avvii e fermi tutte le camere da un solo punto. Le clip passano alla regia e vengono controllate: solo allora la camera libera lo spazio. I file sono pronti per il montaggio.')]
 FEATS=[('Gira','Ogni dispositivo diventa una camera.',[('Niente app, un solo QR','La regia mostra un QR, o un codice di 8 caratteri. Ogni dispositivo lo apre nel browser e diventa una camera.',''),
 ('Video, foto e time-lapse','Scegli il modo dalla regia, per una camera o per tutte. Zoom, torcia, fuoco ed esposizione ci sono dove la camera li offre.','pro'),
 ('Scatto perpetuo','Foto a intervalli regolari, anche mentre registri. Decidi ogni quanto scattare e per quanto tempo.','pro'),
@@ -298,7 +298,7 @@ def page(title,W,px,hdr,hero,stepsHtml,fcols,h2,secpad,ft,theme="dark",H=2200,N=
 {INTRO[W]}
 {hdr}
 {hero}
-<section id="come" style="padding:{secpad}px {px}px"><div class="gl comep{TCM}" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}</div></section>
+<section id="come" style="padding:{secpad}px {px}px"><div class="gl comep{TCM}" style="border-radius:32px;padding:{max(24,px//2)}px"><h2 style="font-size:{h2}px;line-height:1.15;margin-bottom:12px">Come funziona</h2><p class="mut" style="font-size:19px;margin-bottom:32px">Tre passi, dal QR al file.</p>{stepsHtml}<p class="mut" style="font-size:18px;margin:28px 0 0;max-width:760px">Per girare non serve nessun account. L’account gratuito aggiunge storico e preset; il Pro e i pass a ore sbloccano più camere e funzioni avanzate.</p></div></section>
 <section style="padding:0 {px}px {secpad}px"><div data-sc style="margin-bottom:28px"><h2 class="sca{RV}" style="font-size:{h2}px;line-height:1.15">Pensato per girare</h2><p class="mut sca{RV}" style="font-size:18px;margin-top:8px">Tutto quello che serve per girare con più camere. Il simbolo della moneta indica le funzioni Pro.</p></div>{feats(*fcols)}</section>
 {ft}
 </div>

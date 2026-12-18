@@ -92,7 +92,7 @@ return o;
         page=page.replace(k,v)
     return page
 LAY=[('PC',1440,860,48,40),('Wide',1180,688,36,38),('iPad',820,960,24,34),('Telefono',390,844,16,28)]
-for pref,nm in (('Aiuto','Aiuto'),('Come','Come funziona'),('Privacy','Privacy e termini')):
+for pref,nm in (('Aiuto','Aiuto'),('Privacy','Privacy e termini')):
     for th in ('dark','light'):
         for lay,W,H,px,h1 in LAY:
             thn='Scuro' if th=='dark' else 'Chiaro'
