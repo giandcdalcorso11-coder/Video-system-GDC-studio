@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 210
-**Ultimo aggiornamento:** 2026-12-18 09:20
+**Versione:** 211
+**Ultimo aggiornamento:** 2026-12-18 19:10
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-18 19:10] r184: schede «Come funziona» integrate nella Home
+
+**Riepilogo:** Le schede della Home hanno ora i contenuti che erano solo nella finestra (partire da un preset, controllo dei file prima di liberare lo spazio, frase su account/Pro/pass); la pagina 19 è tolta (schermata, generatore, contratto, file in docs/ui).
+
+**File consegnati/modificati:** docs/ui/01-home.html, docs/ui/18-aiuto.html, docs/ui/19-come-funziona.html (eliminato), docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-18 09:20] r183: «Come funziona» senza finestra
 

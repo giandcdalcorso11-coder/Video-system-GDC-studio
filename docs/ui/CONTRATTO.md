@@ -106,11 +106,11 @@ Layout: pc, wide, ipad, tel. Non è la pagina del codice invito/pass a ore (quel
 - Altri binds: `nome-sessione` (titolo del passo `nome`), `nome-camera` (campo e frase «Sei collegato come …»).
 - Slot `scanner` per il video della fotocamera. «Esempio: …» solo in modo prova.
 
-## 18 · Aiuto · 19 · Come funziona · 20 · Privacy e termini
+## 18 · Aiuto · 20 · Privacy e termini
+(La pagina 19 «Come funziona» è stata tolta il 18/12: il link «Come funziona» della Home scorre alla sezione `#come`, senza finestra; le informazioni in più sono ora nelle schede della Home.)
 Pagine di testo, layout pc, wide, ipad, tel; i testi sono nella pagina (provvisori per Privacy e termini: la pagina lo dice, da rivedere prima della pubblicazione). Nessun bind.
 - Tutte: `indietro`; locale `cambia-tema`.
-- 18 Aiuto (domande a fisarmonica, locali): `apri-impostazioni`, `apri-come-funziona`.
-- 19 Come funziona: `nuova-sessione`, `apri-aiuto`.
+- 18 Aiuto (domande a fisarmonica, locali): `apri-impostazioni`, `apri-come-funziona` (l'app chiude l'Aiuto e fa scorrere la Home a `#come`; sulla camera chiude e basta).
 - 20 Privacy e termini: nessuna azione oltre `indietro`.
 
 ## 05 · nota sul nome
