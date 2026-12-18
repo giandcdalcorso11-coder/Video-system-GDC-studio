@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 209
-**Ultimo aggiornamento:** 2026-12-17 02:30
+**Versione:** 210
+**Ultimo aggiornamento:** 2026-12-18 09:20
 
 ## Vision
 
@@ -228,6 +228,18 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-18 09:20] r183: «Come funziona» senza finestra
+
+**Riepilogo:** Su richiesta dell'utente il link «Come funziona» della Home non apre più la finestra (pagina 19): scorre solo alla sezione della Home.
+
+**Cosa è stato fatto:** il link in Home mandava anche l'azione all'app, che dalla r137 apriva la 19 sopra la Home (doppione delle 3 schede, con in più il controllo dei file prima di liberare lo spazio, la partenza da preset e la frase sull'account). Ora `come-funziona` non fa nulla in app; `apri-come-funziona` (dall'Aiuto) chiude l'Aiuto e porta la Home alla sezione; sulla camera chiude e basta. Chiesto a Grafica di integrare i tre contenuti nelle schede della Home e di togliere la 19 dal generatore e dal contratto.
+
+**Decisione:** Supera la decisione della r137 (pagina «Come funziona» come finestra a parte) — l'utente la considerava un doppione.
+
+**File consegnati/modificati:** docs/ui/ponte.js, docs/ui/ponte-camera.js
+
+---
 
 ### [2026-12-17 02:30] r182: pagina d'ingresso della camera (vecchia pagina al posto di «Entra con codice»)
 

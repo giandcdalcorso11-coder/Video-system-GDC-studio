@@ -64,7 +64,9 @@ const CiakBridge = (() => {
     "elimina-account": () => dbg("warn", "ui", "elimina-account: serve una funzione sul server, non ancora attiva"),
     "apri-privacy": () => openTesto("privacy"), privacy: () => openTesto("privacy"), termini: () => openTesto("privacy"),
     "apri-aiuto": () => openTesto("aiuto"), aiuto: () => openTesto("aiuto"),
-    "apri-come-funziona": () => openTesto("comefunziona"), "come-funziona": () => openTesto("comefunziona"),
+    /* «Come funziona» non ha più una finestra: dalla Home la schermata scorre da sola alla sezione; dall'Aiuto chiudo e porto la Home alla sezione */
+    "come-funziona": () => {},
+    "apri-come-funziona": () => { closeTesto(); setTimeout(() => { try { const h = mounted.find((x) => x.nome === "home"); const e = h && h.frame.contentDocument.getElementById("come"); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* ok */ } }, 150); },
     "apri-impostazioni": () => { closeTesto(); openImp(); },
     "termina-sessione": () => { if (fineBox) return fineEsegui(FIN.passo === "sicuro" || FIN.passo === "attesa"); if (typeof PubUI !== "undefined" && GDC_PUB.active() && PubUI.live()) openFine(); else { const b = document.getElementById("sessEnd"); if (b) b.click(); else dbg("warn", "ui", "termina-sessione: pulsante non trovato"); } },
     "vista-successiva": () => Views.step(1), "vista-precedente": () => Views.step(-1),
@@ -333,7 +335,7 @@ const CiakBridge = (() => {
       dbg("info", "ui", `impostazioni di sessione applicate a ${c.id}: ${res}${c0.stat ? ", postazione fissa" : ""}`); });
   }, 2500);
   /* ---- Pagine di testo: Aiuto (18), Come funziona (19), Privacy e Termini (20) ---- */
-  const TXT = { aiuto: "ui/18-aiuto.html", comefunziona: "ui/19-come-funziona.html", privacy: "ui/20-privacy-termini.html" };
+  const TXT = { aiuto: "ui/18-aiuto.html", privacy: "ui/20-privacy-termini.html" };
   let txtBox = null;
   function openTesto(k) {
     closeTesto();
