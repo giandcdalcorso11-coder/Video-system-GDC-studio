@@ -61,6 +61,7 @@ const CiakBridge = (() => {
     /* Impostazioni › Account: password ed email (riconferma con la password attuale, esito in `password-esito` / `email-esito`) */
     "cambia-password-account": async (p) => { SIC.pw = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaPasswordAccount({ attuale: p && p.attuale, nuova: p && p.nuova, ripeti: p && p.ripeti }); SIC.pw = { esito: r.esito || (r.ok ? "ok" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-password: ${SIC.pw.esito}`); if (r.ok) setTimeout(() => { if (SIC.pw.esito === "ok") SIC.pw = { esito: "", busy: false }; }, 8000); },
     "cambia-email-account": async (p) => { SIC.em = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaEmailAccount({ email: p && p.email, password: p && p.password }); SIC.em = { esito: r.esito || (r.ok ? "inviata" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-email: ${SIC.em.esito}`); },
+    "mostra-password": () => {}, /* solo aspetto: lo fa la schermata */
     "azzera-esito-account": () => { SIC.pw = { esito: "", busy: false }; SIC.em = { esito: "", busy: false }; },
     "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
     notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },

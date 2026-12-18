@@ -30,13 +30,13 @@ export async function run() {
   ok("senza accesso: piano 'nessuno'", !A.logged && A.piano === "nessuno");
   let r = await A.signIn({ email: "a@b.it", password: "sbagliata" });
   ok("password sbagliata: errore in italiano, nessuna sessione", !r.ok && /non corrette/.test(r.errore) && !A.logged, JSON.stringify(r));
-  modo = "esiste"; r = await A.signUp({ email: "a@b.it", password: "12345678", nome: "Gian" });
+  modo = "esiste"; r = await A.signUp({ email: "a@b.it", password: "prova-password-finta", nome: "Gian" });
   ok("registrazione con email già usata: messaggio chiaro", !r.ok && /già un account/.test(r.errore), JSON.stringify(r));
-  modo = "ripetuta"; r = await A.signUp({ email: "a@b.it", password: "12345678" });
+  modo = "ripetuta"; r = await A.signUp({ email: "a@b.it", password: "prova-password-finta" });
   ok("email già registrata (risposta senza identità): errore chiaro, non 'link inviato'", !r.ok && /già un account/.test(r.errore), JSON.stringify(r));
-  modo = "conferma"; r = await A.signUp({ email: "a@b.it", password: "12345678" });
+  modo = "conferma"; r = await A.signUp({ email: "a@b.it", password: "prova-password-finta" });
   ok("registrazione con conferma email: fase 'conferma', ancora fuori", r.ok && r.fase === "conferma" && !A.logged, JSON.stringify(r));
-  modo = "ok"; r = await A.signUp({ email: "a@b.it", password: "12345678", nome: "Gian" });
+  modo = "ok"; r = await A.signUp({ email: "a@b.it", password: "prova-password-finta", nome: "Gian" });
   ok("registrazione: dentro, profilo creato con nome e piano gratis", r.ok && A.logged && A.piano === "gratis" && A.nome === "Gian" && reqs.some((q) => q[0].includes("ciak_crea_profilo") && q[2].p_nome === "Gian"), JSON.stringify(r));
   ok("la sessione è salvata", !!mem["gdc.acct"]);
   await A.signOut();

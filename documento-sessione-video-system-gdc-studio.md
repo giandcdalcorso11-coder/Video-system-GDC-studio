@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 213
-**Ultimo aggiornamento:** 2026-12-18 21:40
+**Versione:** 214
+**Ultimo aggiornamento:** 2026-12-18 22:30
 
 ## Vision
 
@@ -228,6 +228,16 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-18 22:30] r186: password di prova tolta dal repository, email di prova reali
+
+**Riepilogo:** Dopo che l'utente ha cambiato le password dei quattro account di prova dall'app (nuova funzione), tolta la vecchia password dal test pubblico e allineate le email di prova.
+
+**Cosa è stato fatto:** email degli account di prova portate a `gdciateam+ciak1…4@gmail.com` (alias della casella reale `gdciateam@gmail.com`; aggiornati `auth.users` e `auth.identities` dei soli 4 account; piani e ruolo invariati); verificato nei log (oggi alle 19:38) che il cambio password dell'account 3 non lascia password in chiaro e ha chiuso le altre sessioni; `tests/cases/42-account.mjs` ora usa una password finta; `mostra-password` è un'azione senza effetto (silenzia l'avviso). Spiegato il caso `giangino1@libero.it` (account già esistente dal vecchio generatore di miniature: la r124 mostrava «controlla la posta» senza email; corretto in r125 con il riconoscimento di `identities: []`). Resta nella storia di git la vecchia password di prova (già cambiata) e le vecchie email nel documento (voci passate non riscritte). Prossimo passo proposto, in attesa del via: tetto ai log (`gdc_dev_logs`).
+
+**File consegnati/modificati:** tests/cases/42-account.mjs, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-18 21:40] r185: cambio password ed email nelle Impostazioni
 
