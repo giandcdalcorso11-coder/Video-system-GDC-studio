@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 212
-**Ultimo aggiornamento:** 2026-12-18 21:00
+**Versione:** 213
+**Ultimo aggiornamento:** 2026-12-18 21:40
 
 ## Vision
 
@@ -228,6 +228,14 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-18 21:40] r185: cambio password ed email nelle Impostazioni
+
+**Riepilogo:** Rilasciata la schermata di Grafica: in Impostazioni › Account le righe «Password» ed «Email» con pannelli di cambio (riconferma con la password attuale, indicatore di robustezza, esiti chiari, altri dispositivi scollegati dopo il cambio password; l'email cambia solo dopo conferma via link). Non provato su dispositivi né con email reali.
+
+**File consegnati/modificati:** docs/ui/15-impostazioni.html, docs/ui/ponte.js, docs/dashboard.html, docs/camera.html
+
+---
 
 ### [2026-12-18 21:00] Controllo di sicurezza e cambio password/email nell'app (lato app)
 
