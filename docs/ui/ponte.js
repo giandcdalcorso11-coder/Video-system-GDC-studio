@@ -105,7 +105,7 @@ const CiakBridge = (() => {
     // File e trasferimenti (09)
     "pausa-trasferimenti": () => { Xfer.paused = true; Xfer.pauseAuto = Xfer.auto; Xfer.auto = false; Xfer.active().forEach((j) => Xfer.cancel(j.id)); },
     "riprendi-trasferimenti": () => { Xfer.paused = false; if (Xfer.pauseAuto !== undefined) Xfer.auto = Xfer.pauseAuto; [...Xfer.jobs.values()].filter((j) => j.state === "errore" && !j.test).forEach((j) => Xfer.resume(j.id)); Xfer.autoAll(); },
-    "trasferisci-tutto": () => Xfer.allCams(),
+    "trasferisci-tutto": () => Xfer.allCams(), "avvia-trasferimenti": () => Xfer.avviaOra(),
     "invia-ora": (p) => { for (const c of cameras) { const k = ((state[c.id] && state[c.id].clips) || []).find((x) => x.id === p.id); if (k) { Xfer.start(c.id, k); break; } } },
     "riprova-cartella": () => { Dest.health = null; Xfer.ensureDest().then(() => Dest.check()).then(() => Xfer.refresh()); },
     "cambia-cartella": () => { Xfer.pick().then(() => Dest.check()); },
@@ -304,7 +304,7 @@ const CiakBridge = (() => {
       "titolo-sessione": T(() => Session.label(), ""), destinazione: T(() => (Dest.mode === "device" ? "memoria" : "cartella"), "cartella"), "modo-trasferimento": mode,
       percorso: ({ auto: "automatico", direct: "diretto", relay: "relay" }[T(() => Xfer.route, "auto")] || "automatico"), "in-pausa": Xfer.paused ? "si" : "no", "cartella-problema": h && !h.ok ? "si" : "no",
       "elimina-dopo-controllo": T(() => (Xfer.delAfter ? "si" : "no"), "no"), "anteprima-durante": T(() => (Xfer.keepPrev ? "si" : "no"), "si"),
-      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvati-n": String(clip.filter((x) => x.salvato === "si").length), "cartelle-disponibili": T(() => (typeof FS !== "undefined" && FS ? "si" : "no"), "no"), "non-salvati-n": String(clip.filter((x) => x.stato === "da-riscaricare").length), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
+      "riepilogo-clip": `${fatte} di ${clip.length} clip trasferite`, "selezionati-n": String(T(() => Xfer.selezionati().length, 0)), "salvati-n": String(clip.filter((x) => x.salvato === "si").length), "da-trasferire-n": String(clip.filter((x) => x.stato === "sulla-camera").length), "cartelle-disponibili": T(() => (typeof FS !== "undefined" && FS ? "si" : "no"), "no"), "non-salvati-n": String(clip.filter((x) => x.stato === "da-riscaricare").length), "salvabili-n": String(T(() => Xfer.salvabili().length, 0)), "riepilogo-gb": mbDaFare ? `${(mbDaFare / 1024).toFixed(1)} GB da trasferire` : "", "cartella-percorso": T(() => (Dest.handle ? Dest.handle.name : ""), ""),
       "cartella-stato": h ? h.msg || "" : "", "memoria-stato": T(() => Xfer.memState || "", "") }, liste: { clip } };
   }
   /* ---- Nuova password (schermata 17): si apre tornando dal link di recupero ---- */

@@ -7,12 +7,22 @@ const Xfer = {
   serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), route: ["direct", "relay"].includes(store.get("gdc.xroute", "auto")) ? store.get("gdc.xroute", "auto") : "auto", hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
   // trasferimento automatico: ogni clip pronta parte da sola (la più vecchia per prima) quando la camera non sta registrando.
   // Con "elimina dal telefono" attivo il telefono tiene solo ciò che non è ancora arrivato (buffer a rotazione).
+  /* diagnosi: se ci sono clip pronte ma il trasferimento automatico non parte, lo dico una volta per motivo */
+  why(camId, motivo) { const k = camId + "|" + motivo; if (this.whyLast === k) return; this.whyLast = k; dbg("info", "file", `automatico fermo su ${camId}: ${motivo}`); },
   async autoTick(camId) {
-    if (!(this.auto || this.serieLive) || this.hold || this.autoBusy[camId] || this.queueRun) return;
-    const st = state[camId]; if (!st || !st.online || st.rec || st.tl) return;
+    const st = state[camId]; if (!st) return;
+    const pronte = ((st.clips) || []).filter((k) => k.id && k.status === "pronta" && !this.gotOk(camId, k.id)); if (!pronte.length) return;
+    if (!(this.auto || this.serieLive)) return this.why(camId, "impostazione automatica spenta");
+    if (this.hold) return this.why(camId, "i file restano sui telefoni");
+    if (this.autoBusy[camId] || this.queueRun) return;
+    if (!st.online) return this.why(camId, "camera non in linea");
+    if (st.rec || st.tl) return this.why(camId, "la camera sta registrando");
     const serOn = !!(st.ser && st.ser.on); // le foto di uno scatto perpetuo partono anche mentre la camera scatta (se l'opzione è attiva)
     const elig = (k) => k.grp ? (serOn ? this.serieLive : (this.serieLive || this.auto)) : this.auto;
-    if (Dest.mode !== "folder" || !Dest.handle || (Dest.health && !Dest.health.ok)) return;
+    if (!pronte.some(elig)) return this.why(camId, "nessuna clip adatta alle impostazioni (automatico spento per i video)");
+    if (Dest.mode !== "folder") return this.why(camId, "la destinazione è la memoria del dispositivo: i file vanno salvati a mano");
+    if (!Dest.handle) return this.why(camId, "nessuna cartella scelta");
+    if (Dest.health && !Dest.health.ok) return this.why(camId, "cartella non raggiungibile: " + Dest.health.msg);
     if (this.active().some((j) => j.camId === camId)) return;
     if (Object.values(this.autoBusy).filter(Boolean).length >= 2) return;
     const now = Date.now(), clip = [...((st.clips) || [])].reverse().find((k) => k.id && k.status === "pronta" && (this.autoTry[k.id] || 0) < 3 && (this.autoNext[k.id] || 0) <= now && elig(k) && !this.gotOk(camId, k.id));
@@ -31,6 +41,8 @@ const Xfer = {
   // clip già arrivata e verificata in questa sessione della regia: non va richiesta di nuovo (il telefono può non aver confermato la cancellazione)
   gotOk(camId, sid) { return [...this.jobs.values()].some((j) => !j.test && j.state === "ok" && j.camId === camId && j.sid === sid); },
   autoAll() { Object.keys(state).forEach((id) => this.autoTick(id)); },
+  /* trasferisci subito tutto quello che è pronto, qualunque sia la modalità (pulsante «Avvia trasferimenti») */
+  async avviaOra() { this.hold = false; store.set("gdc.xhold", false); this.refresh(); return this.allCams(); },
   active() { return [...this.jobs.values()].filter((j) => j.state === "attesa" || j.state === "in corso" || j.state === "interrotto"); },
   unsafe() { return this.active().length > 0 || [...this.jobs.values()].some((j) => j.state === "ok" && j.where === "memoria" && !j.saved && !j.test); },
   async pick() {
@@ -319,3 +331,4 @@ const Persist = (() => {
   }
   if (rows.length) { dbg("info", "file", `ritrovati ${rows.length} file arrivati e non ancora salvati`); Xfer.refresh(); }
 })();
+setInterval(() => { try { if (typeof REAL !== "undefined" ? REAL : true) Xfer.autoAll(); } catch { /* ok */ } }, 8000); /* rete di sicurezza: non dipende solo dai messaggi di stato delle camere */
