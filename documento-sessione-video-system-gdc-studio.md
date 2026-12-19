@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 216
-**Ultimo aggiornamento:** 2026-12-19 20:10
+**Versione:** 217
+**Ultimo aggiornamento:** 2026-12-20 09:30
 
 ## Vision
 
@@ -227,7 +227,46 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 **Note (cronologia dello step):**
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
+### Step 14 — Sicurezza e passaggio alla versione pubblica (debiti tecnici)
+
+**Stato:** in corso (controllo del 2026-12-19 eseguito; interventi sul progetto di prova fatti; il resto è «al passaggio»)
+
+**Obiettivo:** l'app pubblica parte su un progetto Supabase dedicato e su Cloudflare Pages senza i problemi trovati nel controllo, e con i punti sotto già chiusi.
+
+**Decisioni progettuali:** versione di prova su «GDC project 2» (progetto condiviso col vecchio generatore di miniature, che non si tocca: tabelle `thumb_*`, 7 Edge Function, bucket, `is_master`, `owns_client`, `owns_storage_path`); l'app vera avrà un account Supabase dedicato; hosting da GitHub Pages a Cloudflare Pages (GitHub resta per il codice); i Pro assegnati a mano restano (solo l'admin cambia `ciak_profili.piano`).
+
+**Già fatto (progetto di prova):** tetti e permessi del registro tecnico (0017), pulizia permessi/indici (0018), cambio password ed email nell'app con riconferma della password attuale, password di prova cambiate e tolte dal repository, email di prova su alias reali, email oscurate nei log (`dev.js`, e 27 righe già ripulite), definizione base di `gdc_dev_logs` per il progetto pulito (0009).
+
+**Debiti tecnici da chiudere PRIMA del lancio pubblico e prima di Stripe:**
+- **Codici promo (D3):** `ciak_admin_crea_codice` genera `CIAK-XXXX-XXXX` da `md5(random())` (≈32 bit); `ciak_usa_codice` controlla `usi >= usi_max` senza blocco (due utenti insieme possono usare lo stesso codice monouso); il limite di 8 errori al minuto è per utente, aggirabile con molti account se la registrazione è libera. Servono: codice più lungo/casuale forte, blocco della riga, limite per origine.
+- **`gdc-turn` (D5):** oggi rilascia credenziali TURN (6 h) a chiunque abbia la chiave pubblica (JWT valido; CORS protegge solo i browser) e nel percorso d'errore restituisce parte del messaggio di Cloudflare. Con la carta collegata a Cloudflare: costi reali. Soluzione: richiedere un codice di canale valido e attivo (le camere anonime col QR continuano a funzionare), durata 1–2 h, errore generico, CORS col nuovo dominio. Il file `supabase/functions/gdc-turn` nel repository è la versione per il progetto nuovo (limiti, interruttori), NON quella pubblicata ora.
+- **Limiti di frequenza:** `ciak_risolvi_codice` blocca dopo 20 errori al minuto in tutto il sistema (uno script può bloccare tutti); `ciak_pubblica_canale` non ha limiti. Soluzione al passaggio: Cloudflare Turnstile e regole di rate limiting.
+- **Limiti Gratis/Pro:** oggi solo nel client (`Plan.max` = 8, alzabile da URL con `?maxcams=N`; 4K/colori in base a `GDC_ACCT.piano`); `ciak_diritti()` esiste ma non è usata e non conosce i pass. Prima di Stripe: una sola funzione dei diritti (Pro se piano Pro oppure pass attivo) e un campo `piano_origine` (manuale o Stripe), così un webhook non cancella un Pro assegnato a mano.
+- **Riepiloghi di sessione:** `ciak_sessioni.riepilogo` lo scrive il client (falsificabile): da calcolare lato server per la dashboard.
+- **Registrazione:** chiuderla o proteggerla (conferma email, Turnstile); decidere se il messaggio «esiste già un account» (che rivela l'esistenza di un'email) resta.
+- **Account condivisi tra le due app:** nel progetto condiviso un'email del vecchio generatore accede anche a Ciak con la stessa password; sparisce col progetto dedicato.
+- **Repository e documento:** il repository è pubblico (GitHub Pages gratuito): passare a Cloudflare Pages con repository privato; il documento di sessione contiene id del progetto, email di prova (vecchie) e note interne.
+- **Supabase di produzione:** piano Pro (backup, nessuna pausa), SMTP dedicato (il servizio predefinito è limitato e inoltra solo a indirizzi autorizzati), «Leaked password protection» attiva (da dashboard), migrazione di partenza pulita (solo `ciak_*` e `gdc_dev_logs`: 0009 + 0010–0018, da provare su un database vuoto).
+- **Da fare a mano (dashboard):** avvisi di soglia su Cloudflare (consumo e fatturazione del TURN, carta collegata), Leaked password protection.
+- Testi legali e fiscali.
+
+**Criterio di completamento:** ogni voce sopra chiusa o rimandata per scelta scritta; migrazione di partenza provata su database vuoto; prova con camere vere su canali, codici, log e TURN dopo ogni modifica.
+
+**Note (cronologia dello step):**
+- [2026-12-19] Controllo incrociato in sola lettura del progetto di prova; interventi 0017 e 0018; funzione di cambio password/email; email di prova su alias reali.
+- [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
+
 ## Storico sessioni
+
+### [2026-12-20 09:30] r188: email oscurate nei log, debiti tecnici nel documento, base del registro tecnico
+
+**Riepilogo:** Chiusi i tre lavori del controllo di sicurezza concordati: email non più scritte per intero nei log (codice e righe esistenti), nuovo Step 14 con i debiti tecnici prima del lancio, migrazione di base di `gdc_dev_logs` per il progetto pulito.
+
+**Cosa è stato fatto:** `dev.js` oscura gli indirizzi email (resta la prima lettera e il dominio, es. `g***@gmail.com`); 27 righe di `gdc_dev_logs` ripulite con UPDATE (verificato: 0 email intere); `0009_gdc_dev_logs_base.sql` (allineata alle colonne reali: ver, t_ms, lv, n ammettono null; NON da applicare su «GDC project 2»); Step 14 (D3, D5, limiti di frequenza, limiti dei piani, registrazione, repository pubblico, produzione Supabase, promemoria Cloudflare). Non ancora provato su dispositivo.
+
+**File consegnati/modificati:** docs/dev.js, supabase/migrations/0009_gdc_dev_logs_base.sql, documento-sessione (Step 14)
+
+---
 
 ### [2026-12-19 20:10] r187: pulsante «Avvia trasferimenti», diagnosi dell'automatico; pulizia permessi (migrazione 0018)
 
