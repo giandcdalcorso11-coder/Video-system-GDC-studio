@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 214
-**Ultimo aggiornamento:** 2026-12-18 22:30
+**Versione:** 215
+**Ultimo aggiornamento:** 2026-12-19 10:15
 
 ## Vision
 
@@ -228,6 +228,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-19 10:15] Tetto ai log tecnici (migrazione 0017)
+
+**Riepilogo:** Applicata (con il via dell'utente) la migrazione `gdc_dev_logs_limiti`: i log tecnici non si possono più usare per riempire il database né per scrivere date false.
+
+**Cosa è stato fatto:**
+**Rischio: registro tecnico senza tetto (P2 del controllo di sicurezza)**
+**Sintomo (rischio):** l'anonimo poteva inserire senza limite righe fino a 4.000 caratteri e impostare `ts`: con una data futura la riga non veniva mai cancellata dalla pulizia a 7 giorni.
+**Causa:** `INSERT` a livello di tabella per `anon`/`authenticated`, pulizia solo per età, nessun tetto di righe o di dimensione. (`id` era già GENERATED ALWAYS: non scrivibile.)
+**Fix applicato:** `INSERT` solo sulle colonne che l'app manda (`sess, n, role, dev, ver, t_ms, lv, msg`); data decisa dal server; messaggio tagliato a 1.500 caratteri; 20.000 righe per sessione e `n` obbligatorio; pulizia anche per numero (ultime 60.000 righe). Provato prima in una transazione annullata come utente anonimo: `ts` rifiutato, righe senza `n` o doppie scartate, messaggio da 3.000 caratteri tagliato a 1.500; dopo l'applicazione i permessi sono quelli attesi. DA FARE: verifica con camere vere (i log devono arrivare da regia e camere).
+
+**File consegnati/modificati:** supabase/migrations/0017_gdc_dev_logs_limiti.sql
+
+---
 
 ### [2026-12-18 22:30] r186: password di prova tolta dal repository, email di prova reali
 
