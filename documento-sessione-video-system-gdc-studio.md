@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 215
-**Ultimo aggiornamento:** 2026-12-19 10:15
+**Versione:** 216
+**Ultimo aggiornamento:** 2026-12-19 20:10
 
 ## Vision
 
@@ -228,6 +228,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 
 ## Storico sessioni
+
+### [2026-12-19 20:10] r187: pulsante «Avvia trasferimenti», diagnosi dell'automatico; pulizia permessi (migrazione 0018)
+
+**Riepilogo:** Dopo il test dell'utente (tutto ok, log arrivati da regia e camere con i nuovi tetti): i trasferimenti automatici non partivano da soli; aggiunto un pulsante «Avvia trasferimenti (N)» sempre disponibile e la diagnosi del motivo; applicata la pulizia di permessi e indici del controllo di sicurezza.
+
+**Cosa è stato fatto:**
+**Bug: trasferimenti «automatici» non partiti**
+**Sintomo:** a fine registrazione i file restavano sulle camere; sono partiti solo dopo «Termina sessione» → «Aspetta i trasferimenti».
+**Causa:** NON accertata. Nei log non c'è né un avvio automatico né un avviso: `autoTick` usciva in silenzio (le condizioni possibili: impostazione spenta nel browser, camera ancora in registrazione/time-lapse, cartella con permesso scaduto dopo il ricaricamento). Il pulsante «Trasferisci tutto» c'era solo in modalità manuale.
+**Fix applicato:** `autoTick` ora dice il motivo per cui non parte (una volta per motivo, `automatico fermo su …`), controllo periodico ogni 8 s oltre ai messaggi di stato, azione `avvia-trasferimenti` (toglie «sulle camere» e avvia tutto), bind `da-trasferire-n`; schermate di Grafica con «Avvia trasferimenti (N)» nella pagina File (ogni modalità) e nel pannello della regia («Riprova trasferimenti» se ci sono errori). Da verificare con una prova: se l'automatico non parte ancora, il log dirà perché.
+- Migrazione 0018 (applicata, provata in transazione annullata con admin, utente, anonimo): tolti TRUNCATE/TRIGGER/REFERENCES su `ciak_preset`/`ciak_sessioni`, `ciak_admin_guard` non più chiamabile dall'API, policy dei riscatti con `(select auth.uid())`, indici su `ciak_riscatti(codice_id)` e `ciak_codice_tentativi(user_id, quando)`, chiavi primarie sulle tabelle dei tentativi.
+
+**File consegnati/modificati:** docs/dashboard/07-trasferimento.js, docs/ui/ponte.js, docs/ui/09-file-trasferimenti.html, docs/ui/06-regia.html, supabase/migrations/0018_ciak_pulizia_permessi_indici.sql
+
+---
 
 ### [2026-12-19 10:15] Tetto ai log tecnici (migrazione 0017)
 
