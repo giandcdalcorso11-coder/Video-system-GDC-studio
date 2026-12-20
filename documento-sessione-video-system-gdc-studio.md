@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 218
-**Ultimo aggiornamento:** 2026-12-20 21:30
+**Versione:** 219
+**Ultimo aggiornamento:** 2026-12-20 22:15
 
 ## Vision
 
@@ -198,6 +198,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 **Note (cronologia dello step):**
 - [2026-10-15] Standby/schermo nero già fatto via web. Controllo dell'XR dall'iPad accantonato.
+- [2026-12-20] Dal 15 dicembre: Entra con codice dalla camera (codice breve e QR), live in Preview ripristinata (causa: due `<video>` per camera e anteprima rimasta sulla vecchia traccia dopo il cambio di risoluzione), video della camera sopra le schermate di Grafica, qualità per tutte le camere, zoom più rapido, fine sessione che attende i trasferimenti, salvataggio in galleria con selezione e file «già salvati» con destinazione, menu «⋯» per scaricare di nuovo, copia di sicurezza dei file in memoria, pannello Trasferimenti nella regia, pannello File sulle camere, «Avvia trasferimenti». Restano aperti: prova sui dispositivi veri (iPad/iPhone), trasferimento automatico (causa non accertata, ora diagnosticata nei log), pagamenti, email reali, Google/Apple.
 
 ### Step 12 — Documento sui competitor e note distintive della webapp
 
@@ -216,7 +217,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 ### Step 13 — Dashboard riservata al titolare e codici invito
 
-**Stato:** in corso (dashboard collegata, r162; riscatto dei codici da fare)
+**Stato:** in corso (dashboard collegata, r162; riscatto dei codici e pass a ore fatti, r166–r170; da provare sui dispositivi con account 3 e 4 dopo la migrazione 0018)
 
 **Obiettivo:** pagina 21 per il titolare (panoramica iscritti/sessioni/errori, ricerca utenti-sessioni-codici con cronologia eventi, creazione e revoca dei codici invito) e riscatto dei codici da parte degli utenti.
 
@@ -226,6 +227,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 **Note (cronologia dello step):**
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
+- [2026-12-20] Riscatto dei codici (Accesso e Impostazioni, migrazione 0015) e pass a ore «da attivare» → «attivo» con tempo che manca e pulsante in Home e Impostazioni (0016, r166–r170); badge «Titolare» (r172). Un codice vale una volta per account e ha `usi_max` utilizzi totali. Da provare con una vera sessione: crea codice (account 3), riscatta (account 4), attiva il pass.
 
 ### Step 14 — Sicurezza e passaggio alla versione pubblica (debiti tecnici)
 
@@ -257,6 +259,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-20 22:15] Aggiornamento del documento: stato dei lavori dal 15 al 20 dicembre
+
+**Riepilogo:** Allineata la Pipeline allo stato reale dopo la serie di rilasci r163–r188 (codici e pass, schermate di salvataggio e trasferimenti, controllo di sicurezza con interventi sul progetto di prova).
+
+**Cosa è stato fatto:** note di stato in Step 11 e Step 13 (riscatto e pass fatti, da provare con le camere vere); Step 14 già presente (sicurezza e passaggio). Controllato che il documento non fosse disallineato (versione 218, ultima voce del 2026-12-20 21:30 coerente). Le voci di lavoro del periodo (r164–r188, migrazioni 0015–0018, 0009) sono già nello storico qui sotto, una per rilascio.
+
+**Decisioni prese:**
+- Contesto: il documento sta nel repository pubblico.
+- Decisione: resta com'è fino al passaggio al repository privato (già registrata alle 21:30).
+
+**Problemi aperti (dal controllo):** Leaked password protection e avvisi di soglia su Cloudflare (utente); impostazioni di registrazione da leggere in Supabase; trasferimento automatico non partito da solo nell'ultimo test (causa non accertata); test 30 instabile; prove sui dispositivi veri delle ultime schermate; debiti tecnici dello Step 14 al passaggio.
+
+**File consegnati/modificati:** documento-sessione-video-system-gdc-studio.md
+
+**Impatto su Vision/Pipeline:** Pipeline aggiornata (Step 11, Step 13); Vision invariata.
+
+---
 
 ### [2026-12-20 21:30] Report del controllo di sicurezza e decisione sul documento pubblico
 
