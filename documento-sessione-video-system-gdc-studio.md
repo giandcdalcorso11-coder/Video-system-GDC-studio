@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 217
-**Ultimo aggiornamento:** 2026-12-20 09:30
+**Versione:** 218
+**Ultimo aggiornamento:** 2026-12-20 21:30
 
 ## Vision
 
@@ -257,6 +257,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-20 21:30] Report del controllo di sicurezza e decisione sul documento pubblico
+
+**Riepilogo:** Completati i lavori di sicurezza sul progetto di prova (ultimo controllo: nessun nuovo problema, corsa completa dei test 626/627 con il solo test 30 instabile noto) e scritto il report (consegnato all'utente, volutamente fuori dal repository pubblico).
+
+**Decisioni prese:**
+- Contesto: il documento di sessione sta nel repository pubblico (GitHub Pages gratuito) e contiene id del progetto, vecchie email di prova e note interne.
+- Decisione: lo teniamo com'è fino al passaggio al repository privato (Cloudflare Pages); nessuna voce passata viene riscritta.
+- Alternative scartate: togliere ora i dati sensibili dalle parti modificabili (si perderebbe parte della storia senza un vantaggio reale: le password di prova sono già cambiate e le email sono alias).
+- Da rivedere se: il repository diventa pubblico per più utenti prima del passaggio, o se si aggiungono dati davvero riservati al documento.
+
+**Ancora aperto (Step 14):** Leaked password protection e avvisi di soglia Cloudflare (utente), controllo delle impostazioni di registrazione, prova della dashboard del titolare con un codice, debiti tecnici al passaggio.
+
+**File consegnati/modificati:** documento-sessione-video-system-gdc-studio.md
+
+---
 
 ### [2026-12-20 09:30] r188: email oscurate nei log, debiti tecnici nel documento, base del registro tecnico
 
