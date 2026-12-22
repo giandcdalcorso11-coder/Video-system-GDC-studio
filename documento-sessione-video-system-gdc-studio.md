@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 219
-**Ultimo aggiornamento:** 2026-12-20 22:15
+**Versione:** 220
+**Ultimo aggiornamento:** 2026-12-22 10:30
 
 ## Vision
 
@@ -259,6 +259,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-22 10:30] r189: «Continua senza audio» e «Tieni lo schermo acceso» collegati
+
+**Riepilogo:** due placeholder della camera ora funzionano: con il microfono negato si può proseguire solo con il video, e dal menu si può richiedere/riprovare il blocco dello schermo con un avviso di esito.
+
+**Cosa è stato fatto:**
+- «Continua senza audio» (schermata 11): porta dalla fase `microfono` alla fase `pronta`; «Riprova con il microfono» e le altre richieste di permessi azzerano la scelta. La camera già registrava solo video quando il microfono mancava: ora l'utente può proseguire.
+- «Tieni lo schermo acceso» (menu della camera): richiede di nuovo il blocco dello schermo (il blocco automatico all'apertura c'era già) e mostra un avviso di esito, anche per i browser che non lo supportano. Nuovo stato `schermo-acceso` (si/no) per Grafica.
+- Avviso breve dell'app sopra la schermata (le schermate non hanno un campo messaggi).
+- Nuovo test 44 (9 controlli). Quick set 177/177 dopo la correzione del test.
+
+**Da provare su dispositivi veri:** negare il microfono e usare «Continua senza audio»; menu «Tieni lo schermo acceso» su iPhone (Safari può rifiutare il blocco fuori da un tocco).
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `docs/ui/CONTRATTO.md`, `tests/cases/44-camera-senza-audio-schermo.mjs`, `docs/dashboard.html`, `docs/camera.html`, versioni schermate.
+
+---
+
 
 ### [2026-12-20 22:15] Aggiornamento del documento: stato dei lavori dal 15 al 20 dicembre
 
