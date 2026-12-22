@@ -225,7 +225,7 @@ Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate 
 
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
-- Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina; l'app cancella i dati sul server ed esce; bind `elimina-esito`: eliminato|dati-eliminati|admin|errore|accesso, `elimina-in-corso`: si/no); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
 - Con `admin:'si'` compare «Strumenti del titolare» con `apri-dashboard` (vedi 21).
 - Scheda «Aspetto»: tema chiaro/scuro + «Personalizzazione app» (vedi il capitolo dei tre colori).
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 220
-**Ultimo aggiornamento:** 2026-12-22 10:30
+**Versione:** 221
+**Ultimo aggiornamento:** 2026-12-22 12:10
 
 ## Vision
 
@@ -259,6 +259,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-22 12:10] r190: elimina account (migrazione 0019)
+
+**Riepilogo:** «Elimina account» ora funziona: una funzione sul server cancella i dati Ciak dell'utente e, se l'accesso non serve alla vecchia app Thumbnail Generator, anche l'accesso; il titolare è escluso.
+
+**Cosa è stato fatto:**
+- Spiegato prima il piano (rischio: `auth.users` è condiviso con la vecchia app) e ottenuto l'OK dell'utente. Poi migrazione `0019_ciak_elimina_account` applicata a GDC project 2: funzione `ciak_elimina_mio_account()` (SECURITY DEFINER, solo `authenticated`, nessun accesso per `anon`).
+- Cosa fa: rifiuta se l'utente è in `ciak_admin`; cancella riscatti, tentativi codici, preset, sessioni, profilo; scollega `ciak_codici.creato_da`; cancella `auth.users` solo se l'utente non ha `thumb_clients` né oggetti nello storage (altrimenti «accesso mantenuto»); scrive in `ciak_audit` senza dati personali. Nessun trigger su `auth.users` (D1 rispettata: `thumb_*`, bucket e funzioni della vecchia app non toccati).
+- Verificata in SQL con transazione annullata: utente normale (dati e accesso spariti), utente con dati della vecchia app (dati Ciak spariti, accesso intatto), titolare (rifiutato), `anon` senza permesso. Dopo la prova: 7 utenti, 0 righe di audit, 5 profili (nulla cambiato).
+- App: `GDC_ACCT.eliminaAccount()`, azione `elimina-account`, bind `elimina-esito` e `elimina-in-corso`, avviso con l'esito sopra la schermata; dopo l'esito ok l'utente esce. Test 45 (7 controlli).
+
+**Da provare:** con l'account 4 (gratis) dall'app vera; la conferma nella pagina è quella di Grafica. L'account va ricreato dopo la prova (o usarne uno di scarto).
+
+**File consegnati/modificati:** `supabase/migrations/0019_ciak_elimina_account.sql`, `docs/account.js`, `docs/ui/ponte.js`, `docs/ui/CONTRATTO.md`, `tests/cases/45-account-elimina.mjs`, versioni r190.
+
+---
+
 
 ### [2026-12-22 10:30] r189: «Continua senza audio» e «Tieni lo schermo acceso» collegati
 

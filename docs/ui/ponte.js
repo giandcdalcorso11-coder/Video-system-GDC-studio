@@ -62,11 +62,11 @@ const CiakBridge = (() => {
     "cambia-password-account": async (p) => { SIC.pw = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaPasswordAccount({ attuale: p && p.attuale, nuova: p && p.nuova, ripeti: p && p.ripeti }); SIC.pw = { esito: r.esito || (r.ok ? "ok" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-password: ${SIC.pw.esito}`); if (r.ok) setTimeout(() => { if (SIC.pw.esito === "ok") SIC.pw = { esito: "", busy: false }; }, 8000); },
     "cambia-email-account": async (p) => { SIC.em = { esito: "", busy: true }; const r = await GDC_ACCT.cambiaEmailAccount({ email: p && p.email, password: p && p.password }); SIC.em = { esito: r.esito || (r.ok ? "inviata" : "errore"), busy: false }; dbg(r.ok ? "info" : "warn", "account", `cambia-email: ${SIC.em.esito}`); },
     "mostra-password": () => {}, /* solo aspetto: lo fa la schermata */
-    "azzera-esito-account": () => { SIC.pw = { esito: "", busy: false }; SIC.em = { esito: "", busy: false }; },
+    "azzera-esito-account": () => { SIC.pw = { esito: "", busy: false }; SIC.em = { esito: "", busy: false }; SIC.del = { esito: "", busy: false }; },
     "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
     notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },
     "vedi-piani": () => dbg("info", "ui", "vedi-piani: non ancora disponibile"),
-    "elimina-account": () => dbg("warn", "ui", "elimina-account: serve una funzione sul server, non ancora attiva"),
+    "elimina-account": async () => { if (SIC.del.busy) return; SIC.del = { esito: "", busy: true }; const r = await GDC_ACCT.eliminaAccount(); SIC.del = { esito: r.esito === "ok" ? (r.accesso === "eliminato" ? "eliminato" : "dati-eliminati") : (r.esito || "errore"), busy: false }; dbg(r.esito === "ok" ? "info" : "warn", "account", `elimina-account: ${SIC.del.esito}`); avvisoAccount({ eliminato: "Account eliminato. I tuoi dati sono stati cancellati.", "dati-eliminati": "Dati di Ciak Stuff cancellati. L'accesso resta, perché serve a un'altra app dello stesso account.", admin: "Il titolare non può eliminarsi da qui: togli prima il ruolo di titolare.", accesso: "Accedi di nuovo per eliminare l'account." }[SIC.del.esito] || "Non è stato possibile eliminare l'account: riprova tra poco."); },
     "apri-privacy": () => openTesto("privacy"), privacy: () => openTesto("privacy"), termini: () => openTesto("privacy"),
     "apri-aiuto": () => openTesto("aiuto"), aiuto: () => openTesto("aiuto"),
     /* «Come funziona» non ha più una finestra: dalla Home la schermata scorre da sola alla sezione; dall'Aiuto chiudo e porto la Home alla sezione */
@@ -391,13 +391,14 @@ const CiakBridge = (() => {
     document.body.appendChild(impBox); mount(impBox, "impostazioni", "ui/15-impostazioni.html", { tema: temaFiltro() });
   }
   function closeImp() { if (!impBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "impostazioni")); impBox.remove(); impBox = null; }
-  const SIC = { pw: { esito: "", busy: false }, em: { esito: "", busy: false } }; /* esiti dei cambi password/email */
+  const avvisoAccount = (t) => T(() => { let a = document.getElementById("pvAvvisoAcc"); if (!a) { a = document.createElement("div"); a.id = "pvAvvisoAcc"; a.setAttribute("role", "status"); a.style.cssText = "position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:70;max-width:86vw;font:13px/1.35 system-ui,sans-serif;padding:9px 14px;border-radius:14px;background:rgba(20,20,24,.92);color:#fff;text-align:center;pointer-events:none"; document.body.appendChild(a); } a.textContent = t; a.style.display = "block"; clearTimeout(avvisoAccount.t); avvisoAccount.t = setTimeout(() => { a.style.display = "none"; }, 6000); }, null);
+  const SIC = { pw: { esito: "", busy: false }, em: { esito: "", busy: false }, del: { esito: "", busy: false } }; /* esiti dei cambi password/email */
   function statoImpostazioni() {
     const lg = T(() => GDC_ACCT.logged, false), pi = T(() => GDC_ACCT.piano, "nessuno");
     const nt = (k) => (store.get("gdc.notif." + k, true) ? "si" : "no");
     return { bind: { account: lg ? "si" : "no", piano: pi === "pro" ? "pro" : "gratuito", "sessione-in-corso": T(() => GDC_PUB.active() && PubUI.live(), false) ? "si" : "no",
       "notifica-trasferimenti": nt("trasferimenti"), "notifica-camera": nt("camera"), "notifica-fine": nt("fine"),
-      email: T(() => GDC_ACCT.email, ""), "password-esito": SIC.pw.esito, "password-in-corso": SIC.pw.busy ? "si" : "no", "email-esito": SIC.em.esito, "email-in-corso": SIC.em.busy ? "si" : "no", "email-in-attesa": T(() => GDC_ACCT.emailInAttesa, ""), "email-cambiata": T(() => (GDC_ACCT.emailCambiata ? "si" : "no"), "no"), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...passBind() }, liste: {} };
+      email: T(() => GDC_ACCT.email, ""), "password-esito": SIC.pw.esito, "password-in-corso": SIC.pw.busy ? "si" : "no", "email-esito": SIC.em.esito, "elimina-esito": SIC.del.esito, "elimina-in-corso": SIC.del.busy ? "si" : "no", "email-in-corso": SIC.em.busy ? "si" : "no", "email-in-attesa": T(() => GDC_ACCT.emailInAttesa, ""), "email-cambiata": T(() => (GDC_ACCT.emailCambiata ? "si" : "no"), "no"), "nome-account": T(() => GDC_ACCT.nome, ""), "codice-assistenza": T(() => (Session.code() || ""), ""), "codice-assistenza-etichetta": "Codice assistenza", ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...passBind() }, liste: {} };
   }
   /* ---- Fine sessione (schermata 10) ---- */
   const FIN = { passo: "chiedi", snap: null };

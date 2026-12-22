@@ -1,0 +1,43 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DOCS, results } from "../lib.mjs";
+export const name = "Account: eliminazione dell'account (funzione sul server, uscita dopo l'esito, rete finta)";
+const ok = (n, c, d = "") => results.push({ name: n, ok: !!c, detail: c ? "" : String(d) });
+export async function run() {
+  const src = fs.readFileSync(path.join(DOCS, "account.js"), "utf8");
+  const mem = {}, reqs = []; let risposta = { esito: "ok", accesso: "eliminato" }, fallisci = false;
+  const fetch = async (url, o = {}) => {
+    const u = url.replace("https://mjcnvpwjvwrucwjptgiu.supabase.co", ""); reqs.push([u, o.method || "GET", (o.headers || {}).Authorization]);
+    const r = (status, j) => ({ ok: status < 400, status, json: async () => j });
+    if (u.startsWith("/auth/v1/token?grant_type=password")) return r(200, { access_token: "A", refresh_token: "R", expires_in: 3600, user: { id: "u1", email: "a@b.it" } });
+    if (u.startsWith("/auth/v1/user")) return r(200, { id: "u1", email: "a@b.it" });
+    if (u.startsWith("/auth/v1/logout")) return r(204, {});
+    if (u.startsWith("/rest/v1/rpc/ciak_is_admin")) return r(200, false);
+    if (u.startsWith("/rest/v1/rpc/ciak_pass_attivo")) return r(200, null);
+    if (u.startsWith("/rest/v1/ciak_profili")) return r(200, [{ user_id: "u1", nome: "", piano: "gratis" }]);
+    if (u.startsWith("/rest/v1/rpc/ciak_elimina_mio_account")) return fallisci ? r(500, { message: "boom" }) : r(200, risposta);
+    return r(404, {});
+  };
+  const localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  const win = {};
+  new Function("window", "fetch", "localStorage", "location", "history", src)(win, fetch, localStorage, { hash: "", origin: "https://x.y", pathname: "/dashboard.html", search: "" }, { replaceState() {} });
+  const A = win.GDC_ACCT;
+  let r = await A.eliminaAccount();
+  ok("senza accesso: non chiama il server", r.esito === "accesso" && !reqs.some((x) => /elimina/.test(x[0])), JSON.stringify(r));
+  await A.signIn({ email: "a@b.it", password: "prova-password-finta" }); reqs.length = 0;
+  r = await A.eliminaAccount();
+  ok("chiama la funzione ciak_elimina_mio_account con il token dell'utente", reqs.some((x) => /ciak_elimina_mio_account/.test(x[0]) && /^Bearer /.test(x[2] || "")), JSON.stringify(reqs));
+  ok("esito ok, accesso eliminato", r.esito === "ok" && r.accesso === "eliminato", JSON.stringify(r));
+  ok("dopo l'eliminazione l'utente è uscito", !A.logged, String(A.logged));
+  await A.signIn({ email: "a@b.it", password: "prova-password-finta" });
+  risposta = { esito: "ok", accesso: "mantenuto" };
+  r = await A.eliminaAccount();
+  ok("con dati della vecchia app: ok ma accesso mantenuto, esce comunque", r.esito === "ok" && r.accesso === "mantenuto" && !A.logged, JSON.stringify(r));
+  await A.signIn({ email: "a@b.it", password: "prova-password-finta" });
+  risposta = { esito: "admin" };
+  r = await A.eliminaAccount();
+  ok("il titolare è rifiutato e resta dentro", r.esito === "admin" && A.logged, JSON.stringify(r));
+  fallisci = true;
+  r = await A.eliminaAccount();
+  ok("errore del server: esito errore e resta dentro", r.esito === "errore" && A.logged, JSON.stringify(r));
+}
