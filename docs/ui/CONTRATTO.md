@@ -225,7 +225,7 @@ Funzione per chi ha **account + Pro (o pass a ore)**. Il motore delle schermate 
 
 ## 15 · Impostazioni (con Account/Profilo)
 Layout: pc, wide, ipad, tel. Righe a fisarmonica (aprire/chiudere è locale): Aspetto, Account (o «Senza account»), Notifiche, Assistenza, Informazioni. La sezione Account fa anche da pagina Profilo (nome, email, piano, esci, elimina).
-- Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina; l'app cancella i dati sul server ed esce; bind `elimina-esito`: eliminato|dati-eliminati|admin|errore|accesso, `elimina-in-corso`: si/no); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
+- Azioni: `indietro`; `scegli-tema {tema: auto|chiaro|scuro}` (locale, applica subito; segnalata); `salva-nome {nome}`; `vedi-piani`; `esci`; `elimina-account` (dopo la conferma nella pagina); `crea-account`, `accedi` (senza account); `notifiche {tipo: trasferimenti|camera|fine, on}`; `copia-codice {codice}` (locale); `apri-privacy`, `apri-aiuto`.
 - Con `admin:'si'` compare «Strumenti del titolare» con `apri-dashboard` (vedi 21).
 - Scheda «Aspetto»: tema chiaro/scuro + «Personalizzazione app» (vedi il capitolo dei tre colori).
 - Binds di stato: `account` (si/no), `piano` (gratuito|pro), `sessione-in-corso` (si/no), `notifica-trasferimenti`, `notifica-camera`, `notifica-fine` (si/no).
@@ -251,7 +251,7 @@ Layout: pc, wide, ipad, tel. Si apre dal link «Password dimenticata» ricevuto 
 
 ## 11 · Collegamento e permessi (telefono)
 
-Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio` (la schermata 11 passa da fase `microfono` a `pronta`), `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
+Azioni di servizio: `richiedi-permessi` (consenti fotocamera e microfono), `riprova-permessi`, `riprova-microfono`, `continua-senza-audio`, `vai-alla-camera`, `lascia-sessione`, `aiuto`, `indietro`.
 Solo aspetto: `cambia-tema`, e gli «esempio-*» del mockup (la finta richiesta del sistema, che in modo app non compare).
 Bind: `fase` (`ask`, `richiesta`, `pronta`, `negato`, `microfono`), `camera-nome` (la riga sopra il titolo).
 Stati: richiesta iniziale, richiesta del sistema in corso, pronta, permesso negato, solo microfono mancante.
@@ -259,7 +259,7 @@ Stati: richiesta iniziale, richiesta del sistema in corso, pronta, permesso nega
 ## 12 · Camera in ripresa (telefono)
 
 Una sola schermata (lo schermo del telefono), adattata alla finestra: su tablet o PC resta una colonna centrata.
-Azioni di servizio: `rec` e `stop` (un solo pulsante: `rec` da ferma, `stop` se registra, visibile solo se la regia ha dato i comandi), `foto` (idem), `zoom` `{valore: 1|2|3}`, `cambia-nome`, `tieni-schermo-acceso` (richiede il blocco dello schermo e mostra un avviso; stato `schermo-acceso`: si/no), `esci-sessione`.
+Azioni di servizio: `rec` e `stop` (un solo pulsante: `rec` da ferma, `stop` se registra, visibile solo se la regia ha dato i comandi), `foto` (idem), `zoom` `{valore: 1|2|3}`, `cambia-nome`, `tieni-schermo-acceso`, `esci-sessione`.
 Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
 Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
 Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
