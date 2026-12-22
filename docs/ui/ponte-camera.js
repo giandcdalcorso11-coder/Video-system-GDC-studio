@@ -5,10 +5,14 @@
 const CiakCam = (() => {
   const V = 1, T = (f, d) => { try { return f(); } catch { return d; } };
   let m = null; // schermata montata: { nome, frame, ready }
+  let senzaAudio = false; // l'utente ha scelto di continuare senza microfono
+  /* breve avviso sopra la schermata (le schermate non hanno un campo per i messaggi dell'app) */
+  const avviso = (t) => T(() => { let a = document.getElementById("pvAvviso"); if (!a) { a = document.createElement("div"); a.id = "pvAvviso"; a.setAttribute("role", "status"); a.style.cssText = "position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:70;max-width:86vw;font:13px/1.35 system-ui,sans-serif;padding:9px 14px;border-radius:14px;background:rgba(20,20,24,.92);color:#fff;text-align:center;pointer-events:none"; document.body.appendChild(a); } a.textContent = t; a.style.display = "block"; clearTimeout(avviso.t); avviso.t = setTimeout(() => { a.style.display = "none"; }, 3200); });
+  const schermoAcceso = () => T(() => !!wl, false);
   const hms = (ms) => { const s = Math.floor(ms / 1000); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":"); };
   const go = () => T(() => store.get("gdc.camGo", "") === pairing.c, false);
   const stato11 = () => {
-    const err = String(lastErr || ""), fase = stream ? (/^Microfono/.test(err) ? "microfono" : "pronta") : (opening ? "richiesta" : /Camera non disponibile|NotAllowed|permesso/i.test(err) ? "negato" : "ask");
+    const err = String(lastErr || ""), fase = stream ? (/^Microfono/.test(err) && !senzaAudio ? "microfono" : "pronta") : (opening ? "richiesta" : /Camera non disponibile|NotAllowed|permesso/i.test(err) ? "negato" : "ask");
     return { bind: { fase, "camera-nome": cfg.name || "Camera" }, liste: {} };
   };
   const stato12 = () => {
@@ -17,7 +21,7 @@ const CiakCam = (() => {
       "camera-nome": label || cfg.name || "Camera", tempo: hms(s.recMs || 0), batteria: s.battery != null ? `Batteria ${Math.round(s.battery)}%` : "Batteria n/d",
       collegamento: conn ? "Collegata alla regia" : "In attesa della regia", "modo-testo": s.slow ? modo + " · rallentatore" : modo,
       spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
-      "clip-n": String(s.clipsTot || 0), comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
+      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
   };
   const T2 = T;
 
@@ -118,7 +122,7 @@ const CiakCam = (() => {
     "entra-con-codice": async (p) => { ENT.esito = ""; const r = await risolvi(p.codice); if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; } },
     "entra-con-nome": async (p) => { ENT.esito = ""; const r = await risolvi(p.codice); if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; ENT.fase = "nome"; } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; } },
     collegati: async (p) => { let c = ENT.coll; if (!c) { const r = await risolvi(p.codice); if (r.esito !== "ok") { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; return; } c = r.collegamento; } entra(c, p.nome); },
-    "richiedi-permessi": ask, "riprova-permessi": ask, "riprova-microfono": ask,
+    "richiedi-permessi": () => { senzaAudio = false; ask(); }, "riprova-permessi": () => { senzaAudio = false; ask(); }, "riprova-microfono": () => { senzaAudio = false; ask(); },
     "vai-alla-camera": () => { store.set("gdc.camGo", pairing.c); if (typeof PubCam !== "undefined") PubCam.tick(true); },
     home: () => { if (helpBox) closeHelp(); if (m && m.nome === "entra") { location.href = "dashboard.html"; return; } exitSession(); },
     "lascia-sessione": exitSession, "esci-sessione": exitSession,
@@ -127,7 +131,7 @@ const CiakCam = (() => {
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
     "apri-file": () => openHelp("13-invio-file", stato13), "riprendi-invio": () => {}, "torna-alla-home": () => closeHelp(),
-    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => closeHelp(), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": soon("continua-senza-audio"), "tieni-schermo-acceso": soon("tieni-schermo-acceso"), indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
+    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => closeHelp(), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": () => { senzaAudio = true; dbg("info", "ui", "l'utente continua senza audio: registro solo il video"); avviso("Continui senza audio: registro solo il video"); push(); }, "tieni-schermo-acceso": async () => { if (!("wakeLock" in navigator)) { avviso("Questo browser non può tenere lo schermo acceso: disattiva il blocco automatico dalle impostazioni del telefono"); return; } try { if (typeof wakeOn === "function") await wakeOn(); } catch { /* ok */ } avviso(schermoAcceso() ? "Lo schermo resta acceso finché la camera è aperta" : "Non riesco a tenere lo schermo acceso: tocca lo schermo e riprova"); push(); }, indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };
   function show(el, nome) { // monta la schermata a tutta finestra dentro `el`
