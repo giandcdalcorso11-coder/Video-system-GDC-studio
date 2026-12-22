@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 221
-**Ultimo aggiornamento:** 2026-12-22 12:10
+**Versione:** 222
+**Ultimo aggiornamento:** 2026-12-22 13:20
 
 ## Vision
 
@@ -259,6 +259,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-22 13:20] r191: «Vedi piani» e «Scegli preset» in sessione collegati
+
+**Riepilogo:** gli ultimi due placeholder dell'app aprono ora un pannello semplice dell'app (finché Grafica non disegna le sue schermate): i piani con ciò che Gratuito e Pro fanno davvero oggi, e la scelta del preset durante la sessione.
+
+**Cosa è stato fatto:**
+- `vedi-piani`: pannello «Piani» con Gratuito e Pro descritti solo con ciò che il codice davvero distingue (qualità 4K, vista personalizzata, colori, controlli avanzati) e con la via per avere Pro oggi (codice invito in Impostazioni). Nessun prezzo né limite di camere inventati: i pagamenti non ci sono ancora.
+- `apri-preset` (regia): pannello «Scegli preset» con i preset base e quelli dell'account. La scelta imposta il nome del preset, e se il preset ha valori applica modo principale, vista e qualità (4K solo con Pro, e non mentre una camera registra).
+- Test 46 (6 controlli). Quick set 184 + 6.
+
+**Decisione presa (da rivedere):** i due pannelli sono miei e provvisori; se Grafica li disegna, basta sostituirli mantenendo le azioni. I preset base (Studio, Sport, Esperienze, Eventi) in sessione cambiano solo il nome: i loro valori stanno nella schermata di creazione, non nel codice.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `tests/cases/46-piani-preset.mjs`, versioni r191.
+
+---
+
 
 ### [2026-12-22 12:10] r190: elimina account (migrazione 0019)
 

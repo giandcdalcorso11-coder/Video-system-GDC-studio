@@ -31,7 +31,7 @@ const CiakBridge = (() => {
     "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
     "scatto-perpetuo-impostazioni": (p) => { const o = Mode.ser; if (p.ogni != null) o.int = Math.max(1, Number(p.ogni) || 5); if (p.per != null) o.total = Math.max(0, Number(p.per) || 0); store.set("gdc.serie", { int: o.int, total: o.total }); },
     "zoom-tutte": (p) => { const z = Math.max(1, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
-    "apri-preset": () => dbg("info", "ui", "apri-preset: la modifica del preset in sessione non è ancora disponibile"),
+    "apri-preset": () => apriPreset(),
     "azzera-preset": () => store.set("gdc.presetNome", ""),
     "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
     "modo-tutte": (p) => { if (cameras.some((c) => inRec(c.id))) return dbg("info", "ui", "modo: non si cambia durante la registrazione"); const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
@@ -65,7 +65,7 @@ const CiakBridge = (() => {
     "azzera-esito-account": () => { SIC.pw = { esito: "", busy: false }; SIC.em = { esito: "", busy: false }; SIC.del = { esito: "", busy: false }; },
     "salva-nome": async (p) => { if (window.GDC_ACCT) { const r = await GDC_ACCT.setNome(p && p.nome); if (!r.ok) dbg("warn", "ui", "salva-nome: " + r.errore); } },
     notifiche: (p) => { if (p && p.tipo) store.set("gdc.notif." + p.tipo, p.on === true || p.on === "si" || p.on === "true"); },
-    "vedi-piani": () => dbg("info", "ui", "vedi-piani: non ancora disponibile"),
+    "vedi-piani": () => vediPiani(),
     "elimina-account": async () => { if (SIC.del.busy) return; SIC.del = { esito: "", busy: true }; const r = await GDC_ACCT.eliminaAccount(); SIC.del = { esito: r.esito === "ok" ? (r.accesso === "eliminato" ? "eliminato" : "dati-eliminati") : (r.esito || "errore"), busy: false }; dbg(r.esito === "ok" ? "info" : "warn", "account", `elimina-account: ${SIC.del.esito}`); avvisoAccount({ eliminato: "Account eliminato. I tuoi dati sono stati cancellati.", "dati-eliminati": "Dati di Ciak Stuff cancellati. L'accesso resta, perché serve a un'altra app dello stesso account.", admin: "Il titolare non può eliminarsi da qui: togli prima il ruolo di titolare.", accesso: "Accedi di nuovo per eliminare l'account." }[SIC.del.esito] || "Non è stato possibile eliminare l'account: riprova tra poco."); },
     "apri-privacy": () => openTesto("privacy"), privacy: () => openTesto("privacy"), termini: () => openTesto("privacy"),
     "apri-aiuto": () => openTesto("aiuto"), aiuto: () => openTesto("aiuto"),
@@ -392,6 +392,41 @@ const CiakBridge = (() => {
   }
   function closeImp() { if (!impBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "impostazioni")); impBox.remove(); impBox = null; }
   const avvisoAccount = (t) => T(() => { let a = document.getElementById("pvAvvisoAcc"); if (!a) { a = document.createElement("div"); a.id = "pvAvvisoAcc"; a.setAttribute("role", "status"); a.style.cssText = "position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:70;max-width:86vw;font:13px/1.35 system-ui,sans-serif;padding:9px 14px;border-radius:14px;background:rgba(20,20,24,.92);color:#fff;text-align:center;pointer-events:none"; document.body.appendChild(a); } a.textContent = t; a.style.display = "block"; clearTimeout(avvisoAccount.t); avvisoAccount.t = setTimeout(() => { a.style.display = "none"; }, 6000); }, null);
+  /* ---- pannelli semplici dell'app (Piani, Scegli preset): finché Grafica non li disegna ---- */
+  function pannello(id, titolo, corpo) {
+    const vecchio = document.getElementById(id); if (vecchio) vecchio.remove();
+    const el = document.createElement("div"); el.id = id; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", titolo);
+    el.style.cssText = "position:fixed;inset:0;z-index:72;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;font:14px/1.45 system-ui,sans-serif";
+    const box = document.createElement("div"); box.style.cssText = "background:#1C1713;color:#F3F4F6;border-radius:20px;padding:18px;max-width:440px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)";
+    const h = document.createElement("div"); h.textContent = titolo; h.style.cssText = "font-weight:700;font-size:17px;margin-bottom:10px"; box.appendChild(h);
+    box.appendChild(corpo);
+    const chiudi = document.createElement("button"); chiudi.textContent = "Chiudi"; chiudi.style.cssText = "margin-top:14px;width:100%;padding:11px;border-radius:12px;border:0;background:#3a3129;color:#fff;font:inherit;font-weight:600;cursor:pointer";
+    chiudi.onclick = () => el.remove(); box.appendChild(chiudi); el.appendChild(box); el.addEventListener("click", (e) => { if (e.target === el) el.remove(); }); document.body.appendChild(el); return el;
+  }
+  const riga = (t, sub, onclick) => { const b = document.createElement(onclick ? "button" : "div"); b.style.cssText = "display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid #3a3129;background:#241d17;color:#F3F4F6;font:inherit;" + (onclick ? "cursor:pointer" : ""); const a = document.createElement("div"); a.textContent = t; a.style.fontWeight = "600"; b.appendChild(a); if (sub) { const c = document.createElement("div"); c.textContent = sub; c.style.cssText = "font-size:12.5px;opacity:.75;margin-top:2px"; b.appendChild(c); } if (onclick) b.onclick = onclick; return b; };
+  function vediPiani() {
+    const pro = T(() => GDC_ACCT.piano === "pro", false), c = document.createElement("div");
+    c.appendChild(riga(pro ? "Il tuo piano: Pro" : "Il tuo piano: Gratuito", pro ? "Hai tutte le funzioni Pro." : "Le funzioni di base sono incluse."));
+    c.appendChild(riga("Gratuito", "Camere e regia, trasferimento dei file sul tuo computer o sul telefono, qualità standard (1080p)."));
+    c.appendChild(riga("Pro", "Qualità alta (4K), vista personalizzata delle camere, colori dell'app personalizzati e controlli avanzati della camera."));
+    c.appendChild(riga("Come avere Pro oggi", "Con un codice invito: Impostazioni › «Hai un codice invito?» (anche a ore, attivi tu il pass quando serve). I pagamenti non ci sono ancora."));
+    pannello("pvPiani", "Piani", c);
+  }
+  function apriPreset() {
+    const c = document.createElement("div"), scelto = store.get("gdc.presetNome", "") || "";
+    const base = T(() => (GDC_PUB.PRESETS || []).map((x) => ({ nome: x.name, info: x.note, valori: null })), []), mio = T(() => GDC_ACCT.presets.map((x) => ({ nome: x.nome, info: x.info, valori: x.valori })), []);
+    const tutti = [...base, ...mio]; if (!tutti.length) c.appendChild(riga("Nessun preset disponibile"));
+    tutti.forEach((x) => c.appendChild(riga((x.nome === scelto ? "✓ " : "") + x.nome, x.info, () => { scegliPreset(x); const el = document.getElementById("pvPreset"); if (el) el.remove(); })));
+    pannello("pvPreset", "Scegli preset", c);
+  }
+  /* applica a sessione in corso ciò che si può cambiare senza fermare nessuno: nome, modo principale, vista, qualità */
+  function scegliPreset(x) {
+    store.set("gdc.presetNome", x.nome || ""); const v = x.valori || {};
+    const mp = { "Video": "video", "Foto": "foto", "Time-lapse": "timelapse", "Rallentatore 2×": "slowmotion" }[v.main]; if (mp) store.set("gdc.mainMode", mp);
+    const vm = { "Automatico": "auto", "Singola": "single", "Scorrimento": "scroll", "Personalizzato": "free" }[v.view]; if (vm) T(() => Views.set(vm), 0);
+    if (v.res === "4K" || v.res === "1080p") AZ["qualita-tutte"]({ qualita: v.res === "4K" ? "alta" : "standard" });
+    dbg("info", "ui", `preset scelto in sessione: ${x.nome}`);
+  }
   const SIC = { pw: { esito: "", busy: false }, em: { esito: "", busy: false }, del: { esito: "", busy: false } }; /* esiti dei cambi password/email */
   function statoImpostazioni() {
     const lg = T(() => GDC_ACCT.logged, false), pi = T(() => GDC_ACCT.piano, "nessuno");
