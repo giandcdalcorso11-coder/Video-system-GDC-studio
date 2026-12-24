@@ -124,6 +124,10 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 - Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
+- **Prova r201 (24/12):**
+  - **Zoom per camera:** su ogni scheda una riga di tasti 0,5× / 1× / 2× / 3× → `zoom-camera {id, valore}`; il 0,5× compare solo con `zoom-min` ≤ 0,5 nella lista `camere`; il tasto acceso è quello vicino a `zoom`; la riga sparisce con `zoom-disponibile` = `no`. La ghiera di «tutte» parte da 0,5 con il bind `zoom-tutte-min` = 0.5 (compare il tick «0,5»). Dettagli (08): i passi scendono fino a `zoom-min` (bind). Camera (12): tasto 0,5× accanto a 1/2/3 con il bind `zoom-min` ≤ 0,5 → `zoom {valore:0.5}`.
+  - **Popup della barra** (impostazioni di sessione, scatto perpetuo, info): fondo chiaro/scuro del tema con testo a contrasto; il pannello impostazioni è ancorato sopra il pulsante «Impostazioni» a destra, scorrevole se alto; sotto i 1200 px (iPad, telefono) è un foglio dal basso sopra la barra.
+  - **Segnale «Foto ✓»:** il tasto Foto della barra diventa verde con una spunta e un breve alone per ~1,4 s (si annuncia anche ai lettori di schermo); è locale, parte insieme a `foto-tutte`.
 - **Aggiunte del 24/12 (r193):**
   - **Torcia:** su ogni scheda camera, pulsante «Torcia» (interruttore) → `torcia {id, on}`, visibile solo se la camera ha `torcia-disponibile` = `si`, stato da `torcia` (`si`|`no`). Nella barra, accanto al selettore Standard 1080p / Alta 4K, pulsante tondo «Torcia di tutte le camere» → `torcia-tutte {on}`, visibile solo con il bind globale `torcia-tutte-disponibile` = `si`, acceso con `torcia-tutte` = `si`.
   - **Scatto perpetuo:** se almeno una camera sta scattando (`scatto-perpetuo` = `si` in una camera) il pulsante della barra diventa «stop» (quadrato) e manda `scatto-perpetuo-tutte {on:false}`; altrimenti è il ▶ che manda `{on:true}`.

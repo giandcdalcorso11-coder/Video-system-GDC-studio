@@ -28,6 +28,7 @@ C_RULES=COMMON+[
  ('>Cambia il nome<','data-ciak-action="cambia-nome"'),
  ('>Tieni lo schermo acceso<','data-ciak-action="tieni-schermo-acceso"'),
  ('>Esci dalla sessione<','data-ciak-action="esci-sessione"'),
+ ('onClick="{{sz0}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":0.5}\''),
  ('onClick="{{sz1}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":1}\''),
  ('onClick="{{sz2}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":2}\''),
  ('onClick="{{sz3}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":3}\''),
@@ -43,7 +44,7 @@ C_REPL=[
  ('<span>{{modeText}}</span><span>Spazio 2 h 10 min</span><button class="pil fbt" aria-label="Apri i file: {{clips}} clip">File · {{clips}}</button>','<span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><button class="pil fbt" data-ciak-action="apri-file" aria-label="Apri i file">File · <span data-ciak-bind="clip-n">{{clips}}</span></button>'),
  ('<div class="orbs" aria-hidden="true">','<div data-ciak-slot="video" style="position:absolute;inset:0;z-index:0"></div><div class="orbs" aria-hidden="true">',True),
 ]
-C_LREPL=[("o.stpCls = s.rec ? 'stp' : '';","o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : '';")]
+C_LREPL=[("o.z05 = true;","o.z05 = Number(hb['zoom-min']) <= 0.5 || window.CIAK.modo !== 'app' && hb['zoom-min'] == null;"),("o.stpCls = s.rec ? 'stp' : '';","o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : '';")]
 C_OVERRIDE="Object.assign({}, B.comandi ? { perm: B.comandi === 'si' } : {}, B.registra ? { rec: B.registra === 'si' } : {})"
 def build_camera(page):
     return M.build(page,'12-camera-in-ripresa','Camera in ripresa','Camera',C_RULES,C_REPL,C_LREPL,only='tel',fit=True,override=C_OVERRIDE)
