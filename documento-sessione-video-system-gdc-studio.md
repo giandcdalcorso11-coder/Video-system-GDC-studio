@@ -273,7 +273,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 **Limiti:** serve aver fatto l'accesso sul telefono e aprire la Home con quel browser perché le sessioni salgano; senza accesso non compare nulla (come lo storico della regia). Valgono le sessioni da ora in poi.
 
-**File consegnati/modificati:** `supabase/migrations/0020_ciak_partecipazioni.sql`, `docs/account.js`, `docs/camera/03-identita.js`, `docs/ui/ponte.js`, `tests/cases/49-storico-camera.mjs`, versioni r198.
+**File consegnati/modificati:** `supabase/migrations/0020_ciak_partecipazioni.sql`, `docs/account.js`, `docs/camera/03-identita.js`, `docs/ui/ponte.js`, `tests/cases/49-storico-camera.mjs`, versioni r199 (r198 subito corretta: le nuove richieste ritardavano il caricamento dello storico, test 43).
 
 ---
 

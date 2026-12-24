@@ -244,9 +244,9 @@
   }
   async function loadSessioni() {
     if (!ses) { sessioni = []; partecipazioni = []; return sessioni; }
+    try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il,riepilogo&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
     try { await inviaCamera(); } catch { /* si riprova alla prossima apertura */ }
     try { partecipazioni = (await rest("ciak_partecipazioni?select=chiave,nome,camera,clip,creato_il&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
-    try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il,riepilogo&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
     return sessioni;
   }
   /* registra una sessione nello storico (keepalive: la pagina può ricaricarsi subito dopo) */
