@@ -57,18 +57,21 @@ const CiakCam = (() => {
   async function scanAvvia() {
     scanFerma();
     try {
-      SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+      SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); SCAN.n = 0; SCAN.busy = false; SCAN.logT = 0;
       const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; v.id = "entScan"; v.style.cssText = "position:fixed;z-index:80;object-fit:cover;pointer-events:none;background:#000;border-radius:14px"; document.body.appendChild(v); SCAN.v = v; await v.play().catch(() => {});
       SCAN.c = document.createElement("canvas"); const bd = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+      dbg("info", "ui", `scanner QR avviato (${bd ? "BarcodeDetector" : window.jsQR ? "jsQR" : "nessun lettore disponibile"})`);
       SCAN.t = setInterval(async () => {
-        if (!SCAN.v || SCAN.v.readyState < 2) return; let txt = "";
+        if (!SCAN.v || SCAN.v.readyState < 2 || SCAN.busy) return; let txt = ""; SCAN.busy = true; SCAN.n++;
+        if (Date.now() - SCAN.logT > 5000) { SCAN.logT = Date.now(); dbg("info", "ui", `scanner QR: ${SCAN.n} immagini analizzate, video ${SCAN.v.videoWidth}x${SCAN.v.videoHeight}`); }
         try {
           if (bd) { const r = await bd.detect(SCAN.v); txt = r[0] ? r[0].rawValue : ""; }
-          else if (window.jsQR) { const w = SCAN.v.videoWidth, h = SCAN.v.videoHeight, k = Math.min(1, 480 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(SCAN.v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height); const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
+          else if (window.jsQR) { const w = SCAN.v.videoWidth, h = SCAN.v.videoHeight, k = Math.min(1, 1100 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(SCAN.v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height); const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
         } catch { /* ok */ }
-        if (!txt) return; scanFerma(); const r = await risolvi(txt.includes("#") ? txt.split("#").pop() : txt);
-        if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; }
-      }, 250);
+        SCAN.busy = false;
+        if (!txt) return; dbg("info", "ui", `scanner QR: letto un codice di ${txt.length} caratteri`); scanFerma(); const r = await risolvi(txt.includes("#") ? txt.split("#").pop() : txt);
+        if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { dbg("warn", "ui", `scanner QR: codice letto ma non valido (${r.esito || "non-trovato"})`); ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; }
+      }, 300);
     } catch (e) { dbg("warn", "ui", `scanner QR: ${e.name}`); ENT.fase = "codice"; ENT.esito = "non-trovato"; }
   }
   function scanFerma() { clearInterval(SCAN.t); try { SCAN.st && SCAN.st.getTracks().forEach((t) => t.stop()); } catch { /* ok */ } SCAN.st = null; if (SCAN.v) { SCAN.v.remove(); SCAN.v = null; } }
@@ -131,7 +134,7 @@ const CiakCam = (() => {
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
     "apri-file": () => openHelp("13-invio-file", stato13), "riprendi-invio": () => {}, "torna-alla-home": () => closeHelp(),
-    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => closeHelp(), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": () => { senzaAudio = true; dbg("info", "ui", "l'utente continua senza audio: registro solo il video"); avviso("Continui senza audio: registro solo il video"); push(); }, "tieni-schermo-acceso": async () => { if (!("wakeLock" in navigator)) { avviso("Questo browser non può tenere lo schermo acceso: disattiva il blocco automatico dalle impostazioni del telefono"); return; } try { if (typeof wakeOn === "function") await wakeOn(); } catch { /* ok */ } avviso(schermoAcceso() ? "Lo schermo resta acceso finché la camera è aperta" : "Non riesco a tenere lo schermo acceso: tocca lo schermo e riprova"); push(); }, indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
+    aiuto: () => openHelp("18-aiuto"), "apri-come-funziona": () => closeHelp(), "apri-aiuto": () => openHelp("18-aiuto"), "apri-impostazioni": () => closeHelp(), "apri-privacy": () => openHelp("20-privacy-termini"), "continua-senza-audio": () => { senzaAudio = true; dbg("info", "ui", "l'utente continua senza audio: registro solo il video"); avviso("Continui senza audio: registro solo il video"); push(); }, "tieni-schermo-acceso": async () => { if (!("wakeLock" in navigator)) { avviso("Questo browser non può tenere lo schermo acceso: disattiva il blocco automatico dalle impostazioni del telefono"); return; } try { if (typeof wakeOn === "function") await wakeOn(); } catch { /* ok */ } avviso(schermoAcceso() ? "Lo schermo resta acceso finché la camera è aperta" : "Non riesco a tenere lo schermo acceso: tocca lo schermo e riprova"); push(); }, indietro: () => { if (helpBox) { closeHelp(); return; } if (m && m.nome === "entra") { if (ENT.fase !== "codice") { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; } else location.href = "dashboard.html"; return; } if (m && m.nome === "camera" && !recording) { /* freccia della schermata 12: torna alla 11 senza lasciare la sessione (si esce dal menu ⋯) */ store.set("gdc.camGo", ""); dbg("info", "ui", "indietro dalla camera: torno alla schermata dei permessi, resto in sessione"); if (typeof PubCam !== "undefined") PubCam.tick(true); return; } if (m && m.nome === "permessi" && !recording) { try { stopCam(); } catch { /* ok */ } leaveSession("Hai lasciato la sessione: inquadra il QR valido della regia."); } else exitSession(); },
   };
   const push = () => { if (m && m.ready && m.frame.contentWindow) { const f = BUILD[m.nome]; if (f) m.frame.contentWindow.postMessage({ ciak: "stato", v: V, ...f() }, "*"); } };
   function show(el, nome) { // monta la schermata a tutta finestra dentro `el`

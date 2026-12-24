@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 222
-**Ultimo aggiornamento:** 2026-12-22 13:20
+**Versione:** 223
+**Ultimo aggiornamento:** 2026-12-24 15:45
 
 ## Vision
 
@@ -259,6 +259,38 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 15:45] r192: correzioni dalla prova su dispositivi veri (QR, avviso trasferimenti, anteprima, indietro, «già salvato»)
+
+**Riepilogo:** letti i log della prova del 24/12 (regia + iPhone XR, iPhone 15, iPad): corretti il lettore QR, l'immagine finta sotto le anteprime della regia, il comando «già salvato» che non arrivava alle camere, aggiunto l'avviso dei trasferimenti e il ritorno indietro dalla camera.
+
+**Cosa è stato fatto:**
+**Bug: la camera non riconosce il QR della regia**
+**Sintomo:** dalla Home, «Camera» › scansione: il QR non viene letto; nei log nessuna riga dello scanner.
+**Causa:** probabile (non accertata): l'iPhone XR (iOS 16.3) non ha BarcodeDetector e usa jsQR su un'immagine ridotta a 480 px; il QR della regia contiene un link lungo, quindi molto fitto.
+**Fix applicato:** lettura a 1100 px, camera a 1280×720, un'analisi alla volta, righe di log (avvio, immagini analizzate ogni 5 s, codice letto, esito). Da confermare sul telefono.
+
+**Bug: «già salvato» non arrivava alla camera**
+**Sintomo:** 16 avvisi `file_saved non supportato su camera reale` nel log della regia.
+**Causa:** `file_saved` mancava nell'elenco dei comandi ammessi dal trasporto (`05-trasporto.js`).
+**Fix applicato:** aggiunto. Scoperto subito dopo dai test (03 e 04) un secondo problema: il comando poteva rimettere nell'archivio una clip appena tolta dal telefono dopo la verifica. Corretto con un elenco delle registrazioni già eliminate (`GONE`). Test 03 e 04 verdi (25/25).
+
+**Bug: immagine finta visibile sotto le anteprime live della regia**
+**Sintomo:** scorrendo, l'anteprima segue in ritardo e si vede l'immagine sotto.
+**Causa:** le anteprime sono sopra la schermata e seguono lo scorrimento con un ritardo inevitabile (soprattutto iPad); sotto c'era lo sfondo illustrato del segnaposto.
+**Fix applicato:** sotto il video lo sfondo diventa nero. Il ritardo resta, ma non si vede più l'immagine. Da confermare su iPad.
+
+- Avviso dei trasferimenti: bind `trasferimenti-avviso`, `-completati`, `-mancanti`; Grafica ha disegnato la riga (09 e pannello della regia); più un avviso a comparsa all'arrivo dell'ultimo file.
+- Freccia «indietro» nella schermata 12 (Grafica): da ferma torna ai permessi senza lasciare la sessione; se si registra chiede conferma prima di uscire.
+- Letto nei log: errori ICE 701 (nomi dei server STUN/TURN non risolti dalla rete di una camera: due volte anteprima ferma ~15 s); wake lock non supportato su iOS 16.3 (iPhone XR) e rifiutato 3 volte sull'iPhone 15.
+- Test 47 (3 controlli).
+
+**Da provare:** QR con l'iPhone XR; scorrimento della regia su iPad; freccia indietro dalla camera; «già salvato» nel pannello file della camera; avviso a fine trasferimenti.
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `docs/ui/ponte.js`, `docs/dashboard/05-trasporto.js`, `docs/camera/14-trasferimento.js`, `docs/camera/15-comandi.js`, `docs/ui/CONTRATTO.md`, `tests/cases/47-avviso-trasferimenti.mjs`, schermate di Grafica, versioni r192.
+
+---
+
 
 ### [2026-12-22 13:20] r191: «Vedi piani» e «Scegli preset» in sessione collegati
 

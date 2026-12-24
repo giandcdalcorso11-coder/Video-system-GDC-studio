@@ -11,7 +11,7 @@ function xferRun(m, { name, mime, size, source, sid, test }) {
       rt.send("xdone", { id: ID, xid: m.xid, sid: sid || null, ok: true, bytes: r.bytes, mbps: r.mbps });
       if (!test) {
         const s = sessions.find((x) => x.id === sid);
-        if (m.del) { await db.delSession(sid); dbg("info", `registrazione ${sid} eliminata dal telefono dopo la verifica`); await loadSessions(); }
+        if (m.del) { (window.GONE = window.GONE || new Set()).add(sid); await db.delSession(sid); dbg("info", `registrazione ${sid} eliminata dal telefono dopo la verifica`); await loadSessions(); }
         else if (s) { s.status = "inviata"; s.sentAt = Date.now(); await db.putSession(s); renderClips(); }
       }
     })

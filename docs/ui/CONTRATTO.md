@@ -285,3 +285,8 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
+
+
+## Aggiunte del 24/12 (r192): avviso dei trasferimenti nella regia
+
+Nuovi bind in `statoRegia` (validi su ogni schermata della regia, in particolare Trasferimenti e il pannello a destra della regia): `trasferimenti-mancanti` (numero di file non ancora arrivati), `trasferimenti-completati` (`si`|`no`: tutti arrivati) e `trasferimenti-avviso` (testo pronto: «Trasferimenti completati», «Manca 1 file da trasferire», «Mancano N file da trasferire»; vuoto se non ci sono clip). Finché la schermata non lo mostra, l'app fa comparire da sola un avviso «Trasferimenti completati: N file arrivati» quando l'ultimo file arriva.

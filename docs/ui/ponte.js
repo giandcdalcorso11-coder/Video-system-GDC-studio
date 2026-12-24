@@ -155,7 +155,11 @@ const CiakBridge = (() => {
   function trasfBind() {
     const c = T(() => clipTrasf(), []), n = (k) => c.filter((x) => x.stato === k).length, att = T(() => Xfer.active().length, 0), regis = cameras.filter((x) => state[x.id] && (state[x.id].rec || state[x.id].tl)).length;
     const js = T(() => [...Xfer.jobs.values()].filter((j) => !j.test && (j.state === "in corso" || j.state === "attesa")), []), sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0);
-    return { "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis) };
+    const manc = c.length - n("fatto"), compl = c.length > 0 && manc === 0 && !att;
+    /* avviso alla fine dei trasferimenti: una sola volta quando passa da «mancano file» a «tutto arrivato» */
+    if (trasfBind.ult > 0 && manc === 0 && compl) avvisoAccount(`Trasferimenti completati: ${c.length} ${c.length === 1 ? "file arrivato" : "file arrivati"}`);
+    trasfBind.ult = compl ? 0 : manc;
+    return { "trasferimenti-mancanti": String(manc), "trasferimenti-completati": compl ? "si" : "no", "trasferimenti-avviso": !c.length ? "" : compl ? "Trasferimenti completati" : manc === 1 ? "Manca 1 file da trasferire" : `Mancano ${manc} file da trasferire`, "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis) };
   }
   function statoRegia() {
     const cams = (typeof cameras !== "undefined" ? cameras : []), st = (typeof state !== "undefined" ? state : {});
@@ -550,6 +554,7 @@ const CiakBridge = (() => {
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
       const full = sl.getBoundingClientRect();
+      { const bx = sl.parentElement; if (bx) bx.style.background = v.srcObject && !v.hidden ? "#000" : ""; } /* sotto il video via l'immagine finta della schermata: se il video segue in ritardo lo scorrimento non si vede più sotto */
       v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
     });
   }
