@@ -4,14 +4,15 @@ const Xfer = {
   isOld(k) { return !!(k && k.at && Session.cur && Session.cur.start && k.at < Session.cur.start - 5000); },
   sessTxt(k) { return this.isOld(k) ? (k.sn ? ` · da “${esc(k.sn)}”` : " · da una sessione precedente") : ""; },
   jobs: new Map(), delAfter: store.get("gdc.xdel", false), queueRun: false,
-  serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), route: ["direct", "relay"].includes(store.get("gdc.xroute", "auto")) ? store.get("gdc.xroute", "auto") : "auto", hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", false), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
+  serieLive: store.get("gdc.xserie", true), keepPrev: store.get("gdc.xprev", true), route: ["direct", "relay"].includes(store.get("gdc.xroute", "auto")) ? store.get("gdc.xroute", "auto") : "auto", hold: store.get("gdc.xhold", false), auto: store.get("gdc.xauto", true), autoTry: {}, autoNext: {}, autoBusy: {}, autoWarned: false,
   // trasferimento automatico: ogni clip pronta parte da sola (la più vecchia per prima) quando la camera non sta registrando.
   // Con "elimina dal telefono" attivo il telefono tiene solo ciò che non è ancora arrivato (buffer a rotazione).
   /* diagnosi: se ci sono clip pronte ma il trasferimento automatico non parte, lo dico una volta per motivo */
   why(camId, motivo) { const k = camId + "|" + motivo; if (this.whyLast === k) return; this.whyLast = k; dbg("info", "file", `automatico fermo su ${camId}: ${motivo}`); },
   async autoTick(camId) {
     const st = state[camId]; if (!st) return;
-    const pronte = ((st.clips) || []).filter((k) => k.id && k.status === "pronta" && !this.gotOk(camId, k.id)); if (!pronte.length) return;
+    /* solo le clip di questa sessione: quelle rimaste da sessioni precedenti non partono da sole (restano sul telefono, si trasferiscono a mano) */
+    const pronte = ((st.clips) || []).filter((k) => k.id && k.status === "pronta" && this.diSessione(k) && !this.gotOk(camId, k.id)); if (!pronte.length) return;
     if (!(this.auto || this.serieLive)) return this.why(camId, "impostazione automatica spenta");
     if (this.hold) return this.why(camId, "i file restano sui telefoni");
     if (this.autoBusy[camId] || this.queueRun) return;
@@ -38,6 +39,7 @@ const Xfer = {
       if (j.state !== "ok") { if (j.userCancel) this.autoTry[clip.id] = 99; else { const n = this.autoTry[clip.id] = (this.autoTry[clip.id] || 0) + 1; this.autoNext[clip.id] = Date.now() + 60000 * n; log(camId, `${c ? camTitle(c) : camId}: automatico non riuscito per ${clip.file}${n < 3 ? ", riprovo tra " + n + " min" : ": mi fermo, usa Trasferisci"}`); } }
     } finally { this.autoBusy[camId] = false; this.refresh(); setTimeout(() => this.autoTick(camId), serOn ? 250 : 1500); }
   },
+  diSessione(k) { const c = (typeof pairing !== "undefined" && pairing && pairing.c) || ""; return !c || k.sc === c; },
   // clip già arrivata e verificata in questa sessione della regia: non va richiesta di nuovo (il telefono può non aver confermato la cancellazione)
   gotOk(camId, sid) { return [...this.jobs.values()].some((j) => !j.test && j.state === "ok" && j.camId === camId && j.sid === sid); },
   autoAll() { Object.keys(state).forEach((id) => this.autoTick(id)); },
@@ -147,9 +149,9 @@ const Xfer = {
   },
   resume(id) { const j = this.jobs.get(id); if (!j || j.state !== "errore" || j.test) return; j.attempt = 0; j.userCancel = false; j.error = ""; j.note = ""; j.promise = this.runJob(j); this.refresh(); },
   onDone(m) { const j = this.byX.get(m.xid); if (!j || m.ok) return; j.camError = m.error; if (j.opts && j.opts.stop) j.opts.stop("la camera ha risposto: " + m.error); },
-  async all(camId) {
+  async all(camId, soloSessione) {
     if (this.queueRun) return; this.queueRun = true; this.refresh();
-    try { const clips = ((state[camId] && state[camId].clips) || []).filter((k) => k.status === "pronta" && k.id); if (!(await this.ensureDest())) return; for (const k of clips) { const j = await this.start(camId, k); if (!j) break; await j.promise; if (j.state !== "ok") break; } }
+    try { const clips = ((state[camId] && state[camId].clips) || []).filter((k) => k.status === "pronta" && k.id && (!soloSessione || this.diSessione(k))); if (!(await this.ensureDest())) return; for (const k of clips) { const j = await this.start(camId, k); if (!j) break; await j.promise; if (j.state !== "ok") break; } }
     finally { this.queueRun = false; this.refresh(); }
   },
   async save(id) {
@@ -249,7 +251,7 @@ const Xfer = {
       tx.textContent = j.state === "in corso" || j.state === "attesa" ? `· ${pct}% · ${fmtMB(j.got)} · ${j.speed ? (j.speed * 8 / 1e6).toFixed(1) + " Mbps" : ""}${left ? " · circa " + (left >= 3600 ? (left / 3600).toFixed(1) + " h" : left >= 60 ? Math.round(left / 60) + " min" : left + " s") : ""}${this.slowTxt(j, left)}` : j.state === "ok" ? `· ${fmtMB(j.got)} · ${j.mbps ? j.mbps.toFixed(1) + " Mbps" : ""}` : "";
     });
   },
-  async allCams() { if (this.queueRun) return; for (const id of Object.keys(state).filter((i) => state[i] && state[i].online)) { if (!((state[id].clips || []).some((k) => k.id && k.status === "pronta"))) continue; await this.all(id); } },
+  async allCams() { if (this.queueRun) return; for (const id of Object.keys(state).filter((i) => state[i] && state[i].online)) { if (!((state[id].clips || []).some((k) => k.id && k.status === "pronta" && this.diSessione(k)))) continue; await this.all(id, true); } },
   // Avviso su rete lenta: se mancano più di 10 minuti e il file passa dal relay (o è molto lento), si consiglia di rimandare. I file restano sul telefono.
   slowTxt(j, left) {
     if (j.test || j.state !== "in corso" || !left || Date.now() - j.at < 15000) return "";

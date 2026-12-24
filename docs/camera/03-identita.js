@@ -15,7 +15,7 @@ const Lease = {
   read() { try { return JSON.parse(localStorage.getItem(this.k) || "null"); } catch { return null; } },
   write() { try { localStorage.setItem(this.k, JSON.stringify({ i: INST, t: Date.now(), c: Lease.ch(), rec: (typeof recording !== "undefined" && recording) ? recording.sid : "", h: document.hidden ? 1 : 0 })); } catch { /* ok */ } },
   ch() { try { return (typeof pairing !== "undefined" && pairing && pairing.c) || ""; } catch { return ""; } }, // canale della sessione: una scheda di una sessione vecchia non blocca quella della sessione nuova
-  other() { const l = this.read(), mine = this.ch(); return l && l.i !== INST && Date.now() - l.t < 120000 && !(mine && l.c !== mine) ? l : null; },
+  other() { const l = this.read(), mine = this.ch(); return l && l.i !== INST && Date.now() - l.t < (l.rec ? 120000 : 20000) && !(mine && l.c !== mine) ? l : null; },
   mine() { const l = this.read(); return !l || l.i === INST; },
   release() { try { if (this.mine()) localStorage.removeItem(this.k); } catch { /* ok */ } },
 };
@@ -35,7 +35,9 @@ const OS = (() => { const m = navigator.userAgent.match(/OS (\d+)[_.](\d+)(?:[_.
 let joinState = "attesa", joinAt = Date.now(), joinWhy = "";
 /* a quale sessione della regia appartiene ogni clip: il nome arriva dalla regia, la clip se lo porta dietro anche dopo un cambio di sessione */
 let sessName = store.get("gdc.sessName", ""); const clipSess = store.get("gdc.clipSess", {});
-const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };
+/* oltre al nome, ogni clip ricorda il canale della sessione in cui è nata: la regia trasferisce da sola solo quelle della sua sessione */
+const clipChan = store.get("gdc.clipChan", {});
+const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; clipChan[sid] = (pairing && pairing.c) || ""; { const k2 = Object.keys(clipChan); if (k2.length > 600) k2.slice(0, k2.length - 600).forEach((k) => delete clipChan[k]); store.set("gdc.clipChan", clipChan); } const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };
 // nome dei file: <Camera N assegnata dalla regia>_<nome scelto su questo telefono>_<data>_<ora di inizio, corretta con l'orologio della regia>
 let label = store.get("gdc.label", ""), clockOff = Number(store.get("gdc.clockOff", 0)) || 0;
 const safeN = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "").slice(0, 24);

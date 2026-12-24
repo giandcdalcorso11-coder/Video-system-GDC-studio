@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 223
-**Ultimo aggiornamento:** 2026-12-24 15:45
+**Versione:** 224
+**Ultimo aggiornamento:** 2026-12-24 17:15
 
 ## Vision
 
@@ -259,6 +259,38 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 17:15] r193: seconda prova su dispositivi veri (camera bloccata, invio da tastiera, foto, scatto perpetuo, clip di sessioni vecchie, torcia)
+
+**Riepilogo:** corretti i problemi della seconda prova; per torcia, annulla trasferimenti, zoom in diretta e icona di stop la parte app è pronta e i pulsanti li disegna Grafica; restano da decidere impostazioni in sessione, cancellazione dei file in sospeso e storico delle sessioni da camera.
+
+**Cosa è stato fatto:**
+**Bug: iPhone XR fermo su «ultimo passo» con il pulsante che non fa nulla**
+**Sintomo:** dopo varie ricariche e prove con il microfono, il pulsante non rispondeva; risolto chiudendo Safari.
+**Causa:** accertata dai log: «questa camera è già aperta in un'altra scheda (ultimo segno 55 s fa)». Il segno di vita restava valido 120 s anche per una pagina morta, e in Preview non c'era alcun avviso.
+**Fix applicato:** il segno scade dopo 20 s (120 s se l'altra scheda registra); premendo il pulsante la scheda attuale prende il controllo (con conferma se l'altra registra). Da confermare sul telefono.
+
+**Bug: lo scatto perpetuo non si fermava**
+**Sintomo:** il pulsante restava «play»; il tocco non fermava.
+**Causa:** il comando inviato dipende dal fatto che TUTTE le camere stiano scattando; una (XR, spazio finito) si era fermata da sola.
+**Fix applicato:** se almeno una scatta, il tocco le ferma tutte. L'icona di stop la disegna Grafica.
+
+**Bug: le clip di sessioni precedenti partivano con quella nuova**
+**Sintomo:** 84 file in attesa di trasferimento non voluti.
+**Causa:** le clip sulle camere non ricordavano la sessione in cui erano nate.
+**Fix applicato:** ogni clip nuova ricorda il canale della sessione; trasferimento automatico e «Trasferisci tutto» prendono solo quelle della sessione corrente. Le clip vecchie (anche quelle senza canale) restano sulle camere e si trasferiscono a mano.
+
+- Invio da tastiera in un campo di testo preme il pulsante di conferma vicino (✓, Salva, Usa…).
+- Foto scattata da una camera: lampo sulla sua anteprima in regia e avviso con il nome.
+- Trasferimento automatico attivo di default (chi l'ha spento resta spento).
+- Azioni nuove: `annulla-trasferimenti`, `torcia`, `torcia-tutte`, `bianco`; campi per la torcia nella lista camere. La torcia esiste solo dove il telefono la dichiara (nei log: iPhone 15 sì; iPhone XR con iOS 16 e iPad no).
+
+**Da fare (deciso con l'utente o da chiedere):** impostazioni della sessione richiamabili in sessione; cancellazione dei file in sospeso (dalla regia e dalle camere); storico delle sessioni a cui si è partecipati da camera.
+
+**File consegnati/modificati:** `docs/camera/03-identita.js`, `docs/camera/12-stato.js`, `docs/dashboard/07-trasferimento.js`, `docs/ui/ponte.js`, `docs/ui/ponte-camera.js`, `docs/ui/CONTRATTO.md`, versioni r193.
+
+---
+
 
 ### [2026-12-24 15:45] r192: correzioni dalla prova su dispositivi veri (QR, avviso trasferimenti, anteprima, indietro, «già salvato»)
 

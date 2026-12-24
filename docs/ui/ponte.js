@@ -33,7 +33,7 @@ const CiakBridge = (() => {
     "zoom-tutte": (p) => { const z = Math.max(1, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
     "apri-preset": () => apriPreset(),
     "azzera-preset": () => store.set("gdc.presetNome", ""),
-    "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
+    "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); /* se almeno una camera sta già scattando, il tocco ferma tutte (anche se una si è fermata da sola, es. spazio finito) */ const inCorso = cameras.some((c) => state[c.id] && state[c.id].ser && state[c.id].ser.on); if (inCorso && p.on) p = { ...p, on: false }; cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
     "modo-tutte": (p) => { if (cameras.some((c) => inRec(c.id))) return dbg("info", "ui", "modo: non si cambia durante la registrazione"); const slow = p.modo === "rallentatore"; cameras.forEach((c) => { if (!!T(() => state[c.id].slow, false) !== slow) command(c.id, { cmd: "slow_cfg", on: slow }); }); Mode.setAll(slow ? "video" : p.modo); },
     "modifica-titolo": (p) => { Session.rename(p.titolo); try { if (window.GDC_ACCT && GDC_ACCT.logged) GDC_ACCT.rinominaSessione(String((GDC_RT.Pair.load() || {}).c || "").slice(0, 8).toUpperCase(), Session.cur.name); } catch { /* ok */ } },
     "segna": () => { const b = document.getElementById("markBtn"); if (b) b.click(); },
@@ -106,6 +106,8 @@ const CiakBridge = (() => {
     "pausa-trasferimenti": () => { Xfer.paused = true; Xfer.pauseAuto = Xfer.auto; Xfer.auto = false; Xfer.active().forEach((j) => Xfer.cancel(j.id)); },
     "riprendi-trasferimenti": () => { Xfer.paused = false; if (Xfer.pauseAuto !== undefined) Xfer.auto = Xfer.pauseAuto; [...Xfer.jobs.values()].filter((j) => j.state === "errore" && !j.test).forEach((j) => Xfer.resume(j.id)); Xfer.autoAll(); },
     "trasferisci-tutto": () => Xfer.allCams(), "avvia-trasferimenti": () => Xfer.avviaOra(),
+    /* ferma tutti i trasferimenti in corso e in coda e non ne fa ripartire da soli: i file restano sulle camere */
+    "annulla-trasferimenti": () => { const att = T(() => Xfer.active(), []); Xfer.hold = true; store.set("gdc.xhold", true); att.forEach((j) => Xfer.cancel(j.id)); Xfer.refresh(); dbg("info", "ui", `annulla trasferimenti: ${att.length} fermati`); avvisoAccount(att.length ? `Trasferimenti annullati (${att.length}). I file restano sulle camere.` : "Nessun trasferimento da annullare. I nuovi non partono da soli finché non tocchi «Avvia trasferimenti»."); },
     "invia-ora": (p) => { for (const c of cameras) { const k = ((state[c.id] && state[c.id].clips) || []).find((x) => x.id === p.id); if (k) { Xfer.start(c.id, k); break; } } },
     "riprova-cartella": () => { Dest.health = null; Xfer.ensureDest().then(() => Dest.check()).then(() => Xfer.refresh()); },
     "cambia-cartella": () => { Xfer.pick().then(() => Dest.check()); },
@@ -131,6 +133,10 @@ const CiakBridge = (() => {
     "qualita-tutte": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; if (cameras.some((c) => { const st = state[c.id]; return st && (st.rec || st.tl); })) { dbg("info", "ui", "qualita-tutte: ignorata, una camera sta registrando"); return; } store.set("gdc.qualAll", p.qualita === "alta" ? "alta" : "standard"); cameras.forEach((c) => command(c.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 })); },
     "qualita-camera": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; command(p.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 }); },
     "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
+    /* torcia e bilanciamento del bianco: solo per i telefoni che li dichiarano (stato `pro` della camera) */
+    "torcia": (p) => command(p.id, { cmd: "pro", set: { torch: p.on === true || p.on === "si" } }),
+    "torcia-tutte": (p) => { const on = p.on === true || p.on === "si"; cameras.forEach((c) => { if (state[c.id] && state[c.id].pro && state[c.id].pro.torch) command(c.id, { cmd: "pro", set: { torch: on } }); }); },
+    "bianco": (p) => command(p.id, { cmd: "pro", set: p.valore === "caldo" ? { whiteBalanceMode: "manual", colorTemperature: 3200 } : p.valore === "freddo" ? { whiteBalanceMode: "manual", colorTemperature: 6500 } : { whiteBalanceMode: "continuous" } }),
     "postazione-fissa": (p) => command(p.id, { cmd: "station_cfg", on: !!p.on }),
     "rinomina-camera": (p) => { const c = camById(p.id), n = String(p.nome || "").replace(/[<>&"]/g, "").trim().slice(0, 40); if (!c || !n) return; c.name = n; c.renamed = true; saveCams(); transport.send(p.id, { cmd: "rename", name: c.name, device: c.device }); },
     "copia-codice": (p) => { try { navigator.clipboard.writeText((p && p.codice) || Session.code()); } catch { /* ok */ } },
@@ -153,13 +159,13 @@ const CiakBridge = (() => {
   /* dati dell'app -> "stato" per la schermata regia */
   /* riepilogo dei trasferimenti per il pannello a destra della regia */
   function trasfBind() {
-    const c = T(() => clipTrasf(), []), n = (k) => c.filter((x) => x.stato === k).length, att = T(() => Xfer.active().length, 0), regis = cameras.filter((x) => state[x.id] && (state[x.id].rec || state[x.id].tl)).length;
+    const tutte = T(() => clipTrasf(), []), c = tutte.filter((x) => x.vecchia !== "si"), n = (k) => c.filter((x) => x.stato === k).length, att = T(() => Xfer.active().length, 0), regis = cameras.filter((x) => state[x.id] && (state[x.id].rec || state[x.id].tl)).length;
     const js = T(() => [...Xfer.jobs.values()].filter((j) => !j.test && (j.state === "in corso" || j.state === "attesa")), []), sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0);
     const manc = c.length - n("fatto"), compl = c.length > 0 && manc === 0 && !att;
     /* avviso alla fine dei trasferimenti: una sola volta quando passa da «mancano file» a «tutto arrivato» */
     if (trasfBind.ult > 0 && manc === 0 && compl) avvisoAccount(`Trasferimenti completati: ${c.length} ${c.length === 1 ? "file arrivato" : "file arrivati"}`);
     trasfBind.ult = compl ? 0 : manc;
-    return { "trasferimenti-mancanti": String(manc), "trasferimenti-completati": compl ? "si" : "no", "trasferimenti-avviso": !c.length ? "" : compl ? "Trasferimenti completati" : manc === 1 ? "Manca 1 file da trasferire" : `Mancano ${manc} file da trasferire`, "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis) };
+    return { "trasferimenti-mancanti": String(manc), "trasferimenti-completati": compl ? "si" : "no", "trasferimenti-avviso": !c.length ? "" : compl ? "Trasferimenti completati" : manc === 1 ? "Manca 1 file da trasferire" : `Mancano ${manc} file da trasferire`, "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis), "torcia-tutte-disponibile": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch) ? "si" : "no", "torcia-tutte": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch && state[x.id].pro.torch.cur) ? "si" : "no" };
   }
   function statoRegia() {
     const cams = (typeof cameras !== "undefined" ? cameras : []), st = (typeof state !== "undefined" ? state : {});
@@ -177,7 +183,7 @@ const CiakBridge = (() => {
           const s = st[c.id] || {};
           return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
             tempo: s.rec ? fmt(Date.now() - (s.recStart || Date.now())) : "", batteria: s.battery == null ? null : Math.round(s.battery * (s.battery <= 1 ? 100 : 1)), carica: !!s.charging,
-            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec || s.tl ? "rec" : "pronta") : "offline" };
+            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "torcia-disponibile": !!(s.pro && s.pro.torch), torcia: !!(s.pro && s.pro.torch && s.pro.torch.cur), "bianco-disponibile": !!(s.pro && s.pro.wb), "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec || s.tl ? "rec" : "pronta") : "offline" };
         }),
       },
     };
@@ -296,7 +302,7 @@ const CiakBridge = (() => {
       const giaSalvato = T(() => Xfer.salvatoDi(c.id, k.id).length > 0, false);
       const stato = j ? ({ ok: "fatto", "in corso": "in-corso", attesa: "in-coda", interrotto: "in-pausa", errore: "errore" }[j.state] || "in-coda") : k.status === "inviata" ? (!giaSalvato && T(() => Dest.mode === "device", false) ? "da-riscaricare" : "fatto") : "sulla-camera";
       const pct = j && j.state === "in corso" && j.size ? Math.min(100, Math.round(((j.got || 0) / j.size) * 100)) : null;
-      clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si", ...salvatoCampi(c.id, k.id) });
+      clip.push({ id: k.id, camera: String(c.num || i + 1), nome: k.file || k.id, dimensione: k.mb ? `~${k.mb} MB` : "", stato, ...(pct != null ? { pct } : {}), salvabile: j && j.state === "ok" && j.where === "memoria" && !j.saved && j.blob ? "si" : "no", selezionato: j && j.sel === false ? "no" : "si", vecchia: !j && !T(() => Xfer.diSessione(k), true) ? "si" : "no", ...salvatoCampi(c.id, k.id) });
     }));
     return clip;
   }
@@ -507,9 +513,25 @@ const CiakBridge = (() => {
   }
 
   /* Monta una schermata in un iframe dentro host. nome = "regia" | "home" | ... ; file = percorso. Restituisce l'oggetto montato. */
+  /* Invio da tastiera: in un campo di testo dentro una schermata, «Invio» preme il pulsante di conferma vicino (✓, Salva, Usa…) */
+  function ciakInvio(f) {
+    f.addEventListener("load", () => { try {
+      const d = f.contentDocument; if (!d) return;
+      d.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing || e.shiftKey) return; const t = e.target;
+        if (!t || t.tagName !== "INPUT" || /^(checkbox|radio|button|submit|range|color|file)$/.test(t.type)) return;
+        const txt = (b) => `${b.dataset.ciakAction || ""} ${b.getAttribute("aria-label") || ""} ${b.textContent || ""}`;
+        for (let a = t.parentElement, i = 0; a && i < 4; a = a.parentElement, i++) {
+          const bs = [...a.querySelectorAll("button[data-ciak-action]")].filter((b) => !b.disabled && !/annulla|chiudi|indietro|elimina|✕|✗|esci/i.test(txt(b)));
+          const ok = bs.find((b) => /✓|salva|conferma|aggiungi|usa|cambia|invia|entra|crea|ok\b/i.test(txt(b))) || (bs.length === 1 ? bs[0] : null);
+          if (ok) { e.preventDefault(); ok.click(); return; }
+        }
+      });
+    } catch { /* ok */ } });
+  }
   function mount(host, nome, file, opt = {}) {
     const f = document.createElement("iframe"); f.src = file + (file.includes("?") ? "&" : "?") + "v=" + String(PAGE_VERSION).split(" ").pop() + "&tema=" + (opt.tema || "auto"); f.title = nome; f.style.cssText = "border:0;width:100%;height:100%;display:block";
-    host.appendChild(f);
+    ciakInvio(f); host.appendChild(f);
     const m = { nome, frame: f, ready: false, push: () => push(m) }; mounted.push(m); return m;
   }
   /* personalizzazione a 3 colori: solo con account Pro; salvati sull'account (e nel browser) */
@@ -554,6 +576,8 @@ const CiakBridge = (() => {
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
       const full = sl.getBoundingClientRect();
+      /* una camera ha scattato una foto: lampo bianco sulla sua anteprima e avviso con il nome */
+      { const ph = T(() => Number((state[id] || {}).photos) || 0, 0); if (v.ciakPh === undefined) v.ciakPh = ph; else if (ph > v.ciakPh) { v.ciakPh = ph; const nome = T(() => (cameras.find((c) => c.id === id) || {}).name || "", ""); avvisoAccount(`Foto scattata${nome ? " · " + nome : ""}`); const fl = document.createElement("div"); const bb = v.getBoundingClientRect(); fl.style.cssText = `position:fixed;left:${bb.left}px;top:${bb.top}px;width:${bb.width}px;height:${bb.height}px;background:#fff;opacity:.85;z-index:47;pointer-events:none;transition:opacity .5s ease-out;border-radius:inherit`; document.body.appendChild(fl); requestAnimationFrame(() => { fl.style.opacity = "0"; }); setTimeout(() => fl.remove(), 650); } else v.ciakPh = ph; }
       { const bx = sl.parentElement; if (bx) bx.style.background = v.srcObject && !v.hidden ? "#000" : ""; } /* sotto il video via l'immagine finta della schermata: se il video segue in ritardo lo scorrimento non si vede più sotto */
       v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
     });
