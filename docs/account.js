@@ -31,8 +31,8 @@
   const ok = (r) => ({ ok: true, ...r });
   const ko = (e) => ({ ok: false, errore: msg(e), dettaglio: String((e && e.message) || e || "") });
 
-  async function call(path, { method = "POST", body, token } = {}) {
-    const r = await fetch(CFG.u + path, { method, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + (token || CFG.k) }, body: body ? JSON.stringify(body) : undefined });
+  async function call(path, { method = "POST", body, token, extra } = {}) {
+    const r = await fetch(CFG.u + path, { method, headers: { apikey: CFG.k, "Content-Type": "application/json", Authorization: "Bearer " + (token || CFG.k), ...(extra || {}) }, body: body ? JSON.stringify(body) : undefined });
     let j = null; try { j = await r.json(); } catch { /* corpo vuoto */ }
     if (!r.ok) { const er = new Error((j && (j.msg || j.message || j.error_description)) || "errore " + r.status); er.code = j && (j.error_code || j.code); throw er; }
     return j;
@@ -123,6 +123,10 @@
     } catch (e) { return { ok: false, esito: esitoDa(e), errore: e.code === "password_errata" ? ESITI_PW.errata : msg(e) }; }
   }
   async function eliminaSessione(id) {
+    if (String(id).startsWith("cam:")) {
+      const k = String(id).slice(4);
+      try { await rest("ciak_partecipazioni?chiave=eq." + encodeURIComponent(k), { method: "DELETE" }); partecipazioni = partecipazioni.filter((x) => x.chiave !== k); salvaCoda(codaCamera().filter((x) => x.k !== k)); emit(); return ok({}); } catch (e) { return ko(e); }
+    }
     try { await rest("ciak_sessioni?id=eq." + encodeURIComponent(id), { method: "DELETE" }); sessioni = sessioni.filter((x) => x.id !== id); emit(); return ok({}); } catch (e) { return ko(e); }
   }
   /* tre colori dell'app (Pro): {principale, secondario, terziario} oppure null per i predefiniti */
@@ -228,8 +232,20 @@
     const x = presets.find((q) => q.id === id); if (!x) return ko("Preset non trovato.");
     return savePreset({ nome: (x.nome + " (copia)").slice(0, 60), info: x.info, valori: x.valori });
   }
+  /* sessioni fatte come camera: il dispositivo le annota (gdc.camSess), qui vanno sull'account e da lì si leggono */
+  const codaCamera = () => { try { return JSON.parse(localStorage.getItem("gdc.camSess") || "[]"); } catch { return []; } };
+  const salvaCoda = (L) => { try { localStorage.setItem("gdc.camSess", JSON.stringify(L)); } catch { /* ok */ } };
+  let partecipazioni = [];
+  async function inviaCamera() {
+    if (!ses) return; const da = codaCamera().filter((x) => x.k && (!x.uid || x.uid === ses.id) && x.inviate !== x.clip); if (!da.length) return;
+    const t = await token(); if (!t) return;
+    await call("/rest/v1/ciak_partecipazioni?on_conflict=user_id,chiave", { token: t, extra: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: da.map((x) => ({ user_id: ses.id, chiave: x.k, nome: String(x.nome || "Sessione").slice(0, 80), camera: String(x.camera || "Camera").slice(0, 40), clip: Math.min(100000, x.clip || 0), creato_il: new Date(x.t || Date.now()).toISOString() })) });
+    const fatte = new Map(da.map((x) => [x.k, x.clip])); salvaCoda(codaCamera().map((x) => (fatte.has(x.k) ? { ...x, uid: ses.id, inviate: fatte.get(x.k) } : x)));
+  }
   async function loadSessioni() {
-    if (!ses) { sessioni = []; return sessioni; }
+    if (!ses) { sessioni = []; partecipazioni = []; return sessioni; }
+    try { await inviaCamera(); } catch { /* si riprova alla prossima apertura */ }
+    try { partecipazioni = (await rest("ciak_partecipazioni?select=chiave,nome,camera,clip,creato_il&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
     try { sessioni = (await rest("ciak_sessioni?select=id,nome,codice,stato,creato_il,riepilogo&order=creato_il.desc&limit=30", { method: "GET" })) || []; } catch { /* ok */ }
     return sessioni;
   }
@@ -254,17 +270,19 @@
   const inCorso = (x) => x.stato === "attiva" && !!x.codice && x.codice === codiceCorrente() && (() => { try { return !!JSON.parse(localStorage.getItem("gdc.session") || "null"); } catch { return false; } })();
   const fmtQuando = (iso) => { try { return new Date(iso).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const piano = () => (!ses ? "nessuno" : prof ? (prof.piano === "pro" || passOk() ? "pro" : prof.piano) : "gratis");
+  const vocCamera = () => partecipazioni.map((x) => { const come = `Come camera · ${x.camera || "Camera"}`; return { t: Date.parse(x.creato_il) || 0, id: "cam:" + x.chiave, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: "", durata: "", clip: x.clip ? String(x.clip) : "", segni: "", stato: "ok", "stato-testo": come, codice: "", dettaglio: come }; });
+  const conCamera = (l) => [...l, ...vocCamera()].sort((a, b) => b.t - a.t);
   window.GDC_ACCT = {
     signUp, signIn, magic, recover, signOut, setNome, usaCodice, eliminaAccount, get pass() { return passVisibile(); }, attivaPass, concludiSessione, rinominaSessione, salvaColori, eliminaSessione, cambiaPassword, cambiaPasswordAccount, cambiaEmailAccount, get emailInAttesa() { return emailInAttesa; }, get emailCambiata() { return emailCambiata; }, chiudiRecupero: () => { recupero = ""; }, get recupero() { return recupero; }, profile, token, msg, loadPresets, savePreset, deletePreset, duplicatePreset, loadSessioni, addSessione,
-    get sessioniLista() { return sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { t: Date.parse(x.creato_il) || 0, id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; }); },
+    get sessioniLista() { return conCamera(sessioni.map((x) => { const r = x.riepilogo || {}, live = inCorso(x), resto = Number(r.sospese) || 0; return { t: Date.parse(x.creato_il) || 0, id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), camere: r.camere != null ? String(r.camere) : "", durata: r.durata || "", clip: r.clip != null ? String(r.clip) : "", segni: r.segni != null ? String(r.segni) : "", stato: live ? "in-corso" : resto ? "da-scaricare" : "ok", "stato-testo": live ? "In corso" : resto ? `${resto} clip rimaste sui telefoni` : "Conclusa", codice: x.codice || "" }; })); },
     get colori() { return (prof && prof.colori) || null; },
-    get presets() { return presets; }, get storico() { return sessioni.map((x) => ({ t: Date.parse(x.creato_il) || 0, id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" })); },
+    get presets() { return presets; }, get storico() { return conCamera(sessioni.map((x) => ({ t: Date.parse(x.creato_il) || 0, id: x.id, titolo: x.nome || "Sessione", quando: fmtQuando(x.creato_il), dettaglio: x.codice ? "Codice " + x.codice : "" }))); },
     get admin() { return admin; }, adm,
     get logged() { return !!ses; }, get email() { return (ses && ses.email) || ""; }, get nome() { return (prof && prof.nome) || ""; }, get piano() { return piano(); },
     onChange: (f) => listeners.push(f),
   };
   const dati = () => Promise.all([loadPresets(), loadSessioni()]).then(emit);
-  listeners.push(() => { if (ses && !dati.fatto) { dati.fatto = true; dati(); } if (!ses) { dati.fatto = false; presets = []; sessioni = []; } });
+  listeners.push(() => { if (ses && !dati.fatto) { dati.fatto = true; dati(); } if (!ses) { dati.fatto = false; presets = []; sessioni = []; partecipazioni = []; } });
   if (fromHash()) profile(true).then(emit);
   else if (ses) profile().then(emit);
 })();

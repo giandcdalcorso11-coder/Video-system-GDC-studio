@@ -38,9 +38,10 @@ let sessName = store.get("gdc.sessName", ""); const clipSess = store.get("gdc.cl
 /* oltre al nome, ogni clip ricorda il canale della sessione in cui è nata: la regia trasferisce da sola solo quelle della sua sessione */
 const clipChan = store.get("gdc.clipChan", {});
 /* storico delle sessioni a cui questo dispositivo ha partecipato come camera (lo legge «Le mie sessioni», stesso browser) */
+const nuovoId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
 function segnaSessioneCamera(piuUnaClip) {
   try { const c = (pairing && pairing.c) || ""; if (!c) return; const L = store.get("gdc.camSess", []); let x = L.find((e) => e.c === c);
-    if (!x) { x = { c, t: Date.now(), clip: 0 }; L.unshift(x); } x.ultimo = Date.now(); x.nome = sessName || x.nome || "Sessione"; x.camera = label || cfg.name || "Camera"; if (piuUnaClip) x.clip = (x.clip || 0) + 1;
+    if (!x) { x = { c, k: nuovoId(), uid: (() => { try { return (JSON.parse(localStorage.getItem("gdc.acct") || "null") || {}).id || ""; } catch { return ""; } })(), t: Date.now(), clip: 0 }; L.unshift(x); } x.ultimo = Date.now(); x.nome = sessName || x.nome || "Sessione"; x.camera = label || cfg.name || "Camera"; if (piuUnaClip) x.clip = (x.clip || 0) + 1;
     store.set("gdc.camSess", L.slice(0, 100)); } catch { /* ok */ }
 }
 const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; segnaSessioneCamera(true); clipChan[sid] = (pairing && pairing.c) || ""; { const k2 = Object.keys(clipChan); if (k2.length > 600) k2.slice(0, k2.length - 600).forEach((k) => delete clipChan[k]); store.set("gdc.clipChan", clipChan); } const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };

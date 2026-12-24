@@ -51,7 +51,7 @@ const CiakBridge = (() => {
     "torna-alla-home": () => AZ.home(),
     home: () => { closeDash(); closePw(); closeAcc(); closeTesto(); closeSes(); closeImp(); closeFile(); closeDet(); closeAdd(); if (fineBox) { FIN.passo === "fatto" ? fineHome() : closeFine(); return; } if (typeof PubUI === "undefined") return; if (PubUI.live()) { overHome = true; syncRegia(); } else PubUI.closeForm(); },
     "vedi-tutte-le-sessioni": () => openSes(),
-    "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; if (String(p.id).startsWith("cam:")) { store.set("gdc.camSess", store.get("gdc.camSess", []).filter((x) => "cam:" + x.c !== p.id)); return; } const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
+    "elimina-sessione": async (p) => { if (!p || !p.id || !confirm("Eliminare questa sessione dallo storico?")) return; const r = await GDC_ACCT.eliminaSessione(p.id); SES.messaggio = r.ok ? "" : r.errore; },
     "nuova-da-sessione": () => { closeSes(); fineHome(true); },
     "scarica-file-mancanti": () => { dbg("info", "ui", "scarica-file-mancanti: i file sono sui telefoni"); alert("Le clip rimaste sono ancora sui telefoni. Per scaricarle: crea una nuova sessione, collega gli stessi telefoni e apri «Trasferimenti»: le vedrai in elenco."); },
     "cambia-password": async (p) => { PW.inCorso = true; PW.errore = ""; const r = await GDC_ACCT.cambiaPassword(p && p.password); PW.inCorso = false; if (r.ok) { PW.fase = "fatto"; } else { PW.errore = r.errore; if (/Link scaduto/.test(r.errore)) PW.fase = "scaduto"; } },
@@ -263,7 +263,7 @@ const CiakBridge = (() => {
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
   const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
-  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? (A.pass && A.pass.stato === "attivo" && A.pass.ore > 0 ? `Pass attivo · mancano ${resto(A.pass.fino)}` : "Account Pro") : A && A.pass && A.pass.stato === "da-attivare" ? "Pass da attivare" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no", ...passBind() }, liste: { preset: presetListe(), storico: conCamera(T(() => GDC_ACCT.storico, [])) } }; };
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? (A.pass && A.pass.stato === "attivo" && A.pass.ore > 0 ? `Pass attivo · mancano ${resto(A.pass.fino)}` : "Account Pro") : A && A.pass && A.pass.stato === "da-attivare" ? "Pass da attivare" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no", ...passBind() }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   /* ---- Aggiungi camera (schermata 07) sopra la regia ---- */
   let addBox = null;
@@ -373,10 +373,6 @@ const CiakBridge = (() => {
   }
   function closeTesto() { if (!txtBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "testo")); txtBox.remove(); txtBox = null; }
   /* ---- Le mie sessioni (schermata 14) ---- */
-  /* sessioni a cui questo dispositivo ha partecipato come camera (salvate dalla pagina camera nello stesso browser) */
-  const quandoIt = (t) => { try { return new Date(t).toLocaleString("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
-  const camStorico = () => T(() => store.get("gdc.camSess", []).map((x) => ({ t: x.t, id: "cam:" + x.c, titolo: x.nome || "Sessione", quando: quandoIt(x.t), camere: "", durata: "", clip: x.clip ? String(x.clip) : "", segni: "", stato: "ok", "stato-testo": `Come camera · ${x.camera || "Camera"}`, codice: "", dettaglio: `Come camera · ${x.camera || "Camera"}` })), []);
-  const conCamera = (lista) => [...(lista || []), ...camStorico()].sort((a, b) => (b.t || 0) - (a.t || 0));
   const SES = { messaggio: "" };
   let sesBox = null;
   function openSes() {
@@ -386,7 +382,7 @@ const CiakBridge = (() => {
     T(() => GDC_ACCT.loadSessioni(), 0);
   }
   function closeSes() { if (!sesBox) return; mounted.splice(0, mounted.length, ...mounted.filter((m) => m.nome !== "sessioni")); sesBox.remove(); sesBox = null; }
-  const statoSessioni = () => ({ bind: { messaggio: SES.messaggio }, liste: { sessioni: conCamera(T(() => GDC_ACCT.sessioniLista, [])) } });
+  const statoSessioni = () => ({ bind: { messaggio: SES.messaggio }, liste: { sessioni: T(() => GDC_ACCT.sessioniLista, []) } });
   /* ---- Dashboard riservata al titolare (schermata 21) ---- */
   const DASH = { riep: null, codici: [], risultati: [], dett: null, tipo: "sessione", codiceCreato: "" };
   let dashBox = null;

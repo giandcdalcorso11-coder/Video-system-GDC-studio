@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 228
-**Ultimo aggiornamento:** 2026-12-24 18:30
+**Versione:** 229
+**Ultimo aggiornamento:** 2026-12-24 19:00
 
 ## Vision
 
@@ -259,6 +259,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 19:00] r198: lo storico delle sessioni da camera è sull'account
+
+**Riepilogo:** su scelta dell'utente lo storico da camera è salvato sull'account (come detto nei video), non nel solo browser.
+
+**Cosa è stato fatto:**
+- Migrazione `0020_ciak_partecipazioni` applicata a GDC project 2: tabella `ciak_partecipazioni` (chiave casuale del dispositivo, nome sessione, camera, clip; nessun canale salvato), RLS «solo le proprie righe», nessun accesso per `anon`; `ciak_elimina_mio_account` cancella anche queste righe.
+- Verificata in SQL con transazione annullata: l'utente A vede le sue, B non le vede, non le cancella e non può scrivere per A, `anon` senza accesso, eliminazione account con righe a zero.
+- La pagina camera annota la sessione in locale; all'apertura di Home o «Le mie sessioni» con l'account attivo il dispositivo le invia e le legge dall'account. Test 49 (rete finta).
+
+**Decisioni prese:** storico da camera sull'account (l'utente, per coerenza con i video). Supera la voce r197 (storico nel solo browser).
+
+**Limiti:** serve aver fatto l'accesso sul telefono e aprire la Home con quel browser perché le sessioni salgano; senza accesso non compare nulla (come lo storico della regia). Valgono le sessioni da ora in poi.
+
+**File consegnati/modificati:** `supabase/migrations/0020_ciak_partecipazioni.sql`, `docs/account.js`, `docs/camera/03-identita.js`, `docs/ui/ponte.js`, `tests/cases/49-storico-camera.mjs`, versioni r198.
+
+---
+
 
 ### [2026-12-24 18:30] r197: storico delle sessioni fatte da camera
 
