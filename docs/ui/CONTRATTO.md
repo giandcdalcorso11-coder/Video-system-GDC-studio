@@ -296,3 +296,12 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
+
+## Aggiunte del 24/12 (r202): grandangolo 0,5× e zoom per camera
+
+- Lista `camere`: `zoom` (valore attuale), `zoom-min` (0.5 sui telefoni con ultra-grandangolo, altrimenti 1), `zoom-disponibile` (si/no). Bind `zoom-tutte-min`. Azione `zoom-camera {id, valore}` e `zoom-tutte {valore}` accettano da 0.5 a 5.
+- Camera (schermata 12): bind `zoom-min`, `zoom`; azione `zoom {valore}` accetta 0.5.
+
+## Aggiunte del 24/12 (r202): schermata camera (12)
+
+Nuovi bind: `da-trasferire-n`, `da-trasferire-mb`, `qualita` (standard|alta), `qualita-testo`, `torcia-disponibile`, `torcia`. Azione `torcia {on}`. Il video vero della camera ora sta DENTRO la schermata (riquadro `video`): niente deve coprirlo con fondi opachi.

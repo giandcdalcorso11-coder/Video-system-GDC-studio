@@ -30,7 +30,7 @@ const CiakBridge = (() => {
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
     "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
     "scatto-perpetuo-impostazioni": (p) => { const o = Mode.ser; if (p.ogni != null) o.int = Math.max(1, Number(p.ogni) || 5); if (p.per != null) o.total = Math.max(0, Number(p.per) || 0); store.set("gdc.serie", { int: o.int, total: o.total }); },
-    "zoom-tutte": (p) => { const z = Math.max(1, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
+    "zoom-tutte": (p) => { const z = Math.max(0.5, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
     "apri-preset": () => apriPreset(),
     "azzera-preset": () => store.set("gdc.presetNome", ""),
     "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); /* se almeno una camera sta già scattando, il tocco ferma tutte (anche se una si è fermata da sola, es. spazio finito) */ const inCorso = cameras.some((c) => state[c.id] && state[c.id].ser && state[c.id].ser.on); if (inCorso && p.on) p = { ...p, on: false }; cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
@@ -132,7 +132,7 @@ const CiakBridge = (() => {
     "intervallo-timelapse": (p) => Mode.saveTl(p.id, { mode: "man", int: Number(p.secondi) || 5 }),
     "qualita-tutte": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; if (cameras.some((c) => { const st = state[c.id]; return st && (st.rec || st.tl); })) { dbg("info", "ui", "qualita-tutte: ignorata, una camera sta registrando"); return; } store.set("gdc.qualAll", p.qualita === "alta" ? "alta" : "standard"); cameras.forEach((c) => command(c.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 })); },
     "qualita-camera": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; command(p.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 }); },
-    "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
+    "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(0.5, Math.min(5, Number(p.valore) || 1)) }),
     /* elimina i file non ancora trasferiti da tutte le camere collegate: doppia conferma, non si recuperano */
     "elimina-non-trasferiti": () => {
       const on = cameras.filter((c) => state[c.id] && state[c.id].online), off = cameras.length - on.length;
@@ -179,7 +179,7 @@ const CiakBridge = (() => {
     /* avviso alla fine dei trasferimenti: una sola volta quando passa da «mancano file» a «tutto arrivato» */
     if (trasfBind.ult > 0 && manc === 0 && compl) avvisoAccount(`Trasferimenti completati: ${c.length} ${c.length === 1 ? "file arrivato" : "file arrivati"}`);
     trasfBind.ult = compl ? 0 : manc;
-    return { "trasferimenti-mancanti": String(manc), "trasferimenti-completati": compl ? "si" : "no", "trasferimenti-avviso": !c.length ? "" : compl ? "Trasferimenti completati" : manc === 1 ? "Manca 1 file da trasferire" : `Mancano ${manc} file da trasferire`, "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis), "torcia-tutte-disponibile": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch) ? "si" : "no", "torcia-tutte": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch && state[x.id].pro.torch.cur) ? "si" : "no" };
+    return { "trasferimenti-mancanti": String(manc), "trasferimenti-completati": compl ? "si" : "no", "trasferimenti-avviso": !c.length ? "" : compl ? "Trasferimenti completati" : manc === 1 ? "Manca 1 file da trasferire" : `Mancano ${manc} file da trasferire`, "trasferimenti-in-corso": String(att || n("in-corso")), "trasferimenti-in-coda": String(n("in-coda")), "trasferimenti-fatti": String(n("fatto")), "trasferimenti-totale": String(c.length), "trasferimenti-sulle-camere": String(n("sulla-camera")), "trasferimenti-errori": String(n("errore")), "trasferimenti-pct": String(sz ? Math.round((g / sz) * 100) : 0), "camere-in-ripresa": String(regis), "zoom-tutte-min": String(cameras.reduce((m, x) => { const z = state[x.id] && state[x.id].zoom; return z && z.native ? Math.min(m, z.min) : m; }, 1)), "torcia-tutte-disponibile": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch) ? "si" : "no", "torcia-tutte": cameras.some((x) => state[x.id] && state[x.id].pro && state[x.id].pro.torch && state[x.id].pro.torch.cur) ? "si" : "no" };
   }
   function statoRegia() {
     const cams = (typeof cameras !== "undefined" ? cameras : []), st = (typeof state !== "undefined" ? state : {});
@@ -197,7 +197,7 @@ const CiakBridge = (() => {
           const s = st[c.id] || {};
           return { id: c.id, num: c.num || i + 1, nome: T(() => camTitle(c), c.name || c.id), online: !!s.online, rec: !!s.rec,
             tempo: s.rec ? fmt(Date.now() - (s.recStart || Date.now())) : "", batteria: s.battery == null ? null : Math.round(s.battery * (s.battery <= 1 ? 100 : 1)), carica: !!s.charging,
-            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, "torcia-disponibile": !!(s.pro && s.pro.torch), torcia: !!(s.pro && s.pro.torch && s.pro.torch.cur), "bianco-disponibile": !!(s.pro && s.pro.wb), "scatto-perpetuo": !!(s.ser && s.ser.on), stato: s.online ? (s.rec || s.tl ? "rec" : "pronta") : "offline" };
+            "spazio-min": s.space && s.space.known ? s.space.minLeft : null, qualita: s.res || "", "trasferimento-pct": T(() => xferPct(c.id), null), "comandi-telefono": c.localRec === true, modo: T(() => Mode.of(c), "video"), rallentatore: !!s.slow, zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "zoom-disponibile": !!(s.zoom && s.zoom.native), "torcia-disponibile": !!(s.pro && s.pro.torch), torcia: !!(s.pro && s.pro.torch && s.pro.torch.cur), "bianco-disponibile": !!(s.pro && s.pro.wb), "scatto-perpetuo": !!(s.ser && s.ser.on), "trasferimento-testo": s.tl && s.tl.stage === "rendering" ? `Creo il video · ${Math.round((s.tl.progress || 0) * 100)}%` : "", stato: s.online ? (s.rec || (s.tl && s.tl.stage === "shooting") ? "rec" : "pronta") : "offline" };
         }),
       },
     };
@@ -590,11 +590,30 @@ const CiakBridge = (() => {
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
       const full = sl.getBoundingClientRect();
-      /* una camera ha scattato una foto: lampo bianco sulla sua anteprima e avviso con il nome */
-      { const ph = T(() => Number((state[id] || {}).photos) || 0, 0); if (v.ciakPh === undefined) v.ciakPh = ph; else if (ph > v.ciakPh) { v.ciakPh = ph; const nome = T(() => (cameras.find((c) => c.id === id) || {}).name || "", ""); avvisoAccount(`Foto scattata${nome ? " · " + nome : ""}`); const fl = document.createElement("div"); const bb = v.getBoundingClientRect(); fl.style.cssText = `position:fixed;left:${bb.left}px;top:${bb.top}px;width:${bb.width}px;height:${bb.height}px;background:#fff;opacity:.85;z-index:47;pointer-events:none;transition:opacity .5s ease-out;border-radius:inherit`; document.body.appendChild(fl); requestAnimationFrame(() => { fl.style.opacity = "0"; }); setTimeout(() => fl.remove(), 650); } else v.ciakPh = ph; }
+      /* una camera ha scattato una foto: lampo bianco e un segno «Foto ✓» sulla sua anteprima */
+      { const ph = T(() => Number((state[id] || {}).photos) || 0, 0); if (v.ciakPh === undefined) v.ciakPh = ph; else if (ph > v.ciakPh) { v.ciakPh = ph; segnoFoto(v); } else v.ciakPh = ph; }
+      { const er = T(() => String((state[id] || {}).err || ""), ""); if (v.ciakErr === undefined) v.ciakErr = er; else if (er !== v.ciakErr) { v.ciakErr = er; if (/Scatto perpetuo fermato/.test(er)) avvisoAccount(`${T(() => (cameras.find((c) => c.id === id) || {}).name || "Camera", "Camera")}: ${er}`); } }
       { const bx = sl.parentElement; if (bx) bx.style.background = v.srcObject && !v.hidden ? "#000" : ""; } /* sotto il video via l'immagine finta della schermata: se il video segue in ritardo lo scorrimento non si vede più sotto */
-      v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:inset(${Math.max(0, Tp - full.top)}px ${Math.max(0, full.right - R)}px ${Math.max(0, full.bottom - B)}px ${Math.max(0, L - full.left)}px);${R <= L || B <= Tp ? "display:none;" : ""}`;
+      v.style.cssText = `position:fixed;left:${fr.left + full.left}px;top:${fr.top + full.top}px;width:${full.width}px;height:${full.height}px;object-fit:contain;background:#000;border-radius:inherit;clip-path:${ritaglio(d, full, L, Tp, R, B, fr)};${R <= L || B <= Tp ? "display:none;" : ""}`;
     });
+  }
+  /* il video sta sopra la schermata: gli lascio dei «buchi» dove la schermata disegna pannelli e barra, così restano sopra di lui */
+  function ritaglio(d, full, L, Tp, R, B, fr) {
+    const x1 = Math.max(0, L - full.left), y1 = Math.max(0, Tp - full.top), x2 = full.width - Math.max(0, full.right - R), y2 = full.height - Math.max(0, full.bottom - B), buchi = [];
+    d.querySelectorAll('.bar, .pop, [role="dialog"]').forEach((el) => {
+      const q = el.getBoundingClientRect(); if (q.width < 4 || q.height < 4) return; const cs = d.defaultView.getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;
+      const a = Math.max(x1, q.left - full.left), b = Math.max(y1, q.top - full.top), c = Math.min(x2, q.right - full.left), e = Math.min(y2, q.bottom - full.top);
+      if (c > a && e > b) buchi.push([a, b, c, e]);
+    });
+    if (!buchi.length) return `inset(${y1}px ${full.width - x2}px ${full.height - y2}px ${x1}px)`;
+    const p = (a, b) => `${a.toFixed(1)}px ${b.toFixed(1)}px`, pt = [p(x1, y1), p(x2, y1), p(x2, y2), p(x1, y2), p(x1, y1)];
+    buchi.forEach(([a, b, c, e]) => pt.push(p(a, b), p(c, b), p(c, e), p(a, e), p(a, b), p(x1, y1)));
+    return `polygon(evenodd, ${pt.join(", ")})`;
+  }
+  function segnoFoto(v) {
+    const bb = v.getBoundingClientRect(); if (bb.width < 10) return;
+    const fl = document.createElement("div"); fl.style.cssText = `position:fixed;left:${bb.left}px;top:${bb.top}px;width:${bb.width}px;height:${bb.height}px;background:#fff;opacity:.8;z-index:37;pointer-events:none;transition:opacity .45s ease-out`; document.body.appendChild(fl); requestAnimationFrame(() => { fl.style.opacity = "0"; }); setTimeout(() => fl.remove(), 550);
+    const ch = document.createElement("div"); ch.textContent = "Foto ✓"; ch.setAttribute("role", "status"); ch.style.cssText = `position:fixed;left:${bb.left + bb.width / 2}px;top:${bb.top + 12}px;transform:translateX(-50%);z-index:38;pointer-events:none;font:700 14px Jost,system-ui,sans-serif;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:#1C1713;box-shadow:0 4px 14px rgba(0,0,0,.35)`; document.body.appendChild(ch); setTimeout(() => ch.remove(), 1600);
   }
   const seenAll = new Set();
   function giveBackVideos() { const lay = document.getElementById("pvVideo"); if (!lay) return; [...lay.children].forEach((v) => { const c = document.querySelector(`#homeGrid [data-cam="${v.dataset.vid}"]`); v.removeAttribute("style"); if (c) c.insertBefore(v, c.firstChild); }); lay.remove(); }
@@ -607,5 +626,5 @@ const CiakBridge = (() => {
   window.addEventListener("message", onMessage);
   setInterval(() => { mounted.forEach((m) => { if (m.ready) push(m); }); verBadge(mounted.find((m) => m.ready)); }, 1000);
   const tick = () => { seenAll.clear(); mounted.forEach((m) => { if (m.ready) T(() => slots(m), 0); }); const lay = document.getElementById("pvVideo"); if (lay) [...lay.children].forEach((v) => { if (!seenAll.has(v)) v.style.display = "none"; }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  return { V, AZ, mount, push, statoRegia, fmt, mounted, loose: false };
+  return { V, AZ, mount, push, statoRegia, fmt, mounted, ritaglio, segnoFoto, loose: false };
 })();

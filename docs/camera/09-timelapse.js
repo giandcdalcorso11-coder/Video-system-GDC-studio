@@ -47,10 +47,10 @@ async function tlStop() {
   try { await tlRender(t.sid, t.keys.slice(), t.fps, t.start); } catch (e) { lastErr = "Creazione del video fallita: " + (e.name || "errore"); dbg("error", `time-lapse: creazione video fallita ${e.name}: ${e.message}`); }
   if (tl === t) tl = null; await loadSessions(); publish();
 }
-async function tlRender(sid, keys, fps, startTs, silent) {
+async function tlRender(sid, keys, fps, startTs, silent, scala = 1) {
   if (!keys.length) throw new Error("nessuna immagine");
   const t = tl && tl.sid === sid ? tl : null, g = tlCanvas.getContext("2d"), t0 = performance.now();
-  const first = await loadBmp(await db.getFrame(keys[0])); tlCanvas.width = first.width; tlCanvas.height = first.height; g.drawImage(first, 0, 0);
+  const first = await loadBmp(await db.getFrame(keys[0])); const W = Math.round((first.width * scala) / 2) * 2, H = Math.round((first.height * scala) / 2) * 2; tlCanvas.width = W; tlCanvas.height = H; g.drawImage(first, 0, 0, W, H);
   const mime = ["video/mp4;codecs=avc1", "video/mp4"].find((x) => MediaRecorder.isTypeSupported(x)), vsid = silent ? sid + "v" : sid;
   const cs0 = tlCanvas.captureStream(0), vtr = cs0.getVideoTracks()[0], manual = !!(vtr && typeof vtr.requestFrame === "function"), mr = new MediaRecorder(manual ? cs0 : tlCanvas.captureStream(fps), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 20000000 });
   let seq = 0, bytes = 0, pending = 0, errs = 0; dbg("info", `time-lapse: creo il video da ${keys.length} immagini a ${fps} fps`, { mime: mr.mimeType, dimensioni: `${tlCanvas.width}x${tlCanvas.height}`, durataAttesa_s: +(keys.length / fps).toFixed(1) });
@@ -67,13 +67,17 @@ async function tlRender(sid, keys, fps, startTs, silent) {
     const w = T0 + i * step - performance.now(); if (w > 0) await sleep(w);
     fetchF(i + AHEAD); const bmp = await q.get(i); q.delete(i);
     const lag = performance.now() - (T0 + i * step); if (lag > step) { late++; lateMs += lag; if (lag > maxLate) maxLate = lag; T0 += lag - step; }
-    if (bmp) { last = bmp; g.drawImage(bmp, 0, 0); } else g.drawImage(last, 0, 0);
+    if (bmp) { last = bmp; g.drawImage(bmp, 0, 0, W, H); } else g.drawImage(last, 0, 0, W, H);
     push(); if (bmp && bmp !== first && bmp.close) bmp.close();
     if (t) t.progress = (i + 1) / keys.length; if (i % 5 === 0 || i === keys.length - 1) publish();
   }
   dbg("info", `time-lapse: cadenza video, ${late} fotogrammi in ritardo di ${keys.length}`, { ritardoMedio_ms: late ? Math.round(lateMs / late) : 0, ritardoMax_ms: Math.round(maxLate), scattoManuale: manual, durataReale_s: +((performance.now() - T0) / 1000).toFixed(1), durataAttesa_s: +(keys.length / fps).toFixed(1) });
-  await sleep(700); try { mr.requestData(); } catch { /* ok */ } await sleep(150); mr.stop(); await stopped; while (pending > 0) await sleep(50);
+  /* con poche immagini il video dura meno di un secondo: tengo l'ultima finché il registratore produce dati */
+  for (let i = keys.length; i < Math.ceil(fps * 1.2); i++) { g.drawImage(tlCanvas, 0, 0); push(); await sleep(step); } /* il riquadro tiene l'ultima immagine (quella decodificata è già stata liberata) */
+  await sleep(250); try { mr.requestData(); } catch { /* ok */ } await sleep(150); mr.stop(); await stopped; while (pending > 0) await sleep(50);
   const ok = bytes > 0 && !errs, s = { id: vsid, start: startTs, end: Date.now(), dur: Math.round((keys.length / fps) * 1000), bytes, chunks: seq, mime: mr.mimeType || mime, res: `${tlCanvas.width}x${tlCanvas.height}`, bps: 20000000, status: ok ? "pronta" : "video non creato", kind: "timelapse", frames: keys.length, fps, src: sid };
+  /* alcuni telefoni (es. iPhone XR in 4K) non producono nessun dato: riprovo una volta a risoluzione dimezzata */
+  if (!ok && !bytes && scala === 1) { dbg("warn", "time-lapse: nessun dato dal registratore, riprovo a risoluzione ridotta"); return tlRender(sid, keys, fps, startTs, silent, 0.5); }
   await db.putSession(s); dbg(ok ? "info" : "error", `time-lapse: video ${ok ? "pronto" : "NON creato correttamente"}`, { MB: +(bytes / 1048576).toFixed(1), pezzi: seq, errori: errs, tempoCreazione_s: Math.round((performance.now() - t0) / 1000) });
   if (ok) { await db.delFrames(sid).catch((e) => dbg("warn", `pulizia immagini: ${e.name}`)); } else { lastErr = "Creazione del video non riuscita: le immagini restano sul telefono"; }
 }

@@ -21,13 +21,16 @@ const CiakCam = (() => {
       "camera-nome": label || cfg.name || "Camera", tempo: hms(s.recMs || 0), batteria: s.battery != null ? `Batteria ${Math.round(s.battery)}%` : "Batteria n/d",
       collegamento: conn ? "Collegata alla regia" : "In attesa della regia", "modo-testo": s.slow ? modo + " · rallentatore" : modo,
       spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
-      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
+      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "da-trasferire-n": String(s.pendN || 0), "da-trasferire-mb": String(s.pendMB || 0), qualita: /4K|2160/i.test(s.res || "") ? "alta" : "standard", "qualita-testo": s.res || "", "torcia-disponibile": s.pro && s.pro.torch ? "si" : "no", torcia: s.pro && s.pro.torch && s.pro.torch.cur ? "si" : "no", zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
   };
   const T2 = T;
 
   /* etichetta della versione in basso a destra: dice quale versione dell'app e delle schermate è davvero in uso (contro la cache di Safari) */
   function verBadge(mm) {
     const on = window.GDC_PUB && GDC_PUB.active(); let b = document.getElementById("pvVer");
+    /* sulla schermata di ripresa i due riquadri di prova stanno in alto al centro: in basso coprivano «File» e le informazioni */
+    const inRipresa = !!(mm && mm.nome === "camera"), alto = () => { const g = document.getElementById("gdcBack"); if (g) { g.style.top = inRipresa ? "8px" : ""; g.style.bottom = inRipresa ? "auto" : ""; g.style.left = inRipresa ? "64px" : ""; g.style.opacity = inRipresa ? ".7" : ""; } if (b) { b.style.top = inRipresa ? "8px" : ""; b.style.bottom = inRipresa ? "auto" : "8px"; b.style.right = inRipresa ? "64px" : "8px"; } };
+    T(alto, 0);
     if (!on) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement("div"); b.id = "pvVer"; b.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:60;font:11px/1 system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none"; document.body.appendChild(b); }
     const app = String(PAGE_VERSION).split(" ").pop(), sc = T(() => { const s = mm && mm.frame.contentDocument.querySelector('script[src*="ciak-ui"]'); return s ? (/v=(r\d+)/.exec(s.src) || [])[1] || "?" : ""; }, "");
@@ -141,6 +144,7 @@ const CiakCam = (() => {
     const a = d.action; if (a === "indietro") closeHelp(); else if (a === "elimina-non-trasferiti") { const fn = helpFn, w = e.source; Promise.resolve(AZ[a]()).then(() => { if (fn && helpBox) w.postMessage({ ciak: "stato", v: V, ...fn() }, "*"); }); } else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
   });
   const AZ = {
+    torcia: (p) => T(() => applyPro({ torch: !!(p && (p.on === true || p.on === "si")) }).then(() => push()), 0),
     "scansiona-qr": () => { ENT.fase = "scansione"; ENT.esito = ""; scanAvvia(); },
     "cambia-codice": () => { scanFerma(); clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; },
     "annulla-attesa": () => { clearTimeout(ENT.timer); ENT.fase = "codice"; ENT.esito = ""; },
@@ -193,15 +197,25 @@ const CiakCam = (() => {
   function video() { // la <div id="stage"> della camera sta sopra lo slot "video"
     const st = document.getElementById("stage"); if (!m || (m.nome !== "camera" && m.nome !== "permessi") || !st) return;
     const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="video"]'); if (!sl) return;
+    /* dentro le schermate i comandi li disegna la schermata (e solo se la regia li ha dati): la vecchia barra Video/Foto/Time-lapse sopra il video non deve comparire */
+    if (!document.getElementById("ciakNoCap")) { const c = document.createElement("style"); c.id = "ciakNoCap"; c.textContent = "#stage[data-ciak-cam] #capBar,#stage[data-ciak-cam] #capSheet,#stage[data-ciak-cam] .stGrid,#stage[data-ciak-cam] .stLive,#stage[data-ciak-cam] .stZoom,#stage[data-ciak-cam] .stRec{display:none!important}"; document.head.appendChild(c); }
     if (!st.dataset.ciakCam) { st.dataset.ciakCam = "1"; st.dataset.ciakOrig = st.style.cssText; if (typeof PubCam !== "undefined" && !PubCam.stageHome) PubCam.stageHome = { p: st.parentNode, n: st.nextSibling }; document.body.appendChild(st); }
-    const f = m.frame.getBoundingClientRect(), r = sl.getBoundingClientRect();
-    /* spostare lo stage nel documento può mettere in pausa il <video> (Safari): lo faccio ripartire e registro lo stato ogni 15 s */
-    const vd = document.getElementById("vid");
-    if (vd && vd.srcObject) {
-      if (vd.paused && Date.now() - (vd.ciakPlayT || 0) > 1000) { vd.ciakPlayT = Date.now(); vd.play().then(() => dbg("info", "ui", "camera: video ripartito dopo lo spostamento")).catch((e) => dbg("warn", "ui", `camera: play() ${e.name}`)); }
+    const vd = document.getElementById("vid"), live = !!(vd && vd.srcObject), piena = m.nome === "camera", f = m.frame.getBoundingClientRect(), r = sl.getBoundingClientRect();
+    /* «ripresa» (12): il video vero sta DIETRO la schermata, a tutto schermo, e la schermata è trasparente: così pulsanti e informazioni stanno sopra.
+       «permessi» (11): l'anteprima è un riquadro senza niente sopra, il video si appoggia sul riquadro. */
+    const trasp = piena && live, el = m.frame.parentElement;
+    m.frame.style.background = trasp ? "transparent" : "#1C1713"; if (el) el.style.background = trasp ? "transparent" : "";
+    /* se la schermata ha uno schema colori diverso dalla pagina il browser le mette un fondo bianco opaco */
+    m.frame.style.colorScheme = trasp ? "normal" : ""; d.documentElement.style.colorScheme = trasp ? "normal" : "";
+    [d.documentElement, d.body, ...d.querySelectorAll(".zw, .r, .stg0, .cam")].forEach((x) => { if (x) x.style.background = trasp ? "transparent" : ""; });
+    { const o = d.querySelector(".orbs"); if (o) o.style.display = trasp ? "none" : ""; }
+    st.style.cssText = piena
+      ? "position:fixed;left:0;top:0;width:100%;height:100%;z-index:39;pointer-events:none;margin:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;background:#000"
+      : `position:fixed;left:${f.left + r.left}px;top:${f.top + r.top}px;width:${r.width}px;height:${r.height}px;z-index:41;pointer-events:none;margin:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;background:#000`;
+    if (live) {
+      if (vd.paused && Date.now() - (vd.ciakPlayT || 0) > 1000) { vd.ciakPlayT = Date.now(); vd.play().catch((e) => dbg("warn", "ui", `camera: play() ${e.name}`)); }
       if (Date.now() - (vd.ciakDiagT || 0) > 15000) { vd.ciakDiagT = Date.now(); const tr = vd.srcObject.getVideoTracks()[0]; dbg("info", "ui", `diagnosi camera: video in pausa ${vd.paused}, stato ${vd.readyState}, ${vd.videoWidth}x${vd.videoHeight}, traccia ${tr ? tr.readyState + (tr.muted ? " muta" : "") : "assente"}, pagina ${document.visibilityState}`); }
     }
-    st.style.cssText = `position:fixed;left:${f.left + r.left}px;top:${f.top + r.top}px;width:${r.width}px;height:${r.height}px;z-index:41;pointer-events:none;margin:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;background:#000`;
   }
   window.addEventListener("message", (e) => {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak || !m || e.source !== m.frame.contentWindow) return;
