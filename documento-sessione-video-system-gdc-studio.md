@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 224
-**Ultimo aggiornamento:** 2026-12-24 17:15
+**Versione:** 225
+**Ultimo aggiornamento:** 2026-12-24 17:30
 
 ## Vision
 
@@ -259,6 +259,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 17:30] r194: pulsanti di Grafica per torcia, bianco, annulla trasferimenti e impostazioni di sessione
+
+**Riepilogo:** uniti i pulsanti disegnati da Grafica per le richieste della seconda prova; ora torcia, bilanciamento del bianco, annulla trasferimenti, stop dello scatto perpetuo, zoom in diretta e impostazioni di sessione sono usabili.
+
+**Cosa è stato fatto:**
+- Unito il ramo di Grafica: torcia (scheda camera, barra, Dettagli), bianco Auto/Caldo/Freddo (Dettagli), «Annulla trasferimenti» con conferma (schermata 09 e pannello regia), etichetta «sessione precedente» sulle clip vecchie, pulsante «stop» dello scatto perpetuo, zoom inviato anche durante il trascinamento, pannello impostazioni di sessione nella barra (trasferimento, destinazione, elimina dopo il controllo, qualità).
+- App: aggiunti alla schermata Dettagli i bind `torcia-disponibile`, `torcia`, `bianco-disponibile`, `bianco`.
+- Quick set 204/204.
+
+**Da provare sui dispositivi:** torcia (solo iPhone 15 nei log), bianco, annulla trasferimenti, impostazioni in sessione, stop dello scatto perpetuo, zoom in diretta.
+
+**Aperti:** cancellazione dei file in sospeso (in attesa della scelta dell'utente) e storico delle sessioni fatte da camera.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, schermate di Grafica, versioni r194.
+
+---
+
 
 ### [2026-12-24 17:15] r193: seconda prova su dispositivi veri (camera bloccata, invio da tastiera, foto, scatto perpetuo, clip di sessioni vecchie, torcia)
 
