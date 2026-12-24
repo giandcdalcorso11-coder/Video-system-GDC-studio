@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 225
-**Ultimo aggiornamento:** 2026-12-24 17:30
+**Versione:** 226
+**Ultimo aggiornamento:** 2026-12-24 17:55
 
 ## Vision
 
@@ -259,6 +259,22 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 17:55] r195: barra della regia riordinata da Grafica ed eliminazione dei file non trasferiti
+
+**Riepilogo:** prese le nuove pagine di Grafica (barra della regia) e aggiunta la logica per eliminare i file non trasferiti, con doppia conferma; di default restano sulle camere.
+
+**Cosa è stato fatto:**
+- Unito il ramo di Grafica: cartella, preset e impostazioni a destra, torcia di tutte accanto alla qualità, «Segna» vicino, zoom prima di REC.
+- Azione `elimina-non-trasferiti` in regia (tutte le camere collegate) e sulla camera (solo quel telefono): due conferme con conteggio e dimensione; mai i file già trasferiti, in invio o in registrazione. Comando `clips_discard`, conteggio `pendN`/`pendMB` comunicato dalle camere. Test 48 (4 controlli). Il pulsante lo disegna Grafica.
+- Suite completa sulla r194: 651/652 (solo il test 30, già instabile).
+
+**Decisioni prese:** di default i file non trasferiti restano sulle camere; si eliminano solo a richiesta con doppia conferma (scelta dell'utente). Le camere non collegate restano com'erano.
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/ui/ponte-camera.js`, `docs/camera/12-stato.js`, `docs/camera/14-trasferimento.js`, `docs/camera/15-comandi.js`, `docs/dashboard/05-trasporto.js`, `docs/ui/CONTRATTO.md`, `tests/cases/48-elimina-non-trasferiti.mjs`, schermate di Grafica, versioni r195.
+
+---
+
 
 ### [2026-12-24 17:30] r194: pulsanti di Grafica per torcia, bianco, annulla trasferimenti e impostazioni di sessione
 

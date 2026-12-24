@@ -1,6 +1,13 @@
 "use strict";
 /* ===== Trasferimento file verso la dashboard ===== */
 let xferBusy = null;
+/* elimina dal telefono i file non ancora trasferiti (su richiesta esplicita, con doppia conferma): mai quelli già arrivati, in invio o in registrazione */
+async function scartaNonTrasferiti() {
+  const lista = sessions.filter((s) => s.status === "pronta" && !(xferBusy && xferBusy.sid === s.id) && !(recording && recording.sid === s.id)); let n = 0;
+  for (const s of lista) { (window.GONE = window.GONE || new Set()).add(s.id); try { await db.delSession(s.id); n++; } catch (e) { dbg("warn", `non eliminata ${s.id}: ${e.name}`); } }
+  await loadSessions(); renderClips(); publish(); dbg("info", `eliminati ${n} file non trasferiti`);
+  return n;
+}
 const xferFail = (m, err) => { try { rt?.send("xdone", { id: ID, xid: m.xid, sid: m.sid || null, ok: false, error: err }); } catch { /* ok */ } throw new Error(err); };
 function xferRun(m, { name, mime, size, source, sid, test }) {
   const handle = {}; xferBusy = { sid: sid || "prova", xid: m.xid, pct: 0, abort: () => handle.abort && handle.abort() }; publish();

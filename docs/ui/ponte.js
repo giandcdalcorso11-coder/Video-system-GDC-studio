@@ -133,6 +133,20 @@ const CiakBridge = (() => {
     "qualita-tutte": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; if (cameras.some((c) => { const st = state[c.id]; return st && (st.rec || st.tl); })) { dbg("info", "ui", "qualita-tutte: ignorata, una camera sta registrando"); return; } store.set("gdc.qualAll", p.qualita === "alta" ? "alta" : "standard"); cameras.forEach((c) => command(c.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 })); },
     "qualita-camera": (p) => { if (p.qualita === "alta" && !(window.GDC_ACCT && GDC_ACCT.piano === "pro")) return; command(p.id, p.qualita === "alta" ? { cmd: "config", res: "4K", bps: 20000000 } : { cmd: "config", res: "1080p", bps: 8000000 }); },
     "zoom-camera": (p) => command(p.id, { cmd: "zoom", z: Math.max(1, Math.min(5, Number(p.valore) || 1)) }),
+    /* elimina i file non ancora trasferiti da tutte le camere collegate: doppia conferma, non si recuperano */
+    "elimina-non-trasferiti": () => {
+      const on = cameras.filter((c) => state[c.id] && state[c.id].online), off = cameras.length - on.length;
+      const conta = (c) => { const s = state[c.id]; return s.pendN != null ? s.pendN : (s.clips || []).filter((k) => k.status === "pronta").length; };
+      const n = on.reduce((a, c) => a + conta(c), 0), mb = on.reduce((a, c) => a + (state[c.id].pendMB || 0), 0), coinvolte = on.filter((c) => conta(c) > 0);
+      if (!n) { avvisoAccount(off ? "Nelle camere collegate non ci sono file da eliminare (quelle spente non sono raggiungibili)." : "Non ci sono file non trasferiti da eliminare."); return; }
+      const dim = mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb} MB`;
+      if (!confirm(`Eliminare ${n} file non ancora trasferiti (${dim}) da ${coinvolte.length} camere? I file già trasferiti non vengono toccati.${off ? " Le camere non collegate restano com'erano." : ""}`)) return;
+      if (!confirm(`Conferma definitiva: ${n} file verranno cancellati dai telefoni e NON si potranno recuperare. Eliminarli?`)) return;
+      T(() => Xfer.active(), []).forEach((j) => Xfer.cancel(j.id));
+      coinvolte.forEach((c) => command(c.id, { cmd: "clips_discard" }));
+      dbg("info", "ui", `elimina non trasferiti: ${n} file da ${coinvolte.length} camere`);
+      avvisoAccount(`Richiesta inviata: ${n} file in eliminazione.`);
+    },
     /* torcia e bilanciamento del bianco: solo per i telefoni che li dichiarano (stato `pro` della camera) */
     "torcia": (p) => command(p.id, { cmd: "pro", set: { torch: p.on === true || p.on === "si" } }),
     "torcia-tutte": (p) => { const on = p.on === true || p.on === "si"; cameras.forEach((c) => { if (state[c.id] && state[c.id].pro && state[c.id].pro.torch) command(c.id, { cmd: "pro", set: { torch: on } }); }); },

@@ -295,3 +295,7 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
+
+## Aggiunte del 24/12 (r195): eliminare i file non trasferiti
+
+Azione `elimina-non-trasferiti` (senza payload), nella regia (schermata 09 e pannello trasferimenti della 06) e nella camera (schermata 13 «Invio file»). La doppia conferma la fa l'app: il pulsante manda solo l'azione, senza riquadro proprio. Stile: pulsante secondario di pericolo, testo «Elimina i file non trasferiti». Di default i file restano sulle camere.
