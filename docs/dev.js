@@ -122,7 +122,7 @@ body.adv #gdcMode label{display:inline-flex}
   /* cfg: { role, dev: () => id, ver, pairing, log(level,msg), backlog(): [{t,l,m}], host: elemento dove mettere l'interruttore } */
   function init(c) {
     if (started) return; started = true;
-    cfg = { role: c.role, dev: c.dev, ver: c.ver, log: c.log, backlog: c.backlog, url: c.pairing ? c.pairing.u : "", key: c.pairing ? c.pairing.k : "" };
+    cfg = { role: c.role, dev: c.dev, ver: c.ver, log: c.log, backlog: c.backlog, url: c.pairing ? c.pairing.u : (c.role === "camera" ? "https://mjcnvpwjvwrucwjptgiu.supabase.co" : ""), key: c.pairing ? c.pairing.k : (c.role === "camera" ? "sb_publishable_yrBSyHO-zale430dzkr1qA_dhssgD5g" : "") };
     const go = () => { if (c.host) mount(c.host); else apply(); };
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
     if (live() && cfg.backlog) { try { cfg.backlog().forEach((x) => enqueue(x.t, x.l, x.m)); } catch { /* ok */ } schedule(); }

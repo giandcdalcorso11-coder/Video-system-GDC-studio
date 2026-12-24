@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 229
-**Ultimo aggiornamento:** 2026-12-24 19:00
+**Versione:** 230
+**Ultimo aggiornamento:** 2026-12-24 19:30
 
 ## Vision
 
@@ -259,6 +259,24 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 19:30] r200: log anche dalla pagina d'ingresso della camera; scanner QR verificato in prova
+
+**Riepilogo:** la domanda sul QR ha mostrato che la camera non ancora abbinata non mandava nessun log: corretto, e la lettura del QR verificata in Chromium con una fotocamera simulata.
+
+**Cosa è stato fatto:**
+**Bug: nessun log dalla pagina d'ingresso (codice/QR)**
+**Sintomo:** nei log nessuna riga dello scanner, anche dopo la correzione r192.
+**Causa:** `dev.js` prendeva indirizzo e chiave dall'abbinamento; senza abbinamento i log non partivano.
+**Fix applicato:** per la camera non abbinata si usano indirizzo e chiave del progetto. Verificato: 41 righe inviate prima dell'abbinamento.
+- Prova con fotocamera simulata (QR di 393 caratteri, 69 moduli, senza BarcodeDetector, quindi con jsQR): letto e camera abbinata con il QR che occupa 80%, 50% e 35% dell'immagine (fino a 3 pixel per modulo).
+
+**Da confermare sul telefono:** la causa iniziale (lettura a 480 px) resta probabile, non accertata; la lettura su iPhone vero non è ancora stata riprovata.
+
+**File consegnati/modificati:** `docs/dev.js`, versioni r200.
+
+---
+
 
 ### [2026-12-24 19:00] r198: lo storico delle sessioni da camera è sull'account
 
