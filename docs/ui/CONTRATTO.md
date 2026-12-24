@@ -125,6 +125,7 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
 - **Pannello Trasferimenti, «Avvia trasferimenti (N)» (19/12):** accanto ad «Apri trasferimenti», azione `avvia-trasferimenti`; N = `trasferimenti-sulle-camere`. Con `trasferimenti-errori` > 0 dice «Riprova trasferimenti (N)» con N = sulle camere + errori. Disattivato se non c'è nulla da avviare.
+- **Avviso di stato dei trasferimenti (24/12):** riga ben visibile nel pannello (e nella 09, sotto il riepilogo) dal bind `trasferimenti-avviso` (testo pronto; vuoto = nascosta): verde con `trasferimenti-completati` = `si`, ambra altrimenti. `trasferimenti-mancanti` non è mostrato (basta il testo).
 - **Pannello «Trasferimenti» (16/12):** a destra delle camere con larghezza da 1000 px in su (PC, iPad orizzontale); sotto le camere, comprimibile (azione `trasferimenti-pannello`, solo aspetto, locale), sotto i 1000 px. «Apri trasferimenti» → azione `apri-trasferimenti` (senza payload). Bind (numeri): `camere-in-ripresa` (>0: indicatore rosso «Registrando su N camere»), `trasferimenti-in-corso`, `trasferimenti-in-coda`, `trasferimenti-fatti`, `trasferimenti-totale`, `trasferimenti-sulle-camere`, `trasferimenti-errori` (>0: evidenziato in rosso), `trasferimenti-pct` (barra complessiva). Se un bind manca, il numero si ricava dalla lista. Lista `trasferimenti` (le ultime 12, più recenti prima): `{id, camera, nome, dimensione?, stato: fatto|in-corso|in-coda|in-pausa|errore|sulla-camera, pct?}`; vuota → «Nessun file in arrivo». Con il pannello le camere stanno su 2 colonne fino a ~1640 px di larghezza, 3 colonne oltre.
 - **Qualità video (aggiunta):** sotto i modi di ripresa, due pulsanti «Standard 1080p» e «Alta 4K» (con il tag Pro). Azione `qualita-tutte {qualita: standard|alta}` (non locale). Bind `qualita-tutte` = `standard` | `alta` | `misto` (con `misto` nessuno dei due è premuto). Bloccata durante REC come i modi. Il blocco per il piano non è disegnato: se l'utente non ha Pro, l'app risponde all'azione `alta` come in Dettagli camera.
 - **Telefono, viste «Singola» e «Scorrimento» (compatte):** titolo, selettore vista e frecce restano; «Aggiungi camera», «Termina sessione», codice, stato e «Comandi sulle camere» stanno dietro «Sessione e comandi ▾» (azione `altro-sessione`, solo aspetto, locale). La scheda della camera parte a circa metà dell'altezza sopra la barra. Corretto anche lo schiacciamento della scheda nelle viste a scheda singola.
@@ -264,7 +265,7 @@ Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
 Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
 Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
 Stati: pronta, in ripresa, senza comandi (in attesa della regia), con comandi.
-Pillola «File · N» (bind `clip-n`) nella riga sotto il pulsante REC: azione `apri-file` (senza payload). Non c'è nella 11.
+Freccia «Indietro» in alto a sinistra (24/12): azione `indietro`; la logica (uscire dalla sessione con conferma, o tornare alla 11) la decide l'app. Pillola «File · N» (bind `clip-n`) nella riga sotto il pulsante REC: azione `apri-file` (senza payload). Non c'è nella 11.
 
 ## 13 · Invio file e fine sessione (telefono)
 
@@ -285,8 +286,3 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
-
-
-## Aggiunte del 24/12 (r192): avviso dei trasferimenti nella regia
-
-Nuovi bind in `statoRegia` (validi su ogni schermata della regia, in particolare Trasferimenti e il pannello a destra della regia): `trasferimenti-mancanti` (numero di file non ancora arrivati), `trasferimenti-completati` (`si`|`no`: tutti arrivati) e `trasferimenti-avviso` (testo pronto: «Trasferimenti completati», «Manca 1 file da trasferire», «Mancano N file da trasferire»; vuoto se non ci sono clip). Finché la schermata non lo mostra, l'app fa comparire da sola un avviso «Trasferimenti completati: N file arrivati» quando l'ultimo file arriva.
