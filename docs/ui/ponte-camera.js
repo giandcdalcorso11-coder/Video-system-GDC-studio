@@ -106,7 +106,7 @@ const CiakCam = (() => {
       return { stato: "sul-telefono", testo: "Non ancora partito: è sul telefono" }; };
     const clip = L.map((c) => ({ nome: T(() => clipFile(c, extOf(c.mime)), c.id), dimensione: `${Math.round((c.bytes || 0) / 1048576)} MB`, percentuale: xs && xs.sid === c.id ? xs.pct || 0 : 0, ...frase(c) }));
     const cons = clip.filter((c) => c.stato === "consegnata" || c.stato === "salvata").length, resto = L.filter((c) => c.status === "pronta"), mb = resto.reduce((a, c) => a + (c.bytes || 0), 0) / 1048576;
-    return { bind: { fase: xs ? "invio" : (clip.length && cons === clip.length ? "consegnati" : "invio"), "clip-testo": `${cons} di ${clip.length} clip consegnate`, "gb-testo": mb >= 1 ? `${(mb / 1024).toFixed(1)} GB ancora sul telefono` : "", collegamento: T(() => (rt && /^connesso/.test(rt.status) ? "Collegata alla regia" : "In attesa della regia"), ""), "nota-file": xs ? "Tieni aperta questa pagina finché il trasferimento non finisce." : (resto.length ? "I file partono quando la regia li richiede." : ""), "clip-rimaste": resto.length ? `${resto.length} clip (${(mb / 1024).toFixed(1)} GB)` : "", "avanzamento-pct": String(xs ? xs.pct || 0 : 0), "clip-rimaste-n": String(resto.length) }, liste: { clip } };
+    return { bind: { fase: xs ? "invio" : (clip.length && cons === clip.length ? "consegnati" : "invio"), "clip-testo": `${cons} di ${clip.length} clip consegnate`, "clip-rimaste-n": String(resto.length), "gb-testo": mb >= 1 ? `${(mb / 1024).toFixed(1)} GB ancora sul telefono` : "", collegamento: T(() => (rt && /^connesso/.test(rt.status) ? "Collegata alla regia" : "In attesa della regia"), ""), "nota-file": xs ? "Tieni aperta questa pagina finché il trasferimento non finisce." : (resto.length ? "I file partono quando la regia li richiede." : ""), "clip-rimaste": resto.length ? `${resto.length} clip (${(mb / 1024).toFixed(1)} GB)` : "", "avanzamento-pct": String(xs ? xs.pct || 0 : 0), "clip-rimaste-n": String(resto.length) }, liste: { clip } };
   };
   setInterval(() => { if (helpBox && helpFn && helpBox.firstChild.contentWindow) helpBox.firstChild.contentWindow.postMessage({ ciak: "stato", v: V, ...helpFn() }, "*"); }, 1000);
   function openHelp(file, fn) {
@@ -120,7 +120,7 @@ const CiakCam = (() => {
     const d = e.data; if (!helpBox || !d || e.source !== helpBox.firstChild.contentWindow) return;
     if (d.ciak === "pronto") { e.source.postMessage({ ciak: "stato", v: V, ...(helpFn ? helpFn() : { bind: {}, liste: {} }) }, "*"); return; }
     if (d.ciak !== "azione") return;
-    const a = d.action; if (a === "indietro") closeHelp(); else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
+    const a = d.action; if (a === "indietro") closeHelp(); else if (a === "elimina-non-trasferiti") { const fn = helpFn, w = e.source; Promise.resolve(AZ[a]()).then(() => { if (fn && helpBox) w.postMessage({ ciak: "stato", v: V, ...fn() }, "*"); }); } else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
   });
   const AZ = {
     "scansiona-qr": () => { ENT.fase = "scansione"; ENT.esito = ""; scanAvvia(); },

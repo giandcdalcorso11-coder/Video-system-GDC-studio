@@ -21,5 +21,14 @@ export async function run() {
     domande = 0; rispondi = () => true;
     await dash.evaluate(() => CiakBridge.AZ["elimina-non-trasferiti"]());
     t.check("con due conferme i file non trasferiti spariscono, quello trasferito resta", await t.until(async () => (await restano()) === "ok1"), await restano());
+    // dalla camera: pagina «Invio file» (schermata 13) con il pulsante
+    await cam.evaluate(() => { localStorage.setItem("gdc.mode", JSON.stringify("pub")); });
+    await cam.reload(); await t.until(() => cam.evaluate(() => typeof CiakCam !== "undefined" && !!CiakCam.m));
+    await semina(); cam.on("dialog", (d) => d.accept());
+    await cam.evaluate(() => CiakCam.AZ["apri-file"]());
+    const frame = () => cam.frames().find((f) => /13-invio-file/.test(f.url()));
+    t.check("in «Invio file» compare il pulsante per eliminare i file non trasferiti", await t.until(async () => !!frame() && await frame().evaluate(() => !!document.querySelector('[data-ciak-action="elimina-non-trasferiti"]'))));
+    await frame().click('[data-ciak-action="elimina-non-trasferiti"]');
+    t.check("dal telefono: dopo due conferme restano solo i file già trasferiti", await t.until(async () => (await restano()) === "ok1"), await restano());
   });
 }

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 226
-**Ultimo aggiornamento:** 2026-12-24 17:55
+**Versione:** 227
+**Ultimo aggiornamento:** 2026-12-24 18:10
 
 ## Vision
 
@@ -259,6 +259,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 18:10] r196: pulsante «Elimina i file non trasferiti» (regia, file, telefono)
+
+**Riepilogo:** uniti i pulsanti di Grafica per eliminare i file non trasferiti; collegata anche la pagina «Invio file» della camera.
+
+**Cosa è stato fatto:**
+- Pulsante in 09, nel pannello della regia e in «Invio file» (13) della camera.
+- La pagina «Invio file» si apre come pagina di aiuto e inoltrava solo le azioni di navigazione: aggiunta l'eliminazione, con aggiornamento dello stato; bind `clip-rimaste-n` perché il pulsante compaia solo se ci sono file da eliminare. Test 48 esteso (6 controlli).
+
+**Da provare sui dispositivi:** il pulsante dalla regia e dal telefono (le due conferme).
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `tests/cases/48-elimina-non-trasferiti.mjs`, schermate di Grafica, versioni r196.
+
+---
+
 
 ### [2026-12-24 17:55] r195: barra della regia riordinata da Grafica ed eliminazione dei file non trasferiti
 
