@@ -21,7 +21,7 @@ const CiakCam = (() => {
       "camera-nome": label || cfg.name || "Camera", tempo: hms(s.recMs || 0), batteria: s.battery != null ? `Batteria ${Math.round(s.battery)}%` : "Batteria n/d",
       collegamento: conn ? "Collegata alla regia" : "In attesa della regia", "modo-testo": s.slow ? modo + " · rallentatore" : modo,
       spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
-      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "da-trasferire-n": String(s.pendN || 0), "da-trasferire-mb": String(s.pendMB || 0), qualita: /4K|2160/i.test(s.res || "") ? "alta" : "standard", "qualita-testo": s.res || "", "torcia-disponibile": s.pro && s.pro.torch ? "si" : "no", torcia: s.pro && s.pro.torch && s.pro.torch.cur ? "si" : "no", zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), comandi: cfg.localRec ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
+      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "da-trasferire-n": String(s.pendN || 0), "da-trasferire-mb": String(s.pendMB || 0), qualita: /4K|2160/i.test(s.res || "") ? "alta" : "standard", "qualita-testo": s.res || "", "torcia-disponibile": s.pro && s.pro.torch ? "si" : "no", torcia: s.pro && s.pro.torch && s.pro.torch.cur ? "si" : "no", zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), comandi: cfg.localRec ? "si" : "no", "scatto-perpetuo": s.ser && s.ser.on ? "si" : "no", timelapse: s.tl && s.tl.stage === "shooting" ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
   };
   const T2 = T;
 
@@ -156,7 +156,8 @@ const CiakCam = (() => {
     home: () => { if (helpBox) closeHelp(); if (m && m.nome === "entra") { location.href = "dashboard.html"; return; } exitSession(); },
     "lascia-sessione": exitSession, "esci-sessione": exitSession,
     rec: () => { if (cfg.localRec && !recording) startRec(); }, stop: () => { if (cfg.localRec && recording) stopRec(true); },
-    foto: () => { if (cfg.localRec) takePhoto("telefono"); }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
+    foto: () => { if (cfg.localRec) takePhoto("telefono"); }, "scatto-perpetuo": (p) => { if (!cfg.localRec) return; const on = p && p.on != null ? (p.on === true || p.on === "si") : !Serie.on; if (on && !Serie.on) serieStart({ int: Serie.int, total: Serie.total }).then(() => push()); else if (!on && Serie.on) { serieStop("fermato sul telefono"); push(); } },
+    timelapse: (p) => { if (!cfg.localRec) return; const attivo = !!(tl && tl.stage === "shooting"), on = p && p.on != null ? (p.on === true || p.on === "si") : !attivo; if (on && !tl) tlStart({ mode: "auto" }).then(() => push()); else if (!on && attivo) { tlStop(); push(); } }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
     "apri-file": () => openHelp("13-invio-file", stato13), "elimina-non-trasferiti": async () => {

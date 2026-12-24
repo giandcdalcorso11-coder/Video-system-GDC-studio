@@ -124,6 +124,10 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 - Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
+- **Prova r201 (24/12):**
+  - **Zoom per camera:** su ogni scheda una riga di tasti 0,5× / 1× / 2× / 3× → `zoom-camera {id, valore}`; il 0,5× compare solo con `zoom-min` ≤ 0,5 nella lista `camere`; il tasto acceso è quello vicino a `zoom`; la riga sparisce con `zoom-disponibile` = `no`. La ghiera di «tutte» parte da 0,5 con il bind `zoom-tutte-min` = 0.5 (compare il tick «0,5»). Dettagli (08): i passi scendono fino a `zoom-min` (bind). Camera (12): tasto 0,5× accanto a 1/2/3 con il bind `zoom-min` ≤ 0,5 → `zoom {valore:0.5}`.
+  - **Popup della barra** (impostazioni di sessione, scatto perpetuo, info): fondo chiaro/scuro del tema con testo a contrasto; il pannello impostazioni è ancorato sopra il pulsante «Impostazioni» a destra, scorrevole se alto; sotto i 1200 px (iPad, telefono) è un foglio dal basso sopra la barra.
+  - **Segnale «Foto ✓»:** il tasto Foto della barra diventa verde con una spunta e un breve alone per ~1,4 s (si annuncia anche ai lettori di schermo); è locale, parte insieme a `foto-tutte`.
 - **Aggiunte del 24/12 (r193):**
   - **Torcia:** su ogni scheda camera, pulsante «Torcia» (interruttore) → `torcia {id, on}`, visibile solo se la camera ha `torcia-disponibile` = `si`, stato da `torcia` (`si`|`no`). Nella barra, accanto al selettore Standard 1080p / Alta 4K, pulsante tondo «Torcia di tutte le camere» → `torcia-tutte {on}`, visibile solo con il bind globale `torcia-tutte-disponibile` = `si`, acceso con `torcia-tutte` = `si`.
   - **Scatto perpetuo:** se almeno una camera sta scattando (`scatto-perpetuo` = `si` in una camera) il pulsante della barra diventa «stop» (quadrato) e manda `scatto-perpetuo-tutte {on:false}`; altrimenti è il ▶ che manda `{on:true}`.
@@ -275,6 +279,7 @@ Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
 Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
 Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
 Stati: pronta, in ripresa, senza comandi (in attesa della regia), con comandi.
+Revisione 24/12 (r202), il video sta dietro e la schermata è trasparente: in alto nome, stato/REC, batteria, collegamento e (con `torcia-disponibile` = `si`) il pulsante «Torcia» → `torcia {on}` (stato `torcia`); zoom 0,5× (con `zoom-min` ≤ 0,5) / 1× / 2× / 3× → `zoom {valore}`; solo con `comandi` = `si`: «Time-lapse» → `timelapse {on}` (bind `timelapse`), «Scatto perpetuo» → `scatto-perpetuo {on}` (bind `scatto-perpetuo`), Foto, REC/STOP; con `comandi` = `no` nessun pulsante di ripresa. Riga informazioni: `modo-testo`, `qualita-testo`, `spazio`. Pulsante grande «File e trasferimenti» (azione `apri-file`) con «`clip-n` clip · `da-trasferire-n` da inviare». Nessun fondo opaco a tutto schermo. Gli elementi «Esempio» non compaiono in modo app.
 Freccia «Indietro» in alto a sinistra (24/12): azione `indietro`; la logica (uscire dalla sessione con conferma, o tornare alla 11) la decide l'app. Pillola «File · N» (bind `clip-n`) nella riga sotto il pulsante REC: azione `apri-file` (senza payload). Non c'è nella 11.
 
 ## 13 · Invio file e fine sessione (telefono)
@@ -296,12 +301,3 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
-
-## Aggiunte del 24/12 (r202): grandangolo 0,5× e zoom per camera
-
-- Lista `camere`: `zoom` (valore attuale), `zoom-min` (0.5 sui telefoni con ultra-grandangolo, altrimenti 1), `zoom-disponibile` (si/no). Bind `zoom-tutte-min`. Azione `zoom-camera {id, valore}` e `zoom-tutte {valore}` accettano da 0.5 a 5.
-- Camera (schermata 12): bind `zoom-min`, `zoom`; azione `zoom {valore}` accetta 0.5.
-
-## Aggiunte del 24/12 (r202): schermata camera (12)
-
-Nuovi bind: `da-trasferire-n`, `da-trasferire-mb`, `qualita` (standard|alta), `qualita-testo`, `torcia-disponibile`, `torcia`. Azione `torcia {on}`. Il video vero della camera ora sta DENTRO la schermata (riquadro `video`): niente deve coprirlo con fondi opachi.

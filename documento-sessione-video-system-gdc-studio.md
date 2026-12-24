@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 231
-**Ultimo aggiornamento:** 2026-12-24 20:10
+**Versione:** 232
+**Ultimo aggiornamento:** 2026-12-24 22:00
 
 ## Vision
 
@@ -259,6 +259,30 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 22:00] r202: la schermata della camera finalmente si vede; 0,5×, zoom per camera, popup, foto, time-lapse
+
+**Riepilogo:** la scoperta principale è che sulla camera il video copriva tutta la schermata di Grafica (l'utente vedeva solo la vecchia barra Video/Foto/Time-lapse, anche con i comandi spenti); corretto, con le altre richieste della prova.
+
+**Cosa è stato fatto:**
+**Bug: la camera mostra comandi che la regia ha spento e non ha il tasto dei file**
+**Sintomo:** dalla camera comparivano Video/Foto/Time-lapse e scatto, mancavano «File» e i tasti nuovi.
+**Causa:** accertata e riprodotta in browser: il video della camera era sopra tutta la schermata (la coperta era la schermata 12), e sopra il video c'era la vecchia barra dell'app, che non guarda il permesso della regia.
+**Fix applicato:** il video sta dietro la schermata, che è trasparente sopra; la vecchia barra è nascosta nelle schermate. Verificato in Chromium con fotocamera simulata; da confermare su iPhone/iPad.
+
+**Bug: time-lapse «creato» senza video sull'iPhone XR**
+**Sintomo:** 4K, 25 immagini: video di 0 MB. **Causa:** non accertata (il registratore non produce dati). **Fix applicato:** con pochi fotogrammi l'ultimo è tenuto fino a 1,2 s; se il registratore non dà nulla si riprova a risoluzione dimezzata. Attese ridotte (stop più rapido). Da provare sull'XR.
+
+- Stop del time-lapse: la regia non resta più in «registrazione» mentre il video si crea: mostra «Creo il video · N%».
+- Zoom 0,5× sui telefoni che lo dichiarano (iPhone 15), zoom su ogni camera e nella ghiera (pulsanti di Grafica).
+- I pannelli e la barra della regia restano sopra le anteprime (il video si ritaglia attorno); popup ridisegnati da Grafica.
+- Foto: segno sul riquadro della camera (niente avviso in basso); scatto perpetuo: avviso quando una camera si ferma (l'XR si era fermato per spazio quasi finito, l'unica a scattare restava l'iPhone 15).
+- Camera: torcia, time-lapse e scatto perpetuo (solo con i comandi), qualità e numero di file da inviare.
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `docs/ui/ponte.js`, `docs/camera/09-timelapse.js`, `tests/cases/50-popup-zoom.mjs`, schermate di Grafica, versioni r202.
+
+---
+
 
 ### [2026-12-24 20:10] r201: il QR della regia si legge (bordo bianco e nuovo lettore); video dello scanner non più spostato
 
