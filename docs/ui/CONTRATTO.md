@@ -125,7 +125,7 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
 - **Aggiunte del 24/12 (r193):**
-  - **Torcia:** su ogni scheda camera, pulsante «Torcia» (interruttore) → `torcia {id, on}`, visibile solo se la camera ha `torcia-disponibile` = `si`, stato da `torcia` (`si`|`no`). Nella barra, sezione «Altro», pulsante tondo «Torcia di tutte le camere» → `torcia-tutte {on}`, visibile solo con il bind globale `torcia-tutte-disponibile` = `si`, acceso con `torcia-tutte` = `si`.
+  - **Torcia:** su ogni scheda camera, pulsante «Torcia» (interruttore) → `torcia {id, on}`, visibile solo se la camera ha `torcia-disponibile` = `si`, stato da `torcia` (`si`|`no`). Nella barra, accanto al selettore Standard 1080p / Alta 4K, pulsante tondo «Torcia di tutte le camere» → `torcia-tutte {on}`, visibile solo con il bind globale `torcia-tutte-disponibile` = `si`, acceso con `torcia-tutte` = `si`.
   - **Scatto perpetuo:** se almeno una camera sta scattando (`scatto-perpetuo` = `si` in una camera) il pulsante della barra diventa «stop» (quadrato) e manda `scatto-perpetuo-tutte {on:false}`; altrimenti è il ▶ che manda `{on:true}`.
   - **Zoom:** la ghiera manda `zoom-tutte {valore}` anche durante il trascinamento (al massimo una volta ogni 120 ms, con l'ultimo valore) e alla fine.
   - **Impostazioni della sessione:** pulsante (icona a cursori) nella sezione «Altro» della barra: azione `impostazioni-sessione` (locale, apre/chiude il pannello; si chiude anche toccando fuori). Il pannello usa le azioni già esistenti: `modo-trasferimento {modo: automatico|manuale|sulle-camere}`, `destinazione {dest: cartella|memoria}`, `elimina-dopo-controllo {on}`, `qualita-tutte {qualita}`; legge i bind `modo-trasferimento`, `destinazione`, `elimina-dopo-controllo`, `qualita-tutte`. «Chiudi» è locale.
@@ -295,7 +295,3 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
-
-## Aggiunte del 24/12 (r195): eliminare i file non trasferiti
-
-Azione `elimina-non-trasferiti` (senza payload), nella regia (schermata 09 e pannello trasferimenti della 06) e nella camera (schermata 13 «Invio file»). La doppia conferma la fa l'app: il pulsante manda solo l'azione, senza riquadro proprio. Stile: pulsante secondario di pericolo, testo «Elimina i file non trasferiti». Di default i file restano sulle camere.
