@@ -286,11 +286,3 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
-
-## Aggiunte del 24/12 (r193)
-
-- Camera (lista `camere`): `torcia-disponibile` (si/no: solo se il telefono la dichiara), `torcia` (accesa si/no), `bianco-disponibile`. Azioni `torcia {id, on}`, `torcia-tutte {on}`, `bianco {id, valore: auto|caldo|freddo}`. Bind globali `torcia-tutte-disponibile`, `torcia-tutte`. Nascondere i pulsanti dove non disponibile (iPhone con iOS 16 e iPad non hanno la torcia).
-- `annulla-trasferimenti` (regia e Trasferimenti): ferma quelli in corso e in coda e non ne fa ripartire da soli (ripartono con `avvia-trasferimenti`). I file restano sulle camere.
-- Clip in lista trasferimenti: `vecchia` (si/no) = clip di una sessione precedente: non parte da sola e non conta in `trasferimenti-mancanti`.
-- Scatto perpetuo: mostrare il quadrato «stop» quando almeno una camera sta scattando; il tocco in quel caso le ferma tutte.
-- Ghiera dello zoom: inviare `zoom-tutte` anche durante il trascinamento (massimo 1 ogni 120 ms), non solo al rilascio.
