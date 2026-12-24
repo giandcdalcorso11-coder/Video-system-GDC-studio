@@ -28,9 +28,13 @@ C_RULES=COMMON+[
  ('>Cambia il nome<','data-ciak-action="cambia-nome"'),
  ('>Tieni lo schermo acceso<','data-ciak-action="tieni-schermo-acceso"'),
  ('>Esci dalla sessione<','data-ciak-action="esci-sessione"'),
+ ('onClick="{{sz0}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":0.5}\''),
  ('onClick="{{sz1}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":1}\''),
  ('onClick="{{sz2}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":2}\''),
  ('onClick="{{sz3}}"','data-ciak-action="zoom" data-ciak-payload=\'{"valore":3}\''),
+ ('onClick="{{togTor}}"','data-ciak-action="torcia" data-ciak-payload=\'{{torPay}}\''),
+ ('onClick="{{togTl}}"','data-ciak-action="timelapse" data-ciak-payload=\'{{tlPay}}\''),
+ ('onClick="{{togBp}}"','data-ciak-action="scatto-perpetuo" data-ciak-payload=\'{{bpPay}}\''),
  ('onClick="{{shot}}"','data-ciak-action="foto"'),
  ('onClick="{{toggleRec}}"','data-ciak-action="{{recAct}}"'),
  ('onClick="{{togglePerm}}"','data-ciak-action="esempio-comandi" data-ciak-locale'),
@@ -40,10 +44,10 @@ C_REPL=[
  ('REC {{tc}}</span>','REC <span data-ciak-bind="tempo">{{tc}}</span></span>'),
  ('<span class="pil">Batteria 64%</span>','<span class="pil" data-ciak-bind="batteria">Batteria 64%</span>'),
  ('<span class="pil">Diretto · 88 ms</span>','<span class="pil" data-ciak-bind="collegamento">Diretto · 88 ms</span>'),
- ('<span>{{modeText}}</span><span>Spazio 2 h 10 min</span><button class="pil fbt" aria-label="Apri i file: {{clips}} clip">File · {{clips}}</button>','<span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span><button class="pil fbt" data-ciak-action="apri-file" aria-label="Apri i file">File · <span data-ciak-bind="clip-n">{{clips}}</span></button>'),
+ ('<span>{{modeText}}</span><span>{{qualText}}</span><span>Spazio 2 h 10 min</span></div><div class="fbr"><button class="pil fbt fbig" aria-label="File e trasferimenti: {{clips}} clip, {{toSend}} da inviare"><b>File e trasferimenti</b><span>{{clips}} clip · {{toSend}} da inviare</span></button>','<span data-ciak-bind="modo-testo">{{modeText}}</span><span data-ciak-bind="qualita-testo">{{qualText}}</span><span data-ciak-bind="spazio">Spazio 2 h 10 min</span></div><div class="fbr"><button class="pil fbt fbig" data-ciak-action="apri-file" aria-label="File e trasferimenti"><b>File e trasferimenti</b><span><span data-ciak-bind="clip-n">{{clips}}</span> clip · <span data-ciak-bind="da-trasferire-n">{{toSend}}</span> da inviare</span></button>'),
  ('<div class="orbs" aria-hidden="true">','<div data-ciak-slot="video" style="position:absolute;inset:0;z-index:0"></div><div class="orbs" aria-hidden="true">',True),
 ]
-C_LREPL=[("o.stpCls = s.rec ? 'stp' : '';","o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : '';")]
+C_LREPL=[("const TOR = s.tor, TL = s.tl, BP = s.bp; o.torOk = true;","const TOR = hb.torcia != null ? hb.torcia === 'si' : s.tor, TL = hb.timelapse != null ? hb.timelapse === 'si' : s.tl, BP = hb['scatto-perpetuo'] != null ? hb['scatto-perpetuo'] === 'si' : s.bp; o.torOk = hb['torcia-disponibile'] != null ? hb['torcia-disponibile'] === 'si' : window.CIAK.modo !== 'app';"),("o.z05 = true;","o.z05 = Number(hb['zoom-min']) <= 0.5 || window.CIAK.modo !== 'app' && hb['zoom-min'] == null;"),("o.stpCls = s.rec ? 'stp' : '';","o.recAct = s.rec ? 'stop' : 'rec'; o.stpCls = s.rec ? 'stp' : '';")]
 C_OVERRIDE="Object.assign({}, B.comandi ? { perm: B.comandi === 'si' } : {}, B.registra ? { rec: B.registra === 'si' } : {})"
 def build_camera(page):
     return M.build(page,'12-camera-in-ripresa','Camera in ripresa','Camera',C_RULES,C_REPL,C_LREPL,only='tel',fit=True,override=C_OVERRIDE)
