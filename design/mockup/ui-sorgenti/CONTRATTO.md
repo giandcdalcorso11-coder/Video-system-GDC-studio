@@ -279,6 +279,7 @@ Solo aspetto: `menu-camera`, `cambia-tema`, `esempio-comandi`.
 Bind: `camera-nome`, `tempo` (durata della registrazione), `batteria`, `collegamento`, `modo-testo`, `spazio`, `clip-n`; letti ma non mostrati: `comandi` (`si`/`no`: mostra o nasconde REC e Foto, come deciso dalla regia), `registra` (`si`/`no`).
 Slot: `data-ciak-slot="video"` a tutto schermo: l'app ci mette il video della camera del telefono.
 Stati: pronta, in ripresa, senza comandi (in attesa della regia), con comandi.
+Revisione 24/12 (r202), il video sta dietro e la schermata è trasparente: in alto nome, stato/REC, batteria, collegamento e (con `torcia-disponibile` = `si`) il pulsante «Torcia» → `torcia {on}` (stato `torcia`); zoom 0,5× (con `zoom-min` ≤ 0,5) / 1× / 2× / 3× → `zoom {valore}`; solo con `comandi` = `si`: «Time-lapse» → `timelapse {on}` (bind `timelapse`), «Scatto perpetuo» → `scatto-perpetuo {on}` (bind `scatto-perpetuo`), Foto, REC/STOP; con `comandi` = `no` nessun pulsante di ripresa. Riga informazioni: `modo-testo`, `qualita-testo`, `spazio`. Pulsante grande «File e trasferimenti» (azione `apri-file`) con «`clip-n` clip · `da-trasferire-n` da inviare». Nessun fondo opaco a tutto schermo. Gli elementi «Esempio» non compaiono in modo app.
 Freccia «Indietro» in alto a sinistra (24/12): azione `indietro`; la logica (uscire dalla sessione con conferma, o tornare alla 11) la decide l'app. Pillola «File · N» (bind `clip-n`) nella riga sotto il pulsante REC: azione `apri-file` (senza payload). Non c'è nella 11.
 
 ## 13 · Invio file e fine sessione (telefono)
