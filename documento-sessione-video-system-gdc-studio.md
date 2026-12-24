@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 232
-**Ultimo aggiornamento:** 2026-12-24 22:00
+**Versione:** 233
+**Ultimo aggiornamento:** 2026-12-24 22:30
 
 ## Vision
 
@@ -259,6 +259,20 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 22:30] r203: QR in Avanzata di nuovo leggibile con link lunghi; foto senza pillola
+
+**Riepilogo:** la suite completa sulla r202 ha dato 669/671 (test 30 noto e un nuovo rosso sul QR lungo di Avanzata), corretto.
+
+**Cosa è stato fatto:**
+**Bug: QR di Avanzata con link di 809 caratteri non più letto**
+**Sintomo:** test 06 rosso dopo la r201. **Causa:** il bordo bianco aggiunto anche in Avanzata rimpiccioliva i moduli in un riquadro che ha già il suo bianco. **Fix applicato:** bordo tolto solo lì (la Preview lo mantiene). Test 06 verde.
+- Foto: tolta la pillola «Foto ✓» sul riquadro (consiglio di Grafica: la conferma è il tasto Foto verde); resta il lampo.
+
+**File consegnati/modificati:** `docs/dashboard/10-ingresso.js`, `docs/ui/ponte.js`, `tests/cases/50-popup-zoom.mjs`, versioni r203.
+
+---
+
 
 ### [2026-12-24 22:00] r202: la schermata della camera finalmente si vede; 0,5×, zoom per camera, popup, foto, time-lapse
 

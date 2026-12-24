@@ -1,5 +1,5 @@
 import { withEnv } from "../lib.mjs";
-export const name = "Regia Preview: ritaglio delle anteprime sotto i pannelli, zoom 0,5, segno della foto";
+export const name = "Regia Preview: ritaglio delle anteprime sotto i pannelli, zoom 0,5, lampo della foto";
 export async function run() {
   await withEnv({ approve: false }, async (t) => {
     const dash = await t.dash();
@@ -15,6 +15,6 @@ export async function run() {
     t.check("con un pannello sopra il video ha un buco delle sue misure", /^polygon\(evenodd/.test(r.con) && /50\.0px 50\.0px, 150\.0px 50\.0px, 150\.0px 120\.0px, 50\.0px 120\.0px/.test(r.con), r.con);
     t.check("lo zoom accetta 0,5", await dash.evaluate(() => { CiakBridge.AZ["zoom-tutte"]({ valore: 0.5 }); return JSON.parse(localStorage.getItem("gdc.zoomAll")) === 0.5; }));
     await dash.evaluate(() => { const v = document.createElement("div"); v.style.cssText = "position:fixed;left:20px;top:20px;width:200px;height:120px"; document.body.appendChild(v); CiakBridge.segnoFoto(v); });
-    t.check("la foto segna il riquadro con «Foto ✓»", await dash.evaluate(() => [...document.body.children].some((e) => e.textContent === "Foto ✓")));
+    t.check("la foto fa un lampo sul riquadro, senza avvisi o pillole", await dash.evaluate(() => { const c = [...document.body.children]; return c.some((e) => /rgb\(255, 255, 255\)/.test(e.style.background)) && !c.some((e) => e.textContent === "Foto ✓"); }));
   });
 }

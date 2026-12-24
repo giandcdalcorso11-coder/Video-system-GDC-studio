@@ -590,7 +590,7 @@ const CiakBridge = (() => {
       for (let a = sl.parentElement; a && a !== d.documentElement; a = a.parentElement) { const o = d.defaultView.getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflow + o.overflowX + o.overflowY)) { const q = a.getBoundingClientRect(); L = Math.max(L, q.left); Tp = Math.max(Tp, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom); } }
       L = Math.max(L, 0); Tp = Math.max(Tp, 0); R = Math.min(R, fr.width); B = Math.min(B, fr.height);
       const full = sl.getBoundingClientRect();
-      /* una camera ha scattato una foto: lampo bianco e un segno «Foto ✓» sulla sua anteprima */
+      /* una camera ha scattato una foto: lampo sulla sua anteprima (la conferma la dà il tasto Foto della schermata) */
       { const ph = T(() => Number((state[id] || {}).photos) || 0, 0); if (v.ciakPh === undefined) v.ciakPh = ph; else if (ph > v.ciakPh) { v.ciakPh = ph; segnoFoto(v); } else v.ciakPh = ph; }
       { const er = T(() => String((state[id] || {}).err || ""), ""); if (v.ciakErr === undefined) v.ciakErr = er; else if (er !== v.ciakErr) { v.ciakErr = er; if (/Scatto perpetuo fermato/.test(er)) avvisoAccount(`${T(() => (cameras.find((c) => c.id === id) || {}).name || "Camera", "Camera")}: ${er}`); } }
       { const bx = sl.parentElement; if (bx) bx.style.background = v.srcObject && !v.hidden ? "#000" : ""; } /* sotto il video via l'immagine finta della schermata: se il video segue in ritardo lo scorrimento non si vede più sotto */
@@ -613,7 +613,6 @@ const CiakBridge = (() => {
   function segnoFoto(v) {
     const bb = v.getBoundingClientRect(); if (bb.width < 10) return;
     const fl = document.createElement("div"); fl.style.cssText = `position:fixed;left:${bb.left}px;top:${bb.top}px;width:${bb.width}px;height:${bb.height}px;background:#fff;opacity:.8;z-index:37;pointer-events:none;transition:opacity .45s ease-out`; document.body.appendChild(fl); requestAnimationFrame(() => { fl.style.opacity = "0"; }); setTimeout(() => fl.remove(), 550);
-    const ch = document.createElement("div"); ch.textContent = "Foto ✓"; ch.setAttribute("role", "status"); ch.style.cssText = `position:fixed;left:${bb.left + bb.width / 2}px;top:${bb.top + 12}px;transform:translateX(-50%);z-index:38;pointer-events:none;font:700 14px Jost,system-ui,sans-serif;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:#1C1713;box-shadow:0 4px 14px rgba(0,0,0,.35)`; document.body.appendChild(ch); setTimeout(() => ch.remove(), 1600);
   }
   const seenAll = new Set();
   function giveBackVideos() { const lay = document.getElementById("pvVideo"); if (!lay) return; [...lay.children].forEach((v) => { const c = document.querySelector(`#homeGrid [data-cam="${v.dataset.vid}"]`); v.removeAttribute("style"); if (c) c.insertBefore(v, c.firstChild); }); lay.remove(); }
