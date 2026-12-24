@@ -53,7 +53,7 @@ def build(name,W,H,theme,cw,ch,cr,zb,side):
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
 <div class="stg0"><section class="cam" aria-label="Camera 3 in ripresa">
 <div class="fl3 {{flash}}" aria-hidden="true"></div>
-<div class="tp"><div class="col"><span class="pil">Camera 3</span><span class="pil pilrec" style="display:{{recDisp}}"><i></i>REC {{tc}}</span><span class="pil" style="display:{{idleDisp}}">Pronta</span></div><div class="col2"><button class="dots" aria-label="Menu della camera" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><span class="pil">Batteria 64%</span><span class="pil">Diretto · 88 ms</span></div></div>
+<div class="tp"><div class="col"><button class="dots" aria-label="Indietro"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pil">Camera 3</span><span class="pil pilrec" style="display:{{recDisp}}"><i></i>REC {{tc}}</span><span class="pil" style="display:{{idleDisp}}">Pronta</span></div><div class="col2"><button class="dots" aria-label="Menu della camera" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></button><span class="pil">Batteria 64%</span><span class="pil">Diretto · 88 ms</span></div></div>
 @MENU@
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><span class="pil toast" role="status">{{toast}}</span></sc-if>
 <div class="zm" role="group" aria-label="Zoom"><button class="{{z1}}" onClick="{{sz1}}">1×</button><button class="{{z2}}" onClick="{{sz2}}">2×</button><button class="{{z3}}" onClick="{{sz3}}">3×</button></div>
@@ -96,7 +96,7 @@ return o;
 </html>
 '''
     ex=EXTRA.replace('@H@',str(H)).replace('@CW@',str(cw)).replace('@CH@',str(ch)).replace('@CR@',cr).replace('@ZB@',str(zb))
-    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':ex,'@W@':str(W),'@H@':str(H),'@THEME@':theme,'@MENU@':MENU,'@SIDE@':sidehtml,'@MOCK@':mock.replace('@MT@','112')}.items():
+    for k,v in {'@NAME@':name,'@CSS@':CSS,'@EXTRA@':ex,'@W@':str(W),'@H@':str(H),'@THEME@':theme,'@MENU@':MENU,'@SIDE@':sidehtml,'@MOCK@':mock.replace('@MT@','172')}.items():
         page=page.replace(k,v)
     return page
 # nome, W, H, larghezza camera, altezza camera, raggio, distanza zoom dal basso, pannello laterale

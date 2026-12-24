@@ -23,6 +23,7 @@ def build_permessi(page):
     return M.build(page,'11-collegamento-permessi','Collegamento e permessi','Permessi',P_RULES,[('<p class="step">{{stepText}}</p>','<p class="step" data-ciak-bind="camera-nome">{{stepText}}</p>')],[],override=P_OVERRIDE)
 # ---------- 12 · Camera in ripresa (schermo del telefono, adattato alla finestra)
 C_RULES=COMMON+[
+ ('aria-label="Indietro"','data-ciak-action="indietro"'),
  ('onClick="{{toggleMenu}}"','data-ciak-action="menu-camera" data-ciak-locale'),
  ('>Cambia il nome<','data-ciak-action="cambia-nome"'),
  ('>Tieni lo schermo acceso<','data-ciak-action="tieni-schermo-acceso"'),
