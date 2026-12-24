@@ -37,7 +37,13 @@ let joinState = "attesa", joinAt = Date.now(), joinWhy = "";
 let sessName = store.get("gdc.sessName", ""); const clipSess = store.get("gdc.clipSess", {});
 /* oltre al nome, ogni clip ricorda il canale della sessione in cui è nata: la regia trasferisce da sola solo quelle della sua sessione */
 const clipChan = store.get("gdc.clipChan", {});
-const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; clipChan[sid] = (pairing && pairing.c) || ""; { const k2 = Object.keys(clipChan); if (k2.length > 600) k2.slice(0, k2.length - 600).forEach((k) => delete clipChan[k]); store.set("gdc.clipChan", clipChan); } const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };
+/* storico delle sessioni a cui questo dispositivo ha partecipato come camera (lo legge «Le mie sessioni», stesso browser) */
+function segnaSessioneCamera(piuUnaClip) {
+  try { const c = (pairing && pairing.c) || ""; if (!c) return; const L = store.get("gdc.camSess", []); let x = L.find((e) => e.c === c);
+    if (!x) { x = { c, t: Date.now(), clip: 0 }; L.unshift(x); } x.ultimo = Date.now(); x.nome = sessName || x.nome || "Sessione"; x.camera = label || cfg.name || "Camera"; if (piuUnaClip) x.clip = (x.clip || 0) + 1;
+    store.set("gdc.camSess", L.slice(0, 100)); } catch { /* ok */ }
+}
+const tagClip = (sid) => { if (!sid) return; clipSess[sid] = sessName; segnaSessioneCamera(true); clipChan[sid] = (pairing && pairing.c) || ""; { const k2 = Object.keys(clipChan); if (k2.length > 600) k2.slice(0, k2.length - 600).forEach((k) => delete clipChan[k]); store.set("gdc.clipChan", clipChan); } const ks = Object.keys(clipSess); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach((k) => delete clipSess[k]); store.set("gdc.clipSess", clipSess); };
 // nome dei file: <Camera N assegnata dalla regia>_<nome scelto su questo telefono>_<data>_<ora di inizio, corretta con l'orologio della regia>
 let label = store.get("gdc.label", ""), clockOff = Number(store.get("gdc.clockOff", 0)) || 0;
 const safeN = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "").slice(0, 24);

@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 227
-**Ultimo aggiornamento:** 2026-12-24 18:10
+**Versione:** 228
+**Ultimo aggiornamento:** 2026-12-24 18:30
 
 ## Vision
 
@@ -259,6 +259,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 18:30] r197: storico delle sessioni fatte da camera
+
+**Riepilogo:** «Le mie sessioni» (e lo storico nella Home) mostra anche le sessioni a cui il dispositivo ha partecipato come camera.
+
+**Cosa è stato fatto:**
+- La pagina camera registra in locale (`gdc.camSess`) ogni sessione accettata dalla regia, con nome della sessione, nome della camera e numero di clip registrate.
+- La regia-home dello stesso browser le unisce allo storico dell'account, in ordine di data, con la dicitura «Come camera · NOME»; si possono eliminare. Test 49 (5 controlli).
+
+**Limiti:** lo storico da camera vive nel browser del dispositivo (non sull'account): cancellando i dati del sito si perde; vale solo per le sessioni fatte da ora in poi (le precedenti non sono registrate).
+
+**File consegnati/modificati:** `docs/camera/03-identita.js`, `docs/camera/15-comandi.js`, `docs/account.js`, `docs/ui/ponte.js`, `tests/cases/49-storico-camera.mjs`, versioni r197.
+
+---
+
 
 ### [2026-12-24 18:10] r196: pulsante «Elimina i file non trasferiti» (regia, file, telefono)
 
