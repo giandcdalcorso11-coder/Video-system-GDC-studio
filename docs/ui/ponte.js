@@ -565,7 +565,7 @@ const CiakBridge = (() => {
       const k = T(() => Join.link(), ""); if (!k) return;
       const mio = () => sl.querySelector("svg[data-ciak-qr]");
       const put = () => { sl.innerHTML = sl._qrHtml; const sv = sl.querySelector("svg"); if (sv) { sv.setAttribute("data-ciak-qr", "1"); sv.style.width = "100%"; sv.style.height = "100%"; } };
-      if (sl.dataset.ciakQr !== k || !mio()) { try { if (sl.dataset.ciakQr !== k || !sl._qrHtml) { const q = qrcode(0, "L"); q.addData(k); q.make(); sl._qrHtml = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } put(); sl.dataset.ciakQr = k; } catch { return; } }
+      if (sl.dataset.ciakQr !== k || !mio()) { try { if (sl.dataset.ciakQr !== k || !sl._qrHtml) { const q = qrcode(0, "L"); q.addData(k); q.make(); sl._qrHtml = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); } put(); sl.dataset.ciakQr = k; } catch { return; } }
       /* la schermata ridisegna il segnaposto (anche un QR finto) a ogni aggiornamento: rimetto il QR vero nello stesso istante (prima che venga disegnato), così non sfarfalla */
       if (!sl._qrMO) { const opt = { childList: true, subtree: true }; sl._qrMO = new MutationObserver(() => { if (sl._qrHtml && !mio()) { sl._qrMO.disconnect(); put(); sl._qrMO.observe(sl, opt); } }); sl._qrMO.observe(sl, opt); }
     });

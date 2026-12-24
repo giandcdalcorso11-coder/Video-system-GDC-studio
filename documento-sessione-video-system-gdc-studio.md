@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 230
-**Ultimo aggiornamento:** 2026-12-24 19:30
+**Versione:** 231
+**Ultimo aggiornamento:** 2026-12-24 20:10
 
 ## Vision
 
@@ -259,6 +259,27 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-24 20:10] r201: il QR della regia si legge (bordo bianco e nuovo lettore); video dello scanner non più spostato
+
+**Riepilogo:** con gli screenshot dell'utente la causa del QR non letto è accertata e riprodotta; corretta e verificata sull'immagine reale.
+
+**Cosa è stato fatto:**
+**Bug: la camera non legge il QR della regia**
+**Sintomo:** QR nitido inquadrato, nessuna reazione; nei log la fotocamera analizzava le immagini (102 in 30 s) senza leggere nulla.
+**Causa:** accertata sull'immagine dell'utente: il QR era disegnato senza bordo bianco (margine 0) su sfondo rosso, e il lettore jsQR non lo legge nemmeno col bordo aggiunto. ZXing lo legge con il bordo, e non lo legge senza. La causa indicata in r192 (bassa risoluzione) non era quella.
+**Fix applicato:** bordo bianco di 4 moduli attorno al QR (regia); in assenza di BarcodeDetector si usa ZXing (wasm, ~1 MB, licenza MIT, in `docs/zxing/`, scaricato solo nella pagina dello scanner), jsQR come ripiego. Verificato con la foto reale nella fotocamera simulata: letto, camera abbinata. Da confermare sul telefono.
+Supera la voce del: 2026-12-24 19:30 (causa probabile: risoluzione).
+
+**Bug: il video dello scanner compariva spostato rispetto al riquadro**
+**Sintomo:** riquadro video fuori posto, soprattutto con la pagina scorsa.
+**Causa:** il video era posizionato sopra la schermata e seguiva lo scorrimento in ritardo (su Safari).
+**Fix applicato:** il video sta dentro la schermata, nel riquadro stesso. Da confermare sul telefono.
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `docs/ui/ponte.js`, `docs/dashboard/10-ingresso.js`, `docs/zxing/` (nuovo), versioni r201.
+
+---
+
 
 ### [2026-12-24 19:30] r200: log anche dalla pagina d'ingresso della camera; scanner QR verificato in prova
 

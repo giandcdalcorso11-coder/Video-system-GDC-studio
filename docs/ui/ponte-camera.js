@@ -52,34 +52,52 @@ const CiakCam = (() => {
     ENT.fase = "attesa"; ENT.esito = ""; dbg("info", "ui", "entra con codice: collegamento alla sessione");
     clearTimeout(ENT.timer); ENT.timer = setTimeout(() => { GDC_RT.Pair.save(p); ENT.fase = "collegato"; setTimeout(() => location.reload(), 700); }, 600);
   }
-  /* scanner del QR: la fotocamera del telefono nello slot «scanner» */
-  const SCAN = { v: null, st: null, c: null, t: 0 };
+  /* scanner del QR: la fotocamera del telefono nello slot «scanner».
+     Il video sta DENTRO la schermata (stesso documento del riquadro), così scorre insieme a lei senza spostarsi.
+     Lettore: BarcodeDetector del browser se c'è; altrimenti ZXing (wasm, caricato solo qui), con jsQR come ripiego. */
+  const SCAN = { v: null, st: null, c: null, t: 0, zx: null };
+  function caricaZXing() {
+    if (SCAN.zx) return SCAN.zx;
+    SCAN.zx = new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = "zxing/reader.js"; sc.onload = () => ok(window.ZXingWASM); sc.onerror = () => ko(new Error("lettore non scaricato")); document.head.appendChild(sc); })
+      .then((z) => { z.prepareZXingModule({ overrides: { locateFile: (p, pre) => (p.endsWith(".wasm") ? new URL("zxing/" + p, location.href).href : pre + p) } }); return z; });
+    SCAN.zx.catch(() => { SCAN.zx = null; });
+    return SCAN.zx;
+  }
   async function scanAvvia() {
     scanFerma();
     try {
       SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); SCAN.n = 0; SCAN.busy = false; SCAN.logT = 0;
-      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; v.id = "entScan"; v.style.cssText = "position:fixed;z-index:80;object-fit:cover;pointer-events:none;background:#000;border-radius:14px"; document.body.appendChild(v); SCAN.v = v; await v.play().catch(() => {});
       SCAN.c = document.createElement("canvas"); const bd = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
-      dbg("info", "ui", `scanner QR avviato (${bd ? "BarcodeDetector" : window.jsQR ? "jsQR" : "nessun lettore disponibile"})`);
+      let zx = null; if (!bd) { try { zx = await caricaZXing(); } catch (e) { dbg("warn", "ui", `scanner QR: ZXing non disponibile (${e.message}), uso jsQR`); } }
+      if (!SCAN.st) return; // fermato nel frattempo
+      dbg("info", "ui", `scanner QR avviato (${bd ? "BarcodeDetector" : zx ? "ZXing" : window.jsQR ? "jsQR" : "nessun lettore disponibile"})`);
       SCAN.t = setInterval(async () => {
-        if (!SCAN.v || SCAN.v.readyState < 2 || SCAN.busy) return; let txt = ""; SCAN.busy = true; SCAN.n++;
-        if (Date.now() - SCAN.logT > 5000) { SCAN.logT = Date.now(); dbg("info", "ui", `scanner QR: ${SCAN.n} immagini analizzate, video ${SCAN.v.videoWidth}x${SCAN.v.videoHeight}`); }
+        const v = SCAN.v; if (!v || v.readyState < 2 || SCAN.busy) return; let txt = ""; SCAN.busy = true; SCAN.n++;
+        if (Date.now() - SCAN.logT > 5000) { SCAN.logT = Date.now(); dbg("info", "ui", `scanner QR: ${SCAN.n} immagini analizzate, video ${v.videoWidth}x${v.videoHeight}`); }
         try {
-          if (bd) { const r = await bd.detect(SCAN.v); txt = r[0] ? r[0].rawValue : ""; }
-          else if (window.jsQR) { const w = SCAN.v.videoWidth, h = SCAN.v.videoHeight, k = Math.min(1, 1100 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(SCAN.v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height); const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
-        } catch { /* ok */ }
+          if (bd) { const r = await bd.detect(v); txt = r[0] ? r[0].rawValue : ""; }
+          else {
+            const w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 1100 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height);
+            if (zx) { const r = await zx.readBarcodes(im, { formats: ["QRCode"], tryHarder: true, maxNumberOfSymbols: 1 }); txt = r[0] ? r[0].text : ""; }
+            else if (window.jsQR) { const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
+          }
+        } catch (e) { if (!SCAN.errLog) { SCAN.errLog = true; dbg("warn", "ui", `scanner QR: errore del lettore: ${e.message}`); } }
         SCAN.busy = false;
-        if (!txt) return; dbg("info", "ui", `scanner QR: letto un codice di ${txt.length} caratteri`); scanFerma(); const r = await risolvi(txt.includes("#") ? txt.split("#").pop() : txt);
+        if (!txt || !SCAN.st) return; dbg("info", "ui", `scanner QR: letto un codice di ${txt.length} caratteri`); scanFerma(); const r = await risolvi(txt.includes("#") ? txt.split("#").pop() : txt);
         if (r.esito === "ok") { ENT.coll = r.collegamento; ENT.nomeSess = r.nome || ""; entra(r.collegamento, ""); } else { dbg("warn", "ui", `scanner QR: codice letto ma non valido (${r.esito || "non-trovato"})`); ENT.esito = r.esito || "non-trovato"; ENT.fase = "codice"; }
       }, 300);
     } catch (e) { dbg("warn", "ui", `scanner QR: ${e.name}`); ENT.fase = "codice"; ENT.esito = "non-trovato"; }
   }
   function scanFerma() { clearInterval(SCAN.t); try { SCAN.st && SCAN.st.getTracks().forEach((t) => t.stop()); } catch { /* ok */ } SCAN.st = null; if (SCAN.v) { SCAN.v.remove(); SCAN.v = null; } }
+  /* mette (o rimette, se la schermata si ridisegna) il video nel riquadro «scanner» visibile */
   function scanPosiziona() {
-    if (!SCAN.v) return; if (!m || m.nome !== "entra" || ENT.fase !== "scansione") { SCAN.v.style.display = "none"; return; }
-    const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="scanner"]'); if (!sl) { SCAN.v.style.display = "none"; return; }
-    let best = null; d.querySelectorAll('[data-ciak-slot="scanner"]').forEach((x) => { const r = x.getBoundingClientRect(); if (r.width > 20 && r.height > 20) best = r; }); if (!best) { SCAN.v.style.display = "none"; return; }
-    const f = m.frame.getBoundingClientRect(); SCAN.v.style.display = ""; SCAN.v.style.left = f.left + best.left + "px"; SCAN.v.style.top = f.top + best.top + "px"; SCAN.v.style.width = best.width + "px"; SCAN.v.style.height = best.height + "px";
+    if (!SCAN.st || !m || m.nome !== "entra" || ENT.fase !== "scansione") { if (SCAN.v) SCAN.v.style.display = "none"; return; }
+    const d = T(() => m.frame.contentDocument, null); if (!d) return;
+    const sl = [...d.querySelectorAll('[data-ciak-slot="scanner"]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 20 && r.height > 20; }); if (!sl) return;
+    let v = SCAN.v;
+    if (!v || v.ownerDocument !== d) { if (v) v.remove(); v = SCAN.v = d.createElement("video"); v.id = "entScan"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; }
+    if (v.parentNode !== sl) { if (d.defaultView.getComputedStyle(sl).position === "static") sl.style.position = "relative"; sl.appendChild(v); v.play().catch(() => {}); }
+    v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#000;border-radius:inherit;z-index:5";
   }
   const BUILD = { permessi: stato11, camera: stato12, entra: stato05 };
   const exitSession = async () => {
