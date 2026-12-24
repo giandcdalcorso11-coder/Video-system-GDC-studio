@@ -62,6 +62,7 @@ def build(name,W,H,theme,px,hm,mt,cp,h1,cols,hdr_help,fcw=520):
 <sc-if value="{{keepMode}}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size:18px;margin:0">La regia ha scelto di tenere i file sulle camere: restano qui e li scarica dopo. Non cancellarli.</p></sc-if>
 <div class="cl2 gl">@ROWS@</div>
 <div class="chs2"><span>{{net}}</span><span>Batteria 64%</span><span>Schermo acceso</span></div>
+<sc-if value="{{left}}" hint-placeholder-val="{{ true }}"><button class="btn s" style="color:var(--rec)" onClick="{{noop}}">Elimina i file non trasferiti</button></sc-if>
 </sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div><p class="big">Tutti i file sono arrivati e controllati.</p><div class="cl2 gl">@ROWS@</div><p class="mut" style="font-size:18px;margin:0">{{delNote}}</p><button class="btn p w" onClick="{{noop}}">Esci dalla sessione</button></div></sc-if>
 <sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}"><div class="wait"><div class="tk" aria-hidden="true">@TICK@</div>

@@ -56,6 +56,7 @@ I_RULES=COMMON+[
  ('onClick="{{endIt}}"','data-ciak-action="esempio-fine-sessione" data-ciak-locale'),
  ('onClick="{{restart}}"','data-ciak-action="esempio-ricomincia" data-ciak-locale'),
  ('>Torna alla Home<','data-ciak-action="torna-alla-home"'),
+ ('>Elimina i file non trasferiti<','data-ciak-action="elimina-non-trasferiti"'),
 ]
 I_REPL=[
  (r'RE:<div class="cl2 gl">.*?</sc-if></div></div>(?=\n<div class="chs2">)',CL_ITEM),
