@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 235
-**Ultimo aggiornamento:** 2026-12-26 20:00
+**Versione:** 236
+**Ultimo aggiornamento:** 2026-12-26 20:45
 
 ## Vision
 
@@ -259,6 +259,23 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-26 20:45] r206: unite le schermate di Grafica (comandi per camera, azioni sui file, zoom, spunte, dati veri)
+
+**Riepilogo:** Grafica ha consegnato le cinque richieste della prova del 26/12; unite e collegate.
+
+**Cosa è stato fatto:**
+- Schede camera della regia con tutti i comandi per camera (REC/STOP, foto, scatto perpetuo, modo, torcia, qualità, zoom, comandi sul telefono, dettagli).
+- Menu ⋯ delle clip (09): «Trasferisci ora», «Elimina dalla camera». «Invio file» (13): spunte, «Seleziona tutti», «Invia alla regia», «Elimina».
+- 05: spunte attive di default, avviso cartella in cima alla 05 e nella Home. 12: tasto zoom acceso sul valore vero, riga nascosta dove lo zoom non esiste. Numeri di esempio sostituiti dai valori veri o nascosti.
+- Chiusi i punti della prova: zoom (pallino), azioni sui file, comandi per scheda camera.
+
+**Da provare:** tutto su dispositivi veri.
+
+**File consegnati/modificati:** schermate di Grafica, versioni r206.
+
+---
+
 
 ### [2026-12-26 20:00] r205: fuse «Sei pronto a riprendere» e la pagina camera
 

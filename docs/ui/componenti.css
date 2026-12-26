@@ -10,6 +10,7 @@ html.ciak-app .mock,html.ciak-app .mockb{display:none!important}
 .inp{height:52px;min-width:0;flex:1;border-radius:999px;border:1px solid var(--ln2);background:var(--pn);color:var(--tx);padding:0 20px;font:500 18px Jost,sans-serif;letter-spacing:.14em;box-shadow:inset 0 1px 0 var(--hi)}.inp::placeholder{color:var(--mu);letter-spacing:0;font-family:"Times New Roman",serif;font-size:17px}
 .card{border-radius:24px;padding:20px}
 
+.cav{margin:12px auto;max-width:880px;box-sizing:border-box;padding:10px 14px;border-radius:14px;border:1.5px solid #B7791F;color:#B7791F;font:600 16px Jost,sans-serif;background:rgba(183,121,31,.10)}.th-dark .cav{color:#E4B35A;border-color:#E4B35A}.cav:empty{display:none}.pil:empty,.chs2 span:empty{display:none}
 .r .tg.pro,.r .soon,.r .nr li::before,.r .sn{color:var(--at,var(--acl))}
 
 .pfb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--tx);cursor:pointer;padding:0;font:700 19px Jost,sans-serif}.pfb:focus-visible{outline:2px solid var(--acl);outline-offset:3px}

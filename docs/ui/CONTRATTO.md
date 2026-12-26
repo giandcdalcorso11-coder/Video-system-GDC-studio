@@ -124,6 +124,13 @@ Il campo «Nome della sessione» parte sempre vuoto: il testo «Sessione del <da
 - Il modulo ricorda nome, preset, qualità, spunte, vista, destinazione e se «Personalizza» è aperto in `sessionStorage` (chiave `ciak-nuova`) e li ripristina al ricaricamento; si cancella quando parte `crea-sessione`.
 
 ## 06 · Regia: nuova barra «Tutte le camere» (15/12)
+- **Prova r203 (26/12):**
+  - **05 Nuova sessione:** «File sul computer» e «Elimina dalla camera dopo il controllo» sono spuntati di default (anche scegliendo un preset che non dice il contrario). Bind `cartella-avviso` (testo, vuoto = nascosto): riga di avviso ambra in cima alla 05 e subito sotto l'intestazione della 01 Home.
+  - **12 Camera:** il tasto zoom acceso segue il bind `zoom`; l'intera riga sparisce con `zoom-disponibile` = `no`.
+  - **Niente dati d'esempio in app:** 11 usa i bind `batteria`, `spazio`, `collegamento`, `nome-sessione`, `camera-nome`; 12 e 13 usano `batteria`, `spazio`, `collegamento`, `schermo` (testo facoltativo; nascosto se non arriva); i numeri e i testi senza bind restano vuoti finché l'app non li manda. `batteria` e `spazio` si possono mandare con o senza l'etichetta («64%» o «Batteria 64%»): la pagina toglie l'etichetta se c'è. In app senza lista `clip` la 13 non mostra clip d'esempio. 06/07: titolo, codice e nome sessione vuoti finché non arrivano i bind; 08: nome camera vuoto finché non arriva `nome-camera`.
+  - **09, menu ⋯ di una clip:** per le clip `sulla-camera` o `errore` le voci sono «Trasferisci ora» → `trasferisci-clip {id}` e «Elimina dalla camera» → `elimina-clip {id}` (la conferma la fa l'app); per `fatto` e `da-riscaricare` restano le voci di salvataggio.
+  - **13 Invio file (camera):** per le clip con `inviabile` o `eliminabile` = `si` una spunta di selezione (locale), «Seleziona tutti / Deseleziona tutti» e in fondo «Invia alla regia» → `invia-file {ids}` (solo le selezionate `inviabile`; disattivato senza selezione o con `regia-collegata` = `no`) e «Elimina» → `elimina-file {ids}` (solo le selezionate `eliminabile`).
+  - **06 Regia, scheda camera:** ogni scheda ha tutti i comandi della camera: dettagli (nome), comandi sulla camera, modo (video/slow motion/time-lapse → `modo`/`rallentatore`), foto, scatto perpetuo, REC/STOP, torcia, qualità (Standard / Alta 4K → `qualita-camera {id, qualita}`), zoom (`zoom-camera`), trasferimenti. I tasti vanno a capo secondo la larghezza del riquadro.
 - **Prova r201 (24/12):**
   - **Zoom per camera:** su ogni scheda una riga di tasti 0,5× / 1× / 2× / 3× → `zoom-camera {id, valore}`; il 0,5× compare solo con `zoom-min` ≤ 0,5 nella lista `camere`; il tasto acceso è quello vicino a `zoom`; la riga sparisce con `zoom-disponibile` = `no`. La ghiera di «tutte» parte da 0,5 con il bind `zoom-tutte-min` = 0.5 (compare il tick «0,5»). Dettagli (08): i passi scendono fino a `zoom-min` (bind). Camera (12): tasto 0,5× accanto a 1/2/3 con il bind `zoom-min` ≤ 0,5 → `zoom {valore:0.5}`.
   - **Popup della barra** (impostazioni di sessione, scatto perpetuo, info): fondo chiaro/scuro del tema con testo a contrasto; il pannello impostazioni è ancorato sopra il pulsante «Impostazioni» a destra, scorrevole se alto; sotto i 1200 px (iPad, telefono) è un foglio dal basso sopra la barra.
@@ -301,14 +308,3 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
-
-## Aggiunte del 26/12 (r204)
-
-- Bind `cartella-avviso` (05 e 01): testo di avviso se la cartella non è scelta o non è scrivibile (vuoto = nascosto).
-- Camera (12): `zoom-disponibile` (si/no). 11 e 13: `batteria`, `spazio`, `collegamento`; 13 anche `clip-rimaste`, `regia-collegata`; clip della 13 con `id`, `eliminabile`, `inviabile`.
-- Azioni: `trasferisci-clip {id}`, `elimina-clip {id}` (regia, menu ⋮); `invia-file {ids}`, `elimina-file {ids}` (camera). Le conferme le fa l'app.
-- `annulla-trasferimenti` ferma e salta i file in attesa; non blocca più i successivi.
-
-## Aggiunta del 26/12 (r205): la 11 compare solo se manca qualcosa
-
-Con fotocamera e microfono pronti la camera entra direttamente nella 12 (ripresa). La 11 resta per permessi da dare, negati o microfono mancante; la fase `pronta` e il pulsante «Vai alla camera» non si vedono più. La freccia `indietro` della 12 esce dalla sessione (con conferma).

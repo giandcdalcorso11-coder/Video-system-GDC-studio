@@ -105,7 +105,7 @@
     var h = C.host; if (!h || !h.bind) return;
     document.querySelectorAll('[data-ciak-bind]').forEach(function (el) {
       var k = el.getAttribute('data-ciak-bind'); if (!(k in h.bind)) return;
-      var v = h.bind[k]; v = v == null ? '' : String(v);
+      var v = h.bind[k]; v = v == null ? '' : String(v); var sp = el.getAttribute('data-ciak-strip'); if (sp && v.toLowerCase().indexOf(sp.toLowerCase()) === 0) v = v.slice(sp.length);
       if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { if (document.activeElement !== el && el.value !== v) el.value = v; } else if (el.textContent !== v) el.textContent = v;
     });
   };

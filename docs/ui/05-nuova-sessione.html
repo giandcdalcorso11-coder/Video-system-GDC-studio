@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuova sessione · Ciak Stuff</title>
-<link rel="stylesheet" href="tokens.css?v=r205"><link rel="stylesheet" href="componenti.css?v=r205">
+<link rel="stylesheet" href="tokens.css?v=r206"><link rel="stylesheet" href="componenti.css?v=r206">
 <style>
 .hd2{display:grid;grid-template-columns:1fr auto 1fr;height:60px;padding:0 8px;gap:8px}.hd2 .bk{justify-self:start}
 .hd2 .lgc{justify-self:center;display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:700 20px Jost,sans-serif;letter-spacing:.14em;white-space:nowrap}.hd2 .lgc span{font-weight:500;font-size:1em;color:var(--mu)}
@@ -34,7 +34,7 @@
 .sml{margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.sw::before,.sw::after{transition:none}}
 .r[style*="width:390px"]{min-height:844px!important}</style>
-<script src="ciak-ui.js?v=r205"></script>
+<script src="ciak-ui.js?v=r206"></script>
 </head>
 <body>
 <template data-x data-layout="pc" data-dw="1440" data-dh="1000"><div class="zw" style="position:relative;overflow:hidden;width:100%;height:{{zh}}px"><div class="r {{cls}}" style="width:1440px;min-height:1000px;--px:48px;--hm:24px;--mt:72px;--cp:36px;--h1:52px;--fcw:520px;--mh:0px;position:absolute;left:{{zl}}px;top:0;transform:scale({{zm}});transform-origin:0 0;width:{{rw}}px">
@@ -44,6 +44,7 @@
 <section class="fc gl" aria-label="Nuova sessione">
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Nuova sessione</h1>
+<p class="cav" role="alert" data-ciak-bind="cartella-avviso" data-ciak-demo>La cartella scelta non risponde: scegline un’altra.</p>
 <p class="sub mut">Un tocco e sei pronto. Il resto lo puoi cambiare dopo.</p>
 <button class="btn p w" onClick="{{create}}" data-ciak-action="crea-sessione" data-ciak-payload="{{createPay}}">Crea sessione</button>
 <div class="cinv"><button class="lk mr" aria-expanded="{{pexp}}" aria-controls="pers" onClick="{{togglePers}}" data-ciak-action="personalizza" data-ciak-locale>Personalizza prima<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -102,6 +103,7 @@
 <section class="fc gl" aria-label="Nuova sessione">
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Nuova sessione</h1>
+<p class="cav" role="alert" data-ciak-bind="cartella-avviso" data-ciak-demo>La cartella scelta non risponde: scegline un’altra.</p>
 <p class="sub mut">Un tocco e sei pronto. Il resto lo puoi cambiare dopo.</p>
 <button class="btn p w" onClick="{{create}}" data-ciak-action="crea-sessione" data-ciak-payload="{{createPay}}">Crea sessione</button>
 <div class="cinv"><button class="lk mr" aria-expanded="{{pexp}}" aria-controls="pers" onClick="{{togglePers}}" data-ciak-action="personalizza" data-ciak-locale>Personalizza prima<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -160,6 +162,7 @@
 <section class="fc gl" aria-label="Nuova sessione">
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Nuova sessione</h1>
+<p class="cav" role="alert" data-ciak-bind="cartella-avviso" data-ciak-demo>La cartella scelta non risponde: scegline un’altra.</p>
 <p class="sub mut">Un tocco e sei pronto. Il resto lo puoi cambiare dopo.</p>
 <button class="btn p w" onClick="{{create}}" data-ciak-action="crea-sessione" data-ciak-payload="{{createPay}}">Crea sessione</button>
 <div class="cinv"><button class="lk mr" aria-expanded="{{pexp}}" aria-controls="pers" onClick="{{togglePers}}" data-ciak-action="personalizza" data-ciak-locale>Personalizza prima<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -218,6 +221,7 @@
 <section class="fc gl" aria-label="Nuova sessione">
 <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Nuova sessione</h1>
+<p class="cav" role="alert" data-ciak-bind="cartella-avviso" data-ciak-demo>La cartella scelta non risponde: scegline un’altra.</p>
 <p class="sub mut">Un tocco e sei pronto. Il resto lo puoi cambiare dopo.</p>
 <button class="btn p w" onClick="{{create}}" data-ciak-action="crea-sessione" data-ciak-payload="{{createPay}}">Crea sessione</button>
 <div class="cinv"><button class="lk mr" aria-expanded="{{pexp}}" aria-controls="pers" onClick="{{togglePers}}" data-ciak-action="personalizza" data-ciak-locale>Personalizza prima<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -274,7 +278,7 @@
 const DH = {"pc": 1000, "wide": 688, "ipad": 1100, "tel": 1500}, DHF = {"pc": 1000, "wide": 688, "ipad": 1100, "tel": 1500};
 
 class Component extends DCLogic {
-state = { dest: 'cartella', nome: '', live: false, pers: false, acc: true, preset: 0, cams: 4, conf: true, cmd: false, cp: false, c1: 0, c2: 0, custom: [], newP: false, npName: '', npInfo: '', main: 'Video', res: '1080p', stat: true, pc: false, del: false, view: 'Automatico', theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
+state = { dest: 'cartella', nome: '', live: false, pers: false, acc: true, preset: 0, cams: 4, conf: true, cmd: false, cp: false, c1: 0, c2: 0, custom: [], newP: false, npName: '', npInfo: '', main: 'Video', res: '1080p', stat: true, pc: true, del: true, view: 'Automatico', theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[window.CIAK.tema] || 'auto', sys: 'dark' };
 dopo() { const r = document.querySelector('.r'); if (r && Math.abs(r.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: r.offsetHeight }); if (r && window.ResizeObserver && this.roEl !== r) { if (this.ro) this.ro.disconnect(); this.roEl = r; this.ro = new ResizeObserver(() => { const q = document.querySelector('.r'); if (q && Math.abs(q.offsetHeight - (this.state.rh || 0)) > 1) this.setState({ rh: q.offsetHeight }); }); this.ro.observe(r); } }
 componentDidMount() { this.ripristina(); window.CIAK.setTema = (t) => this.setState({ theme: ({ scuro: 'dark', chiaro: 'light', auto: 'auto' })[t] || 'auto' }); try { const m = window.matchMedia('(prefers-color-scheme: light)'); this.setState({ sys: m.matches ? 'light' : 'dark' }); } catch (e) {} }
 ripristina() { try { const j = JSON.parse(sessionStorage.getItem('ciak-nuova') || 'null'); if (j) this.setState(j); } catch (e) {} this.__rip = true; if (!this.__ck) { this.__ck = 1; document.addEventListener('ciak', (e) => { if (e.detail && e.detail.action === 'crea-sessione') { this.__fatto = true; try { sessionStorage.removeItem('ciak-nuova'); } catch (x) {} } }); } }
@@ -288,7 +292,7 @@ o.nomePh = 'Sessione del ' + new Date().toLocaleDateString('it-IT', { day: 'nume
 o.togglePers = () => st({ pers: !s.pers }); o.create = () => st({ live: true, c1: 0, c2: 0, cp: false });
 const ha = s.accSet ? s.acc : (hb.account ? hb.account === 'si' : s.acc); o.hasAcc = ha; o.noAcc = !ha; o.toggleAcc = () => st({ acc: !s.acc, accSet: true }); o.accText = s.acc ? 'Esempio: senza account' : 'Esempio: con account';
 o.camNote = 'Fino a 4 camere sono gratis. Da 5 in su (fino a 8) serve il Pro o un pass a ore.'; o.dC = s.dest === 'cartella' ? 'on' : ''; o.dM = s.dest === 'memoria' ? 'on' : ''; o.adC = String(s.dest === 'cartella'); o.adM = String(s.dest === 'memoria'); o.setDC = () => st({ dest: 'cartella' }); o.setDM = () => st({ dest: 'memoria' }); o.isFold = s.dest === 'cartella'; o.fpath = 'Documenti › Ciak'; o.fstat = 'Raggiungibile e scrivibile';
-const PRO = hb.piano === 'pro'; const CF = (c) => Object.assign({ main: 'Video', res: '1080p', cmd: false, conf: true, stat: true, pc: false, del: false, view: 'Automatico' }, c || {});
+const PRO = hb.piano === 'pro'; const CF = (c) => Object.assign({ main: 'Video', res: '1080p', cmd: false, conf: true, stat: true, pc: true, del: true, view: 'Automatico' }, c || {});
 const PL = [{ id: null, nome: 'Nessuno', nota: '', cfg: CF() }, { id: 'studio', nome: 'Studio', nota: NT[1], cfg: CF() }, { id: 'sport', nome: 'Sport', nota: NT[2], cfg: CF({ pc: true, conf: false, view: 'Scorrimento' }) }, { id: 'esperienze', nome: 'Esperienze', nota: NT[3], cfg: CF({ cmd: true, conf: false, stat: true }) }, { id: 'eventi', nome: 'Eventi', nota: NT[4], cfg: CF({ pc: true, del: true, stat: true, view: 'Scorrimento' }) }].concat((hli.preset || []).map((h) => ({ id: h.id, nome: h.nome, nota: h.info || '', cfg: CF(Object.assign({}, h.valori || {}, { cmd: !!(h.valori && h.valori.rec) })) }))).concat(s.custom);
 const CUR = { main: s.main, res: s.res, cmd: s.cmd, conf: s.conf, stat: s.stat, pc: s.pc, del: s.del, view: s.view };
 o.presets = PL.map((h, i) => ({ nome: h.nome, on: s.preset === i ? 'on' : '', a: String(s.preset === i), p: JSON.stringify({ id: h.id }), go: () => st(Object.assign({ preset: i }, CF(h.cfg))) })); o.presetNote = (PL[s.preset] && PL[s.preset].nota) || '';
