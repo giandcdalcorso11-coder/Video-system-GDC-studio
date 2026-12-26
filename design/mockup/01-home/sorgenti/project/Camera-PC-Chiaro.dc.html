@@ -164,7 +164,7 @@ body{margin:0}
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><span class="pil toast" role="status">{{toast}}</span></sc-if>
 
 <div class="ctl2">
-<div class="zm" role="group" aria-label="Zoom"><sc-if value="{{z05}}" hint-placeholder-val="{{ true }}"><button class="{{z0}}" onClick="{{sz0}}">0,5×</button></sc-if><button class="{{z1}}" onClick="{{sz1}}">1×</button><button class="{{z2}}" onClick="{{sz2}}">2×</button><button class="{{z3}}" onClick="{{sz3}}">3×</button></div>
+<sc-if value="{{zmOn}}" hint-placeholder-val="{{ true }}"><div class="zm" role="group" aria-label="Zoom"><sc-if value="{{z05}}" hint-placeholder-val="{{ true }}"><button class="{{z0}}" onClick="{{sz0}}">0,5×</button></sc-if><button class="{{z1}}" onClick="{{sz1}}">1×</button><button class="{{z2}}" onClick="{{sz2}}">2×</button><button class="{{z3}}" onClick="{{sz3}}">3×</button></div></sc-if>
 <sc-if value="{{canCmd}}" hint-placeholder-val="{{ true }}"><div class="row3 mqr"><button class="pil mq {{tlCls}}" role="switch" aria-checked="{{tlA}}" onClick="{{togTl}}">Time-lapse</button><button class="pil mq {{bpCls}}" role="switch" aria-checked="{{bpA}}" onClick="{{togBp}}">Scatto perpetuo</button></div><div class="row3"><button class="sh" aria-label="Scatta una foto" onClick="{{shot}}"></button><button class="rb2 {{stpCls}}" aria-label="{{recLabel}}" onClick="{{toggleRec}}"></button><span style="width:56px"></span></div><div class="row3" style="gap:0;justify-content:space-around;margin-top:-4px"><span class="lab">Foto</span><span class="lab">{{recLabel}}</span><span style="width:56px"></span></div></sc-if>
 <sc-if value="{{noCmd}}" hint-placeholder-val="{{ false }}"><div class="wait2"><b>{{waitTitle}}</b>{{waitSub}}</div></sc-if>
 <div class="stt2"><span>{{modeText}}</span><span>{{qualText}}</span><span>Spazio 2 h 10 min</span></div><div class="fbr"><button class="pil fbt fbig" aria-label="File e trasferimenti: {{clips}} clip, {{toSend}} da inviare"><b>File e trasferimenti</b><span>{{clips}} clip · {{toSend}} da inviare</span></button></div>
@@ -186,7 +186,7 @@ o.tc = pd(Math.floor(s.t / 3600)) + ':' + pd(Math.floor(s.t / 60) % 60) + ':' + 
 o.recDisp = s.rec ? 'inline-flex' : 'none'; o.idleDisp = s.rec ? 'none' : 'inline-flex';
 o.menu = s.menu; o.menuExp = String(s.menu); o.toggleMenu = () => st({ menu: !s.menu });
 o.hasToast = s.toast !== ''; o.toast = s.toast; o.flash = s.flash % 2 === 1 ? 'go' : '';
-o.z05 = true; [0, 1, 2, 3].forEach((z) => { const v = z === 0 ? 0.5 : z; o['z' + z] = s.z === v ? 'on' : ''; o['sz' + z] = () => st({ z: v }); });
+const ZV = s.z; o.zmOn = true; o.z05 = true; [0, 1, 2, 3].forEach((z) => { const v = z === 0 ? 0.5 : z; o['z' + z] = Math.abs(ZV - v) < 0.05 ? 'on' : ''; o['sz' + z] = () => st({ z: v }); });
 o.canCmd = s.perm; o.noCmd = !s.perm; const TOR = s.tor, TL = s.tl, BP = s.bp; o.torOk = true; o.torCls = TOR ? 'on' : ''; o.torA = String(TOR); o.togTor = () => st({ tor: !TOR }); o.tlCls = TL ? 'on' : ''; o.tlA = String(TL); o.togTl = () => st({ tl: !TL }); o.bpCls = BP ? 'on' : ''; o.bpA = String(BP); o.togBp = () => st({ bp: !BP }); o.torPay = JSON.stringify({ on: !TOR }); o.tlPay = JSON.stringify({ on: !TL }); o.bpPay = JSON.stringify({ on: !BP }); o.qualText = 'Standard 1080p'; o.toSend = 1;
 o.stpCls = s.rec ? 'stp' : ''; o.recLabel = s.rec ? 'STOP' : 'REC';
 o.toggleRec = () => { if (s.rec) { st({ rec: false, clips: s.clips + 1 }); this.say('Registrazione fermata'); } else { st({ rec: true, t: 0 }); this.say('Registrazione avviata'); } };
