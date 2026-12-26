@@ -308,3 +308,7 @@ Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra ma
 - Camera (12): `zoom-disponibile` (si/no). 11 e 13: `batteria`, `spazio`, `collegamento`; 13 anche `clip-rimaste`, `regia-collegata`; clip della 13 con `id`, `eliminabile`, `inviabile`.
 - Azioni: `trasferisci-clip {id}`, `elimina-clip {id}` (regia, menu ⋮); `invia-file {ids}`, `elimina-file {ids}` (camera). Le conferme le fa l'app.
 - `annulla-trasferimenti` ferma e salta i file in attesa; non blocca più i successivi.
+
+## Aggiunta del 26/12 (r205): la 11 compare solo se manca qualcosa
+
+Con fotocamera e microfono pronti la camera entra direttamente nella 12 (ripresa). La 11 resta per permessi da dare, negati o microfono mancante; la fase `pronta` e il pulsante «Vai alla camera» non si vedono più. La freccia `indietro` della 12 esce dalla sessione (con conferma).

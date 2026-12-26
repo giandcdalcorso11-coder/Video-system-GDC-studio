@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 234
-**Ultimo aggiornamento:** 2026-12-26 19:30
+**Versione:** 235
+**Ultimo aggiornamento:** 2026-12-26 20:00
 
 ## Vision
 
@@ -259,6 +259,21 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-26 20:00] r205: fuse «Sei pronto a riprendere» e la pagina camera
+
+**Riepilogo:** con i permessi già dati la camera entra direttamente in ripresa; la pagina dei permessi resta solo se manca qualcosa.
+
+**Cosa è stato fatto:**
+- La camera passa alla ripresa (schermata 12) appena fotocamera e microfono sono pronti; la 11 compare solo per permessi da dare, negati o microfono mancante («Continua senza audio» porta alla ripresa). La freccia della 12 esce dalla sessione con conferma.
+- Suite completa sulla r204: 674/675 (solo il test 30, già instabile).
+
+**Decisioni prese:** fusione delle due pagine (scelta dell'utente), per risparmiare un tocco e togliere il passaggio dove sull'XR la live era nera. Supera la voce r192/r193 per la freccia «indietro» (tornava ai permessi).
+
+**File consegnati/modificati:** `docs/ui/ponte-camera.js`, `docs/ui/CONTRATTO.md`, versioni r205.
+
+---
+
 
 ### [2026-12-26 19:30] r204: prova del 26/12 (annulla trasferimenti, QR iPhone 15, XR, dati finti, azioni sui file)
 
