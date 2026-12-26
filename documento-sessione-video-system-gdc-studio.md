@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 236
-**Ultimo aggiornamento:** 2026-12-26 20:45
+**Versione:** 237
+**Ultimo aggiornamento:** 2026-12-26 18:50
 
 ## Vision
 
@@ -185,6 +185,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 
 - [2026-11-26] Modalità **Pubblica (test)** (pulsante accanto a Base e Avanzata, nelle stesse pagine; nome del prodotto "Video System GDC Studio"; senza profili, cloud e pagamenti; log tecnici accesi di default con avviso fisso). Prima versione con stile semplice, poi rifatta fedele al mockup su richiesta dell'utente (home, "Che cosa riprendi?" con anteprima, "Nuova sessione" con 4/12/24 ore e approvazione, regia con schede e zoom, accettazione, QR, File, camera Entra / Prepara / Ripresa). Dashboard r49, camera r50.
 - [2026-12-15] **Aggiornamento di stato (r163):** il percorso per terzi è ora costruito con le schermate di Grafica (docs/ui) collegate al ponte: Home, Accesso/profili (Supabase «GDC project 2», tabelle `ciak_*`), Nuova sessione (preset, impostazioni applicate), Regia (barra «Tutte le camere»), Aggiungi camera, Dettagli, File/Trasferimenti, Fine sessione, Le mie sessioni (con riepilogo), Impostazioni (tema, colori Pro), Aiuto/Come funziona/Privacy, Nuova password, **Entra con codice** (codice breve, QR, collegamento). Account: gratis/pro (piano cambiato dal titolare via SQL), titolare = account 3, account 4 per le prove dei codici. **Ancora aperto:** riscatto dei codici invito/pass a ore (pagina 02 «Usa codice invito»), pagamenti, SMTP/dominio per le email reali, Google/Apple, limiti dei piani da decidere (`ciak_diritti`), prova su dispositivi della live in Preview, della barra e della fine sessione sicura (r159–r163).
+- [2026-12-26] Seconda serie di prove su dispositivi veri (r191–r206). QR della regia ora leggibile (bordo bianco, lettore ZXing), schermata della camera finalmente visibile (il video la copriva), con i permessi dati si va subito in ripresa, grandangolo 0,5× e zoom per camera, tutti i comandi su ogni scheda camera, azioni sui file (trasferisci, elimina), trasferimento automatico di default con avviso sulla cartella. Da riprovare sui dispositivi: r206. Restano aperti pagamenti, email reali, accesso Google/Apple.
 
 ### Step 9 — Hardware opzionale
 
@@ -228,6 +229,7 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 **Note (cronologia dello step):**
 - [2026-12-15] Migrazione 0013 e collegamento pagina 21 (r162); titolare spostato sull'account 3, creato l'account 4 (r163). Da fare: riscatto (`usa-codice-invito`), permessi del codice applicati all'account, scadenze/usi.
 - [2026-12-20] Riscatto dei codici (Accesso e Impostazioni, migrazione 0015) e pass a ore «da attivare» → «attivo» con tempo che manca e pulsante in Home e Impostazioni (0016, r166–r170); badge «Titolare» (r172). Un codice vale una volta per account e ha `usi_max` utilizzi totali. Da provare con una vera sessione: crea codice (account 3), riscatta (account 4), attiva il pass.
+- [2026-12-26] «Vedi piani» e «Elimina account» (migrazione 0019) collegati; storico delle sessioni fatte da camera salvato sull'account (0020). Da provare sui dispositivi: codice e pass (account 3 e 4), eliminazione di un account di scarto, storico da camera.
 
 ### Step 14 — Sicurezza e passaggio alla versione pubblica (debiti tecnici)
 
@@ -257,8 +259,33 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 **Note (cronologia dello step):**
 - [2026-12-19] Controllo incrociato in sola lettura del progetto di prova; interventi 0017 e 0018; funzione di cambio password/email; email di prova su alias reali.
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
+- [2026-12-26] Nuove migrazioni applicate a GDC project 2 da riportare nella base pulita: 0019 (elimina account), 0020 (`ciak_partecipazioni`). Restano dell'utente: Leaked password protection, avvisi Cloudflare, impostazioni di registrazione.
 
 ## Storico sessioni
+
+### [2026-12-26 18:50] Aggiornamento del documento: stato dei lavori dal 22 al 26 dicembre
+
+**Riepilogo:** dal 22 al 26 dicembre collegati tutti i placeholder, due giri di prove su dispositivi veri e rilasci da r189 a r206; il documento è riallineato negli Step 11, 13 e 14.
+
+**Cosa è stato fatto:**
+- Dettagli nelle voci precedenti (r189–r206). In sintesi: placeholder chiusi, «Elimina account», storico da camera sull'account, QR della regia leggibile, camera visibile e fusa con la pagina permessi, zoom 0,5×, comandi per camera, azioni sui file, «Annulla trasferimenti» che non blocca più i successivi.
+- Preparate la scheda di una pagina per il consulente sul marchio e la guida per la call (`marchio/`).
+- Suite completa sulla r206: 674/675 (rosso solo il test 30, instabile).
+
+**Problemi aperti:**
+- r204–r206 non ancora provate su dispositivi veri (QR iPhone 15, live XR, trasferimento automatico dopo un annulla, comandi per camera su iPad).
+- Time-lapse sull'XR: causa del video vuoto non accertata (secondo tentativo a risoluzione ridotta da provare).
+- L'XR (iOS 16.3) non ha zoom né blocco schermo nel browser; ha poco spazio libero.
+- Test 30 instabile.
+- Consulto marchio: in attesa della call e della trascrizione.
+
+**Nota sugli orari:** le voci del 24 e del 26 dicembre precedenti a questa riportano orari stimati, anche di alcune ore avanti rispetto all'ora reale (per questo la voce r206 delle «20:45» è in realtà precedente a questa).
+
+**File consegnati/modificati:** `documento-sessione-video-system-gdc-studio.md`
+
+**Impatto su Vision/Pipeline:** note aggiunte agli Step 11, 13 e 14; nessun cambio di Vision.
+
+---
 
 ### [2026-12-26 20:45] r206: unite le schermate di Grafica (comandi per camera, azioni sui file, zoom, spunte, dati veri)
 
