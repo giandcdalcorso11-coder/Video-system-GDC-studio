@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 236
-**Ultimo aggiornamento:** 2026-12-26 20:45
+**Versione:** 237
+**Ultimo aggiornamento:** 2026-12-26 17:41 (ora della macchina Grafica; le voci di Sistema sono su un altro orologio: per l'ordine fa fede il numero di versione)
 
 ## Vision
 
@@ -259,6 +259,44 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-26 17:41] Grafica: dal 16 al 26 dicembre, richieste di Sistema dalle prove su dispositivi veri
+
+**Riepilogo:** Grafica (sessione `claude/grafica-mockup`, seguito della voce v188) ha consegnato in sequenza tutte le richieste di schermata relayate da Sistema dopo le prove su dispositivi veri: Impostazioni (codice invito, pass, titolare, cambio password/email), pannello e barra della regia, pagina File e trasferimenti, schermate della camera, tolta la pagina «Come funziona».
+
+**Cosa è stato fatto:**
+- **Impostazioni (15):** campo «Hai un codice invito?» (`usa-codice-invito`, `codice-esito`, `codice-attivo`); riquadro «Pass» (`pass-stato`, `pass-testo`, `attiva-pass`, anche nella Home); badge «Titolare» (`admin`); cambio password e cambio email con pannelli in pagina, indicatore di robustezza e tutti gli esiti (`cambia-password-account`, `cambia-email-account`, `azzera-esito-account`).
+- **Regia (06):** correzione di `data-ciak-locale` sul ✓ del titolo; viste Singola/Scorrimento compatte su telefono; barra «Tutte le camere» riorganizzata più volte su richiesta dell'utente (qualità 1080p/4K, torcia, bandierina Segna accanto al selettore di qualità, zoom prima di REC, tempo sopra lo scatto perpetuo, zone video e foto unite, colonna destra con cartella/preset/impostazioni); pannello «Trasferimenti» a destra (avvia, annulla, elimina i non trasferiti, avviso di stato); impostazioni di sessione richiamabili; stop dello scatto perpetuo; zoom in diretta (max 1 ogni 120 ms) e 0,5×; zoom, qualità e torcia su ogni scheda camera; popup leggibili e ancorati; segnale «Foto ✓» sul tasto.
+- **File (09) e camera (11–13):** salvataggio in galleria con spunte, «già salvato» con destinazione, menu ⋯ per clip, stato `da-riscaricare`, azioni per clip sulla camera, «Avvia trasferimenti», «Annulla trasferimenti», «Elimina i file non trasferiti»; camera 12 rifatta (torcia, 0,5×, time-lapse, scatto perpetuo, pulsante «File e trasferimenti», freccia indietro); invio file della camera con 6 stati colorati (incl. `salvata`) e selezione per «Invia alla regia»/«Elimina».
+- **Pagine:** tolta la 19 «Come funziona» (contenuto riportato nella sezione `#come` della Home).
+- **Niente dati d'esempio in app:** audit di tutte le schermate in modo app; i testi inventati sono stati legati a bind o resi vuoti finché l'app non li manda (11, 12, 13, 06, 07, 08).
+- **Default di Nuova sessione (05):** «file sul computer» ed «elimina dalla camera dopo il controllo» spuntati; avviso `cartella-avviso` in 05 e Home.
+
+**Bug: layout telefono/iPad della pagina File rotto**
+**Sintomo:** su 390 px la colonna sinistra era larga 0 e le carte si sovrapponevano.
+**Causa:** il CSS del layout PC (riga, larghezza laterale) rimasto nei layout piccoli (CSS preso dal primo layout nella conversione «codice vivo»).
+**Fix applicato:** regole per larghezza in `extra_css` di `gen_file_ui.py`; verificato in Chromium.
+
+**Bug: scheda camera schiacciata nelle viste a scheda singola/scorrimento (06)**
+**Sintomo:** su telefono la scheda era alta 13–26 px e la barra copriva il resto.
+**Causa:** gli elementi del contenitore a scorrimento si restringevano (flex-shrink) invece di scorrere.
+**Fix applicato:** `flex-shrink:0` sugli elementi del contenitore più compattazione dell'intestazione dietro «Sessione e comandi ▾»; verificato (scheda a ~52% dell'altezza sopra la barra).
+
+**Decisioni prese:**
+- Contesto: la camera ha bisogno di un'uscita dalla 12. Decisione: freccia `indietro`; consigliato a Sistema di tornare alla 11 se non registra e chiedere conferma se registra (scelta dell'app). Da rivedere se: l'utente vuole l'uscita sempre con conferma.
+- Contesto: impostazioni di sessione in regia. Decisione: disegnate da Grafica riusando le azioni esistenti (`modo-trasferimento`, `destinazione`, `elimina-dopo-controllo`, `qualita-tutte`), vista esclusa.
+- Contesto: «Foto ✓». Decisione: il tasto Foto diventa verde con spunta per ~1,4 s (non più la pillola bianca sul riquadro).
+- Contesto: valori `batteria`/`spazio` con o senza etichetta. Decisione: la pagina accetta entrambi (attributo `data-ciak-strip`).
+- Contesto: nomi nuovi scelti da Grafica per la camera (`timelapse {on}`, `scatto-perpetuo {on}`): da cambiare nel contratto se Sistema ne ha altri.
+- Contesto: «Come funziona». Decisione dell'utente via Sistema: pagina 19 tolta (supera la richiesta di integrarla nelle schermate di Aiuto/Home del 13–15/12).
+
+**File consegnati/modificati:** `design/mockup/ui-sorgenti/` (`ciak-ui.js`, `gen_ui.py`, `gen_regia_ui.py`, `gen_file_ui.py`, `gen_camera_ui.py`, `gen_impostazioni_ui.py`, `gen_dettagli_ui.py`, `gen_home_ui.py`, `gen_nuova_ui.py`, `gen_aggiungi_ui.py`, `gen_testo_ui.py`, `CONTRATTO.md`); canvas: `10-file-trasferimenti`, `13-camera-in-ripresa`, `14-invio-file-camera`, `16-impostazioni`, `09-dettagli-camera`, `12-collegamento-permessi`, `06-nuova-sessione`, `18-pagine-testo`, `01-home/gen9.py`.
+
+**Non ancora fatto / limiti:** nulla verificato in modo app reale né su Safari/iPad/iPhone veri (solo Chromium con bind simulati); la bozza del canvas 07 (regia) non ha tutte le novità della barra; pannello Trasferimenti e barra sull'iPad orizzontale a 1180x688 lasciano le anteprime sotto la barra finché non si scorre.
+
+**Impatto su Vision/Pipeline:** nessuno.
+
+---
 
 ### [2026-12-26 20:45] r206: unite le schermate di Grafica (comandi per camera, azioni sui file, zoom, spunte, dati veri)
 
