@@ -1,6 +1,6 @@
 # Reel 02 — "A cosa serve" (il problema e l'idea)
 
-**Versione 4 (2026-12-26: nomi file reali; la v3 è sostituita)** · era: Versione 3 · 2026-12-09** · **Formato:** 9:16, 29 s, motion graphics, 120 BPM · **Stato:** video prodotto (`reel-02-v3.mp4`, in chat), con musica ed effetti sintetici.
+**Versione 4 (2026-12-26: nomi file reali; la v3 è sostituita)** · era: Versione 3 · 2026-12-09** · **Formato:** 9:16, 29 s, motion graphics, 120 BPM · **Stato:** video prodotto (`reel-02-v4.mp4`, in chat), con musica ed effetti sintetici.
 **Ruolo:** spiega a cosa serve il progetto. Tutto presentato come idea in costruzione. Il nome **Ciak Stuff** compare solo nel finale, quando il logo GDC Stuff si trasforma in Ciak Stuff (stessa scelta del reel 01, decisione di Gianluca del 2026-12-09).
 **Cambi della v3:** testo su 3 righe "E se bastasse un singolo tocco?"; tasto REC sulla regia con dito che tocca e comando che parte verso le camere; cartella disegnata meglio e "a tua scelta"; al posto di "Pronte per DaVinci Resolve" la cartella aperta con i file ordinati e nominati; transizione del logo alla fine; schermi presi dalle grafiche del mockup (niente più schermi verdi).
 
