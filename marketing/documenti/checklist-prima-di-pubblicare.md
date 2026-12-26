@@ -54,7 +54,7 @@ Letto il documento di sessione del ramo Sistema (r62 → r204). Esito per funzio
 - **Cloud:** verrà costruito; il capitolo del reel 05 resta.
 - **4K e vista Personalizzato (Pro):** si possono mostrare tra le cose che si fanno; chi usa l'app scopre poi cosa è Pro. Nessuna aggiunta "con Pro".
 - **Torcia e zoom:** restano, senza avvertenze nel video.
-- **Nomi dei file (reel 02):** aggiornati, **reel 02 v4** (esempio `Camera1_Panoramica` con data e ora sotto).
+- **Nomi dei file (reel 02):** aggiornati, **reel 02 v5** (esempio `Camera1_Panoramica` con data e ora sotto).
 - **Fino a 8 camere:** resta; arriverà.
 - **Schermate dal mockup:** restano, da confrontare a app finita.
 - **Marchio:** consulto non ancora fatto; Gianluca avvisa quando lo fa. I reel con il nome restano fermi.
