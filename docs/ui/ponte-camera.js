@@ -11,9 +11,14 @@ const CiakCam = (() => {
   const schermoAcceso = () => T(() => !!wl, false);
   const hms = (ms) => { const s = Math.floor(ms / 1000); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":"); };
   const go = () => T(() => store.get("gdc.camGo", "") === pairing.c, false);
+  /* valori veri di batteria, spazio e collegamento (mai numeri di esempio: se il browser non li dà, lo si dice) */
+  const veri = () => { const s = T(() => stateObj(), {}), sp = T(() => spaceInfo(), {});
+    return { batteria: s.battery != null ? `Batteria ${Math.round(s.battery)}%` : "Batteria n/d",
+      spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
+      collegamento: T(() => (rt && /^connesso/.test(rt.status)), false) ? "Collegata alla regia" : "In attesa della regia" }; };
   const stato11 = () => {
     const err = String(lastErr || ""), fase = stream ? (/^Microfono/.test(err) && !senzaAudio ? "microfono" : "pronta") : (opening ? "richiesta" : /Camera non disponibile|NotAllowed|permesso/i.test(err) ? "negato" : "ask");
-    return { bind: { fase, "camera-nome": cfg.name || "Camera" }, liste: {} };
+    return { bind: { fase, "camera-nome": cfg.name || "Camera", ...veri() }, liste: {} };
   };
   const stato12 = () => {
     const s = T(() => stateObj(), {}), conn = rt && /^connesso/.test(rt.status), sp = T(() => spaceInfo(), {}), modo = { video: "Video", foto: "Foto", timelapse: "Timelapse" }[s.cap] || "Video";
@@ -21,7 +26,7 @@ const CiakCam = (() => {
       "camera-nome": label || cfg.name || "Camera", tempo: hms(s.recMs || 0), batteria: s.battery != null ? `Batteria ${Math.round(s.battery)}%` : "Batteria n/d",
       collegamento: conn ? "Collegata alla regia" : "In attesa della regia", "modo-testo": s.slow ? modo + " · rallentatore" : modo,
       spazio: sp.known ? (sp.avail >= 1e9 ? (sp.avail / 1e9).toFixed(1) + " GB liberi" : Math.round(sp.avail / 1048576) + " MB liberi") : "Spazio n/d",
-      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "da-trasferire-n": String(s.pendN || 0), "da-trasferire-mb": String(s.pendMB || 0), qualita: /4K|2160/i.test(s.res || "") ? "alta" : "standard", "qualita-testo": s.res || "", "torcia-disponibile": s.pro && s.pro.torch ? "si" : "no", torcia: s.pro && s.pro.torch && s.pro.torch.cur ? "si" : "no", zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), comandi: cfg.localRec ? "si" : "no", "scatto-perpetuo": s.ser && s.ser.on ? "si" : "no", timelapse: s.tl && s.tl.stage === "shooting" ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
+      "clip-n": String(s.clipsTot || 0), "schermo-acceso": schermoAcceso() ? "si" : "no", "zoom-disponibile": s.zoom && s.zoom.native ? "si" : "no", "zoom-min": String(s.zoom && s.zoom.native ? s.zoom.min : 1), "da-trasferire-n": String(s.pendN || 0), "da-trasferire-mb": String(s.pendMB || 0), qualita: /4K|2160/i.test(s.res || "") ? "alta" : "standard", "qualita-testo": s.res || "", "torcia-disponibile": s.pro && s.pro.torch ? "si" : "no", torcia: s.pro && s.pro.torch && s.pro.torch.cur ? "si" : "no", zoom: String(s.zoom && s.zoom.cur ? Math.round(Number(s.zoom.cur) * 10) / 10 : 1), comandi: cfg.localRec ? "si" : "no", "scatto-perpetuo": s.ser && s.ser.on ? "si" : "no", timelapse: s.tl && s.tl.stage === "shooting" ? "si" : "no", registra: s.rec ? "si" : "no" }, liste: {} };
   };
   const T2 = T;
 
@@ -69,7 +74,7 @@ const CiakCam = (() => {
   async function scanAvvia() {
     scanFerma();
     try {
-      SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); SCAN.n = 0; SCAN.busy = false; SCAN.logT = 0;
+      SCAN.st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); SCAN.n = 0; SCAN.busy = false; SCAN.logT = 0;
       SCAN.c = document.createElement("canvas"); const bd = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
       let zx = null; if (!bd) { try { zx = await caricaZXing(); } catch (e) { dbg("warn", "ui", `scanner QR: ZXing non disponibile (${e.message}), uso jsQR`); } }
       if (!SCAN.st) return; // fermato nel frattempo
@@ -80,7 +85,8 @@ const CiakCam = (() => {
         try {
           if (bd) { const r = await bd.detect(v); txt = r[0] ? r[0].rawValue : ""; }
           else {
-            const w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 1100 / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height);
+            /* a turno a piena risoluzione e ridotta: ridurre attenua l'effetto moiré degli schermi, che a volte impedisce la lettura */
+            const w = v.videoWidth, h = v.videoHeight, k = Math.min(1, [1600, 1000, 720][SCAN.n % 3] / Math.max(w, h)); SCAN.c.width = Math.round(w * k); SCAN.c.height = Math.round(h * k); const g = SCAN.c.getContext("2d", { willReadFrequently: true }); g.drawImage(v, 0, 0, SCAN.c.width, SCAN.c.height); const im = g.getImageData(0, 0, SCAN.c.width, SCAN.c.height);
             if (zx) { const r = await zx.readBarcodes(im, { formats: ["QRCode"], tryHarder: true, maxNumberOfSymbols: 1 }); txt = r[0] ? r[0].text : ""; }
             else if (window.jsQR) { const q = jsQR(im.data, im.width, im.height); txt = q ? q.data : ""; }
           }
@@ -92,15 +98,16 @@ const CiakCam = (() => {
     } catch (e) { dbg("warn", "ui", `scanner QR: ${e.name}`); ENT.fase = "codice"; ENT.esito = "non-trovato"; }
   }
   function scanFerma() { clearInterval(SCAN.t); try { SCAN.st && SCAN.st.getTracks().forEach((t) => t.stop()); } catch { /* ok */ } SCAN.st = null; if (SCAN.v) { SCAN.v.remove(); SCAN.v = null; } }
-  /* mette (o rimette, se la schermata si ridisegna) il video nel riquadro «scanner» visibile */
+  /* il video sta nel documento della schermata ma FUORI dalla parte che si ridisegna: se fosse dentro il riquadro, a ogni aggiornamento
+     verrebbe tolto e rimesso (sfarfallio col disegno di esempio). Segue il riquadro in coordinate del documento, così scorre con la pagina. */
   function scanPosiziona() {
     if (!SCAN.st || !m || m.nome !== "entra" || ENT.fase !== "scansione") { if (SCAN.v) SCAN.v.style.display = "none"; return; }
     const d = T(() => m.frame.contentDocument, null); if (!d) return;
     const sl = [...d.querySelectorAll('[data-ciak-slot="scanner"]')].find((x) => { const r = x.getBoundingClientRect(); return r.width > 20 && r.height > 20; }); if (!sl) return;
     let v = SCAN.v;
-    if (!v || v.ownerDocument !== d) { if (v) v.remove(); v = SCAN.v = d.createElement("video"); v.id = "entScan"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; }
-    if (v.parentNode !== sl) { if (d.defaultView.getComputedStyle(sl).position === "static") sl.style.position = "relative"; sl.appendChild(v); v.play().catch(() => {}); }
-    v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#000;border-radius:inherit;z-index:5";
+    if (!v || v.ownerDocument !== d || !v.isConnected) { if (v) v.remove(); v = SCAN.v = d.createElement("video"); v.id = "entScan"; v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute("playsinline", ""); v.srcObject = SCAN.st; d.body.appendChild(v); v.play().catch(() => {}); }
+    const r = sl.getBoundingClientRect(), w = d.defaultView;
+    v.style.cssText = `position:absolute;left:${r.left + w.scrollX}px;top:${r.top + w.scrollY}px;width:${r.width}px;height:${r.height}px;object-fit:cover;pointer-events:none;background:#000;border-radius:14px;z-index:50`;
   }
   const BUILD = { permessi: stato11, camera: stato12, entra: stato05 };
   const exitSession = async () => {
@@ -125,9 +132,9 @@ const CiakCam = (() => {
       if (c.status === "inviata") { if (!a.length) return { stato: "consegnata", testo: "Ricevuto dalla regia · non ancora salvato" }; const gal = a.some((x) => x.dove === "galleria"), cart = [...new Set(a.filter((x) => x.dove === "cartella").map((x) => x.cartella))]; return { stato: "salvata", testo: "Ricevuto e salvato dalla regia " + [gal ? "in galleria" : "", ...cart.map((q) => (q ? `nella cartella “${q}”` : "in una cartella"))].filter(Boolean).join(" e ") }; }
       if (c.status === "in corso") return { stato: "in-coda", testo: "In registrazione" };
       return { stato: "sul-telefono", testo: "Non ancora partito: è sul telefono" }; };
-    const clip = L.map((c) => ({ nome: T(() => clipFile(c, extOf(c.mime)), c.id), dimensione: `${Math.round((c.bytes || 0) / 1048576)} MB`, percentuale: xs && xs.sid === c.id ? xs.pct || 0 : 0, ...frase(c) }));
+    const clip = L.map((c) => ({ id: c.id, eliminabile: c.status === "pronta" ? "si" : "no", inviabile: c.status === "pronta" ? "si" : "no", nome: T(() => clipFile(c, extOf(c.mime)), c.id), dimensione: `${Math.round((c.bytes || 0) / 1048576)} MB`, percentuale: xs && xs.sid === c.id ? xs.pct || 0 : 0, ...frase(c) }));
     const cons = clip.filter((c) => c.stato === "consegnata" || c.stato === "salvata").length, resto = L.filter((c) => c.status === "pronta"), mb = resto.reduce((a, c) => a + (c.bytes || 0), 0) / 1048576;
-    return { bind: { fase: xs ? "invio" : (clip.length && cons === clip.length ? "consegnati" : "invio"), "clip-testo": `${cons} di ${clip.length} clip consegnate`, "clip-rimaste-n": String(resto.length), "gb-testo": mb >= 1 ? `${(mb / 1024).toFixed(1)} GB ancora sul telefono` : "", collegamento: T(() => (rt && /^connesso/.test(rt.status) ? "Collegata alla regia" : "In attesa della regia"), ""), "nota-file": xs ? "Tieni aperta questa pagina finché il trasferimento non finisce." : (resto.length ? "I file partono quando la regia li richiede." : ""), "clip-rimaste": resto.length ? `${resto.length} clip (${(mb / 1024).toFixed(1)} GB)` : "", "avanzamento-pct": String(xs ? xs.pct || 0 : 0), "clip-rimaste-n": String(resto.length) }, liste: { clip } };
+    return { bind: { ...veri(), "regia-collegata": T(() => (rt && /^connesso/.test(rt.status) ? "si" : "no"), "no"), "clip-rimaste": resto.length ? `${resto.length} clip (${mb >= 1024 ? (mb / 1024).toFixed(1) + " GB" : Math.round(mb) + " MB"})` : "nessuna", fase: xs ? "invio" : (clip.length && cons === clip.length ? "consegnati" : "invio"), "clip-testo": `${cons} di ${clip.length} clip consegnate`, "clip-rimaste-n": String(resto.length), "gb-testo": mb >= 1 ? `${(mb / 1024).toFixed(1)} GB ancora sul telefono` : "", collegamento: T(() => (rt && /^connesso/.test(rt.status) ? "Collegata alla regia" : "In attesa della regia"), ""), "nota-file": xs ? "Tieni aperta questa pagina finché il trasferimento non finisce." : (resto.length ? "I file partono quando la regia li richiede." : ""), "clip-rimaste": resto.length ? `${resto.length} clip (${(mb / 1024).toFixed(1)} GB)` : "", "avanzamento-pct": String(xs ? xs.pct || 0 : 0), "clip-rimaste-n": String(resto.length) }, liste: { clip } };
   };
   setInterval(() => { if (helpBox && helpFn && helpBox.firstChild.contentWindow) helpBox.firstChild.contentWindow.postMessage({ ciak: "stato", v: V, ...helpFn() }, "*"); }, 1000);
   function openHelp(file, fn) {
@@ -141,7 +148,7 @@ const CiakCam = (() => {
     const d = e.data; if (!helpBox || !d || e.source !== helpBox.firstChild.contentWindow) return;
     if (d.ciak === "pronto") { e.source.postMessage({ ciak: "stato", v: V, ...(helpFn ? helpFn() : { bind: {}, liste: {} }) }, "*"); return; }
     if (d.ciak !== "azione") return;
-    const a = d.action; if (a === "indietro") closeHelp(); else if (a === "elimina-non-trasferiti") { const fn = helpFn, w = e.source; Promise.resolve(AZ[a]()).then(() => { if (fn && helpBox) w.postMessage({ ciak: "stato", v: V, ...fn() }, "*"); }); } else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
+    const a = d.action; if (a === "indietro") closeHelp(); else if (a === "elimina-non-trasferiti" || a === "elimina-file" || a === "invia-file") { const fn = helpFn, w = e.source; Promise.resolve(AZ[a](d.payload || {})).then(() => { if (fn && helpBox) w.postMessage({ ciak: "stato", v: V, ...fn() }, "*"); }); } else if (AZ[a] && /^(apri-|nuova-sessione)/.test(a)) AZ[a](d.payload || {}); else if (a === "nuova-sessione") closeHelp();
   });
   const AZ = {
     torcia: (p) => T(() => applyPro({ torch: !!(p && (p.on === true || p.on === "si")) }).then(() => push()), 0),
@@ -160,7 +167,14 @@ const CiakCam = (() => {
     timelapse: (p) => { if (!cfg.localRec) return; const attivo = !!(tl && tl.stage === "shooting"), on = p && p.on != null ? (p.on === true || p.on === "si") : !attivo; if (on && !tl) tlStart({ mode: "auto" }).then(() => push()); else if (!on && attivo) { tlStop(); push(); } }, zoom: (p) => { const z = Number(p && p.valore); if (z) setZoom(z); },
     "cambia-nome": () => { const n = prompt("Nome della camera", cfg.name || ""); if (n && n.trim()) { cfg.name = n.trim().slice(0, 30); store.set("gdc.camCfg", cfg); try { rt && rt.setMeta({ name: cfg.name, device: cfg.device }); publish(); } catch { /* ok */ } } },
     "cambia-tema": (p) => { const t = p && p.tema; if (["auto", "light", "dark"].includes(t)) store.set("gdc.pvTheme", t); },
-    "apri-file": () => openHelp("13-invio-file", stato13), "elimina-non-trasferiti": async () => {
+    "apri-file": () => openHelp("13-invio-file", stato13), "invia-file": (p) => { const ids = [].concat((p && (p.ids || p.id)) || []); if (!ids.length) return; if (!(rt && /^connesso/.test(rt.status))) { avviso("La regia non è collegata"); return; } rt.send("xreq", { id: ID, sids: ids }); avviso(ids.length === 1 ? "Richiesta inviata alla regia" : `Richiesta inviata per ${ids.length} file`); },
+    "elimina-file": async (p) => {
+      const ids = [].concat((p && (p.ids || p.id)) || []), L = T(() => sessions.filter((c) => c.status === "pronta" && ids.includes(c.id)), []);
+      if (!L.length) { avviso("Si possono eliminare solo i file non ancora arrivati"); return; }
+      if (!confirm(`Eliminare ${L.length === 1 ? "questo file" : L.length + " file"} da questo telefono?`) || !confirm("Conferma definitiva: non si potranno recuperare. Eliminare?")) return;
+      const n = await scartaNonTrasferiti(L.map((c) => c.id)); avviso(n === 1 ? "File eliminato" : `${n} file eliminati`); push();
+    },
+    "elimina-non-trasferiti": async () => {
       const L = T(() => sessions.filter((c) => c.status === "pronta"), []), mb = Math.round(L.reduce((a, c) => a + (c.bytes || 0), 0) / 1048576);
       if (!L.length) { avviso("Non ci sono file non trasferiti da eliminare"); return; }
       if (!confirm(`Eliminare da questo telefono ${L.length} file non ancora trasferiti (${mb >= 1024 ? (mb / 1024).toFixed(1) + " GB" : mb + " MB"})? Quelli già trasferiti non vengono toccati.`)) return;
@@ -197,7 +211,9 @@ const CiakCam = (() => {
   }
   function video() { // la <div id="stage"> della camera sta sopra lo slot "video"
     const st = document.getElementById("stage"); if (!m || (m.nome !== "camera" && m.nome !== "permessi") || !st) return;
-    const d = T(() => m.frame.contentDocument, null), sl = d && d.querySelector('[data-ciak-slot="video"]'); if (!sl) return;
+    const d = T(() => m.frame.contentDocument, null); if (!d) return;
+    /* la schermata ha più riquadri (telefono, tablet…): prendo quello che si vede davvero, altrimenti il video finisce in uno nascosto e resta nero */
+    const tutti = [...d.querySelectorAll('[data-ciak-slot="video"]')], sl = tutti.find((x) => { const q = x.getBoundingClientRect(); return q.width > 20 && q.height > 20; }) || tutti[0]; if (!sl) return;
     /* dentro le schermate i comandi li disegna la schermata (e solo se la regia li ha dati): la vecchia barra Video/Foto/Time-lapse sopra il video non deve comparire */
     if (!document.getElementById("ciakNoCap")) { const c = document.createElement("style"); c.id = "ciakNoCap"; c.textContent = "#stage[data-ciak-cam] #capBar,#stage[data-ciak-cam] #capSheet,#stage[data-ciak-cam] .stGrid,#stage[data-ciak-cam] .stLive,#stage[data-ciak-cam] .stZoom,#stage[data-ciak-cam] .stRec{display:none!important}"; document.head.appendChild(c); }
     if (!st.dataset.ciakCam) { st.dataset.ciakCam = "1"; st.dataset.ciakOrig = st.style.cssText; if (typeof PubCam !== "undefined" && !PubCam.stageHome) PubCam.stageHome = { p: st.parentNode, n: st.nextSibling }; document.body.appendChild(st); }

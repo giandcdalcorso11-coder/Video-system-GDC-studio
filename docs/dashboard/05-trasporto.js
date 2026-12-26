@@ -55,7 +55,8 @@ class RealtimeTransport {
   start() {
     this.rt = GDC_RT.connect({ pairing: this.p, role: "dashboard", id: this.id, meta: { name: "dashboard" }, mock: MOCK_RT, log: (l, m) => dbg(l, "rt", m) });
     this.rt.onStatus((s) => { setConn(s); if (/^connesso/.test(s)) this.rt.send("hello", { from: this.id }); });
-    this.rt.on("state", (m) => this.onCamState(m)); this.rt.on("rtc", (m) => Preview.onSignal(m)); this.rt.on("xrtc", (m) => { if (m && m.to === this.id) GDC_XFER.signal(m); }); this.rt.on("xdone", (m) => Xfer.onDone(m));
+    this.rt.on("state", (m) => this.onCamState(m)); this.rt.on("rtc", (m) => Preview.onSignal(m)); this.rt.on("xrtc", (m) => { if (m && m.to === this.id) GDC_XFER.signal(m); }); /* la camera chiede di trasferire clip scelte sul telefono (tira soltanto file verso la regia) */
+    this.rt.on("xreq", (m) => { if (!m || !camById(m.id) || !Array.isArray(m.sids)) return; dbg("info", "file", `la camera ${m.id} chiede di trasferire ${m.sids.length} file`); Xfer.richiesti(m.id, m.sids.slice(0, 50)); }); this.rt.on("xdone", (m) => Xfer.onDone(m));
     this.rt.on("ack", (m) => { if (m.cmd === "ping") { Clock.onAck(m); return; } dbg(m.ok ? "info" : "warn", "ack", `${m.cmd} da ${m.id}: ${m.ok ? "ok" : "NON RIUSCITO"}`, { rid: m.rid, detail: m.detail }); if (!m.ok) { const c = camById(m.id); log(m.id, `${c ? camTitle(c) : m.id}: comando "${m.cmd}" non riuscito${typeof m.detail === "string" ? " (" + m.detail + ")" : ""}`); } });
     this.rt.on("dbg", (m) => { const c = camById(m.id), src = "cam " + (c ? c.name : m.id); (m.lines || []).forEach((x) => adv.push({ t: x.t, l: x.l, s: src, m: x.m })); while (adv.length > ADVMAX) adv.shift(); scheduleAdv(); });
     setInterval(() => this.sweep(), 2000);

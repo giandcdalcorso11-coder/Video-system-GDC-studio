@@ -1,7 +1,7 @@
 # Documento di Sessione — Video System GDC Studio
 
-**Versione:** 233
-**Ultimo aggiornamento:** 2026-12-24 22:30
+**Versione:** 234
+**Ultimo aggiornamento:** 2026-12-26 19:30
 
 ## Vision
 
@@ -259,6 +259,29 @@ Stato dettagliato in `docs/PIPELINE.md`, risultati dei test in `docs/RISULTATI-T
 - [2026-12-20] Email oscurate nei log; definizione base di `gdc_dev_logs` (0009); questa sezione.
 
 ## Storico sessioni
+
+### [2026-12-26 19:30] r204: prova del 26/12 (annulla trasferimenti, QR iPhone 15, XR, dati finti, azioni sui file)
+
+**Riepilogo:** letti i log; corretti i problemi lato app della prova; le modifiche di schermata sono richieste a Grafica.
+
+**Cosa è stato fatto:**
+**Bug: «Annulla trasferimenti» bloccava tutti i successivi (e per questo «i file non partono»)**
+**Sintomo:** dopo l'annulla nessun trasferimento automatico, anche in sessioni nuove. **Causa:** accertata dai log: accendeva il blocco permanente «i file restano sui telefoni». **Fix applicato:** ferma e salta solo i file in attesa; la sessione nuova azzera blocco e file saltati. Test 51.
+**Bug: QR letto solo dopo 55 s e video che sfarfalla (iPhone 15)**
+**Sintomo:** 171 immagini analizzate prima della lettura; dietro si vede il disegno di esempio. **Causa:** lettura probabilmente frenata dal moiré dello schermo (non accertata); lo sfarfallio perché il video veniva riattaccato a ogni ridisegno della schermata. **Fix applicato:** si legge a turno a tre risoluzioni, camera 1920×1080; il video sta fuori dalla parte ridisegnata. Da provare.
+**Bug: iPhone XR, live nera nella pagina «Sei pronto»** — il video finiva su un riquadro nascosto; ora su quello visibile. Da provare.
+- XR: lo zoom non esiste in Safari iOS 16.3 (accertato dai log): tasti da nascondere (Grafica), la ghiera di tutte salta gli apparecchi senza zoom.
+- Creazione sessione: trasferimento automatico sempre attivo, avviso se la cartella non è scelta o non è scrivibile (`cartella-avviso` e avviso a comparsa).
+- Dati finti: l'app manda batteria, spazio, collegamento, clip rimaste veri; a Grafica chiesto di togliere gli esempi.
+- Azioni sui file (lato app): `trasferisci-clip`, `elimina-clip`, `invia-file`, `elimina-file` (con doppia conferma).
+- Richieste a Grafica: spunte di default, zoom acceso, dati di esempio, menu ⋮ e spunte in Invio file, tutti i comandi per scheda camera.
+
+**Aperti:** fusione di «Sei pronto a riprendere» con la pagina camera (in valutazione con l'utente).
+
+**File consegnati/modificati:** `docs/ui/ponte.js`, `docs/ui/ponte-camera.js`, `docs/dashboard/07-trasferimento.js`, `docs/dashboard/05-trasporto.js`, `docs/dashboard/18-pubblica.js`, `docs/camera/14-trasferimento.js`, `docs/camera/15-comandi.js`, `docs/rt.js`, `docs/ui/CONTRATTO.md`, `tests/cases/51-annulla-file.mjs`, versioni r204.
+
+---
+
 
 ### [2026-12-24 22:30] r203: QR in Avanzata di nuovo leggibile con link lunghi; foto senza pillola
 

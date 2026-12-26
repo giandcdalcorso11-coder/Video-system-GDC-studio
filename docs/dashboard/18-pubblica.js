@@ -60,11 +60,14 @@ const PubUI = {
   },
   closeForm() { store.set("gdc.pvForm", false); this.step = "home"; this.sync(); },
   createFrom(p) {
+    /* sessione nuova: niente blocchi rimasti da quella di prima */
+    if (typeof Xfer !== "undefined") { Xfer.hold = false; store.set("gdc.xhold", false); store.set("gdc.xskip", []); }
     const s = this.sel; s.name = String(p.nome || ""); s.approve = p.conferma !== false; s.hours = 12; s.preset = p.preset || "studio";
     { const im = p.impostazioni || {}, mp = { "Video": "video", "Foto": "foto", "Time-lapse": "timelapse", "Rallentatore 2×": "slowmotion" }[im.main]; store.set("gdc.mainMode", mp || "video"); // dal preset: ordine delle sezioni della barra «Tutte le camere»
       const pn = (p.preset && (((((window.GDC_PUB || {}).PRESETS || []).find((x) => x.id === p.preset)) || {}).name || (window.GDC_ACCT && (GDC_ACCT.presets.find((x) => x.id === p.preset) || {}).nome))) || ""; store.set("gdc.presetNome", pn); }
     { const im = p.impostazioni || {}; /* le scelte del modulo diventano impostazioni reali della sessione */
-      store.set("gdc.dest", im.pc ? "folder" : "device"); store.set("gdc.xdel", !!im.del);
+      store.set("gdc.dest", im.pc ? "folder" : "device"); store.set("gdc.xdel", !!im.del); store.set("gdc.xauto", true);
+      if (typeof Dest !== "undefined") Dest.mode = im.pc ? "folder" : "device"; if (typeof Xfer !== "undefined") { Xfer.delAfter = !!im.del; Xfer.auto = true; }
       const vm = { "Automatico": null, "Singola": "single", "Scorrimento": "scroll", "Personalizzato": "free" }[im.view]; if (vm !== undefined) store.set("gdc.view", vm);
       store.set("gdc.sessCfg", { res: im.res || "1080p", stat: !!im.stat }); }
     store.set("gdc.camsExpected", Plan.max); store.set("gdc.permAll", !!p.comandi); store.set("gdc.pvPronta", true);

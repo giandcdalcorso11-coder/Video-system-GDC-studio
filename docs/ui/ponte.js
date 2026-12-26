@@ -30,7 +30,7 @@ const CiakBridge = (() => {
     "stop-tutte": () => cameras.forEach((c) => Mode.stop(c.id)),
     "foto-tutte": () => cameras.forEach((c) => command(c.id, { cmd: "photo" })),
     "scatto-perpetuo-impostazioni": (p) => { const o = Mode.ser; if (p.ogni != null) o.int = Math.max(1, Number(p.ogni) || 5); if (p.per != null) o.total = Math.max(0, Number(p.per) || 0); store.set("gdc.serie", { int: o.int, total: o.total }); },
-    "zoom-tutte": (p) => { const z = Math.max(0.5, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => command(c.id, { cmd: "zoom", z })); },
+    "zoom-tutte": (p) => { const z = Math.max(0.5, Math.min(5, Number(p.valore) || 1)); store.set("gdc.zoomAll", z); cameras.forEach((c) => { const zz = state[c.id] && state[c.id].zoom; if (!zz || zz.native !== false) command(c.id, { cmd: "zoom", z }); }); },
     "apri-preset": () => apriPreset(),
     "azzera-preset": () => store.set("gdc.presetNome", ""),
     "scatto-perpetuo-tutte": (p) => { if (p.ogni != null || p.per != null) AZ["scatto-perpetuo-impostazioni"](p); /* se almeno una camera sta già scattando, il tocco ferma tutte (anche se una si è fermata da sola, es. spazio finito) */ const inCorso = cameras.some((c) => state[c.id] && state[c.id].ser && state[c.id].ser.on); if (inCorso && p.on) p = { ...p, on: false }; cameras.forEach((c) => { const s0 = state[c.id]; if (!!(s0 && s0.ser && s0.ser.on) !== !!p.on) Mode.serToggle(c.id); }); },
@@ -107,7 +107,14 @@ const CiakBridge = (() => {
     "riprendi-trasferimenti": () => { Xfer.paused = false; if (Xfer.pauseAuto !== undefined) Xfer.auto = Xfer.pauseAuto; [...Xfer.jobs.values()].filter((j) => j.state === "errore" && !j.test).forEach((j) => Xfer.resume(j.id)); Xfer.autoAll(); },
     "trasferisci-tutto": () => Xfer.allCams(), "avvia-trasferimenti": () => Xfer.avviaOra(),
     /* ferma tutti i trasferimenti in corso e in coda e non ne fa ripartire da soli: i file restano sulle camere */
-    "annulla-trasferimenti": () => { const att = T(() => Xfer.active(), []); Xfer.hold = true; store.set("gdc.xhold", true); att.forEach((j) => Xfer.cancel(j.id)); Xfer.refresh(); dbg("info", "ui", `annulla trasferimenti: ${att.length} fermati`); avvisoAccount(att.length ? `Trasferimenti annullati (${att.length}). I file restano sulle camere.` : "Nessun trasferimento da annullare. I nuovi non partono da soli finché non tocchi «Avvia trasferimenti»."); },
+    "annulla-trasferimenti": () => {
+      const att = T(() => Xfer.active(), []), inAttesa = [];
+      cameras.forEach((c) => ((state[c.id] && state[c.id].clips) || []).forEach((k) => { if (k.id && k.status === "pronta" && Xfer.diSessione(k)) inAttesa.push(c.id + ":" + k.id); }));
+      const chiavi = [...new Set([...att.map((x) => x.camId + ":" + x.sid), ...inAttesa])];
+      Xfer.salta(chiavi); att.forEach((x) => Xfer.cancel(x.id)); Xfer.refresh();
+      dbg("info", "ui", `annulla trasferimenti: ${att.length} fermati, ${chiavi.length} in tutto`);
+      avvisoAccount(chiavi.length ? `Trasferimento annullato per ${chiavi.length} file: restano sulle camere. Le nuove riprese partono da sole.` : "Non c'è niente da annullare.");
+    },
     "invia-ora": (p) => { for (const c of cameras) { const k = ((state[c.id] && state[c.id].clips) || []).find((x) => x.id === p.id); if (k) { Xfer.start(c.id, k); break; } } },
     "riprova-cartella": () => { Dest.health = null; Xfer.ensureDest().then(() => Dest.check()).then(() => Xfer.refresh()); },
     "cambia-cartella": () => { Xfer.pick().then(() => Dest.check()); },
@@ -146,6 +153,14 @@ const CiakBridge = (() => {
       coinvolte.forEach((c) => command(c.id, { cmd: "clips_discard" }));
       dbg("info", "ui", `elimina non trasferiti: ${n} file da ${coinvolte.length} camere`);
       avvisoAccount(`Richiesta inviata: ${n} file in eliminazione.`);
+    },
+    /* menu (tre puntini) di una clip: trasferirla o eliminarla dalla camera */
+    "trasferisci-clip": (p) => { const c = cameras.find((x) => ((state[x.id] && state[x.id].clips) || []).some((k) => k.id === p.id)); if (c) Xfer.richiesti(c.id, [p.id]); },
+    "elimina-clip": (p) => {
+      const c = cameras.find((x) => ((state[x.id] && state[x.id].clips) || []).some((k) => k.id === p.id)); if (!c) return;
+      const k = state[c.id].clips.find((y) => y.id === p.id); if (k.status !== "pronta") { avvisoAccount("Questa clip è già arrivata alla regia: non va eliminata da qui."); return; }
+      if (!confirm(`Eliminare «${k.file || "questa clip"}» dalla camera? Non è ancora arrivata alla regia.`) || !confirm("Conferma definitiva: non si potrà recuperare. Eliminarla?")) return;
+      T(() => Xfer.active(), []).filter((j) => j.sid === p.id).forEach((j) => Xfer.cancel(j.id)); command(c.id, { cmd: "clips_discard", ids: [p.id] });
     },
     /* torcia e bilanciamento del bianco: solo per i telefoni che li dichiarano (stato `pro` della camera) */
     "torcia": (p) => command(p.id, { cmd: "pro", set: { torch: p.on === true || p.on === "si" } }),
@@ -204,10 +219,19 @@ const CiakBridge = (() => {
   }
   const fmt = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
   const xferPct = (id) => { const js = [...Xfer.jobs.values()].filter((j) => !j.test && j.camId === id && (j.state === "in corso" || j.state === "attesa")); if (!js.length) return null; const sz = js.reduce((a, j) => a + (j.size || 0), 0), g = js.reduce((a, j) => a + (j.got || 0), 0); return sz ? Math.min(100, Math.round(g / sz * 100)) : 0; };
+  /* avviso sulla cartella (solo dove si può salvare in una cartella, cioè su computer) */
+  function cartellaAvviso() {
+    if (!("showDirectoryPicker" in window) || Dest.mode === "device") return "";
+    if (!Dest.handle) return "Scegli la cartella dove salvare i file: senza, i trasferimenti non partono da soli.";
+    if (Dest.health && !Dest.health.ok) return `La cartella «${Dest.handle.name}» non è scrivibile: ${Dest.health.msg}`;
+    return "";
+  }
+  let avvisoCartella = "";
   function statoNuova() {
+    { const a = T(() => cartellaAvviso(), ""); if (a && a !== avvisoCartella) setTimeout(() => avvisoAccount(a), 300); avvisoCartella = a; }
     const cams = cameras, pend = T(() => Object.keys(Join.pending), []);
     return {
-      bind: { fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", ...(T(() => Session.cur.name, "") ? { "nome-sessione": Session.cur.name } : {}), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
+      bind: { "cartella-avviso": T(() => cartellaAvviso(), ""), fase: store.get("gdc.pvPronta", false) === true && T(() => PubUI.live(), false) ? "pronta" : "form", ...(T(() => Session.cur.name, "") ? { "nome-sessione": Session.cur.name } : {}), "codice-sessione": T(() => Session.code(), ""), "camere-n": String(cams.length), "camere-max": String(T(() => store.get("gdc.camsExpected", Plan.max), 8)) },
       liste: {
         preset: presetListe(), /* i preset base (Studio, Sport, Esperienze, Eventi) sono nella schermata; qui solo quelli dell account */
         camere: cams.map((c, i) => ({ id: c.id, nome: T(() => camTitle(c), c.name || c.id), stato: "collegata" })).concat(pend.map((id) => ({ id, nome: T(() => Join.pending[id].m.name || id, id), stato: "in-attesa" }))),
@@ -263,7 +287,7 @@ const CiakBridge = (() => {
   }
   const nomeAcc = () => (window.GDC_ACCT && (GDC_ACCT.nome || GDC_ACCT.email.split("@")[0])) || "";
   const presetListe = () => T(() => GDC_ACCT.presets.map((x) => ({ id: x.id, nome: x.nome, info: x.info, valori: x.valori })), []);
-  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? (A.pass && A.pass.stato === "attivo" && A.pass.ore > 0 ? `Pass attivo · mancano ${resto(A.pass.fino)}` : "Account Pro") : A && A.pass && A.pass.stato === "da-attivare" ? "Pass da attivare" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no", ...passBind() }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
+  const statoHome = () => { const A = window.GDC_ACCT, si = !!(A && A.logged), n = nomeAcc(); return { bind: { "cartella-avviso": T(() => cartellaAvviso(), ""), account: si ? "si" : "no", "account-nome": n, "account-iniziale": (n[0] || "").toUpperCase(), "account-piano": A && A.piano === "pro" ? (A.pass && A.pass.stato === "attivo" && A.pass.ore > 0 ? `Pass attivo · mancano ${resto(A.pass.fino)}` : "Account Pro") : A && A.pass && A.pass.stato === "da-attivare" ? "Pass da attivare" : "Account gratuito", "colori-modificabili": A && A.piano === "pro" ? "si" : "no", ...passBind() }, liste: { preset: presetListe(), storico: T(() => GDC_ACCT.storico, []) } }; };
   const statoAccesso = () => ({ bind: { fase: ACC.fase, scheda: ACC.scheda, errore: ACC.errore, ...(ACC.esito ? { "codice-esito": ACC.esito } : {}), ...(ACC.fase === "link-inviato" ? { email: ACC.email } : {}) }, liste: {} });
   /* ---- Aggiungi camera (schermata 07) sopra la regia ---- */
   let addBox = null;
@@ -620,7 +644,7 @@ const CiakBridge = (() => {
     const d = e.data; if (!d || typeof d !== "object" || !d.ciak) return;
     const m = mounted.find((x) => x.frame.contentWindow === e.source); if (!m && !CiakBridge.loose) return;
     if (d.ciak === "pronto") { if (m) m.ready = true; T(() => { const w = m.frame.contentWindow, b = w.document.body, r = (sel) => { const e = w.document.querySelector(sel); if (!e) return null; const q = e.getBoundingClientRect(); return Math.round(q.width) + "x" + Math.round(q.height); }; dbg("info", "ui", `misure ${d.schermata}: finestra ${w.innerWidth}x${w.innerHeight} dpr ${w.devicePixelRatio} schermo ${screen.width}x${screen.height} tocco ${w.matchMedia("(pointer: coarse)").matches} vista ${w.Ciak && w.Ciak.vista} layout ${b.className || b.dataset.layout || ""} logo ${r("svg[class*=logo],.logo,[data-ciak-logo]")}`); }, null); dbg("info", "ui", `schermata ${d.schermata}: pronta, azioni ${(d.azioni || []).length}, bind ${(d.bind || []).length}, liste ${(d.liste || []).length}`); const miss = (d.azioni || []).filter((a) => !AZ[a]); if (miss.length) dbg("warn", "ui", `schermata ${d.schermata}: azioni senza funzione nell'app: ${miss.join(", ")}`); if (m) push(m); return; }
-    if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, redatto(d.payload || {})); if (!fn) { if (!/^(esempio|cambia-tema|menu|logo$|apri-il-mio|chiudi-il-mio|rivedi-apertura|cambia-vista|altro-sessione|trasferimenti-pannello|menu-clip|mostra-password|modifica-titolo|vista-|sposta-|ridimensiona|ripristina-disp|apri-preset|nuovo-preset|indietro-preset|preset-campo|personalizza|scegli-preset|scegli-modo|scegli-qualita|spunta|scegli-vista)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
+    if (d.ciak === "azione") { const fn = AZ[d.action]; dbg("info", "ui", `azione ${d.action}`, redatto(d.payload || {})); if (!fn) { if (!/^(esempio|cambia-tema|menu|logo$|apri-il-mio|chiudi-il-mio|rivedi-apertura|cambia-vista|altro-sessione|trasferimenti-pannello|menu-clip|chiedi-annulla-trasferimenti|impostazioni-sessione|modifica-titolo-apri|rinomina-apri|mostra-password|modifica-titolo|vista-|sposta-|ridimensiona|ripristina-disp|apri-preset|nuovo-preset|indietro-preset|preset-campo|personalizza|scegli-preset|scegli-modo|scegli-qualita|spunta|scegli-vista)/.test(d.action)) dbg("warn", "ui", `azione sconosciuta: ${d.action}`); return; } try { fn(d.payload || {}); } catch (x) { dbg("error", "ui", `azione ${d.action} fallita: ${x.message}`); } if (m) setTimeout(() => push(m), 150); }
   }
   window.addEventListener("message", onMessage);
   setInterval(() => { mounted.forEach((m) => { if (m.ready) push(m); }); verBadge(mounted.find((m) => m.ready)); }, 1000);

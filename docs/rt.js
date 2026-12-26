@@ -52,7 +52,7 @@
     const skipState = (ev, k) => ev === "state" && cnt[k]++ % 15 !== 0;
     // Chi conosce il link può scrivere sul canale: i messaggi che finiscono nelle pagine (stato, comandi, risposte) vengono ripuliti
     // (niente caratteri di markup, testi e liste limitati, chiavi semplici); i messaggi di collegamento diretto (rtc, xrtc) e i log non si toccano.
-    const SAFE_EV = new Set(["state", "ack", "cmd", "xdone", "battery", "hello"]);
+    const SAFE_EV = new Set(["state", "ack", "cmd", "xdone", "xreq", "battery", "hello"]);
     const onRx = (ev, payload) => {
       if (!noisy(ev) && !skipState(ev, "rx")) L("trace", `rx ${ev} ${size(payload)}B`);
       if (SAFE_EV.has(ev)) { if (size(payload) > 40000) { L("warn", `messaggio ${ev} troppo grande (${size(payload)}B): ignorato`); return; } payload = clean(payload); }

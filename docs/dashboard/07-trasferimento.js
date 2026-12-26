@@ -12,7 +12,7 @@ const Xfer = {
   async autoTick(camId) {
     const st = state[camId]; if (!st) return;
     /* solo le clip di questa sessione: quelle rimaste da sessioni precedenti non partono da sole (restano sul telefono, si trasferiscono a mano) */
-    const pronte = ((st.clips) || []).filter((k) => k.id && k.status === "pronta" && this.diSessione(k) && !this.gotOk(camId, k.id)); if (!pronte.length) return;
+    const pronte = ((st.clips) || []).filter((k) => k.id && k.status === "pronta" && this.diSessione(k) && !this.saltata(camId, k.id) && !this.gotOk(camId, k.id)); if (!pronte.length) return;
     if (!(this.auto || this.serieLive)) return this.why(camId, "impostazione automatica spenta");
     if (this.hold) return this.why(camId, "i file restano sui telefoni");
     if (this.autoBusy[camId] || this.queueRun) return;
@@ -39,12 +39,16 @@ const Xfer = {
       if (j.state !== "ok") { if (j.userCancel) this.autoTry[clip.id] = 99; else { const n = this.autoTry[clip.id] = (this.autoTry[clip.id] || 0) + 1; this.autoNext[clip.id] = Date.now() + 60000 * n; log(camId, `${c ? camTitle(c) : camId}: automatico non riuscito per ${clip.file}${n < 3 ? ", riprovo tra " + n + " min" : ": mi fermo, usa Trasferisci"}`); } }
     } finally { this.autoBusy[camId] = false; this.refresh(); setTimeout(() => this.autoTick(camId), serOn ? 250 : 1500); }
   },
+  /* clip il cui trasferimento è stato annullato: non ripartono da sole (si riprendono con «Avvia trasferimenti» o a mano) */
+  saltate() { return new Set(store.get("gdc.xskip", [])); },
+  saltata(camId, sid) { return this.saltate().has(camId + ":" + sid); },
+  salta(chiavi) { const s = this.saltate(); chiavi.forEach((k) => s.add(k)); store.set("gdc.xskip", [...s].slice(-500)); },
   diSessione(k) { const c = (typeof pairing !== "undefined" && pairing && pairing.c) || ""; return !c || k.sc === c; },
   // clip già arrivata e verificata in questa sessione della regia: non va richiesta di nuovo (il telefono può non aver confermato la cancellazione)
   gotOk(camId, sid) { return [...this.jobs.values()].some((j) => !j.test && j.state === "ok" && j.camId === camId && j.sid === sid); },
   autoAll() { Object.keys(state).forEach((id) => this.autoTick(id)); },
   /* trasferisci subito tutto quello che è pronto, qualunque sia la modalità (pulsante «Avvia trasferimenti») */
-  async avviaOra() { this.hold = false; store.set("gdc.xhold", false); this.refresh(); return this.allCams(); },
+  async avviaOra() { this.hold = false; store.set("gdc.xhold", false); store.set("gdc.xskip", []); this.refresh(); return this.allCams(); },
   active() { return [...this.jobs.values()].filter((j) => j.state === "attesa" || j.state === "in corso" || j.state === "interrotto"); },
   unsafe() { return this.active().length > 0 || [...this.jobs.values()].some((j) => j.state === "ok" && j.where === "memoria" && !j.saved && !j.test); },
   async pick() {
@@ -149,6 +153,13 @@ const Xfer = {
   },
   resume(id) { const j = this.jobs.get(id); if (!j || j.state !== "errore" || j.test) return; j.attempt = 0; j.userCancel = false; j.error = ""; j.note = ""; j.promise = this.runJob(j); this.refresh(); },
   onDone(m) { const j = this.byX.get(m.xid); if (!j || m.ok) return; j.camError = m.error; if (j.opts && j.opts.stop) j.opts.stop("la camera ha risposto: " + m.error); },
+  /* trasferisce subito le clip indicate (da telefono o dal menu della regia), anche se l'automatico è spento */
+  async richiesti(camId, sids) {
+    this.salta([]); const s = this.saltate(); sids.forEach((x) => s.delete(camId + ":" + x)); store.set("gdc.xskip", [...s]);
+    const clips = ((state[camId] && state[camId].clips) || []).filter((k) => k.id && sids.includes(k.id) && k.status !== "in corso");
+    if (!clips.length || !(await this.ensureDest())) return;
+    for (const k of clips) { if (this.gotOk(camId, k.id) || this.active().some((j) => j.camId === camId && j.sid === k.id)) continue; const j = await this.start(camId, k); if (!j) break; await j.promise; }
+  },
   async all(camId, soloSessione) {
     if (this.queueRun) return; this.queueRun = true; this.refresh();
     try { const clips = ((state[camId] && state[camId].clips) || []).filter((k) => k.status === "pronta" && k.id && (!soloSessione || this.diSessione(k))); if (!(await this.ensureDest())) return; for (const k of clips) { const j = await this.start(camId, k); if (!j) break; await j.promise; if (j.state !== "ok") break; } }

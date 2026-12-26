@@ -301,3 +301,10 @@ Dati d'esempio: nome «Chiara M.», sessione «7F3K-92QD», codici e storico. `a
 
 ## Dati d'esempio e comandi «Esempio»
 Quando la schermata gira nell'app (ha ricevuto almeno uno `stato`) non mostra mai dati inventati: storico, preset, nome e piano dell'account, camere della regia arrivano solo da bind e liste dell'app (anche vuote: la Home mostra «Nessuna sessione ancora» e «Non hai ancora preset…»; la 05 mostra «Nessuno» e i quattro preset base). I comandi «Esempio: …» (azioni `esempio-*`) e le note «Mockup» non compaiono e non sono più elencati nel messaggio `pronto`.
+
+## Aggiunte del 26/12 (r204)
+
+- Bind `cartella-avviso` (05 e 01): testo di avviso se la cartella non è scelta o non è scrivibile (vuoto = nascosto).
+- Camera (12): `zoom-disponibile` (si/no). 11 e 13: `batteria`, `spazio`, `collegamento`; 13 anche `clip-rimaste`, `regia-collegata`; clip della 13 con `id`, `eliminabile`, `inviabile`.
+- Azioni: `trasferisci-clip {id}`, `elimina-clip {id}` (regia, menu ⋮); `invia-file {ids}`, `elimina-file {ids}` (camera). Le conferme le fa l'app.
+- `annulla-trasferimenti` ferma e salta i file in attesa; non blocca più i successivi.
