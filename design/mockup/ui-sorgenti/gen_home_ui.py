@@ -34,6 +34,7 @@ VSW_CSS=''
 def transform(x,tel=False):
     # radice: zoom per adattarsi alla larghezza
     x=M.scale_root(x)
+    x=x.replace('</header>','</header><p class="cav" role="alert" data-ciak-bind="cartella-avviso" data-ciak-demo></p>',1)
     x=tag_with(x,'onClick="{{pickRegia}}"','data-ciak-action="scegli-regia"')
     for k in range(1,9): x=tag_with(x,'aria-label="Camera %d: usa'%k,'data-ciak-action="scegli-camera" data-ciak-payload=\'{"n":%d}\''%k,opt=True)
     x=tag_with(x,'aria-label="Il tuo spazio, Chiara M."','data-ciak-action="apri-il-mio-spazio" data-ciak-locale')

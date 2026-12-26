@@ -12,11 +12,11 @@ RULES=[
 REPL=[
  (r'RE:<sc-if value="\{\{p0\}\}".*?</sc-if>\n<sc-if value="\{\{p1\}\}".*?</sc-if>\n<sc-if value="\{\{p2\}\}".*?</sc-if>','<sc-for list="{{attesa}}" as="h"><div data-ciak-camera="{{h.id}}"><span>Camera nuova · {{h.nome}}</span><span class="bt"><button data-ciak-action="rifiuta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.rif}}">Rifiuta</button><button class="ok" data-ciak-action="accetta-camera" data-ciak-payload="{{h.pa}}" onClick="{{h.acc}}">Accetta</button></span></div></sc-for>'),
  ('<div class="cams gl">','<div class="cams gl" data-ciak-list="in-attesa">'),
- ('<span class="cod">7F3K-92QD</span>','<span class="cod" data-ciak-bind="codice-sessione">7F3K-92QD</span>'),
+ ('<span class="cod">7F3K-92QD</span>','<span class="cod" data-ciak-bind="codice-sessione" data-ciak-demo>7F3K-92QD</span>'),
  ('<svg viewBox="-2 -2 29 29" width="100%" role="img" aria-label="Codice QR della sessione"','<div data-ciak-slot="qr"><svg viewBox="-2 -2 29 29" width="100%" role="img" aria-label="Codice QR della sessione"'),
  ('fill="#141414"/></svg></div><div class="cd">','fill="#141414"/></svg></div></div><div class="cd">'),
- ('Camere collegate: {{conn}} di {{lim}}','Camere collegate: <span data-ciak-bind="camere-n">{{conn}}</span> di <span data-ciak-bind="camere-max">{{lim}}</span>'),
- ('La sessione è “Sessione del 9 dicembre”.','La sessione è “<span data-ciak-bind="nome-sessione">Sessione del 9 dicembre</span>”.'),
+ ('Camere collegate: {{conn}} di {{lim}}','Camere collegate: <span data-ciak-bind="camere-n" data-ciak-demo>{{conn}}</span> di <span data-ciak-bind="camere-max">{{lim}}</span>'),
+ ('La sessione è “Sessione del 9 dicembre”.','La sessione è “<span data-ciak-bind="nome-sessione" data-ciak-demo>Sessione del 9 dicembre</span>”.'),
 ]
 LREPL=[
  ("o.sConf = s.conf ? 'on' : ''; o.aConf = String(s.conf);","const cf = hb.conferma ? hb.conferma === 'si' : s.conf; o.sConf = cf ? 'on' : ''; o.aConf = String(cf); o.confPay = JSON.stringify({ on: !cf }); o.codePay = JSON.stringify({ codice: hb['codice-sessione'] || '7F3K-92QD' });"),
